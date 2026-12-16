@@ -7,7 +7,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="The syntax of decltype is:">
+        <meta name="description" content="Master C++ decltype deduction rules: unparenthesized identifiers vs lvalue expressions, trailing return types in function templates, and C++14 decltype(auto) pitfalls.">
       
       
         <meta name="author" content="光城">
@@ -25,12 +25,10 @@
       <link rel="icon" href="../../assets/images/favicon.png">
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.7">
     
-    <meta name="keywords" content="C++ decltype type deduction usage,C++ basics"> 
-    <meta name="title" content="C++ decltype Type Deduction | C++那些事"> 
 
     
       
-        <title>C++ decltype Type Deduction | C++那些事</title>
+        <title>C++ decltype Explained: Type Deduction Rules, Expression Value Categories & decltype(auto) | C++那些事</title>
       
     
     
@@ -84,8 +82,8 @@
       <link rel="alternate" hreflang="pt" href="https://light-city.github.io/stories_things/pt/cpp-things/decltype/">
       <link rel="alternate" hreflang="hi" href="https://light-city.github.io/stories_things/hi/cpp-things/decltype/">
       <meta property="og:type" content="article">
-      <meta property="og:title" content="C++ decltype Type Deduction | C++那些事">
-      <meta property="og:description" content="The syntax of decltype is:">
+      <meta property="og:title" content="C++ decltype Explained: Type Deduction Rules, Expression Value Categories &amp; decltype(auto) | C++那些事">
+      <meta property="og:description" content="Master C++ decltype deduction rules: unparenthesized identifiers vs lvalue expressions, trailing return types in function templates, and C++14 decltype(auto) pitfalls.">
       <meta property="og:url" content="https://light-city.github.io/stories_things/cpp-things/decltype/">
       <meta property="og:site_name" content="C++那些事">
       <meta property="og:locale" content="en_US">
@@ -101,11 +99,11 @@
       <meta property="og:image:alt" content="C++那些事">
       <meta name="twitter:image:alt" content="C++那些事">
       <meta name="twitter:card" content="summary_large_image">
-      <meta name="twitter:title" content="C++ decltype Type Deduction | C++那些事">
-      <meta name="twitter:description" content="The syntax of decltype is:">
+      <meta name="twitter:title" content="C++ decltype Explained: Type Deduction Rules, Expression Value Categories &amp; decltype(auto) | C++那些事">
+      <meta name="twitter:description" content="Master C++ decltype deduction rules: unparenthesized identifiers vs lvalue expressions, trailing return types in function templates, and C++14 decltype(auto) pitfalls.">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ decltype Type Deduction | C++那些事", "description": "The syntax of decltype is:", "inLanguage": "en", "url": "https://light-city.github.io/stories_things/cpp-things/decltype/", "mainEntityOfPage": "https://light-city.github.io/stories_things/cpp-things/decltype/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-10-13", "dateModified": "2026-10-13"}</script>
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "Fundamentals & Beyond", "item": "https://light-city.github.io/stories_things/cpp-things/const/"}, {"@type": "ListItem", "position": 3, "name": "C++ decltype Type Deduction | C++那些事", "item": "https://light-city.github.io/stories_things/cpp-things/decltype/"}]}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ decltype Explained: Type Deduction Rules, Expression Value Categories & decltype(auto) | C++那些事", "description": "Master C++ decltype deduction rules: unparenthesized identifiers vs lvalue expressions, trailing return types in function templates, and C++14 decltype(auto) pitfalls.", "inLanguage": "en", "url": "https://light-city.github.io/stories_things/cpp-things/decltype/", "mainEntityOfPage": "https://light-city.github.io/stories_things/cpp-things/decltype/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-10-13", "dateModified": "2026-10-13"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "Fundamentals & Beyond", "item": "https://light-city.github.io/stories_things/cpp-things/const/"}, {"@type": "ListItem", "position": 3, "name": "C++ decltype Explained: Type Deduction Rules, Expression Value Categories & decltype(auto) | C++那些事", "item": "https://light-city.github.io/stories_things/cpp-things/decltype/"}]}</script>
   </head>
   
   
@@ -162,7 +160,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              C++ decltype Type Deduction | C++那些事
+              C++ decltype Explained: Type Deduction Rules, Expression Value Categories & decltype(auto) | C++那些事
             
           </span>
         </div>
@@ -5588,12 +5586,13 @@
 
 
 <blockquote>
+<p>💡 <strong>TL;DR</strong>：Master C++ decltype deduction rules: unparenthesized identifiers vs lvalue expressions, trailing return types in function templates, and C++14 decltype(auto) pitfalls.</p>
 <p><strong>Last updated：2026-10-13</strong></p>
 </blockquote>
 <h1 id="c-decltype-type-deduction">C++ decltype Type Deduction<a class="headerlink" href="#c-decltype-type-deduction" title="Permanent link">&para;</a></h1>
 <h2 id="about-the-author">About the Author<a class="headerlink" href="#about-the-author" title="Permanent link">&para;</a></h2>
 <p>WeChat official account:</p>
-<p><img alt="C++ decltype Type Deduction | C++那些事" src="https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg"  loading="lazy" decoding="async"/></p>
+<p><img alt="C++ decltype Explained: Type Deduction Rules, Expression Value Categories &amp; decltype(auto) | C++那些事" src="https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg"  loading="lazy" decoding="async"/></p>
 <h2 id="1-basic-usage">1. Basic Usage<a class="headerlink" href="#1-basic-usage" title="Permanent link">&para;</a></h2>
 <p>The syntax of decltype is:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>decltype (expression)
@@ -5606,7 +5605,7 @@
 <h3 id="12-used-together-with-usingtypedef-to-define-types">1.2 Used Together with using/typedef to Define Types<a class="headerlink" href="#12-used-together-with-usingtypedef-to-define-types" title="Permanent link">&para;</a></h3>
 <div class="language-c++ highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">using</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">decltype</span><span class="p">(</span><span class="k">sizeof</span><span class="p">(</span><span class="mi">0</span><span class="p">));</span><span class="c1">//sizeof(a)的返回值为size_t类型</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">using</span><span class="w"> </span><span class="kt">ptrdiff_t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">decltype</span><span class="p">((</span><span class="kt">int</span><span class="o">*</span><span class="p">)</span><span class="mi">0</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="o">*</span><span class="p">)</span><span class="mi">0</span><span class="p">);</span>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="k">using</span><span class="w"> </span><span class="n">nullptr_t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">decltype</span><span class="p">(</span><span class="k">nullptr</span><span class="p">);</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="k">using</span><span class="w"> </span><span class="n">nullptr_t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">decltype</span><span class="p">(</span><span class="nb">nullptr</span><span class="p">);</span>
 </span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="w"> </span><span class="o">&gt;</span><span class="n">vec</span><span class="p">;</span>
 </span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="k">typedef</span><span class="w"> </span><span class="k">decltype</span><span class="p">(</span><span class="n">vec</span><span class="p">.</span><span class="n">begin</span><span class="p">())</span><span class="w"> </span><span class="n">vectype</span><span class="p">;</span>
 </span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">vectype</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">vec</span><span class="p">.</span><span class="n">begin</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">vec</span><span class="p">.</span><span class="n">end</span><span class="p">();</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span>
@@ -5680,7 +5679,7 @@ Here arr is an id-expression, while arr[3]+0 is not.</p>
 </span><span id="__span-7-32"><a id="__codelineno-7-32" name="__codelineno-7-32" href="#__codelineno-7-32"></a>
 </span><span id="__span-7-33"><a id="__codelineno-7-33" name="__codelineno-7-33" href="#__codelineno-7-33"></a><span class="k">decltype</span><span class="p">(</span><span class="o">*</span><span class="n">ptr</span><span class="p">)</span><span class="n">var10</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="p">;</span><span class="c1">//int&amp; *操作返回左值</span>
 </span><span id="__span-7-34"><a id="__codelineno-7-34" name="__codelineno-7-34" href="#__codelineno-7-34"></a>
-</span><span id="__span-7-35"><a id="__codelineno-7-35" name="__codelineno-7-35" href="#__codelineno-7-35"></a><span class="k">decltype</span><span class="p">(</span><span class="s">&quot;hello&quot;</span><span class="p">)</span><span class="n">var11</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;hello&quot;</span><span class="p">;</span><span class="w"> </span><span class="c1">//const char(&amp;)[9]  字符串字面常量为左值，且为const左值。</span>
+</span><span id="__span-7-35"><a id="__codelineno-7-35" name="__codelineno-7-35" href="#__codelineno-7-35"></a><span class="k">decltype</span><span class="p">(</span><span class="s">"hello"</span><span class="p">)</span><span class="n">var11</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"hello"</span><span class="p">;</span><span class="w"> </span><span class="c1">//const char(&amp;)[9]  字符串字面常量为左值，且为const左值。</span>
 </span><span id="__span-7-36"><a id="__codelineno-7-36" name="__codelineno-7-36" href="#__codelineno-7-36"></a>
 </span><span id="__span-7-37"><a id="__codelineno-7-37" name="__codelineno-7-37" href="#__codelineno-7-37"></a>
 </span><span id="__span-7-38"><a id="__codelineno-7-38" name="__codelineno-7-38" href="#__codelineno-7-38"></a><span class="c1">//规则四：以上都不是，则推导为本类型</span>

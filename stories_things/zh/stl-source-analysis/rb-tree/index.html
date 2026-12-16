@@ -7,7 +7,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="STL中Red-black tree（红黑树）class,用来当做SLT关系式容器（如set,multiset,map, multimap）.">
+        <meta name="description" content="红黑树是什么？为什么 std::map、std::set 底层用红黑树而不是 AVL？图解红黑树五大性质与旋转平衡过程，逐段剖析 STL（libstdc++ stl_tree.h）源码实现，附高频面试题。">
       
       
         <meta name="author" content="光城">
@@ -25,12 +25,10 @@
       <link rel="icon" href="../../../assets/images/favicon.png">
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.7">
     
-    <meta name="keywords" content="STL STL 红黑树实现源码解析,std::reverse_iterator,STL源码"> 
-    <meta name="title" content="STL 红黑树实现 | C++那些事"> 
 
     
       
-        <title>STL 红黑树实现 | C++那些事</title>
+        <title>红黑树详解：原理与 STL 源码实现 | C++那些事</title>
       
     
     
@@ -84,8 +82,8 @@
       <link rel="alternate" hreflang="pt" href="https://light-city.github.io/stories_things/pt/stl-source-analysis/rb-tree/">
       <link rel="alternate" hreflang="hi" href="https://light-city.github.io/stories_things/hi/stl-source-analysis/rb-tree/">
       <meta property="og:type" content="article">
-      <meta property="og:title" content="STL 红黑树实现 | C++那些事">
-      <meta property="og:description" content="STL中Red-black tree（红黑树）class,用来当做SLT关系式容器（如set,multiset,map, multimap）.">
+      <meta property="og:title" content="红黑树详解：原理与 STL 源码实现 | C++那些事">
+      <meta property="og:description" content="红黑树是什么？为什么 std::map、std::set 底层用红黑树而不是 AVL？图解红黑树五大性质与旋转平衡过程，逐段剖析 STL（libstdc++ stl_tree.h）源码实现，附高频面试题。">
       <meta property="og:url" content="https://light-city.github.io/stories_things/zh/stl-source-analysis/rb-tree/">
       <meta property="og:site_name" content="C++那些事">
       <meta property="og:locale" content="zh_CN">
@@ -102,11 +100,11 @@
       <meta name="twitter:image:alt" content="C++那些事">
       <link rel="alternate" type="application/rss+xml" title="C++那些事" href="https://light-city.github.io/stories_things/feed.xml">
       <meta name="twitter:card" content="summary_large_image">
-      <meta name="twitter:title" content="STL 红黑树实现 | C++那些事">
-      <meta name="twitter:description" content="STL中Red-black tree（红黑树）class,用来当做SLT关系式容器（如set,multiset,map, multimap）.">
+      <meta name="twitter:title" content="红黑树详解：原理与 STL 源码实现 | C++那些事">
+      <meta name="twitter:description" content="红黑树是什么？为什么 std::map、std::set 底层用红黑树而不是 AVL？图解红黑树五大性质与旋转平衡过程，逐段剖析 STL（libstdc++ stl_tree.h）源码实现，附高频面试题。">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "STL 红黑树实现 | C++那些事", "description": "STL中Red-black tree（红黑树）class,用来当做SLT关系式容器（如set,multiset,map, multimap）.", "inLanguage": "zh", "url": "https://light-city.github.io/stories_things/zh/stl-source-analysis/rb-tree/", "mainEntityOfPage": "https://light-city.github.io/stories_things/zh/stl-source-analysis/rb-tree/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-10-13", "dateModified": "2026-10-13"}</script>
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "源码剖析", "item": "https://light-city.github.io/stories_things/zh/stl-source-analysis/array/"}, {"@type": "ListItem", "position": 3, "name": "STL 红黑树实现 | C++那些事", "item": "https://light-city.github.io/stories_things/zh/stl-source-analysis/rb-tree/"}]}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "红黑树详解：原理与 STL 源码实现 | C++那些事", "description": "红黑树是什么？为什么 std::map、std::set 底层用红黑树而不是 AVL？图解红黑树五大性质与旋转平衡过程，逐段剖析 STL（libstdc++ stl_tree.h）源码实现，附高频面试题。", "inLanguage": "zh", "url": "https://light-city.github.io/stories_things/zh/stl-source-analysis/rb-tree/", "mainEntityOfPage": "https://light-city.github.io/stories_things/zh/stl-source-analysis/rb-tree/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-10-13", "dateModified": "2026-10-13"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "源码剖析", "item": "https://light-city.github.io/stories_things/zh/stl-source-analysis/array/"}, {"@type": "ListItem", "position": 3, "name": "红黑树详解：原理与 STL 源码实现 | C++那些事", "item": "https://light-city.github.io/stories_things/zh/stl-source-analysis/rb-tree/"}]}</script>
   </head>
   
   
@@ -163,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              STL 红黑树实现 | C++那些事
+              红黑树详解：原理与 STL 源码实现 | C++那些事
             
           </span>
         </div>
@@ -5622,9 +5620,17 @@
 
 
 <blockquote>
+<p>💡 <strong>一分钟速览</strong>：红黑树是什么？为什么 std::map、std::set 底层用红黑树而不是 AVL？图解红黑树五大性质与旋转平衡过程，逐段剖析 STL（libstdc++ stl_tree.h）源码实现，附高频面试题。</p>
 <p><strong>最后更新：2026-10-13</strong></p>
 </blockquote>
-<h1 id="stl">STL 红黑树实现<a class="headerlink" href="#stl" title="Permanent link">&para;</a></h1>
+<h1 id="stl">红黑树详解：原理与 STL 源码实现<a class="headerlink" href="#stl" title="Permanent link">&para;</a></h1>
+<p>红黑树（Red-Black Tree）是一种自平衡二叉搜索树，是 <code>std::map</code>、<code>std::set</code>、<code>std::multimap</code>、<code>std::multiset</code> 的底层实现。先回答三个最常被问到的红黑树面试题：</p>
+<ul>
+<li><strong>什么是红黑树？</strong> 满足五条着色性质的自平衡二叉搜索树：每个节点非红即黑；根是黑的；叶节点（NULL）是黑的；红节点的孩子必是黑；从任一节点到其每个叶子的路径含相同数量的黑节点。这组约束保证最长路径不超过最短路径的两倍，查找/插入/删除均为 O(log n)。</li>
+<li><strong>为什么 std::map 用红黑树而不是 AVL 树？</strong> 红黑树是「近似平衡」：插入删除最多旋转 O(1) 次（插入最多 2 次旋转、删除最多 3 次），而严格平衡的 AVL 树删除可能需要 O(log n) 次旋转。map 增删查混合场景下红黑树综合性能更稳。</li>
+<li><strong>红黑树怎么保持平衡？</strong> 靠「变色 + 左右旋转」两个原子操作，在插入/删除后从出错节点向根回溯修复。下文源码部分会对应到 <code>_Rb_tree_insert_and_rebalance</code> 与 <code>_Rb_tree_rebalance_for_erase</code>。</li>
+</ul>
+<p>带着这三个问题，下面进入 STL 源码的完整剖析。</p>
 <h2 id="0">0.导语<a class="headerlink" href="#0" title="Permanent link">&para;</a></h2>
 <p>在STL源码中有两段话，简单翻译后如下：</p>
 <p>STL中Red-black tree（红黑树）class,用来当做SLT关系式容器（如set,multiset,map, 

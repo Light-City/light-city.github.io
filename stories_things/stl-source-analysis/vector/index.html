@@ -7,7 +7,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="vector's data layout and the way it operates are very similar to array. The only difference between the two lies in the flexibility of space usage: array is static — once allocated it cannot change — whereas vector is dynamic space; as elements are added, its internal mechanism automatically expands the space to hold the new elements. Let's take a look together…">
+        <meta name="description" content="Inside GCC libstdc++ std::vector: three-pointer memory layout (_M_start, _M_finish, _M_end_of_storage), geometric reallocation in push_back/insert, allocator traits, and iterator invalidation rules.">
       
       
         <meta name="author" content="光城">
@@ -25,12 +25,10 @@
       <link rel="icon" href="../../assets/images/favicon.png">
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.7">
     
-    <meta name="keywords" content="STL STL vector source code analysis source analysis,std::allocator_traits,STL source code"> 
-    <meta name="title" content="STL vector source code analysis | C++那些事"> 
 
     
       
-        <title>STL vector source code analysis | C++那些事</title>
+        <title>GCC C++ STL std::vector Source Code Analysis: Memory Layout, Growth Factor & Iterator Invalidation | C++那些事</title>
       
     
     
@@ -84,8 +82,8 @@
       <link rel="alternate" hreflang="pt" href="https://light-city.github.io/stories_things/pt/stl-source-analysis/vector/">
       <link rel="alternate" hreflang="hi" href="https://light-city.github.io/stories_things/hi/stl-source-analysis/vector/">
       <meta property="og:type" content="article">
-      <meta property="og:title" content="STL vector source code analysis | C++那些事">
-      <meta property="og:description" content="vector&#x27;s data layout and the way it operates are very similar to array. The only difference between the two lies in the flexibility of space usage: array is static — once allocated it cannot change — whereas vector is dynamic space; as elements are added, its internal mechanism automatically expands the space to hold the new elements. Let&#x27;s take a look together…">
+      <meta property="og:title" content="GCC C++ STL std::vector Source Code Analysis: Memory Layout, Growth Factor &amp; Iterator Invalidation | C++那些事">
+      <meta property="og:description" content="Inside GCC libstdc++ std::vector: three-pointer memory layout (_M_start, _M_finish, _M_end_of_storage), geometric reallocation in push_back/insert, allocator traits, and iterator invalidation rules.">
       <meta property="og:url" content="https://light-city.github.io/stories_things/stl-source-analysis/vector/">
       <meta property="og:site_name" content="C++那些事">
       <meta property="og:locale" content="en_US">
@@ -101,11 +99,11 @@
       <meta property="og:image:alt" content="C++那些事">
       <meta name="twitter:image:alt" content="C++那些事">
       <meta name="twitter:card" content="summary_large_image">
-      <meta name="twitter:title" content="STL vector source code analysis | C++那些事">
-      <meta name="twitter:description" content="vector&#x27;s data layout and the way it operates are very similar to array. The only difference between the two lies in the flexibility of space usage: array is static — once allocated it cannot change — whereas vector is dynamic space; as elements are added, its internal mechanism automatically expands the space to hold the new elements. Let&#x27;s take a look together…">
+      <meta name="twitter:title" content="GCC C++ STL std::vector Source Code Analysis: Memory Layout, Growth Factor &amp; Iterator Invalidation | C++那些事">
+      <meta name="twitter:description" content="Inside GCC libstdc++ std::vector: three-pointer memory layout (_M_start, _M_finish, _M_end_of_storage), geometric reallocation in push_back/insert, allocator traits, and iterator invalidation rules.">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "STL vector source code analysis | C++那些事", "description": "vector's data layout and the way it operates are very similar to array. The only difference between the two lies in the flexibility of space usage: array is static — once allocated it cannot change — whereas vector is dynamic space; as elements are added, its internal mechanism automatically expands the space to hold the new elements. Let's take a look together…", "inLanguage": "en", "url": "https://light-city.github.io/stories_things/stl-source-analysis/vector/", "mainEntityOfPage": "https://light-city.github.io/stories_things/stl-source-analysis/vector/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-10-13", "dateModified": "2026-10-13"}</script>
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "Source-Code Analysis", "item": "https://light-city.github.io/stories_things/stl-source-analysis/array/"}, {"@type": "ListItem", "position": 3, "name": "STL vector source code analysis | C++那些事", "item": "https://light-city.github.io/stories_things/stl-source-analysis/vector/"}]}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "GCC C++ STL std::vector Source Code Analysis: Memory Layout, Growth Factor & Iterator Invalidation | C++那些事", "description": "Inside GCC libstdc++ std::vector: three-pointer memory layout (_M_start, _M_finish, _M_end_of_storage), geometric reallocation in push_back/insert, allocator traits, and iterator invalidation rules.", "inLanguage": "en", "url": "https://light-city.github.io/stories_things/stl-source-analysis/vector/", "mainEntityOfPage": "https://light-city.github.io/stories_things/stl-source-analysis/vector/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-10-13", "dateModified": "2026-10-13"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "Source-Code Analysis", "item": "https://light-city.github.io/stories_things/stl-source-analysis/array/"}, {"@type": "ListItem", "position": 3, "name": "GCC C++ STL std::vector Source Code Analysis: Memory Layout, Growth Factor & Iterator Invalidation | C++那些事", "item": "https://light-city.github.io/stories_things/stl-source-analysis/vector/"}]}</script>
   </head>
   
   
@@ -162,7 +160,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              STL vector source code analysis | C++那些事
+              GCC C++ STL std::vector Source Code Analysis: Memory Layout, Growth Factor & Iterator Invalidation | C++那些事
             
           </span>
         </div>
@@ -5669,6 +5667,7 @@
 
 
 <blockquote>
+<p>💡 <strong>TL;DR</strong>：Inside GCC libstdc++ std::vector: three-pointer memory layout (_M_start, _M_finish, _M_end_of_storage), geometric reallocation in push_back/insert, allocator traits, and iterator invalidation rules.</p>
 <p><strong>Last updated：2026-10-13</strong></p>
 </blockquote>
 <h1 id="stl-vector-source-code-analysis">STL vector source code analysis<a class="headerlink" href="#stl-vector-source-code-analysis" title="Permanent link">&para;</a></h1>
@@ -5735,7 +5734,7 @@ equivalent to:</p>
 </span></code></pre></div>
 <p>In <code>allocator_traits</code> we find the following:</p>
 <div class="language-cpp highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="w">  </span><span class="cm">/**</span>
-</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="cm">   * @brief   The allocator&#39;s pointer type.</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="cm">   * @brief   The allocator's pointer type.</span>
 </span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="cm">   *</span>
 </span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="cm">   * @c Alloc::pointer if that type exists, otherwise @c value_type*</span>
 </span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="cm">  */</span>
@@ -5753,7 +5752,7 @@ equivalent to:</p>
 </span></code></pre></div>
 <p>is equivalent to</p>
 <div class="language-cpp highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="cm">/**</span>
-</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="cm">* @brief   The allocator&#39;s pointer type.</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="cm">* @brief   The allocator's pointer type.</span>
 </span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="cm">*</span>
 </span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="cm">* @c Alloc::pointer if that type exists, otherwise @c value_type*</span>
 </span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="cm">*/</span>
@@ -6270,7 +6269,7 @@ Where <code>_M_insert_aux</code> is implemented as:
 </span><span id="__span-34-19"><a id="__codelineno-34-19" name="__codelineno-34-19" href="#__codelineno-34-19"></a><span class="w">    </span><span class="p">{</span>
 </span><span id="__span-34-20"><a id="__codelineno-34-20" name="__codelineno-34-20" href="#__codelineno-34-20"></a><span class="w">        </span><span class="c1">//内存加倍</span>
 </span><span id="__span-34-21"><a id="__codelineno-34-21" name="__codelineno-34-21" href="#__codelineno-34-21"></a><span class="w">        </span><span class="k">const</span><span class="w"> </span><span class="n">size_type</span><span class="w"> </span><span class="n">__len</span><span class="w"> </span><span class="o">=</span>
-</span><span id="__span-34-22"><a id="__codelineno-34-22" name="__codelineno-34-22" href="#__codelineno-34-22"></a><span class="w">        </span><span class="n">_M_check_len</span><span class="p">(</span><span class="n">size_type</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="s">&quot;vector::_M_insert_aux&quot;</span><span class="p">);</span>
+</span><span id="__span-34-22"><a id="__codelineno-34-22" name="__codelineno-34-22" href="#__codelineno-34-22"></a><span class="w">        </span><span class="n">_M_check_len</span><span class="p">(</span><span class="n">size_type</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="s">"vector::_M_insert_aux"</span><span class="p">);</span>
 </span><span id="__span-34-23"><a id="__codelineno-34-23" name="__codelineno-34-23" href="#__codelineno-34-23"></a><span class="w">        </span><span class="k">const</span><span class="w"> </span><span class="n">size_type</span><span class="w"> </span><span class="n">__elems_before</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">__position</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">begin</span><span class="p">();</span>
 </span><span id="__span-34-24"><a id="__codelineno-34-24" name="__codelineno-34-24" href="#__codelineno-34-24"></a><span class="w">        </span><span class="n">pointer</span><span class="w"> </span><span class="nf">__new_start</span><span class="p">(</span><span class="k">this</span><span class="o">-&gt;</span><span class="n">_M_allocate</span><span class="p">(</span><span class="n">__len</span><span class="p">));</span>
 </span><span id="__span-34-25"><a id="__codelineno-34-25" name="__codelineno-34-25" href="#__codelineno-34-25"></a><span class="w">        </span><span class="n">pointer</span><span class="w"> </span><span class="nf">__new_finish</span><span class="p">(</span><span class="n">__new_start</span><span class="p">);</span>

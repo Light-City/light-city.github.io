@@ -7,7 +7,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="vector的数据安排以及操作方式，与array非常相似。两者的唯一差别在于空间的运用的灵活性，array是静态的，一旦配置了就不能改变，而 vector是动态空间，随着元素的加入，它的内部机制会自行扩充空间以容纳新元素。下面一起来看一下…">
+        <meta name="description" content="基于 GCC libstdc++ 深度剖析 std::vector 底层源码：_Vector_impl 三指针（start/finish/end_of_storage）内存结构、push_back 与 insert 成倍扩容拷贝/移动流程、size vs capacity 及迭代器失效边界。">
       
       
         <meta name="author" content="光城">
@@ -25,12 +25,10 @@
       <link rel="icon" href="../../../assets/images/favicon.png">
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.7">
     
-    <meta name="keywords" content="STL STL vector 源码剖析源码解析,std::allocator_traits,STL源码"> 
-    <meta name="title" content="STL vector 源码剖析 | C++那些事"> 
 
     
       
-        <title>STL vector 源码剖析 | C++那些事</title>
+        <title>C++ STL vector 源码剖析：三指针内存布局、成倍扩容机制与迭代器失效详解 | C++那些事</title>
       
     
     
@@ -84,8 +82,8 @@
       <link rel="alternate" hreflang="pt" href="https://light-city.github.io/stories_things/pt/stl-source-analysis/vector/">
       <link rel="alternate" hreflang="hi" href="https://light-city.github.io/stories_things/hi/stl-source-analysis/vector/">
       <meta property="og:type" content="article">
-      <meta property="og:title" content="STL vector 源码剖析 | C++那些事">
-      <meta property="og:description" content="vector的数据安排以及操作方式，与array非常相似。两者的唯一差别在于空间的运用的灵活性，array是静态的，一旦配置了就不能改变，而 vector是动态空间，随着元素的加入，它的内部机制会自行扩充空间以容纳新元素。下面一起来看一下…">
+      <meta property="og:title" content="C++ STL vector 源码剖析：三指针内存布局、成倍扩容机制与迭代器失效详解 | C++那些事">
+      <meta property="og:description" content="基于 GCC libstdc++ 深度剖析 std::vector 底层源码：_Vector_impl 三指针（start/finish/end_of_storage）内存结构、push_back 与 insert 成倍扩容拷贝/移动流程、size vs capacity 及迭代器失效边界。">
       <meta property="og:url" content="https://light-city.github.io/stories_things/zh/stl-source-analysis/vector/">
       <meta property="og:site_name" content="C++那些事">
       <meta property="og:locale" content="zh_CN">
@@ -102,11 +100,11 @@
       <meta name="twitter:image:alt" content="C++那些事">
       <link rel="alternate" type="application/rss+xml" title="C++那些事" href="https://light-city.github.io/stories_things/feed.xml">
       <meta name="twitter:card" content="summary_large_image">
-      <meta name="twitter:title" content="STL vector 源码剖析 | C++那些事">
-      <meta name="twitter:description" content="vector的数据安排以及操作方式，与array非常相似。两者的唯一差别在于空间的运用的灵活性，array是静态的，一旦配置了就不能改变，而 vector是动态空间，随着元素的加入，它的内部机制会自行扩充空间以容纳新元素。下面一起来看一下…">
+      <meta name="twitter:title" content="C++ STL vector 源码剖析：三指针内存布局、成倍扩容机制与迭代器失效详解 | C++那些事">
+      <meta name="twitter:description" content="基于 GCC libstdc++ 深度剖析 std::vector 底层源码：_Vector_impl 三指针（start/finish/end_of_storage）内存结构、push_back 与 insert 成倍扩容拷贝/移动流程、size vs capacity 及迭代器失效边界。">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "STL vector 源码剖析 | C++那些事", "description": "vector的数据安排以及操作方式，与array非常相似。两者的唯一差别在于空间的运用的灵活性，array是静态的，一旦配置了就不能改变，而 vector是动态空间，随着元素的加入，它的内部机制会自行扩充空间以容纳新元素。下面一起来看一下…", "inLanguage": "zh", "url": "https://light-city.github.io/stories_things/zh/stl-source-analysis/vector/", "mainEntityOfPage": "https://light-city.github.io/stories_things/zh/stl-source-analysis/vector/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-10-13", "dateModified": "2026-10-13"}</script>
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "源码剖析", "item": "https://light-city.github.io/stories_things/zh/stl-source-analysis/array/"}, {"@type": "ListItem", "position": 3, "name": "STL vector 源码剖析 | C++那些事", "item": "https://light-city.github.io/stories_things/zh/stl-source-analysis/vector/"}]}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ STL vector 源码剖析：三指针内存布局、成倍扩容机制与迭代器失效详解 | C++那些事", "description": "基于 GCC libstdc++ 深度剖析 std::vector 底层源码：_Vector_impl 三指针（start/finish/end_of_storage）内存结构、push_back 与 insert 成倍扩容拷贝/移动流程、size vs capacity 及迭代器失效边界。", "inLanguage": "zh", "url": "https://light-city.github.io/stories_things/zh/stl-source-analysis/vector/", "mainEntityOfPage": "https://light-city.github.io/stories_things/zh/stl-source-analysis/vector/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-10-13", "dateModified": "2026-10-13"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "源码剖析", "item": "https://light-city.github.io/stories_things/zh/stl-source-analysis/array/"}, {"@type": "ListItem", "position": 3, "name": "C++ STL vector 源码剖析：三指针内存布局、成倍扩容机制与迭代器失效详解 | C++那些事", "item": "https://light-city.github.io/stories_things/zh/stl-source-analysis/vector/"}]}</script>
   </head>
   
   
@@ -163,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              STL vector 源码剖析 | C++那些事
+              C++ STL vector 源码剖析：三指针内存布局、成倍扩容机制与迭代器失效详解 | C++那些事
             
           </span>
         </div>
@@ -5670,6 +5668,7 @@
 
 
 <blockquote>
+<p>💡 <strong>一分钟速览</strong>：基于 GCC libstdc++ 深度剖析 std::vector 底层源码：_Vector_impl 三指针（start/finish/end_of_storage）内存结构、push_back 与 insert 成倍扩容拷贝/移动流程、size vs capacity 及迭代器失效边界。</p>
 <p><strong>最后更新：2026-10-13</strong></p>
 </blockquote>
 <h1 id="stl-vector">STL vector 源码剖析<a class="headerlink" href="#stl-vector" title="Permanent link">&para;</a></h1>
@@ -5736,7 +5735,7 @@
 </span></code></pre></div>
 <p>在<code>allocator_traits</code>中找到下面：</p>
 <div class="language-cpp highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="w">  </span><span class="cm">/**</span>
-</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="cm">   * @brief   The allocator&#39;s pointer type.</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="cm">   * @brief   The allocator's pointer type.</span>
 </span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="cm">   *</span>
 </span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="cm">   * @c Alloc::pointer if that type exists, otherwise @c value_type*</span>
 </span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="cm">  */</span>
@@ -5754,7 +5753,7 @@
 </span></code></pre></div>
 <p>等价于</p>
 <div class="language-cpp highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="cm">/**</span>
-</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="cm">* @brief   The allocator&#39;s pointer type.</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="cm">* @brief   The allocator's pointer type.</span>
 </span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="cm">*</span>
 </span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="cm">* @c Alloc::pointer if that type exists, otherwise @c value_type*</span>
 </span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="cm">*/</span>
@@ -6271,7 +6270,7 @@ vector代码中使用基类的内存函数及typedef等：
 </span><span id="__span-34-19"><a id="__codelineno-34-19" name="__codelineno-34-19" href="#__codelineno-34-19"></a><span class="w">    </span><span class="p">{</span>
 </span><span id="__span-34-20"><a id="__codelineno-34-20" name="__codelineno-34-20" href="#__codelineno-34-20"></a><span class="w">        </span><span class="c1">//内存加倍</span>
 </span><span id="__span-34-21"><a id="__codelineno-34-21" name="__codelineno-34-21" href="#__codelineno-34-21"></a><span class="w">        </span><span class="k">const</span><span class="w"> </span><span class="n">size_type</span><span class="w"> </span><span class="n">__len</span><span class="w"> </span><span class="o">=</span>
-</span><span id="__span-34-22"><a id="__codelineno-34-22" name="__codelineno-34-22" href="#__codelineno-34-22"></a><span class="w">        </span><span class="n">_M_check_len</span><span class="p">(</span><span class="n">size_type</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="s">&quot;vector::_M_insert_aux&quot;</span><span class="p">);</span>
+</span><span id="__span-34-22"><a id="__codelineno-34-22" name="__codelineno-34-22" href="#__codelineno-34-22"></a><span class="w">        </span><span class="n">_M_check_len</span><span class="p">(</span><span class="n">size_type</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="s">"vector::_M_insert_aux"</span><span class="p">);</span>
 </span><span id="__span-34-23"><a id="__codelineno-34-23" name="__codelineno-34-23" href="#__codelineno-34-23"></a><span class="w">        </span><span class="k">const</span><span class="w"> </span><span class="n">size_type</span><span class="w"> </span><span class="n">__elems_before</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">__position</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">begin</span><span class="p">();</span>
 </span><span id="__span-34-24"><a id="__codelineno-34-24" name="__codelineno-34-24" href="#__codelineno-34-24"></a><span class="w">        </span><span class="n">pointer</span><span class="w"> </span><span class="nf">__new_start</span><span class="p">(</span><span class="k">this</span><span class="o">-&gt;</span><span class="n">_M_allocate</span><span class="p">(</span><span class="n">__len</span><span class="p">));</span>
 </span><span id="__span-34-25"><a id="__codelineno-34-25" name="__codelineno-34-25" href="#__codelineno-34-25"></a><span class="w">        </span><span class="n">pointer</span><span class="w"> </span><span class="nf">__new_finish</span><span class="p">(</span><span class="n">__new_start</span><span class="p">);</span>

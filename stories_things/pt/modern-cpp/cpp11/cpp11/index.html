@@ -7,7 +7,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="[Variadic Templates](https://github.com/Light-City/CPlusPlusThings/tree/master/cpp2.0/cpp11/variadic)；Espaços em expressões de templat…">
+        <meta name="description" content="Guia completo dos recursos do C++11 com exemplos práticos: variadic templates, auto, nullptr, listas de inicialização, expressões lambda, rvalue references e semântica de movimento.">
       
       
         <meta name="author" content="光城">
@@ -25,8 +25,6 @@
       <link rel="icon" href="../../../../assets/images/favicon.png">
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.7">
     
-    <meta name="keywords" content="C++11 tutorial visão geral dos novos recursos"> 
-    <meta name="title" content="Visão geral dos novos recursos do C++11 | C++那些事"> 
 
     
       
@@ -85,7 +83,7 @@
       <link rel="alternate" hreflang="hi" href="https://light-city.github.io/stories_things/hi/modern-cpp/cpp11/cpp11/">
       <meta property="og:type" content="article">
       <meta property="og:title" content="Visão geral dos novos recursos do C++11 | C++那些事">
-      <meta property="og:description" content="[Variadic Templates](https://github.com/Light-City/CPlusPlusThings/tree/master/cpp2.0/cpp11/variadic)；Espaços em expressões de templat…">
+      <meta property="og:description" content="Guia completo dos recursos do C++11 com exemplos práticos: variadic templates, auto, nullptr, listas de inicialização, expressões lambda, rvalue references e semântica de movimento.">
       <meta property="og:url" content="https://light-city.github.io/stories_things/pt/modern-cpp/cpp11/cpp11/">
       <meta property="og:site_name" content="C++那些事">
       <meta property="og:locale" content="pt_BR">
@@ -102,9 +100,9 @@
       <meta name="twitter:image:alt" content="C++那些事">
       <meta name="twitter:card" content="summary_large_image">
       <meta name="twitter:title" content="Visão geral dos novos recursos do C++11 | C++那些事">
-      <meta name="twitter:description" content="[Variadic Templates](https://github.com/Light-City/CPlusPlusThings/tree/master/cpp2.0/cpp11/variadic)；Espaços em expressões de templat…">
+      <meta name="twitter:description" content="Guia completo dos recursos do C++11 com exemplos práticos: variadic templates, auto, nullptr, listas de inicialização, expressões lambda, rvalue references e semântica de movimento.">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Visão geral dos novos recursos do C++11 | C++那些事", "description": "[Variadic Templates](https://github.com/Light-City/CPlusPlusThings/tree/master/cpp2.0/cpp11/variadic)；Espaços em expressões de templat…", "inLanguage": "pt", "url": "https://light-city.github.io/stories_things/pt/modern-cpp/cpp11/cpp11/", "mainEntityOfPage": "https://light-city.github.io/stories_things/pt/modern-cpp/cpp11/cpp11/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-10-12", "dateModified": "2026-10-12"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Visão geral dos novos recursos do C++11 | C++那些事", "description": "Guia completo dos recursos do C++11 com exemplos práticos: variadic templates, auto, nullptr, listas de inicialização, expressões lambda, rvalue references e semântica de movimento.", "inLanguage": "pt", "url": "https://light-city.github.io/stories_things/pt/modern-cpp/cpp11/cpp11/", "mainEntityOfPage": "https://light-city.github.io/stories_things/pt/modern-cpp/cpp11/cpp11/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-12-16", "dateModified": "2026-12-16"}</script>
       <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "C++11", "item": "https://light-city.github.io/stories_things/pt/modern-cpp/cpp11/"}, {"@type": "ListItem", "position": 3, "name": "C++ moderno", "item": "https://light-city.github.io/stories_things/pt/modern-cpp/cpp11/"}, {"@type": "ListItem", "position": 4, "name": "Visão geral dos novos recursos do C++11 | C++那些事", "item": "https://light-city.github.io/stories_things/pt/modern-cpp/cpp11/cpp11/"}]}</script>
   </head>
   
@@ -5478,7 +5476,8 @@
 
 
 <blockquote>
-<p><strong>Última atualização：2026-10-12</strong></p>
+<p>💡 <strong>Resumo</strong>：Guia completo dos recursos do C++11 com exemplos práticos: variadic templates, auto, nullptr, listas de inicialização, expressões lambda, rvalue references e semântica de movimento.</p>
+<p><strong>Última atualização：2026-12-16</strong></p>
 </blockquote>
 <h1 id="visao-geral-dos-novos-recursos-do-c11">Visão geral dos novos recursos do C++11<a class="headerlink" href="#visao-geral-dos-novos-recursos-do-c11" title="Permanent link">&para;</a></h1>
 <h2 id="1novos-recursos-do-c11">1.Novos recursos do C++11<a class="headerlink" href="#1novos-recursos-do-c11" title="Permanent link">&para;</a></h2>

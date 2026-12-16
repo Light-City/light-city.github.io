@@ -7,7 +7,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="When we define a reference we must give it an initial value, but a pointer does not need one.">
+        <meta name="description" content="Clear comparison of C++ pointers and references: initialization and rebinding rules, nullability, sizeof behavior, x86-64 assembly output, and when to pass by reference vs pointer.">
       
       
         <meta name="author" content="光城">
@@ -25,12 +25,10 @@
       <link rel="icon" href="../../assets/images/favicon.png">
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.7">
     
-    <meta name="keywords" content="C++ pointers vs references usage,C++ basics"> 
-    <meta name="title" content="C++ Pointer vs Reference: Key Differences Explained | C++那些事"> 
 
     
       
-        <title>C++ Pointer vs Reference: Key Differences Explained | C++那些事</title>
+        <title>C++ Pointer vs Reference: Memory Semantics, Assembly Comparison & Parameter Passing Guide | C++那些事</title>
       
     
     
@@ -84,8 +82,8 @@
       <link rel="alternate" hreflang="pt" href="https://light-city.github.io/stories_things/pt/cpp-things/pointer-vs-reference/">
       <link rel="alternate" hreflang="hi" href="https://light-city.github.io/stories_things/hi/cpp-things/pointer-vs-reference/">
       <meta property="og:type" content="article">
-      <meta property="og:title" content="C++ Pointer vs Reference: Key Differences Explained | C++那些事">
-      <meta property="og:description" content="When we define a reference we must give it an initial value, but a pointer does not need one.">
+      <meta property="og:title" content="C++ Pointer vs Reference: Memory Semantics, Assembly Comparison &amp; Parameter Passing Guide | C++那些事">
+      <meta property="og:description" content="Clear comparison of C++ pointers and references: initialization and rebinding rules, nullability, sizeof behavior, x86-64 assembly output, and when to pass by reference vs pointer.">
       <meta property="og:url" content="https://light-city.github.io/stories_things/cpp-things/pointer-vs-reference/">
       <meta property="og:site_name" content="C++那些事">
       <meta property="og:locale" content="en_US">
@@ -101,12 +99,13 @@
       <meta property="og:image:alt" content="C++那些事">
       <meta name="twitter:image:alt" content="C++那些事">
       <meta name="twitter:card" content="summary_large_image">
-      <meta name="twitter:title" content="C++ Pointer vs Reference: Key Differences Explained | C++那些事">
-      <meta name="twitter:description" content="When we define a reference we must give it an initial value, but a pointer does not need one.">
+      <meta name="twitter:title" content="C++ Pointer vs Reference: Memory Semantics, Assembly Comparison &amp; Parameter Passing Guide | C++那些事">
+      <meta name="twitter:description" content="Clear comparison of C++ pointers and references: initialization and rebinding rules, nullability, sizeof behavior, x86-64 assembly output, and when to pass by reference vs pointer.">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ Pointer vs Reference: Key Differences Explained | C++那些事", "description": "When we define a reference we must give it an initial value, but a pointer does not need one.", "inLanguage": "en", "url": "https://light-city.github.io/stories_things/cpp-things/pointer-vs-reference/", "mainEntityOfPage": "https://light-city.github.io/stories_things/cpp-things/pointer-vs-reference/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-10-15", "dateModified": "2026-10-13"}</script>
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "Fundamentals & Beyond", "item": "https://light-city.github.io/stories_things/cpp-things/const/"}, {"@type": "ListItem", "position": 3, "name": "C++ Pointer vs Reference: Key Differences Explained | C++那些事", "item": "https://light-city.github.io/stories_things/cpp-things/pointer-vs-reference/"}]}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ Pointer vs Reference: Memory Semantics, Assembly Comparison & Parameter Passing Guide | C++那些事", "description": "Clear comparison of C++ pointers and references: initialization and rebinding rules, nullability, sizeof behavior, x86-64 assembly output, and when to pass by reference vs pointer.", "inLanguage": "en", "url": "https://light-city.github.io/stories_things/cpp-things/pointer-vs-reference/", "mainEntityOfPage": "https://light-city.github.io/stories_things/cpp-things/pointer-vs-reference/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-10-15", "dateModified": "2026-10-13"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "Fundamentals & Beyond", "item": "https://light-city.github.io/stories_things/cpp-things/const/"}, {"@type": "ListItem", "position": 3, "name": "C++ Pointer vs Reference: Memory Semantics, Assembly Comparison & Parameter Passing Guide | C++那些事", "item": "https://light-city.github.io/stories_things/cpp-things/pointer-vs-reference/"}]}</script>
       <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "What is the core difference between a pointer and a reference?&amp;para;", "acceptedAnswer": {"@type": "Answer", "text": "A reference must be initialized and can never rebind to another object, and there is no null reference. A pointer can be uninitialized, reassigned, null, and multi-level."}}, {"@type": "Question", "name": "Should a function take a reference or a pointer?&amp;para;", "acceptedAnswer": {"@type": "Answer", "text": "Use a reference when the callee must modify the caller's object and null is not an option. Use a pointer to express optionality, storage in containers or re-seating."}}, {"@type": "Question", "name": "Does a null reference exist in C++?&amp;para;", "acceptedAnswer": {"@type": "Answer", "text": "Not by the standard. Binding a reference to a dereferenced null pointer is undefined behavior; never rely on it."}}]}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "C++ Pointer vs Reference: Memory Semantics, Assembly Comparison & Parameter Passing Guide | C++那些事", "inLanguage": "en", "step": [{"@type": "HowToStep", "name": "1. References and Pointers"}, {"@type": "HowToStep", "name": "2. References"}, {"@type": "HowToStep", "name": "3. The Performance Gap Between Pointers and References"}, {"@type": "HowToStep", "name": "3. Summary"}]}</script>
   </head>
   
   
@@ -163,7 +162,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              C++ Pointer vs Reference: Key Differences Explained | C++那些事
+              C++ Pointer vs Reference: Memory Semantics, Assembly Comparison & Parameter Passing Guide | C++那些事
             
           </span>
         </div>
@@ -5691,12 +5690,13 @@
 
 
 <blockquote>
+<p>💡 <strong>TL;DR</strong>：Clear comparison of C++ pointers and references: initialization and rebinding rules, nullability, sizeof behavior, x86-64 assembly output, and when to pass by reference vs pointer.</p>
 <p><strong>Last updated：2026-10-13</strong></p>
 </blockquote>
 <h1 id="c-pointer-vs-reference-key-differences">C++ Pointer vs Reference: Key Differences<a class="headerlink" href="#c-pointer-vs-reference-key-differences" title="Permanent link">&para;</a></h1>
 <h2 id="about-the-author">About the Author:<a class="headerlink" href="#about-the-author" title="Permanent link">&para;</a></h2>
 <p>Personal WeChat official account:</p>
-<p><img alt="C++ Pointer vs Reference: Key Differences Explained | C++那些事" src="https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg"  loading="lazy" decoding="async"/></p>
+<p><img alt="C++ Pointer vs Reference: Memory Semantics, Assembly Comparison &amp; Parameter Passing Guide | C++那些事" src="https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg"  loading="lazy" decoding="async"/></p>
 <h2 id="1-references-and-pointers">1. References and Pointers<a class="headerlink" href="#1-references-and-pointers" title="Permanent link">&para;</a></h2>
 <p>Overview:</p>
 <table>

@@ -7,7 +7,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="虚函数的调用取决于指向或者引用的对象的类型，而不是指针或者引用自身的类型。">
+        <meta name="description" content="系统讲解 C++ virtual 虚函数机制与面试高频考点：动态绑定原理、为什么基类析构函数必须为虚、虚函数默认参数的静态绑定陷阱，以及静态函数、构造函数、内联与私有虚函数的行为边界。">
       
       
         <meta name="author" content="光城">
@@ -25,12 +25,10 @@
       <link rel="icon" href="../../../assets/images/favicon.png">
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.7">
     
-    <meta name="keywords" content="C++ virtual 虚函数用法,C++基础"> 
-    <meta name="title" content="C++ virtual 虚函数 | C++那些事"> 
 
     
       
-        <title>C++ virtual 虚函数 | C++那些事</title>
+        <title>C++ virtual 虚函数完全指南：动态多态原理、虚析构函数、默认参数静态绑定与常见面试坑点 | C++那些事</title>
       
     
     
@@ -84,8 +82,8 @@
       <link rel="alternate" hreflang="pt" href="https://light-city.github.io/stories_things/pt/cpp-things/virtual/">
       <link rel="alternate" hreflang="hi" href="https://light-city.github.io/stories_things/hi/cpp-things/virtual/">
       <meta property="og:type" content="article">
-      <meta property="og:title" content="C++ virtual 虚函数 | C++那些事">
-      <meta property="og:description" content="虚函数的调用取决于指向或者引用的对象的类型，而不是指针或者引用自身的类型。">
+      <meta property="og:title" content="C++ virtual 虚函数完全指南：动态多态原理、虚析构函数、默认参数静态绑定与常见面试坑点 | C++那些事">
+      <meta property="og:description" content="系统讲解 C++ virtual 虚函数机制与面试高频考点：动态绑定原理、为什么基类析构函数必须为虚、虚函数默认参数的静态绑定陷阱，以及静态函数、构造函数、内联与私有虚函数的行为边界。">
       <meta property="og:url" content="https://light-city.github.io/stories_things/zh/cpp-things/virtual/">
       <meta property="og:site_name" content="C++那些事">
       <meta property="og:locale" content="zh_CN">
@@ -102,11 +100,12 @@
       <meta name="twitter:image:alt" content="C++那些事">
       <link rel="alternate" type="application/rss+xml" title="C++那些事" href="https://light-city.github.io/stories_things/feed.xml">
       <meta name="twitter:card" content="summary_large_image">
-      <meta name="twitter:title" content="C++ virtual 虚函数 | C++那些事">
-      <meta name="twitter:description" content="虚函数的调用取决于指向或者引用的对象的类型，而不是指针或者引用自身的类型。">
+      <meta name="twitter:title" content="C++ virtual 虚函数完全指南：动态多态原理、虚析构函数、默认参数静态绑定与常见面试坑点 | C++那些事">
+      <meta name="twitter:description" content="系统讲解 C++ virtual 虚函数机制与面试高频考点：动态绑定原理、为什么基类析构函数必须为虚、虚函数默认参数的静态绑定陷阱，以及静态函数、构造函数、内联与私有虚函数的行为边界。">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ virtual 虚函数 | C++那些事", "description": "虚函数的调用取决于指向或者引用的对象的类型，而不是指针或者引用自身的类型。", "inLanguage": "zh", "url": "https://light-city.github.io/stories_things/zh/cpp-things/virtual/", "mainEntityOfPage": "https://light-city.github.io/stories_things/zh/cpp-things/virtual/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-10-13", "dateModified": "2026-10-13"}</script>
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "基础进阶", "item": "https://light-city.github.io/stories_things/zh/cpp-things/const/"}, {"@type": "ListItem", "position": 3, "name": "C++ virtual 虚函数 | C++那些事", "item": "https://light-city.github.io/stories_things/zh/cpp-things/virtual/"}]}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ virtual 虚函数完全指南：动态多态原理、虚析构函数、默认参数静态绑定与常见面试坑点 | C++那些事", "description": "系统讲解 C++ virtual 虚函数机制与面试高频考点：动态绑定原理、为什么基类析构函数必须为虚、虚函数默认参数的静态绑定陷阱，以及静态函数、构造函数、内联与私有虚函数的行为边界。", "inLanguage": "zh", "url": "https://light-city.github.io/stories_things/zh/cpp-things/virtual/", "mainEntityOfPage": "https://light-city.github.io/stories_things/zh/cpp-things/virtual/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-10-13", "dateModified": "2026-10-13"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "基础进阶", "item": "https://light-city.github.io/stories_things/zh/cpp-things/const/"}, {"@type": "ListItem", "position": 3, "name": "C++ virtual 虚函数完全指南：动态多态原理、虚析构函数、默认参数静态绑定与常见面试坑点 | C++那些事", "item": "https://light-city.github.io/stories_things/zh/cpp-things/virtual/"}]}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "C++ virtual 虚函数完全指南：动态多态原理、虚析构函数、默认参数静态绑定与常见面试坑点 | C++那些事", "inLanguage": "zh", "step": [{"@type": "HowToStep", "name": "1.虚函数与运行多态"}, {"@type": "HowToStep", "name": "2.vptr与vtable"}, {"@type": "HowToStep", "name": "3.虚函数中默认参数"}, {"@type": "HowToStep", "name": "4.可以不可以"}, {"@type": "HowToStep", "name": "5.RTTI与dynamic_cast"}, {"@type": "HowToStep", "name": "6.纯虚函数和抽象类"}]}</script>
   </head>
   
   
@@ -163,7 +162,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              C++ virtual 虚函数 | C++那些事
+              C++ virtual 虚函数完全指南：动态多态原理、虚析构函数、默认参数静态绑定与常见面试坑点 | C++那些事
             
           </span>
         </div>
@@ -5577,12 +5576,13 @@
 
 
 <blockquote>
+<p>💡 <strong>一分钟速览</strong>：系统讲解 C++ virtual 虚函数机制与面试高频考点：动态绑定原理、为什么基类析构函数必须为虚、虚函数默认参数的静态绑定陷阱，以及静态函数、构造函数、内联与私有虚函数的行为边界。</p>
 <p><strong>最后更新：2026-10-13</strong></p>
 </blockquote>
 <h1 id="c-virtual">C++ virtual 虚函数<a class="headerlink" href="#c-virtual" title="Permanent link">&para;</a></h1>
 <h2 id="_1">关于作者：<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <p>个人公众号：</p>
-<p><img alt="C++ virtual 虚函数 | C++那些事" src="https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg"  loading="lazy" decoding="async"/></p>
+<p><img alt="C++ virtual 虚函数完全指南：动态多态原理、虚析构函数、默认参数静态绑定与常见面试坑点 | C++那些事" src="https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg"  loading="lazy" decoding="async"/></p>
 <h2 id="1">1.虚函数与运行多态<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
 <p>对应的代码：<a href="https://github.com/Light-City/CPlusPlusThings/tree/master/basic_content/virtual/set1/emp.cpp">emp.cpp</a></p>
 <p><strong>虚函数的调用取决于指向或者引用的对象的类型，而不是指针或者引用自身的类型。</strong></p>

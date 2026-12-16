@@ -7,7 +7,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="/  @brief क्लास में परिभाषित फ़ंक्शन implicit inline फ़ंक्शन होते हैं, declaration को inline फ़ंक्शन बनाने के लिए implementation (definition) पर inline कीवर्ड लगाना होगा।   @param x  @param y / void Fooint x,int y ///< परिभाषित करते ही implicit inline फ़ंक्शन!">
+        <meta name="description" content="C++ में inline फ़ंक्शन की कार्यप्रणाली और नियम: क्लास के भीतर implicit inline, ODR लिंकेज नियम, वर्चुअल फ़ंक्शन के साथ inline व्यवहार और कोड ब्लोट से बचाव।">
       
       
         <meta name="author" content="光城">
@@ -25,8 +25,6 @@
       <link rel="icon" href="../../../assets/images/favicon.png">
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.7">
     
-    <meta name="keywords" content="C++ inline फ़ंक्शन का उपयोग,C++ बुनियादी बातें"> 
-    <meta name="title" content="C++ inline फ़ंक्शन | C++那些事"> 
 
     
       
@@ -85,7 +83,7 @@
       <link rel="alternate" hreflang="hi" href="https://light-city.github.io/stories_things/hi/cpp-things/inline/">
       <meta property="og:type" content="article">
       <meta property="og:title" content="C++ inline फ़ंक्शन | C++那些事">
-      <meta property="og:description" content="/  @brief क्लास में परिभाषित फ़ंक्शन implicit inline फ़ंक्शन होते हैं, declaration को inline फ़ंक्शन बनाने के लिए implementation (definition) पर inline कीवर्ड लगाना होगा।   @param x  @param y / void Fooint x,int y ///&lt; परिभाषित करते ही implicit inline फ़ंक्शन!">
+      <meta property="og:description" content="C++ में inline फ़ंक्शन की कार्यप्रणाली और नियम: क्लास के भीतर implicit inline, ODR लिंकेज नियम, वर्चुअल फ़ंक्शन के साथ inline व्यवहार और कोड ब्लोट से बचाव।">
       <meta property="og:url" content="https://light-city.github.io/stories_things/hi/cpp-things/inline/">
       <meta property="og:site_name" content="C++那些事">
       <meta property="og:locale" content="hi_IN">
@@ -102,9 +100,9 @@
       <meta name="twitter:image:alt" content="C++那些事">
       <meta name="twitter:card" content="summary_large_image">
       <meta name="twitter:title" content="C++ inline फ़ंक्शन | C++那些事">
-      <meta name="twitter:description" content="/  @brief क्लास में परिभाषित फ़ंक्शन implicit inline फ़ंक्शन होते हैं, declaration को inline फ़ंक्शन बनाने के लिए implementation (definition) पर inline कीवर्ड लगाना होगा।   @param x  @param y / void Fooint x,int y ///&lt; परिभाषित करते ही implicit inline फ़ंक्शन!">
+      <meta name="twitter:description" content="C++ में inline फ़ंक्शन की कार्यप्रणाली और नियम: क्लास के भीतर implicit inline, ODR लिंकेज नियम, वर्चुअल फ़ंक्शन के साथ inline व्यवहार और कोड ब्लोट से बचाव।">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ inline फ़ंक्शन | C++那些事", "description": "/  @brief क्लास में परिभाषित फ़ंक्शन implicit inline फ़ंक्शन होते हैं, declaration को inline फ़ंक्शन बनाने के लिए implementation (definition) पर inline कीवर्ड लगाना होगा।   @param x  @param y / void Fooint x,int y ///< परिभाषित करते ही implicit inline फ़ंक्शन!", "inLanguage": "hi", "url": "https://light-city.github.io/stories_things/hi/cpp-things/inline/", "mainEntityOfPage": "https://light-city.github.io/stories_things/hi/cpp-things/inline/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-10-12", "dateModified": "2026-10-12"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ inline फ़ंक्शन | C++那些事", "description": "C++ में inline फ़ंक्शन की कार्यप्रणाली और नियम: क्लास के भीतर implicit inline, ODR लिंकेज नियम, वर्चुअल फ़ंक्शन के साथ inline व्यवहार और कोड ब्लोट से बचाव।", "inLanguage": "hi", "url": "https://light-city.github.io/stories_things/hi/cpp-things/inline/", "mainEntityOfPage": "https://light-city.github.io/stories_things/hi/cpp-things/inline/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-12-16", "dateModified": "2026-12-16"}</script>
       <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "मूल बातें और आगे", "item": "https://light-city.github.io/stories_things/hi/cpp-things/const/"}, {"@type": "ListItem", "position": 3, "name": "C++ inline फ़ंक्शन | C++那些事", "item": "https://light-city.github.io/stories_things/hi/cpp-things/inline/"}]}</script>
   </head>
   
@@ -5504,8 +5502,8 @@
 
 
 <blockquote>
-<p>💡 <strong>सारांश</strong>：/  <a class="magiclink magiclink-github magiclink-mention" href="https://github.com/brief" title="GitHub User: brief">@brief</a> क्लास में परिभाषित फ़ंक्शन implicit inline फ़ंक्शन होते हैं, declaration को inline फ़ंक्शन बनाने के लिए implementation (definition) पर inline कीवर्ड लगाना होगा।   <a class="magiclink magiclink-github magiclink-mention" href="https://github.com/param" title="GitHub User: param">@param</a> x  <a class="magiclink magiclink-github magiclink-mention" href="https://github.com/param" title="GitHub User: param">@param</a> y / void Fooint x,int y ///&lt; परिभाषित करते ही implicit inline फ़ंक्शन!</p>
-<p><strong>अंतिम अद्यतन：2026-10-12</strong></p>
+<p>💡 <strong>सारांश</strong>：C++ में inline फ़ंक्शन की कार्यप्रणाली और नियम: क्लास के भीतर implicit inline, ODR लिंकेज नियम, वर्चुअल फ़ंक्शन के साथ inline व्यवहार और कोड ब्लोट से बचाव।</p>
+<p><strong>अंतिम अद्यतन：2026-12-16</strong></p>
 </blockquote>
 <h1 id="c-inline">C++ inline फ़ंक्शन<a class="headerlink" href="#c-inline" title="Permanent link">&para;</a></h1>
 <h2 id="_1">लेखक के बारे में:<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
@@ -5533,7 +5531,7 @@
 </span></code></pre></div>
 <p>implementation फ़ाइल में inline फ़ंक्शन की परिभाषा:</p>
 <div class="language-c++ highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;inline.h&quot;</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">"inline.h"</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
 </span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="p">;</span>
 </span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>
@@ -5589,14 +5587,14 @@
 <li>inline प्रोग्रामर की ओर से कंपाइलर को inline करने का सुझाव है, जबकि वर्चुअल फ़ंक्शन का पॉलीमॉर्फ़िज़्म रनटाइम में होता है, कंपाइलर नहीं जानता कि रनटाइम में कौन-सा कोड कॉल होगा, इसलिए जब वर्चुअल फ़ंक्शन पॉलीमॉर्फ़िज़्म दिखाता है (रनटाइम) तब inline नहीं हो सकता।</li>
 <li><code>inline virtual</code> केवल तब inline हो सकता है जब कंपाइलर जानता हो कि कॉल किया गया ऑब्जेक्ट किस क्लास का है (जैसे <code>Base::who()</code>), यह केवल तब होता है जब कंपाइलर के पास वास्तविक ऑब्जेक्ट हो, ऑब्जेक्ट का पॉइंटर या रेफ़रेंस नहीं।</li>
 </ul>
-<div class="language-c++ highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span><span class="c1">  </span>
+<div class="language-c++ highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span><span class="w">  </span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="p">;</span>
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="k">class</span><span class="w"> </span><span class="nc">Base</span>
 </span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="p">{</span>
 </span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="k">public</span><span class="o">:</span>
 </span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">    </span><span class="kr">inline</span><span class="w"> </span><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">who</span><span class="p">()</span>
 </span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">    </span><span class="p">{</span>
-</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">        </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;I am Base</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">;</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">        </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"I am Base</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
 </span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">    </span><span class="p">}</span>
 </span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="w">    </span><span class="k">virtual</span><span class="w"> </span><span class="o">~</span><span class="n">Base</span><span class="p">()</span><span class="w"> </span><span class="p">{}</span>
 </span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="p">};</span>
@@ -5605,7 +5603,7 @@
 </span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="k">public</span><span class="o">:</span>
 </span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="w">    </span><span class="kr">inline</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">who</span><span class="p">()</span><span class="w">  </span><span class="c1">// 不写inline时隐式内联</span>
 </span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="w">    </span><span class="p">{</span>
-</span><span id="__span-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="w">        </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;I am Derived</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">;</span>
+</span><span id="__span-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="w">        </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"I am Derived</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
 </span><span id="__span-2-18"><a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="w">    </span><span class="p">}</span>
 </span><span id="__span-2-19"><a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="p">};</span>
 </span><span id="__span-2-20"><a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>
@@ -5621,7 +5619,7 @@
 </span><span id="__span-2-30"><a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a>
 </span><span id="__span-2-31"><a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a><span class="w">    </span><span class="c1">// 因为Base有虚析构函数（virtual ~Base() {}），所以 delete 时，会先调用派生类（Derived）析构函数，再调用基类（Base）析构函数，防止内存泄漏。</span>
 </span><span id="__span-2-32"><a id="__codelineno-2-32" name="__codelineno-2-32" href="#__codelineno-2-32"></a><span class="w">    </span><span class="k">delete</span><span class="w"> </span><span class="n">ptr</span><span class="p">;</span>
-</span><span id="__span-2-33"><a id="__codelineno-2-33" name="__codelineno-2-33" href="#__codelineno-2-33"></a><span class="w">    </span><span class="n">ptr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">nullptr</span><span class="p">;</span>
+</span><span id="__span-2-33"><a id="__codelineno-2-33" name="__codelineno-2-33" href="#__codelineno-2-33"></a><span class="w">    </span><span class="n">ptr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">nullptr</span><span class="p">;</span>
 </span><span id="__span-2-34"><a id="__codelineno-2-34" name="__codelineno-2-34" href="#__codelineno-2-34"></a>
 </span><span id="__span-2-35"><a id="__codelineno-2-35" name="__codelineno-2-35" href="#__codelineno-2-35"></a>
 </span><span id="__span-2-36"><a id="__codelineno-2-36" name="__codelineno-2-36" href="#__codelineno-2-36"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>

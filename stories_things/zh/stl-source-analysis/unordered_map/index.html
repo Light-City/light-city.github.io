@@ -7,7 +7,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="前面学到了hashtable，而这节是hashtable的容器适配器：unordered_map。">
+        <meta name="description" content="基于 GCC STL 源码拆解 std::unordered_map 与底层 _Hashtable 实现：桶数组与单链表节点布局、哈希函数与质数桶扩容（rehash）策略，以及 find、insert 与下标访问的性能细节。">
       
       
         <meta name="author" content="光城">
@@ -25,12 +25,10 @@
       <link rel="icon" href="../../../assets/images/favicon.png">
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.7">
     
-    <meta name="keywords" content="STL STL unordered_map 源码剖析源码解析,std::equal_to,STL源码"> 
-    <meta name="title" content="STL unordered_map 源码剖析 | C++那些事"> 
 
     
       
-        <title>STL unordered_map 源码剖析 | C++那些事</title>
+        <title>C++ STL unordered_map 源码剖析：哈希桶拉链结构、负载因子 rehash 与 operator[] 机制 | C++那些事</title>
       
     
     
@@ -84,8 +82,8 @@
       <link rel="alternate" hreflang="pt" href="https://light-city.github.io/stories_things/pt/stl-source-analysis/unordered_map/">
       <link rel="alternate" hreflang="hi" href="https://light-city.github.io/stories_things/hi/stl-source-analysis/unordered_map/">
       <meta property="og:type" content="article">
-      <meta property="og:title" content="STL unordered_map 源码剖析 | C++那些事">
-      <meta property="og:description" content="前面学到了hashtable，而这节是hashtable的容器适配器：unordered_map。">
+      <meta property="og:title" content="C++ STL unordered_map 源码剖析：哈希桶拉链结构、负载因子 rehash 与 operator[] 机制 | C++那些事">
+      <meta property="og:description" content="基于 GCC STL 源码拆解 std::unordered_map 与底层 _Hashtable 实现：桶数组与单链表节点布局、哈希函数与质数桶扩容（rehash）策略，以及 find、insert 与下标访问的性能细节。">
       <meta property="og:url" content="https://light-city.github.io/stories_things/zh/stl-source-analysis/unordered_map/">
       <meta property="og:site_name" content="C++那些事">
       <meta property="og:locale" content="zh_CN">
@@ -102,11 +100,11 @@
       <meta name="twitter:image:alt" content="C++那些事">
       <link rel="alternate" type="application/rss+xml" title="C++那些事" href="https://light-city.github.io/stories_things/feed.xml">
       <meta name="twitter:card" content="summary_large_image">
-      <meta name="twitter:title" content="STL unordered_map 源码剖析 | C++那些事">
-      <meta name="twitter:description" content="前面学到了hashtable，而这节是hashtable的容器适配器：unordered_map。">
+      <meta name="twitter:title" content="C++ STL unordered_map 源码剖析：哈希桶拉链结构、负载因子 rehash 与 operator[] 机制 | C++那些事">
+      <meta name="twitter:description" content="基于 GCC STL 源码拆解 std::unordered_map 与底层 _Hashtable 实现：桶数组与单链表节点布局、哈希函数与质数桶扩容（rehash）策略，以及 find、insert 与下标访问的性能细节。">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "STL unordered_map 源码剖析 | C++那些事", "description": "前面学到了hashtable，而这节是hashtable的容器适配器：unordered_map。", "inLanguage": "zh", "url": "https://light-city.github.io/stories_things/zh/stl-source-analysis/unordered_map/", "mainEntityOfPage": "https://light-city.github.io/stories_things/zh/stl-source-analysis/unordered_map/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-10-13", "dateModified": "2026-10-13"}</script>
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "源码剖析", "item": "https://light-city.github.io/stories_things/zh/stl-source-analysis/array/"}, {"@type": "ListItem", "position": 3, "name": "STL unordered_map 源码剖析 | C++那些事", "item": "https://light-city.github.io/stories_things/zh/stl-source-analysis/unordered_map/"}]}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ STL unordered_map 源码剖析：哈希桶拉链结构、负载因子 rehash 与 operator[] 机制 | C++那些事", "description": "基于 GCC STL 源码拆解 std::unordered_map 与底层 _Hashtable 实现：桶数组与单链表节点布局、哈希函数与质数桶扩容（rehash）策略，以及 find、insert 与下标访问的性能细节。", "inLanguage": "zh", "url": "https://light-city.github.io/stories_things/zh/stl-source-analysis/unordered_map/", "mainEntityOfPage": "https://light-city.github.io/stories_things/zh/stl-source-analysis/unordered_map/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-10-13", "dateModified": "2026-10-13"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "源码剖析", "item": "https://light-city.github.io/stories_things/zh/stl-source-analysis/array/"}, {"@type": "ListItem", "position": 3, "name": "C++ STL unordered_map 源码剖析：哈希桶拉链结构、负载因子 rehash 与 operator[] 机制 | C++那些事", "item": "https://light-city.github.io/stories_things/zh/stl-source-analysis/unordered_map/"}]}</script>
   </head>
   
   
@@ -163,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              STL unordered_map 源码剖析 | C++那些事
+              C++ STL unordered_map 源码剖析：哈希桶拉链结构、负载因子 rehash 与 operator[] 机制 | C++那些事
             
           </span>
         </div>
@@ -5538,6 +5536,7 @@
 
 
 <blockquote>
+<p>💡 <strong>一分钟速览</strong>：基于 GCC STL 源码拆解 std::unordered_map 与底层 _Hashtable 实现：桶数组与单链表节点布局、哈希函数与质数桶扩容（rehash）策略，以及 find、insert 与下标访问的性能细节。</p>
 <p><strong>最后更新：2026-10-13</strong></p>
 </blockquote>
 <h1 id="stl-unordered_map">STL unordered_map 源码剖析<a class="headerlink" href="#stl-unordered_map" title="Permanent link">&para;</a></h1>
@@ -5710,8 +5709,8 @@ unordered_set与unordered_multiset：
 下面测试是否采用默认的hash：</p>
 <p><div class="language-cpp highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="n">unordered_map</span><span class="o">&lt;</span><span class="n">string</span><span class="p">,</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">um</span><span class="p">;</span>
 </span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="n">hash</span><span class="o">&lt;</span><span class="n">string</span><span class="o">&gt;</span><span class="w"> </span><span class="n">h</span><span class="p">;</span>
-</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="n">cout</span><span class="o">&lt;&lt;</span><span class="n">um</span><span class="p">.</span><span class="n">hash_function</span><span class="p">()(</span><span class="s">&quot;hhhhhawq&quot;</span><span class="p">)</span><span class="o">&lt;&lt;</span><span class="n">endl</span><span class="p">;</span>
-</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="n">cout</span><span class="o">&lt;&lt;</span><span class="n">h</span><span class="p">(</span><span class="s">&quot;hhhhhawq&quot;</span><span class="p">)</span><span class="o">&lt;&lt;</span><span class="n">endl</span><span class="p">;</span>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="n">cout</span><span class="o">&lt;&lt;</span><span class="n">um</span><span class="p">.</span><span class="n">hash_function</span><span class="p">()(</span><span class="s">"hhhhhawq"</span><span class="p">)</span><span class="o">&lt;&lt;</span><span class="n">endl</span><span class="p">;</span>
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="n">cout</span><span class="o">&lt;&lt;</span><span class="n">h</span><span class="p">(</span><span class="s">"hhhhhawq"</span><span class="p">)</span><span class="o">&lt;&lt;</span><span class="n">endl</span><span class="p">;</span>
 </span></code></pre></div>
 输出：</p>
 <p><div class="language-cpp highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="mi">9074142923776869151</span>
@@ -5813,14 +5812,14 @@ unordered_set与unordered_multiset：
 </span></code></pre></div>
 使用：
 <div class="language-cpp highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="n">unordered_map</span><span class="o">&lt;</span><span class="n">string</span><span class="p">,</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">um</span><span class="p">;</span>
-</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="n">cout</span><span class="o">&lt;&lt;</span><span class="n">um</span><span class="p">.</span><span class="n">hash_function</span><span class="p">()(</span><span class="s">&quot;hhhhhawq&quot;</span><span class="p">)</span><span class="o">&lt;&lt;</span><span class="n">endl</span><span class="p">;</span><span class="w"> </span><span class="c1">//传递的内容要与上面key类型一致。</span>
+</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="n">cout</span><span class="o">&lt;&lt;</span><span class="n">um</span><span class="p">.</span><span class="n">hash_function</span><span class="p">()(</span><span class="s">"hhhhhawq"</span><span class="p">)</span><span class="o">&lt;&lt;</span><span class="n">endl</span><span class="p">;</span><span class="w"> </span><span class="c1">//传递的内容要与上面key类型一致。</span>
 </span></code></pre></div></p>
 <blockquote>
 <p>key_eq
 key_eq返回的是std::equal_to
 使用如下：
 <div class="language-cpp highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="n">unordered_map</span><span class="o">&lt;</span><span class="n">string</span><span class="p">,</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">um</span><span class="p">;</span>
-</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a><span class="n">cout</span><span class="o">&lt;&lt;</span><span class="n">um</span><span class="p">.</span><span class="n">key_eq</span><span class="p">()(</span><span class="s">&quot;1&quot;</span><span class="p">,</span><span class="s">&quot;2&quot;</span><span class="p">)</span><span class="o">&lt;&lt;</span><span class="n">endl</span><span class="p">;</span>
+</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a><span class="n">cout</span><span class="o">&lt;&lt;</span><span class="n">um</span><span class="p">.</span><span class="n">key_eq</span><span class="p">()(</span><span class="s">"1"</span><span class="p">,</span><span class="s">"2"</span><span class="p">)</span><span class="o">&lt;&lt;</span><span class="n">endl</span><span class="p">;</span>
 </span></code></pre></div>
 查找与获取value</p>
 </blockquote>

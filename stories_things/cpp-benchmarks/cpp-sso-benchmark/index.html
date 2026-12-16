@@ -7,7 +7,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Today I want to ask you two questions:">
+        <meta name="description" content="Empirical C++ benchmark of Small String Optimization (SSO): compare heap-free inline buffer sizes across libstdc++, libc++, and MSVC STL and measure allocation throughput gains.">
       
       
         <meta name="author" content="光城">
@@ -25,12 +25,10 @@
       <link rel="icon" href="../../assets/images/favicon.png">
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.7">
     
-    <meta name="keywords" content="C++ performance string SSO performance test,std::string,performance benchmarks"> 
-    <meta name="title" content="C++ string SSO Performance Test | C++那些事"> 
 
     
       
-        <title>C++ string SSO Performance Test | C++那些事</title>
+        <title>C++ std::string SSO (Small String Optimization) Benchmark: GCC vs Clang vs MSVC Thresholds | C++那些事</title>
       
     
     
@@ -84,8 +82,8 @@
       <link rel="alternate" hreflang="pt" href="https://light-city.github.io/stories_things/pt/cpp-benchmarks/cpp-sso-benchmark/">
       <link rel="alternate" hreflang="hi" href="https://light-city.github.io/stories_things/hi/cpp-benchmarks/cpp-sso-benchmark/">
       <meta property="og:type" content="article">
-      <meta property="og:title" content="C++ string SSO Performance Test | C++那些事">
-      <meta property="og:description" content="Today I want to ask you two questions:">
+      <meta property="og:title" content="C++ std::string SSO (Small String Optimization) Benchmark: GCC vs Clang vs MSVC Thresholds | C++那些事">
+      <meta property="og:description" content="Empirical C++ benchmark of Small String Optimization (SSO): compare heap-free inline buffer sizes across libstdc++, libc++, and MSVC STL and measure allocation throughput gains.">
       <meta property="og:url" content="https://light-city.github.io/stories_things/cpp-benchmarks/cpp-sso-benchmark/">
       <meta property="og:site_name" content="C++那些事">
       <meta property="og:locale" content="en_US">
@@ -101,11 +99,11 @@
       <meta property="og:image:alt" content="C++那些事">
       <meta name="twitter:image:alt" content="C++那些事">
       <meta name="twitter:card" content="summary_large_image">
-      <meta name="twitter:title" content="C++ string SSO Performance Test | C++那些事">
-      <meta name="twitter:description" content="Today I want to ask you two questions:">
+      <meta name="twitter:title" content="C++ std::string SSO (Small String Optimization) Benchmark: GCC vs Clang vs MSVC Thresholds | C++那些事">
+      <meta name="twitter:description" content="Empirical C++ benchmark of Small String Optimization (SSO): compare heap-free inline buffer sizes across libstdc++, libc++, and MSVC STL and measure allocation throughput gains.">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ string SSO Performance Test | C++那些事", "description": "Today I want to ask you two questions:", "inLanguage": "en", "url": "https://light-city.github.io/stories_things/cpp-benchmarks/cpp-sso-benchmark/", "mainEntityOfPage": "https://light-city.github.io/stories_things/cpp-benchmarks/cpp-sso-benchmark/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-10-13", "dateModified": "2026-10-13"}</script>
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "Benchmarks", "item": "https://light-city.github.io/stories_things/cpp-benchmarks/"}, {"@type": "ListItem", "position": 3, "name": "C++ string SSO Performance Test | C++那些事", "item": "https://light-city.github.io/stories_things/cpp-benchmarks/cpp-sso-benchmark/"}]}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ std::string SSO (Small String Optimization) Benchmark: GCC vs Clang vs MSVC Thresholds | C++那些事", "description": "Empirical C++ benchmark of Small String Optimization (SSO): compare heap-free inline buffer sizes across libstdc++, libc++, and MSVC STL and measure allocation throughput gains.", "inLanguage": "en", "url": "https://light-city.github.io/stories_things/cpp-benchmarks/cpp-sso-benchmark/", "mainEntityOfPage": "https://light-city.github.io/stories_things/cpp-benchmarks/cpp-sso-benchmark/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-10-13", "dateModified": "2026-10-13"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "Benchmarks", "item": "https://light-city.github.io/stories_things/cpp-benchmarks/"}, {"@type": "ListItem", "position": 3, "name": "C++ std::string SSO (Small String Optimization) Benchmark: GCC vs Clang vs MSVC Thresholds | C++那些事", "item": "https://light-city.github.io/stories_things/cpp-benchmarks/cpp-sso-benchmark/"}]}</script>
   </head>
   
   
@@ -162,7 +160,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              C++ string SSO Performance Test | C++那些事
+              C++ std::string SSO (Small String Optimization) Benchmark: GCC vs Clang vs MSVC Thresholds | C++那些事
             
           </span>
         </div>
@@ -5483,13 +5481,14 @@
 
 
 <blockquote>
+<p>💡 <strong>TL;DR</strong>：Empirical C++ benchmark of Small String Optimization (SSO): compare heap-free inline buffer sizes across libstdc++, libc++, and MSVC STL and measure allocation throughput gains.</p>
 <p><strong>Last updated：2026-10-13</strong></p>
 </blockquote>
 <h1 id="c-string-sso-performance-test">C++ string SSO Performance Test<a class="headerlink" href="#c-string-sso-performance-test" title="Permanent link">&para;</a></h1>
 <p>Today I want to ask you two questions:</p>
 <p><strong>1. Is there any difference in performance between the following lines of code?</strong></p>
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">s1</span><span class="p">(</span><span class="s">&quot;hello world hel&quot;</span><span class="p">);</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">s2</span><span class="p">(</span><span class="s">&quot;hello world helo&quot;</span><span class="p">);</span>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">s1</span><span class="p">(</span><span class="s">"hello world hel"</span><span class="p">);</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">s2</span><span class="p">(</span><span class="s">"hello world helo"</span><span class="p">);</span>
 </span></code></pre></div>
 <p><strong>2. What is sizeof(std::string)?</strong></p>
 <p>Let's explore these two questions together.</p>
@@ -5523,13 +5522,13 @@
 <li>The short-string test input is "hello world hel", 15 characters in total.</li>
 <li>The long-string test input is "hello world helo", 16 characters in total.</li>
 </ul>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>std::string s1(&quot;hello world hel&quot;);
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>std::string s2(&quot;hello world helo&quot;);
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>std::string s1("hello world hel");
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>std::string s2("hello world helo");
 </span></code></pre></div>
 <p>As you can see, the performance gap is huge — a single character makes this much difference for std::string!</p>
 <p>At its core, this is still the SSO local buffer mentioned earlier.</p>
 <p>Benchmark: <a href="https://quick-bench.com/q/s7pvDB_SwQyDCcZk50odAaYIzMc">https://quick-bench.com/q/s7pvDB_SwQyDCcZk50odAaYIzMc</a></p>
-<p><img width="1700" height="828" alt="C++ string SSO Performance Test | C++那些事" src="../../assets/images/2024/bench/img/gcc_short_long.png"  loading="lazy" decoding="async"/></p>
+<p><img width="1700" height="828" alt="C++ std::string SSO (Small String Optimization) Benchmark: GCC vs Clang vs MSVC Thresholds | C++那些事" src="../../assets/images/2024/bench/img/gcc_short_long.png"  loading="lazy" decoding="async"/></p>
 <h2 id="2-clang-libc">2. clang++ (libc++)<a class="headerlink" href="#2-clang-libc" title="Permanent link">&para;</a></h2>
 <p>Likewise, we take llvm-14 as the example; if you want the complete code, follow the GitHub link below — here the core parts are excerpted.</p>
 <blockquote>
@@ -5566,14 +5565,14 @@
 <p>As for SSO, the local buffer holds no more than 22 characters; beyond 22 characters the data is allocated on the heap.</p>
 <p>So when we run on clang the same test code we used for gcc, we get rather different results: the long string performs about the same as the short one. The reason is that the gcc test cases are all within 22 characters — all short strings.</p>
 <p>Benchmark: <a href="https://quick-bench.com/q/nmLMqQZ31cmWBbbIFr2nHN2JL1k">https://quick-bench.com/q/nmLMqQZ31cmWBbbIFr2nHN2JL1k</a></p>
-<p><img width="1684" height="856" alt="C++ string SSO Performance Test | C++那些事" src="../../assets/images/2024/bench/img/llvm_short_long_no.png"  loading="lazy" decoding="async"/></p>
+<p><img width="1684" height="856" alt="C++ std::string SSO (Small String Optimization) Benchmark: GCC vs Clang vs MSVC Thresholds | C++那些事" src="../../assets/images/2024/bench/img/llvm_short_long_no.png"  loading="lazy" decoding="async"/></p>
 <p>When we test genuinely long and short strings, performance changes noticeably, with the trend matching gcc.</p>
 <ul>
 <li>The short-string test input is "hello world hello worl", 22 characters in total.</li>
 <li>The long-string test input is "hello world hello world", 23 characters in total.</li>
 </ul>
 <p>Benchmark: <a href="https://quick-bench.com/q/ujtMrtotEi6RrpfMDJ1UcSLFIJE">https://quick-bench.com/q/ujtMrtotEi6RrpfMDJ1UcSLFIJE</a></p>
-<p><img width="1650" height="860" alt="C++ string SSO Performance Test | C++那些事" src="../../assets/images/2024/bench/img/llvm_short_long.png"  loading="lazy" decoding="async"/></p>
+<p><img width="1650" height="860" alt="C++ std::string SSO (Small String Optimization) Benchmark: GCC vs Clang vs MSVC Thresholds | C++那些事" src="../../assets/images/2024/bench/img/llvm_short_long.png"  loading="lazy" decoding="async"/></p>
 <h2 id="related-topics">Related Topics<a class="headerlink" href="#related-topics" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../memcpy-vs-std-copy/">memcpy vs std::copy Performance Comparison | C++那些事</a></li>
