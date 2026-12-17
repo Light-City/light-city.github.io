@@ -5639,6 +5639,8 @@
 
                 
   
+  
+  
   <script>
     document.addEventListener("DOMContentLoaded", function () {
       var root = document.querySelector(".md-content__inner.md-typeset");
@@ -5655,6 +5657,73 @@
       h1.dataset.brandLogo = "1";
     });
   </script>
+  
+  <script>
+    (function () {
+      var client = "ca-pub-2567493227444081";
+      var tocSlot = "";
+      var loaded = false;
+
+      function mountTocSlot() {
+        if (!tocSlot || window.innerWidth < 1220) return;
+        var sidebar = document.querySelector(".md-sidebar--secondary .md-sidebar__inner");
+        if (!sidebar || sidebar.querySelector(".toc-ad-box")) return;
+        var aside = document.createElement("aside");
+        aside.className = "toc-ad-box";
+        aside.setAttribute("aria-label", "Sponsored");
+        var label = document.createElement("span");
+        label.className = "toc-ad-box__label";
+        label.textContent = "Sponsored";
+        var wrap = document.createElement("div");
+        wrap.className = "toc-ad-box__slot";
+        var ins = document.createElement("ins");
+        ins.className = "adsbygoogle";
+        ins.style.display = "block";
+        ins.setAttribute("data-ad-client", client);
+        ins.setAttribute("data-ad-slot", tocSlot);
+        ins.setAttribute("data-ad-format", "auto");
+        ins.setAttribute("data-full-width-responsive", "true");
+        wrap.appendChild(ins);
+        aside.appendChild(label);
+        aside.appendChild(wrap);
+        sidebar.appendChild(aside);
+      }
+
+      function initAds() {
+        if (loaded) return;
+        loaded = true;
+        mountTocSlot();
+        if (!document.querySelector('script[data-ad-sdk="1"]')) {
+          var s = document.createElement("script");
+          s.async = true;
+          s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + encodeURIComponent(client);
+          s.crossOrigin = "anonymous";
+          s.setAttribute("data-ad-sdk", "1");
+          document.head.appendChild(s);
+        }
+        var slots = document.querySelectorAll("ins.adsbygoogle:not([data-ad-pushed])");
+        for (var i = 0; i < slots.length; i++) {
+          slots[i].setAttribute("data-ad-pushed", "1");
+          try {
+            (window.adsbygoogle = window.adsbygoogle || []).push({});
+          } catch (e) {}
+        }
+      }
+
+      var events = ["scroll", "pointerdown", "keydown"];
+      function onInteract() {
+        for (var i = 0; i < events.length; i++) {
+          window.removeEventListener(events[i], onInteract);
+        }
+        initAds();
+      }
+      for (var i = 0; i < events.length; i++) {
+        window.addEventListener(events[i], onInteract, { passive: true, once: true });
+      }
+      window.setTimeout(onInteract, 3500);
+    })();
+  </script>
+  
   
 
               </article>
@@ -5767,7 +5836,6 @@
       <script src="../../../assets/javascripts/bundle.c8b220af.min.js"></script>
       
     
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2567493227444081" crossorigin="anonymous"></script>
 
   </body>
 </html>
