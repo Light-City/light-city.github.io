@@ -7,7 +7,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="In Rust, mem::forget is used to prevent an object's destructor from running, skipping the cleanup work so that the release of resources is left to other mechanisms to manage.">
+        <meta name="description" content="Comparing Rust mem::forget / ManuallyDrop with C++ destructor suppression: C++11 unrestricted union wrapper, alignas + placement new, NoOpDeleter unique_ptr, and NoDestructor singletons.">
       
       
         <meta name="author" content="光城">
@@ -28,7 +28,7 @@
 
     
       
-        <title>C++ vs Rust Destructor Comparison | C++那些事</title>
+        <title>C++ vs Rust Destructors: Implementing mem::forget & ManuallyDrop in C++ | Stories About C++ - C++那些事</title>
       
     
     
@@ -82,8 +82,8 @@
       <link rel="alternate" hreflang="pt" href="https://light-city.github.io/stories_things/pt/cpp-things/cpp-vs-rust-destructor/">
       <link rel="alternate" hreflang="hi" href="https://light-city.github.io/stories_things/hi/cpp-things/cpp-vs-rust-destructor/">
       <meta property="og:type" content="article">
-      <meta property="og:title" content="C++ vs Rust Destructor Comparison | C++那些事">
-      <meta property="og:description" content="In Rust, mem::forget is used to prevent an object&#x27;s destructor from running, skipping the cleanup work so that the release of resources is left to other mechanisms to manage.">
+      <meta property="og:title" content="C++ vs Rust Destructors: Implementing mem::forget &amp; ManuallyDrop in C++ | Stories About C++">
+      <meta property="og:description" content="Comparing Rust mem::forget / ManuallyDrop with C++ destructor suppression: C++11 unrestricted union wrapper, alignas + placement new, NoOpDeleter unique_ptr, and NoDestructor singletons.">
       <meta property="og:url" content="https://light-city.github.io/stories_things/cpp-things/cpp-vs-rust-destructor/">
       <meta property="og:site_name" content="C++那些事">
       <meta property="og:locale" content="en_US">
@@ -99,11 +99,11 @@
       <meta property="og:image:alt" content="C++那些事">
       <meta name="twitter:image:alt" content="C++那些事">
       <meta name="twitter:card" content="summary_large_image">
-      <meta name="twitter:title" content="C++ vs Rust Destructor Comparison | C++那些事">
-      <meta name="twitter:description" content="In Rust, mem::forget is used to prevent an object&#x27;s destructor from running, skipping the cleanup work so that the release of resources is left to other mechanisms to manage.">
+      <meta name="twitter:title" content="C++ vs Rust Destructors: Implementing mem::forget &amp; ManuallyDrop in C++ | Stories About C++">
+      <meta name="twitter:description" content="Comparing Rust mem::forget / ManuallyDrop with C++ destructor suppression: C++11 unrestricted union wrapper, alignas + placement new, NoOpDeleter unique_ptr, and NoDestructor singletons.">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ vs Rust Destructor Comparison | C++那些事", "description": "In Rust, mem::forget is used to prevent an object's destructor from running, skipping the cleanup work so that the release of resources is left to other mechanisms to manage.", "inLanguage": "en", "url": "https://light-city.github.io/stories_things/cpp-things/cpp-vs-rust-destructor/", "mainEntityOfPage": "https://light-city.github.io/stories_things/cpp-things/cpp-vs-rust-destructor/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-10-13", "dateModified": "2026-10-13"}</script>
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "Deeper Language Mechanics", "item": "https://light-city.github.io/stories_things/cpp-things/cpp-mutable-keyword/"}, {"@type": "ListItem", "position": 3, "name": "Fundamentals & Beyond", "item": "https://light-city.github.io/stories_things/cpp-things/const/"}, {"@type": "ListItem", "position": 4, "name": "C++ vs Rust Destructor Comparison | C++那些事", "item": "https://light-city.github.io/stories_things/cpp-things/cpp-vs-rust-destructor/"}]}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ vs Rust Destructors: Implementing mem::forget & ManuallyDrop in C++ | Stories About C++", "description": "Comparing Rust mem::forget / ManuallyDrop with C++ destructor suppression: C++11 unrestricted union wrapper, alignas + placement new, NoOpDeleter unique_ptr, and NoDestructor singletons.", "inLanguage": "en", "url": "https://light-city.github.io/stories_things/cpp-things/cpp-vs-rust-destructor/", "mainEntityOfPage": "https://light-city.github.io/stories_things/cpp-things/cpp-vs-rust-destructor/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-10-13", "dateModified": "2026-10-13"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "Deeper Language Mechanics", "item": "https://light-city.github.io/stories_things/cpp-things/cpp-mutable-keyword/"}, {"@type": "ListItem", "position": 3, "name": "Fundamentals & Beyond", "item": "https://light-city.github.io/stories_things/cpp-things/const/"}, {"@type": "ListItem", "position": 4, "name": "C++ vs Rust Destructors: Implementing mem::forget & ManuallyDrop in C++ | Stories About C++", "item": "https://light-city.github.io/stories_things/cpp-things/cpp-vs-rust-destructor/"}]}</script>
   </head>
   
   
@@ -121,7 +121,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#c-vs-rust-destructor-comparison" class="md-skip">
+        <a href="#c-vs-rust-destructors-suppressing-destruction-safely" class="md-skip">
           Skip to content
         </a>
       
@@ -160,7 +160,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              C++ vs Rust Destructor Comparison | C++那些事
+              C++ vs Rust Destructors: Implementing mem::forget & ManuallyDrop in C++ | Stories About C++
             
           </span>
         </div>
@@ -1680,27 +1680,36 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-placement-new" class="md-nav__link">
+  <a href="#1-option-1-c11-unrestricted-union-closest-to-manuallydropt" class="md-nav__link">
     <span class="md-ellipsis">
-      1. placement new
+      1. Option 1: C++11 Unrestricted union (Closest to ManuallyDrop&lt;T&gt;)
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-using-a-custom-deleter-for-smart-pointers" class="md-nav__link">
+  <a href="#2-option-2-alignas-buffer-placement-new" class="md-nav__link">
     <span class="md-ellipsis">
-      2. Using a Custom Deleter for Smart Pointers
+      2. Option 2: alignas Buffer + Placement new
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-union" class="md-nav__link">
+  <a href="#3-option-3-stdunique_ptr-with-a-no-op-deleter" class="md-nav__link">
     <span class="md-ellipsis">
-      3. union
+      3. Option 3: std::unique_ptr with a No-Op Deleter
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-real-world-use-case-nodestructort-immortal-singletons" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Real-World Use Case: NoDestructor&lt;T&gt; Immortal Singletons
     </span>
   </a>
   
@@ -1879,6 +1888,8 @@
   
     
     
+      
+        
       
         
       
@@ -2270,6 +2281,28 @@
   
   <span class="md-ellipsis">
     STL Source-Code Analysis: unordered_map
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../stl-source-analysis/unordered-map-vs-swisstable/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    unordered_map vs SwissTable
     
   </span>
   
@@ -3739,6 +3772,8 @@
       
         
       
+        
+      
     
     
       
@@ -4186,6 +4221,28 @@
   
   
     <li class="md-nav__item">
+      <a href="../../cpp-memory-debug/sanitizers-asan-tsan-ubsan/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    ASan, TSan & UBSan Playbook
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../cpp-memory-debug/cpp-memory-leak-detection/" class="md-nav__link">
         
   
@@ -4241,6 +4298,8 @@
       
         
           
+        
+      
         
       
         
@@ -4327,6 +4386,28 @@
   
   <span class="md-ellipsis">
     std::string SSO Benchmarks
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cpp-benchmarks/smart-pointer-overhead/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Smart Pointer Overhead: unique_ptr vs shared_ptr
     
   </span>
   
@@ -5448,27 +5529,36 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-placement-new" class="md-nav__link">
+  <a href="#1-option-1-c11-unrestricted-union-closest-to-manuallydropt" class="md-nav__link">
     <span class="md-ellipsis">
-      1. placement new
+      1. Option 1: C++11 Unrestricted union (Closest to ManuallyDrop&lt;T&gt;)
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-using-a-custom-deleter-for-smart-pointers" class="md-nav__link">
+  <a href="#2-option-2-alignas-buffer-placement-new" class="md-nav__link">
     <span class="md-ellipsis">
-      2. Using a Custom Deleter for Smart Pointers
+      2. Option 2: alignas Buffer + Placement new
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-union" class="md-nav__link">
+  <a href="#3-option-3-stdunique_ptr-with-a-no-op-deleter" class="md-nav__link">
     <span class="md-ellipsis">
-      3. union
+      3. Option 3: std::unique_ptr with a No-Op Deleter
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-real-world-use-case-nodestructort-immortal-singletons" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Real-World Use Case: NoDestructor&lt;T&gt; Immortal Singletons
     </span>
   </a>
   
@@ -5504,43 +5594,49 @@
 
 
 <blockquote>
+<p>💡 <strong>TL;DR</strong>：Comparing Rust mem::forget / ManuallyDrop with C++ destructor suppression: C++11 unrestricted union wrapper, alignas + placement new, NoOpDeleter unique_ptr, and NoDestructor singletons.</p>
 <p><strong>Last updated：2026-10-13</strong></p>
 </blockquote>
-<h1 id="c-vs-rust-destructor-comparison">C++ vs Rust Destructor Comparison<a class="headerlink" href="#c-vs-rust-destructor-comparison" title="Permanent link">&para;</a></h1>
-<p>In Rust, mem::forget is used to prevent an object's destructor from running, skipping the cleanup work so that the release of resources is left to other mechanisms to manage.</p>
-<p>For example:</p>
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">let</span><span class="w"> </span><span class="n">file</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">File</span><span class="o">::</span><span class="n">open</span><span class="p">(</span><span class="s">"foo.txt"</span><span class="p">).</span><span class="n">unwrap</span><span class="p">();</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">mem</span><span class="o">::</span><span class="n">forget</span><span class="p">(</span><span class="n">file</span><span class="p">);</span>
+<h1 id="c-vs-rust-destructors-suppressing-destruction-safely">C++ vs Rust Destructors: Suppressing Destruction Safely<a class="headerlink" href="#c-vs-rust-destructors-suppressing-destruction-safely" title="Permanent link">&para;</a></h1>
+<p>Rust provides <code>std::mem::forget</code> and <code>std::mem::ManuallyDrop&lt;T&gt;</code> to intentionally skip running a value's <code>Drop</code> implementation (common in FFI ownership transfer and immortal singletons). In C++, RAII runs destructors automatically at scope exit — here are the idiomatic ways to achieve the same control and why large codebases use them.</p>
+<hr />
+<h2 id="1-option-1-c11-unrestricted-union-closest-to-manuallydropt">1. Option 1: C++11 Unrestricted <code>union</code> (Closest to <code>ManuallyDrop&lt;T&gt;</code>)<a class="headerlink" href="#1-option-1-c11-unrestricted-union-closest-to-manuallydropt" title="Permanent link">&para;</a></h2>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">union</span><span class="w"> </span><span class="nc">ManuallyDrop</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="n">T</span><span class="w"> </span><span class="n">value</span><span class="p">;</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="p">...</span><span class="w"> </span><span class="n">Args</span><span class="o">&gt;</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="k">explicit</span><span class="w"> </span><span class="n">ManuallyDrop</span><span class="p">(</span><span class="n">Args</span><span class="o">&amp;&amp;</span><span class="p">...</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">value</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">forward</span><span class="o">&lt;</span><span class="n">Args</span><span class="o">&gt;</span><span class="p">(</span><span class="n">args</span><span class="p">)...)</span><span class="w"> </span><span class="p">{}</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">    </span><span class="o">~</span><span class="n">ManuallyDrop</span><span class="p">()</span><span class="w"> </span><span class="p">{}</span><span class="w"> </span><span class="c1">// Empty user-defined dtor: compiler will NOT destroy `value`</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">    </span><span class="n">ManuallyDrop</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">ManuallyDrop</span><span class="o">&amp;</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">delete</span><span class="p">;</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">    </span><span class="n">ManuallyDrop</span><span class="o">&amp;</span><span class="w"> </span><span class="k">operator</span><span class="o">=</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">ManuallyDrop</span><span class="o">&amp;</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">delete</span><span class="p">;</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">drop</span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">value</span><span class="p">.</span><span class="o">~</span><span class="n">T</span><span class="p">();</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="p">};</span>
 </span></code></pre></div>
-<p>So how do you prevent destruction in C++ — that is, skip the destructor?</p>
-<p><strong>This section gives three ways to do it; the complete code examples are also in the Knowledge Planet.</strong></p>
-<h2 id="1-placement-new">1. <code>placement new</code><a class="headerlink" href="#1-placement-new" title="Permanent link">&para;</a></h2>
-<p><code>placement new</code> lets us manually manage an object's construction and destruction. If we do not manually call the object's destructor, we can skip the object's destruction, achieving an effect similar to <code>mem::forget</code>.</p>
-<p>For example:</p>
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">alignas</span><span class="p">(</span><span class="n">Foo</span><span class="p">)</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">byte</span><span class="w"> </span><span class="n">storage</span><span class="p">[</span><span class="k">sizeof</span><span class="p">(</span><span class="n">Foo</span><span class="p">)];</span><span class="w">  </span><span class="c1">// 分配对齐的原始内存块</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">Foo</span><span class="o">*</span><span class="w"> </span><span class="n">pfoo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="p">(</span><span class="n">storage</span><span class="p">)</span><span class="w"> </span><span class="n">Foo</span><span class="p">();</span><span class="w">  </span><span class="c1">// 在这块内存上构造Foo对象</span>
+<p><strong>Why it works</strong>: Under C++11 (<code>[class.union]</code>), the compiler cannot know which union member is active at destruction, so an explicit empty <code>~ManuallyDrop() {}</code> suppresses automatic member destruction with zero heap allocation and no <code>std::launder</code> gymnastics.</p>
+<hr />
+<h2 id="2-option-2-alignas-buffer-placement-new">2. Option 2: <code>alignas</code> Buffer + Placement <code>new</code><a class="headerlink" href="#2-option-2-alignas-buffer-placement-new" title="Permanent link">&para;</a></h2>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">alignas</span><span class="p">(</span><span class="n">Foo</span><span class="p">)</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">byte</span><span class="w"> </span><span class="n">storage</span><span class="p">[</span><span class="k">sizeof</span><span class="p">(</span><span class="n">Foo</span><span class="p">)];</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">Foo</span><span class="o">*</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="p">(</span><span class="n">storage</span><span class="p">)</span><span class="w"> </span><span class="n">Foo</span><span class="p">(</span><span class="mi">42</span><span class="p">);</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="c1">// Intentionally omit p-&gt;~Foo() to skip destruction</span>
 </span></code></pre></div>
-<p>In the code above, <code>placement new</code> creates the object <code>pfoo</code>, but we do not call the destructor, thereby skipping the object's cleanup logic.</p>
-<h2 id="2-using-a-custom-deleter-for-smart-pointers">2. Using a Custom Deleter for Smart Pointers<a class="headerlink" href="#2-using-a-custom-deleter-for-smart-pointers" title="Permanent link">&para;</a></h2>
-<p>Another way to achieve similar functionality is to customize the deleter of a smart pointer to prevent the object from being destroyed. We can define a deleter that does nothing, thereby avoiding the call to the destructor.</p>
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">std</span><span class="o">::</span><span class="n">unique_ptr</span><span class="o">&lt;</span><span class="n">Foo</span><span class="p">,</span><span class="w"> </span><span class="n">NoOpDeleter</span><span class="o">&gt;</span><span class="w"> </span><span class="n">pfoo</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">Foo</span><span class="p">(),</span><span class="w"> </span><span class="n">NoOpDeleter</span><span class="p">{});</span>
+<hr />
+<h2 id="3-option-3-stdunique_ptr-with-a-no-op-deleter">3. Option 3: <code>std::unique_ptr</code> with a No-Op Deleter<a class="headerlink" href="#3-option-3-stdunique_ptr-with-a-no-op-deleter" title="Permanent link">&para;</a></h2>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">struct</span><span class="w"> </span><span class="nc">NoOpDeleter</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="k">operator</span><span class="p">()(</span><span class="n">T</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="p">{}</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="p">};</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="n">std</span><span class="o">::</span><span class="n">unique_ptr</span><span class="o">&lt;</span><span class="n">Foo</span><span class="p">,</span><span class="w"> </span><span class="n">NoOpDeleter</span><span class="o">&gt;</span><span class="w"> </span><span class="n">ptr</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">Foo</span><span class="p">());</span>
 </span></code></pre></div>
-<p>Using the custom deleter <code>NoOpDeleter</code>, we can prevent <code>std::unique_ptr</code> from calling the destructor when it leaves scope, achieving an effect similar to <code>mem::forget</code>.</p>
-<h2 id="3-union">3. union<a class="headerlink" href="#3-union" title="Permanent link">&para;</a></h2>
-<p>The union approach is quite magical — do you know how it works? Feel free to discuss it in the comments~</p>
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="k">union</span><span class="w"> </span><span class="nc">Wrapper</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">  </span><span class="n">T</span><span class="w"> </span><span class="n">value</span><span class="p">;</span>
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">  </span><span class="o">~</span><span class="n">Wrapper</span><span class="p">()</span><span class="w"> </span><span class="p">{}</span>
-</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="p">};</span>
-</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>
-</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="k">struct</span><span class="w"> </span><span class="nc">Foo</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="w">  </span><span class="o">~</span><span class="n">Foo</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"dtor foo</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
-</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="p">};</span>
-</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>
-</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="n">Wrapper</span><span class="o">&lt;</span><span class="n">Foo</span><span class="o">&gt;</span><span class="w"> </span><span class="n">f</span><span class="p">;</span><span class="w"> </span>
-</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="c1">// f.value.~Foo);  必须手动调用</span>
-</span></code></pre></div>
+<hr />
+<h2 id="4-real-world-use-case-nodestructort-immortal-singletons">4. Real-World Use Case: <code>NoDestructor&lt;T&gt;</code> Immortal Singletons<a class="headerlink" href="#4-real-world-use-case-nodestructort-immortal-singletons" title="Permanent link">&para;</a></h2>
+<p>Production codebases like Google Abseil (<code>absl::NoDestructor&lt;T&gt;</code>) and Chromium (<code>base::NoDestructor&lt;T&gt;</code>) deliberately suppress destructors on process-wide singletons (loggers, registries) to prevent <strong>Static Destruction Order Fiasco</strong> crashes when background threads race with <code>exit()</code>, and to let the OS reclaim process memory instantaneously.</p>
+<blockquote>
+<p>Related: <a href="../union/">C++ <code>union</code> Deep Dive</a> · <a href="../../cpp-idioms/raii/">RAII Idiom</a> · <a href="../../design-patterns/singleton-pattern/">Singleton Pattern</a></p>
+</blockquote>
 <h2 id="related-topics">Related Topics<a class="headerlink" href="#related-topics" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../abstract/">C++ Pure Virtual Functions and Abstract Classes | C++那些事</a></li>

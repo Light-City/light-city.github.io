@@ -7,7 +7,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="I recently came up with some interesting questions and put together a little summary - how many of them can you answer?">
+        <meta name="description" content="Complete guide to C++17 std::variant: default construction rules, std::monostate, std::visit overloaded pattern, memory layout, valueless_by_exception, and comparison with union and virtual polymorphism.">
       
       
         <meta name="author" content="光城">
@@ -28,7 +28,7 @@
 
     
       
-        <title>C++17 std::variant | C++那些事</title>
+        <title>C++17 std::variant: Memory Layout, std::monostate & Visitor Pattern | Stories About C++ - C++那些事</title>
       
     
     
@@ -82,8 +82,8 @@
       <link rel="alternate" hreflang="pt" href="https://light-city.github.io/stories_things/pt/modern-cpp/cpp17/std-variant/">
       <link rel="alternate" hreflang="hi" href="https://light-city.github.io/stories_things/hi/modern-cpp/cpp17/std-variant/">
       <meta property="og:type" content="article">
-      <meta property="og:title" content="C++17 std::variant | C++那些事">
-      <meta property="og:description" content="I recently came up with some interesting questions and put together a little summary - how many of them can you answer?">
+      <meta property="og:title" content="C++17 std::variant: Memory Layout, std::monostate &amp; Visitor Pattern | Stories About C++">
+      <meta property="og:description" content="Complete guide to C++17 std::variant: default construction rules, std::monostate, std::visit overloaded pattern, memory layout, valueless_by_exception, and comparison with union and virtual polymorphism.">
       <meta property="og:url" content="https://light-city.github.io/stories_things/modern-cpp/cpp17/std-variant/">
       <meta property="og:site_name" content="C++那些事">
       <meta property="og:locale" content="en_US">
@@ -99,11 +99,11 @@
       <meta property="og:image:alt" content="C++那些事">
       <meta name="twitter:image:alt" content="C++那些事">
       <meta name="twitter:card" content="summary_large_image">
-      <meta name="twitter:title" content="C++17 std::variant | C++那些事">
-      <meta name="twitter:description" content="I recently came up with some interesting questions and put together a little summary - how many of them can you answer?">
+      <meta name="twitter:title" content="C++17 std::variant: Memory Layout, std::monostate &amp; Visitor Pattern | Stories About C++">
+      <meta name="twitter:description" content="Complete guide to C++17 std::variant: default construction rules, std::monostate, std::visit overloaded pattern, memory layout, valueless_by_exception, and comparison with union and virtual polymorphism.">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++17 std::variant | C++那些事", "description": "I recently came up with some interesting questions and put together a little summary - how many of them can you answer?", "inLanguage": "en", "url": "https://light-city.github.io/stories_things/modern-cpp/cpp17/std-variant/", "mainEntityOfPage": "https://light-city.github.io/stories_things/modern-cpp/cpp17/std-variant/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-10-13", "dateModified": "2026-10-13"}</script>
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "C++17", "item": "https://light-city.github.io/stories_things/modern-cpp/cpp17/"}, {"@type": "ListItem", "position": 3, "name": "Modern C++", "item": "https://light-city.github.io/stories_things/modern-cpp/cpp11/"}, {"@type": "ListItem", "position": 4, "name": "C++17 std::variant | C++那些事", "item": "https://light-city.github.io/stories_things/modern-cpp/cpp17/std-variant/"}]}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++17 std::variant: Memory Layout, std::monostate & Visitor Pattern | Stories About C++", "description": "Complete guide to C++17 std::variant: default construction rules, std::monostate, std::visit overloaded pattern, memory layout, valueless_by_exception, and comparison with union and virtual polymorphism.", "inLanguage": "en", "url": "https://light-city.github.io/stories_things/modern-cpp/cpp17/std-variant/", "mainEntityOfPage": "https://light-city.github.io/stories_things/modern-cpp/cpp17/std-variant/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-10-13", "dateModified": "2026-10-13"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "C++17", "item": "https://light-city.github.io/stories_things/modern-cpp/cpp17/"}, {"@type": "ListItem", "position": 3, "name": "Modern C++", "item": "https://light-city.github.io/stories_things/modern-cpp/cpp11/"}, {"@type": "ListItem", "position": 4, "name": "C++17 std::variant: Memory Layout, std::monostate & Visitor Pattern | Stories About C++", "item": "https://light-city.github.io/stories_things/modern-cpp/cpp17/std-variant/"}]}</script>
   </head>
   
   
@@ -121,7 +121,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#c17-stdvariant" class="md-skip">
+        <a href="#c17-stdvariant-type-safe-unions-in-practice" class="md-skip">
           Skip to content
         </a>
       
@@ -160,7 +160,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              C++17 std::variant | C++那些事
+              C++17 std::variant: Memory Layout, std::monostate & Visitor Pattern | Stories About C++
             
           </span>
         </div>
@@ -1831,6 +1831,8 @@
       
         
       
+        
+      
     
     
       
@@ -2185,6 +2187,28 @@
   
   <span class="md-ellipsis">
     STL Source-Code Analysis: unordered_map
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../stl-source-analysis/unordered-map-vs-swisstable/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    unordered_map vs SwissTable
     
   </span>
   
@@ -3189,6 +3213,108 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#1-quick-comparison" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Quick Comparison
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-default-construction-stdmonostate" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Default Construction &amp; std::monostate
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Default Construction &amp; std::monostate">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-many-types-are-constructed-when-default-constructing-stdvariant" class="md-nav__link">
+    <span class="md-ellipsis">
+      How many types are constructed when default-constructing std::variant?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#handling-non-default-constructible-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      Handling Non-Default-Constructible Types
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-safe-value-access" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Safe Value Access
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Safe Value Access">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#stdget-vs-stdget_if" class="md-nav__link">
+    <span class="md-ellipsis">
+      std::get vs std::get_if
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exhaustive-matching-with-stdvisit-overloaded" class="md-nav__link">
+    <span class="md-ellipsis">
+      Exhaustive Matching with std::visit + overloaded
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-memory-layout-performance" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Memory Layout &amp; Performance
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-exception-safety-valueless_by_exception" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Exception Safety: valueless_by_exception
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-common-interview-questions" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Common Interview Questions
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#related-topics" class="md-nav__link">
     <span class="md-ellipsis">
       Related Topics
@@ -3720,6 +3846,8 @@
       
         
       
+        
+      
     
     
       
@@ -4167,6 +4295,28 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../cpp-memory-debug/sanitizers-asan-tsan-ubsan/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    ASan, TSan & UBSan Playbook
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../cpp-memory-debug/cpp-memory-leak-detection/" class="md-nav__link">
         
   
@@ -4222,6 +4372,8 @@
       
         
           
+        
+      
         
       
         
@@ -4308,6 +4460,28 @@
   
   <span class="md-ellipsis">
     std::string SSO Benchmarks
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cpp-benchmarks/smart-pointer-overhead/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Smart Pointer Overhead: unique_ptr vs shared_ptr
     
   </span>
   
@@ -5429,6 +5603,108 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#1-quick-comparison" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Quick Comparison
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-default-construction-stdmonostate" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Default Construction &amp; std::monostate
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Default Construction &amp; std::monostate">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-many-types-are-constructed-when-default-constructing-stdvariant" class="md-nav__link">
+    <span class="md-ellipsis">
+      How many types are constructed when default-constructing std::variant?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#handling-non-default-constructible-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      Handling Non-Default-Constructible Types
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-safe-value-access" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Safe Value Access
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Safe Value Access">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#stdget-vs-stdget_if" class="md-nav__link">
+    <span class="md-ellipsis">
+      std::get vs std::get_if
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exhaustive-matching-with-stdvisit-overloaded" class="md-nav__link">
+    <span class="md-ellipsis">
+      Exhaustive Matching with std::visit + overloaded
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-memory-layout-performance" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Memory Layout &amp; Performance
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-exception-safety-valueless_by_exception" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Exception Safety: valueless_by_exception
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-common-interview-questions" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Common Interview Questions
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#related-topics" class="md-nav__link">
     <span class="md-ellipsis">
       Related Topics
@@ -5458,54 +5734,141 @@
 
 
 <blockquote>
+<p>💡 <strong>TL;DR</strong>：Complete guide to C++17 std::variant: default construction rules, std::monostate, std::visit overloaded pattern, memory layout, valueless_by_exception, and comparison with union and virtual polymorphism.</p>
 <p><strong>Last updated：2026-10-13</strong></p>
 </blockquote>
-<h1 id="c17-stdvariant">C++17 std::variant<a class="headerlink" href="#c17-stdvariant" title="Permanent link">&para;</a></h1>
-<p>I recently came up with some interesting questions and put together a little summary - how many of them can you answer?</p>
-<p>Note: the complete answers will be revealed in the members' community.</p>
-<p><strong>Question 1: How many types' constructors does the std::variant constructor invoke - one, two, or n?</strong></p>
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">std</span><span class="o">::</span><span class="n">variant</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">a1</span><span class="p">;</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">std</span><span class="o">::</span><span class="n">variant</span><span class="o">&lt;</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">Y</span><span class="o">&gt;</span><span class="w"> </span><span class="n">a2</span><span class="p">;</span>
+<h1 id="c17-stdvariant-type-safe-unions-in-practice">C++17 <code>std::variant</code>: Type-Safe Unions in Practice<a class="headerlink" href="#c17-stdvariant-type-safe-unions-in-practice" title="Permanent link">&para;</a></h1>
+<p><code>std::variant</code> (header <code>&lt;variant&gt;</code>, introduced in C++17) is a <strong>type-safe discriminated union</strong>. Unlike a raw C/C++ <code>union</code>, it tracks the currently active alternative at runtime, automatically runs constructors and destructors for non-trivial types (<code>std::string</code>, <code>std::vector</code>, etc.), and requires <strong>zero heap allocation</strong>.</p>
+<hr />
+<h2 id="1-quick-comparison">1. Quick Comparison<a class="headerlink" href="#1-quick-comparison" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Dimension</th>
+<th style="text-align: left;"><code>std::variant&lt;Ts...&gt;</code></th>
+<th style="text-align: left;">Raw <code>union</code></th>
+<th style="text-align: left;">Virtual Polymorphism</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Type safety</strong></td>
+<td style="text-align: left;">Compile-time + runtime (<code>std::bad_variant_access</code>)</td>
+<td style="text-align: left;">None (reading inactive member is UB)</td>
+<td style="text-align: left;">Runtime (<code>dynamic_cast</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Allocation</strong></td>
+<td style="text-align: left;">Inline stack storage (<code>max(sizeof(Ts)) + index</code>)</td>
+<td style="text-align: left;">Inline (<code>max(sizeof(Ts))</code>)</td>
+<td style="text-align: left;">Typically heap (<code>std::unique_ptr</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Non-trivial types</strong></td>
+<td style="text-align: left;">Automatic construction &amp; destruction</td>
+<td style="text-align: left;">Manual placement new &amp; explicit dtor</td>
+<td style="text-align: left;">Automatic</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Best fit</strong></td>
+<td style="text-align: left;"><strong>Closed type sets</strong> (AST nodes, state machines, errors)</td>
+<td style="text-align: left;">Low-level bit/protocol layouts</td>
+<td style="text-align: left;"><strong>Open type sets</strong> (plugins)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2-default-construction-stdmonostate">2. Default Construction &amp; <code>std::monostate</code><a class="headerlink" href="#2-default-construction-stdmonostate" title="Permanent link">&para;</a></h2>
+<h3 id="how-many-types-are-constructed-when-default-constructing-stdvariant">How many types are constructed when default-constructing <code>std::variant</code>?<a class="headerlink" href="#how-many-types-are-constructed-when-default-constructing-stdvariant" title="Permanent link">&para;</a></h3>
+<p><strong>Exactly one: the first alternative (index <code>0</code>).</strong></p>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string&gt;</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;variant&gt;</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="k">struct</span><span class="w"> </span><span class="nc">A</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">A</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"A()</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">};</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="k">struct</span><span class="w"> </span><span class="nc">B</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">B</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"B()</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">};</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">variant</span><span class="o">&lt;</span><span class="n">A</span><span class="p">,</span><span class="w"> </span><span class="n">B</span><span class="o">&gt;</span><span class="w"> </span><span class="n">v</span><span class="p">;</span><span class="w">             </span><span class="c1">// Prints "A()" only; v.index() == 0</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">variant</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">s</span><span class="p">;</span><span class="w"> </span><span class="c1">// Constructs empty std::string; s.index() == 0</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="p">}</span>
 </span></code></pre></div>
-<p><strong>Related questions:</strong></p>
-<ol>
-<li>What is the default construction behavior of <code>std::variant</code>?</li>
-<li>What happens when the types contained in a <code>std::variant</code> do not have a default constructor?</li>
-<li>How do you specify the initial value type of a <code>std::variant</code>?</li>
-</ol>
-<p><strong>Question 2: Can the following code run correctly? If it can, explain why; otherwise give several solutions.</strong></p>
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">struct</span><span class="w"> </span><span class="nc">X</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="n">X</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">v_</span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">v_</span><span class="p">;</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="p">};</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="k">struct</span><span class="w"> </span><span class="nc">Y</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">    </span><span class="n">Y</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">v_</span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
-</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">v_</span><span class="p">;</span>
-</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="p">};</span>
-</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>
-</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="n">std</span><span class="o">::</span><span class="n">variant</span><span class="o">&lt;</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">Y</span><span class="o">&gt;</span><span class="w"> </span><span class="n">a1</span><span class="p">;</span>
+<p>If the first alternative <code>T0</code> is not default-constructible, default-constructing the <code>variant</code> fails to compile — <strong>even if later alternatives are default-constructible</strong>.</p>
+<h3 id="handling-non-default-constructible-types">Handling Non-Default-Constructible Types<a class="headerlink" href="#handling-non-default-constructible-types" title="Permanent link">&para;</a></h3>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">struct</span><span class="w"> </span><span class="nc">X</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">explicit</span><span class="w"> </span><span class="n">X</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">v_</span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">v_</span><span class="p">;</span><span class="w"> </span><span class="p">};</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">struct</span><span class="w"> </span><span class="nc">Y</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">explicit</span><span class="w"> </span><span class="n">Y</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">v_</span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">v_</span><span class="p">;</span><span class="w"> </span><span class="p">};</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="c1">// std::variant&lt;X, Y&gt; a1; // Compile error: X is not default-constructible</span>
 </span></code></pre></div>
-<p><strong>Related questions:</strong></p>
+<p>Three standard solutions:</p>
 <ol>
-<li>How do you add a type with a default constructor to a <code>std::variant</code>?</li>
-<li>What are the solutions when there is no default constructor in the <code>std::variant</code> type list?</li>
-<li>How do you explicitly construct a <code>std::variant</code> to avoid default construction problems?</li>
+<li><strong>Prepend <code>std::monostate</code></strong> (recommended when an explicit "empty/uninitialized" state makes sense):
+   <div class="language-cpp highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">std</span><span class="o">::</span><span class="n">variant</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">monostate</span><span class="p">,</span><span class="w"> </span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">Y</span><span class="o">&gt;</span><span class="w"> </span><span class="n">a1</span><span class="p">;</span><span class="w"> </span><span class="c1">// Valid; holds std::monostate (index 0)</span>
+</span></code></pre></div></li>
+<li><strong>Construct with an explicit value or <code>std::in_place_type</code> / <code>std::in_place_index</code></strong>:
+   <div class="language-cpp highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">std</span><span class="o">::</span><span class="n">variant</span><span class="o">&lt;</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">Y</span><span class="o">&gt;</span><span class="w"> </span><span class="n">a2</span><span class="p">(</span><span class="n">X</span><span class="p">{</span><span class="mi">42</span><span class="p">});</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">std</span><span class="o">::</span><span class="n">variant</span><span class="o">&lt;</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">Y</span><span class="o">&gt;</span><span class="w"> </span><span class="n">a3</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">in_place_type</span><span class="o">&lt;</span><span class="n">Y</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="mf">3.14</span><span class="p">);</span><span class="w"> </span><span class="c1">// In-place, no temporary</span>
+</span></code></pre></div></li>
+<li><strong>Reorder alternatives</strong> so a naturally default-constructible type comes first.</li>
 </ol>
-<p><strong>Question 3: What is monostate, and what problem does it solve?</strong></p>
-<p><strong>Related questions:</strong></p>
+<hr />
+<h2 id="3-safe-value-access">3. Safe Value Access<a class="headerlink" href="#3-safe-value-access" title="Permanent link">&para;</a></h2>
+<h3 id="stdget-vs-stdget_if"><code>std::get</code> vs <code>std::get_if</code><a class="headerlink" href="#stdget-vs-stdget_if" title="Permanent link">&para;</a></h3>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">std</span><span class="o">::</span><span class="n">variant</span><span class="o">&lt;</span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&gt;</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"hello"</span><span class="p">;</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="c1">// Throws std::bad_variant_access on mismatch</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">get</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&gt;</span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="c1">// Non-throwing pointer lookup (returns nullptr on mismatch)</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="k">auto</span><span class="o">*</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">get_if</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&gt;</span><span class="p">(</span><span class="o">&amp;</span><span class="n">v</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"string = "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="o">*</span><span class="n">p</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span>
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="p">}</span>
+</span></code></pre></div>
+<h3 id="exhaustive-matching-with-stdvisit-overloaded">Exhaustive Matching with <code>std::visit</code> + <code>overloaded</code><a class="headerlink" href="#exhaustive-matching-with-stdvisit-overloaded" title="Permanent link">&para;</a></h3>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">class</span><span class="p">...</span><span class="w"> </span><span class="n">Ts</span><span class="o">&gt;</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="k">struct</span><span class="w"> </span><span class="nc">overloaded</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Ts</span><span class="p">...</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span><span class="k">using</span><span class="w"> </span><span class="n">Ts</span><span class="o">::</span><span class="k">operator</span><span class="p">()...;</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="p">};</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">class</span><span class="p">...</span><span class="w"> </span><span class="n">Ts</span><span class="o">&gt;</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="n">overloaded</span><span class="p">(</span><span class="n">Ts</span><span class="p">...)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">overloaded</span><span class="o">&lt;</span><span class="n">Ts</span><span class="p">...</span><span class="o">&gt;</span><span class="p">;</span><span class="w"> </span><span class="c1">// Optional in C++20+</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="k">using</span><span class="w"> </span><span class="n">Value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">variant</span><span class="o">&lt;</span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&gt;</span><span class="p">;</span>
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="kt">void</span><span class="w"> </span><span class="nf">print_value</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Value</span><span class="o">&amp;</span><span class="w"> </span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">visit</span><span class="p">(</span><span class="n">overloaded</span><span class="p">{</span>
+</span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="w">        </span><span class="p">[](</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"int: "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span><span class="w"> </span><span class="p">},</span>
+</span><span id="__span-5-13"><a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="w">        </span><span class="p">[](</span><span class="kt">double</span><span class="w"> </span><span class="n">d</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"double: "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span><span class="w"> </span><span class="p">},</span>
+</span><span id="__span-5-14"><a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a><span class="w">        </span><span class="p">[](</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"string: "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span><span class="w"> </span><span class="p">},</span>
+</span><span id="__span-5-15"><a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a><span class="w">    </span><span class="p">},</span><span class="w"> </span><span class="n">v</span><span class="p">);</span>
+</span><span id="__span-5-16"><a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a><span class="p">}</span>
+</span></code></pre></div>
+<p>If you later add a new type to <code>Value</code> and forget to handle it in <code>overloaded</code>, the compiler immediately flags it.</p>
+<hr />
+<h2 id="4-memory-layout-performance">4. Memory Layout &amp; Performance<a class="headerlink" href="#4-memory-layout-performance" title="Permanent link">&para;</a></h2>
+<p>On GCC (libstdc++) and Clang (libc++), the footprint is:</p>
+<div class="arithmatex">\[\text{sizeof(variant)} = \text{align\_up}\Big(\max_i \text{sizeof}(T_i) + \text{sizeof}(\text{index\_t}),\ \max_i \text{alignof}(T_i)\Big)\]</div>
+<ul>
+<li>For <span class="arithmatex">\(\le 255\)</span> alternatives, <code>index_t</code> is 1 byte (<code>unsigned char</code>).</li>
+<li><strong>Avoid skewed sizes</strong>: Mixing a 256-byte struct with an <code>int</code> forces every instance to reserve 264 bytes. Wrap rare oversized alternatives in <code>std::unique_ptr&lt;BigStruct&gt;</code>.</li>
+<li><strong><code>std::visit</code> dispatch</strong>: Typically lowers to an <span class="arithmatex">\(O(1)\)</span> jump table and is often fully inlined under <code>-O2</code>.</li>
+</ul>
+<hr />
+<h2 id="5-exception-safety-valueless_by_exception">5. Exception Safety: <code>valueless_by_exception</code><a class="headerlink" href="#5-exception-safety-valueless_by_exception" title="Permanent link">&para;</a></h2>
+<p>If assigning or emplacing a new alternative throws <strong>after</strong> destroying the previous value and <strong>before</strong> constructing the new one, <code>v.valueless_by_exception()</code> becomes <code>true</code> (<code>v.index() == std::variant_npos</code>).</p>
+<ul>
+<li><strong>Mitigation</strong>: Mark move constructors of alternative types <code>noexcept</code> whenever possible.</li>
+<li>Assigning or calling <code>emplace</code> with a valid value restores the variant from the valueless state.</li>
+</ul>
+<hr />
+<h2 id="6-common-interview-questions">6. Common Interview Questions<a class="headerlink" href="#6-common-interview-questions" title="Permanent link">&para;</a></h2>
 <ol>
-<li>How do you use <code>std::monostate</code> in a <code>std::variant</code>?</li>
-<li>What impact does the introduction of <code>std::monostate</code> have on the design of <code>std::variant</code>?</li>
-<li>In what situations is it appropriate to use <code>std::monostate</code>?</li>
+<li><strong><code>std::variant</code> vs <code>std::any</code>?</strong> <code>std::variant</code> holds a closed set of known types with zero heap allocation; <code>std::any</code> holds any copy-constructible type via type erasure and allocates on the heap once past SBO.</li>
+<li><strong>Can <code>std::variant</code> hold references, arrays, or <code>void</code>?</strong> No. Use <code>std::reference_wrapper&lt;T&gt;</code> for references and <code>std::monostate</code> for empty states.</li>
+<li><strong>Why use <code>std::variant</code> for state machines?</strong> Each state is a distinct struct; transitions via <code>std::visit</code> stay stack-allocated, cache-friendly, and statically checked.</li>
 </ol>
-<p><strong>Question 4: What are the differences between defer_lock_t, try_to_lock_t, and adopt_lock_t? In which scenarios are they used?</strong></p>
-<p><strong>Related questions:</strong></p>
-<ol>
-<li>What are the usage scenarios and implementation mechanism of <code>defer_lock_t</code>?</li>
-<li>How does <code>try_to_lock_t</code> handle attempting to lock a mutex?</li>
-<li>What should be noted when <code>adopt_lock_t</code> takes ownership of an already-held lock?</li>
-</ol>
+<blockquote>
+<p>Related: <a href="../../../cpp-things/union/">C++ <code>union</code> Deep Dive</a> · <a href="../">C++17 Feature Hub</a></p>
+</blockquote>
 <h2 id="related-topics">Related Topics<a class="headerlink" href="#related-topics" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../cpp-nodiscard/">C++17 [[nodiscard]] Attribute | C++那些事</a></li>

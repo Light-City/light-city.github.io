@@ -7,7 +7,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="性能测评专题索引：memcpy 与 std::copy 对比、string SSO 短字符串优化实测、虚函数/CRTP/variant 三种多态的性能权衡，附 quick-bench 与 Google Benchmark 数据。">
+        <meta name="description" content="C++ 性能测评与微观基准专题指南：用 Quick-Bench、Google Benchmark 与汇编分析实测 memcpy vs std::copy、string SSO、智能指针控制块开销及虚函数/CRTP/variant 多态性能。">
       
       
         <meta name="author" content="光城">
@@ -28,7 +28,7 @@
 
     
       
-        <title>性能测评 · 文章索引 | C++那些事</title>
+        <title>C++ 性能测评与基准测试专题指南 | C++那些事</title>
       
     
     
@@ -82,8 +82,8 @@
       <link rel="alternate" hreflang="pt" href="https://light-city.github.io/stories_things/pt/cpp-benchmarks/">
       <link rel="alternate" hreflang="hi" href="https://light-city.github.io/stories_things/hi/cpp-benchmarks/">
       <meta property="og:type" content="article">
-      <meta property="og:title" content="性能测评 · 文章索引 | C++那些事">
-      <meta property="og:description" content="性能测评专题索引：memcpy 与 std::copy 对比、string SSO 短字符串优化实测、虚函数/CRTP/variant 三种多态的性能权衡，附 quick-bench 与 Google Benchmark 数据。">
+      <meta property="og:title" content="C++ 性能测评与基准测试专题指南 | C++那些事">
+      <meta property="og:description" content="C++ 性能测评与微观基准专题指南：用 Quick-Bench、Google Benchmark 与汇编分析实测 memcpy vs std::copy、string SSO、智能指针控制块开销及虚函数/CRTP/variant 多态性能。">
       <meta property="og:url" content="https://light-city.github.io/stories_things/zh/cpp-benchmarks/">
       <meta property="og:site_name" content="C++那些事">
       <meta property="og:locale" content="zh_CN">
@@ -100,11 +100,11 @@
       <meta name="twitter:image:alt" content="C++那些事">
       <link rel="alternate" type="application/rss+xml" title="C++那些事" href="https://light-city.github.io/stories_things/feed.xml">
       <meta name="twitter:card" content="summary_large_image">
-      <meta name="twitter:title" content="性能测评 · 文章索引 | C++那些事">
-      <meta name="twitter:description" content="性能测评专题索引：memcpy 与 std::copy 对比、string SSO 短字符串优化实测、虚函数/CRTP/variant 三种多态的性能权衡，附 quick-bench 与 Google Benchmark 数据。">
+      <meta name="twitter:title" content="C++ 性能测评与基准测试专题指南 | C++那些事">
+      <meta name="twitter:description" content="C++ 性能测评与微观基准专题指南：用 Quick-Bench、Google Benchmark 与汇编分析实测 memcpy vs std::copy、string SSO、智能指针控制块开销及虚函数/CRTP/variant 多态性能。">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "性能测评 · 文章索引 | C++那些事", "description": "性能测评专题索引：memcpy 与 std::copy 对比、string SSO 短字符串优化实测、虚函数/CRTP/variant 三种多态的性能权衡，附 quick-bench 与 Google Benchmark 数据。", "inLanguage": "zh", "url": "https://light-city.github.io/stories_things/zh/cpp-benchmarks/", "mainEntityOfPage": "https://light-city.github.io/stories_things/zh/cpp-benchmarks/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-10-13", "dateModified": "2026-10-13"}</script>
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "性能测评", "item": "https://light-city.github.io/stories_things/zh/cpp-benchmarks/"}, {"@type": "ListItem", "position": 3, "name": "性能测评 · 文章索引 | C++那些事", "item": "https://light-city.github.io/stories_things/zh/cpp-benchmarks/"}]}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ 性能测评与基准测试专题指南 | C++那些事", "description": "C++ 性能测评与微观基准专题指南：用 Quick-Bench、Google Benchmark 与汇编分析实测 memcpy vs std::copy、string SSO、智能指针控制块开销及虚函数/CRTP/variant 多态性能。", "inLanguage": "zh", "url": "https://light-city.github.io/stories_things/zh/cpp-benchmarks/", "mainEntityOfPage": "https://light-city.github.io/stories_things/zh/cpp-benchmarks/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-10-13", "dateModified": "2026-10-13"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "性能测评", "item": "https://light-city.github.io/stories_things/zh/cpp-benchmarks/"}, {"@type": "ListItem", "position": 3, "name": "C++ 性能测评与基准测试专题指南 | C++那些事", "item": "https://light-city.github.io/stories_things/zh/cpp-benchmarks/"}]}</script>
   </head>
   
   
@@ -122,7 +122,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#_1" class="md-skip">
+        <a href="#c" class="md-skip">
           跳转至
         </a>
       
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              性能测评 · 文章索引 | C++那些事
+              C++ 性能测评与基准测试专题指南 | C++那些事
             
           </span>
         </div>
@@ -1830,6 +1830,8 @@
       
         
       
+        
+      
     
     
       
@@ -2184,6 +2186,28 @@
   
   <span class="md-ellipsis">
     STL unordered_map 源码剖析
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stl-source-analysis/unordered-map-vs-swisstable/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    unordered_map vs SwissTable 剖析
     
   </span>
   
@@ -3653,6 +3677,8 @@
       
         
       
+        
+      
     
     
       
@@ -4100,6 +4126,28 @@
   
   
     <li class="md-nav__item">
+      <a href="../cpp-memory-debug/sanitizers-asan-tsan-ubsan/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    ASan / TSan / UBSan 生产排错指南
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../cpp-memory-debug/cpp-memory-leak-detection/" class="md-nav__link">
         
   
@@ -4157,6 +4205,8 @@
       
         
           
+        
+      
         
       
         
@@ -4246,6 +4296,28 @@
   
   <span class="md-ellipsis">
     C++ string SSO 性能测试
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="smart-pointer-overhead/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    智能指针开销：unique_ptr vs shared_ptr
     
   </span>
   
@@ -5360,6 +5432,23 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      核心基准对比文章
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -5379,18 +5468,46 @@
 
 
 <blockquote>
-<p>💡 <strong>一分钟速览</strong>：性能测评专题索引：memcpy 与 std::copy 对比、string SSO 短字符串优化实测、虚函数/CRTP/variant 三种多态的性能权衡，附 quick-bench 与 Google Benchmark 数据。</p>
+<p>💡 <strong>一分钟速览</strong>：C++ 性能测评与微观基准专题指南：用 Quick-Bench、Google Benchmark 与汇编分析实测 memcpy vs std::copy、string SSO、智能指针控制块开销及虚函数/CRTP/variant 多态性能。</p>
 <p><strong>最后更新：2026-10-13</strong></p>
 </blockquote>
-<h1 id="_1">性能测评 · 文章索引<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+<h1 id="c">C++ 性能测评与微观基准专题指南<a class="headerlink" href="#c" title="Permanent link">&para;</a></h1>
+<p>性能调优的第一铁律是**“先测量，再假设”**。现代编译器（GCC/Clang <code>-O2</code>/<code>-O3</code>）的向量化、内联与去虚拟化能力极强，许多流传多年的“经验法则”在真实基准测试中早已反转。本专题所有结论均基于真实测试数据与底层汇编/内存布局拆解。</p>
+<h2 id="_1">核心基准对比文章<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">专题文章</th>
+<th style="text-align: left;">对比维度</th>
+<th style="text-align: left;">核心工程结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><a href="memcpy-vs-std-copy/"><code>memcpy</code> 与 <code>std::copy</code> 性能对比</a></td>
+<td style="text-align: left;">连续平凡类型拷贝吞吐与安全性</td>
+<td style="text-align: left;">开启 <code>-O2</code> 时 <code>std::copy</code> 自动派发 <code>memmove</code>/SIMD，性能等价且类型安全</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="cpp-sso-benchmark/"><code>std::string</code> SSO 短字符串优化实测</a></td>
+<td style="text-align: left;">短字符串栈内联 vs 堆分配阈值</td>
+<td style="text-align: left;">规避短字符串堆分配可带来数倍性能提升，注意不同 STL 的 15/22 字节阈值</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="smart-pointer-overhead/">智能指针开销实测：<code>unique_ptr</code> vs <code>shared_ptr</code></a></td>
+<td style="text-align: left;">控制块布局、原子引用计数与 <code>make_shared</code></td>
+<td style="text-align: left;">默认用 <code>unique_ptr</code>；多线程高频拷贝 <code>shared_ptr</code> 会引发严重缓存行争用</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="polymorphism-crtp-variant-virtual/">C++ 多态对比：虚函数、CRTP 与 <code>std::variant</code></a></td>
+<td style="text-align: left;">分发开销、内联能力与代码膨胀</td>
+<td style="text-align: left;">封闭集合热路径优先 CRTP / <code>variant</code>；开放插件体系用虚函数</td>
+</tr>
+</tbody>
+</table>
 <blockquote>
-<p>按主题查阅</p>
+<p>延伸阅读：<a href="../cpp-projects/google-benchmark-cpp/">Google Benchmark 性能测试实战</a> · <a href="../stl-source-analysis/">GCC STL 源码剖析</a></p>
 </blockquote>
-<ul>
-<li><a href="cpp-sso-benchmark/">C++ string SSO 性能测试</a></li>
-<li><a href="memcpy-vs-std-copy/">memcpy 与 std::copy 性能对比</a></li>
-<li><a href="polymorphism-crtp-variant-virtual/">C++ 多态：虚函数、CRTP 与 variant</a></li>
-</ul>
 
 
 

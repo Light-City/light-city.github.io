@@ -7,7 +7,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="A union is a space-saving special kind of class: a union can have multiple data members, but at any moment only one of them can have a value. When some member is assigned, the other members become undefined. Unions have the following characteristics:">
+        <meta name="description" content="Complete guide to C++ unions: memory layout, alignment, C++11 unrestricted unions with placement new and explicit destructors, anonymous unions, active-member UB rules, and std::variant.">
       
       
         <meta name="author" content="光城">
@@ -28,7 +28,7 @@
 
     
       
-        <title>C++ union | C++那些事</title>
+        <title>C++ union Deep Dive: Memory Layout, Unrestricted Unions & std::variant | Stories About C++ - C++那些事</title>
       
     
     
@@ -82,8 +82,8 @@
       <link rel="alternate" hreflang="pt" href="https://light-city.github.io/stories_things/pt/cpp-things/union/">
       <link rel="alternate" hreflang="hi" href="https://light-city.github.io/stories_things/hi/cpp-things/union/">
       <meta property="og:type" content="article">
-      <meta property="og:title" content="C++ union | C++那些事">
-      <meta property="og:description" content="A union is a space-saving special kind of class: a union can have multiple data members, but at any moment only one of them can have a value. When some member is assigned, the other members become undefined. Unions have the following characteristics:">
+      <meta property="og:title" content="C++ union Deep Dive: Memory Layout, Unrestricted Unions &amp; std::variant | Stories About C++">
+      <meta property="og:description" content="Complete guide to C++ unions: memory layout, alignment, C++11 unrestricted unions with placement new and explicit destructors, anonymous unions, active-member UB rules, and std::variant.">
       <meta property="og:url" content="https://light-city.github.io/stories_things/cpp-things/union/">
       <meta property="og:site_name" content="C++那些事">
       <meta property="og:locale" content="en_US">
@@ -99,11 +99,11 @@
       <meta property="og:image:alt" content="C++那些事">
       <meta name="twitter:image:alt" content="C++那些事">
       <meta name="twitter:card" content="summary_large_image">
-      <meta name="twitter:title" content="C++ union | C++那些事">
-      <meta name="twitter:description" content="A union is a space-saving special kind of class: a union can have multiple data members, but at any moment only one of them can have a value. When some member is assigned, the other members become undefined. Unions have the following characteristics:">
+      <meta name="twitter:title" content="C++ union Deep Dive: Memory Layout, Unrestricted Unions &amp; std::variant | Stories About C++">
+      <meta name="twitter:description" content="Complete guide to C++ unions: memory layout, alignment, C++11 unrestricted unions with placement new and explicit destructors, anonymous unions, active-member UB rules, and std::variant.">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ union | C++那些事", "description": "A union is a space-saving special kind of class: a union can have multiple data members, but at any moment only one of them can have a value. When some member is assigned, the other members become undefined. Unions have the following characteristics:", "inLanguage": "en", "url": "https://light-city.github.io/stories_things/cpp-things/union/", "mainEntityOfPage": "https://light-city.github.io/stories_things/cpp-things/union/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-10-13", "dateModified": "2026-10-13"}</script>
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "Fundamentals & Beyond", "item": "https://light-city.github.io/stories_things/cpp-things/const/"}, {"@type": "ListItem", "position": 3, "name": "C++ union | C++那些事", "item": "https://light-city.github.io/stories_things/cpp-things/union/"}]}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ union Deep Dive: Memory Layout, Unrestricted Unions & std::variant | Stories About C++", "description": "Complete guide to C++ unions: memory layout, alignment, C++11 unrestricted unions with placement new and explicit destructors, anonymous unions, active-member UB rules, and std::variant.", "inLanguage": "en", "url": "https://light-city.github.io/stories_things/cpp-things/union/", "mainEntityOfPage": "https://light-city.github.io/stories_things/cpp-things/union/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-10-13", "dateModified": "2026-10-13"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "Fundamentals & Beyond", "item": "https://light-city.github.io/stories_things/cpp-things/const/"}, {"@type": "ListItem", "position": 3, "name": "C++ union Deep Dive: Memory Layout, Unrestricted Unions & std::variant | Stories About C++", "item": "https://light-city.github.io/stories_things/cpp-things/union/"}]}</script>
   </head>
   
   
@@ -121,7 +121,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#c-union" class="md-skip">
+        <a href="#c-union-deep-dive" class="md-skip">
           Skip to content
         </a>
       
@@ -160,7 +160,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              C++ union | C++那些事
+              C++ union Deep Dive: Memory Layout, Unrestricted Unions & std::variant | Stories About C++
             
           </span>
         </div>
@@ -1272,9 +1272,27 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#about-the-author" class="md-nav__link">
+  <a href="#1-core-rules-memory-layout" class="md-nav__link">
     <span class="md-ellipsis">
-      About the Author:
+      1. Core Rules &amp; Memory Layout
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-c11-unrestricted-unions" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. C++11 Unrestricted Unions
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-anonymous-unions-type-punning-ub" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Anonymous Unions &amp; Type-Punning UB
     </span>
   </a>
   
@@ -1896,6 +1914,8 @@
       
         
       
+        
+      
     
     
       
@@ -2250,6 +2270,28 @@
   
   <span class="md-ellipsis">
     STL Source-Code Analysis: unordered_map
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../stl-source-analysis/unordered-map-vs-swisstable/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    unordered_map vs SwissTable
     
   </span>
   
@@ -3719,6 +3761,8 @@
       
         
       
+        
+      
     
     
       
@@ -4166,6 +4210,28 @@
   
   
     <li class="md-nav__item">
+      <a href="../../cpp-memory-debug/sanitizers-asan-tsan-ubsan/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    ASan, TSan & UBSan Playbook
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../cpp-memory-debug/cpp-memory-leak-detection/" class="md-nav__link">
         
   
@@ -4221,6 +4287,8 @@
       
         
           
+        
+      
         
       
         
@@ -4307,6 +4375,28 @@
   
   <span class="md-ellipsis">
     std::string SSO Benchmarks
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cpp-benchmarks/smart-pointer-overhead/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Smart Pointer Overhead: unique_ptr vs shared_ptr
     
   </span>
   
@@ -5428,9 +5518,27 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#about-the-author" class="md-nav__link">
+  <a href="#1-core-rules-memory-layout" class="md-nav__link">
     <span class="md-ellipsis">
-      About the Author:
+      1. Core Rules &amp; Memory Layout
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-c11-unrestricted-unions" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. C++11 Unrestricted Unions
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-anonymous-unions-type-punning-ub" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Anonymous Unions &amp; Type-Punning UB
     </span>
   </a>
   
@@ -5466,23 +5574,54 @@
 
 
 <blockquote>
+<p>💡 <strong>TL;DR</strong>：Complete guide to C++ unions: memory layout, alignment, C++11 unrestricted unions with placement new and explicit destructors, anonymous unions, active-member UB rules, and std::variant.</p>
 <p><strong>Last updated：2026-10-13</strong></p>
 </blockquote>
-<h1 id="c-union">C++ union<a class="headerlink" href="#c-union" title="Permanent link">&para;</a></h1>
-<h2 id="about-the-author">About the Author:<a class="headerlink" href="#about-the-author" title="Permanent link">&para;</a></h2>
-<p>Personal WeChat official account:</p>
-<p><img alt="C++ union | C++那些事" src="https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg"  loading="lazy" decoding="async"/></p>
-<p>A union is a space-saving special kind of class: a union can have multiple data members, but at any moment only one of them can have a value. When some member is assigned, the other members become undefined. Unions have the following characteristics:</p>
+<h1 id="c-union-deep-dive">C++ <code>union</code> Deep Dive<a class="headerlink" href="#c-union-deep-dive" title="Permanent link">&para;</a></h1>
+<p>A C++ <code>union</code> is a special class type in which all non-static data members <strong>share the same starting memory address</strong>. At most one member is active at any point in time.</p>
+<hr />
+<h2 id="1-core-rules-memory-layout">1. Core Rules &amp; Memory Layout<a class="headerlink" href="#1-core-rules-memory-layout" title="Permanent link">&para;</a></h2>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">union</span><span class="w"> </span><span class="nc">Data</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="kt">uint8_t</span><span class="w">  </span><span class="n">bytes</span><span class="p">[</span><span class="mi">4</span><span class="p">];</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">word</span><span class="p">;</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="kt">double</span><span class="w">   </span><span class="n">real</span><span class="p">;</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="p">};</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="c1">// sizeof(Data) == 8, alignof(Data) == 8</span>
+</span></code></pre></div>
 <ul>
-<li>The default access specifier is public</li>
-<li>They may have constructors and destructors</li>
-<li>They may not have members of reference type</li>
-<li>They may not inherit from other classes and may not serve as base classes</li>
-<li>They may not have virtual functions</li>
-<li>The members of an anonymous union can be accessed directly in the scope where the union is defined</li>
-<li>An anonymous union may not contain protected or private members</li>
-<li>A global anonymous union must be static</li>
+<li><strong>Size &amp; alignment</strong>: <code>sizeof(U)</code> equals the largest member size rounded up to the strictest member alignment.</li>
+<li><strong>Restrictions</strong>: Cannot inherit from or be inherited by another class, cannot have virtual functions, and cannot hold reference members (<code>int&amp;</code>).</li>
 </ul>
+<hr />
+<h2 id="2-c11-unrestricted-unions">2. C++11 Unrestricted Unions<a class="headerlink" href="#2-c11-unrestricted-unions" title="Permanent link">&para;</a></h2>
+<p>Since C++11, unions may hold non-trivial types (such as <code>std::string</code>). Because the compiler cannot know which member is active at destruction, it marks the union's special member functions as deleted — you must track the active tag manually and pair <code>placement new</code> with an explicit destructor call:</p>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">struct</span><span class="w"> </span><span class="nc">TaggedValue</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="k">enum</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Kind</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Int</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="n">kind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Kind</span><span class="o">::</span><span class="n">Int</span><span class="p">;</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="k">union</span><span class="w"> </span><span class="nc">Storage</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="p">;</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">s</span><span class="p">;</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">        </span><span class="n">Storage</span><span class="p">()</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">i</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">        </span><span class="o">~</span><span class="n">Storage</span><span class="p">()</span><span class="w"> </span><span class="p">{}</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="n">storage</span><span class="p">;</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">    </span><span class="k">explicit</span><span class="w"> </span><span class="n">TaggedValue</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">kind</span><span class="p">(</span><span class="n">Kind</span><span class="o">::</span><span class="n">String</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">        </span><span class="k">new</span><span class="w"> </span><span class="p">(</span><span class="o">&amp;</span><span class="n">storage</span><span class="p">.</span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">v</span><span class="p">));</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="w">    </span><span class="o">~</span><span class="n">TaggedValue</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">kind</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">Kind</span><span class="o">::</span><span class="n">String</span><span class="p">)</span><span class="w"> </span><span class="n">storage</span><span class="p">.</span><span class="n">s</span><span class="p">.</span><span class="o">~</span><span class="n">basic_string</span><span class="p">();</span>
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="p">};</span>
+</span></code></pre></div>
+<p>In C++17+, prefer <a href="../../modern-cpp/cpp17/std-variant/"><code>std::variant</code></a> over hand-rolled tagged unions unless you are writing low-level library primitives.</p>
+<hr />
+<h2 id="3-anonymous-unions-type-punning-ub">3. Anonymous Unions &amp; Type-Punning UB<a class="headerlink" href="#3-anonymous-unions-type-punning-ub" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Anonymous unions</strong> inject their members directly into the enclosing scope (namespace-scope anonymous unions must be <code>static</code>).</li>
+<li><strong>Type-punning warning</strong>: Unlike C99+, reading an inactive member of a <code>union</code> in C++ is <strong>Undefined Behavior</strong> (except for the common initial sequence of standard-layout structs). Use C++20 <code>std::bit_cast</code> or <code>std::memcpy</code> instead.</li>
+</ul>
+<blockquote>
+<p>Source: <a href="https://github.com/Light-City/CPlusPlusThings/tree/master/basic_content/union"><code>basic_content/union</code></a> · Related: <a href="../../modern-cpp/cpp17/std-variant/">C++17 <code>std::variant</code></a> · <a href="../cpp-vs-rust-destructor/">C++ vs Rust Destructors</a></p>
+</blockquote>
 <h2 id="related-topics">Related Topics<a class="headerlink" href="#related-topics" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../abstract/">C++ Pure Virtual Functions and Abstract Classes | C++那些事</a></li>

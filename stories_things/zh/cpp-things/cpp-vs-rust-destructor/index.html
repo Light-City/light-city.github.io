@@ -7,7 +7,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="在Rust中mem::forget用于防止对象的析构，跳过清理工作，从而让资源的释放交给其他机制管理。">
+        <meta name="description" content="深入对比 Rust mem::forget / ManuallyDrop 与 C++ 跳过析构函数的 4 种实现方案（placement new、自定义空删除器、C++11 非受限 union 原理与静态堆对象），附完整可运行代码与工程场景。">
       
       
         <meta name="author" content="光城">
@@ -28,7 +28,7 @@
 
     
       
-        <title>C++ 与 Rust 析构对比 | C++那些事</title>
+        <title>C++ 与 Rust 析构对比：如何在 C++ 中实现 mem::forget 与 ManuallyDrop | C++那些事</title>
       
     
     
@@ -82,8 +82,8 @@
       <link rel="alternate" hreflang="pt" href="https://light-city.github.io/stories_things/pt/cpp-things/cpp-vs-rust-destructor/">
       <link rel="alternate" hreflang="hi" href="https://light-city.github.io/stories_things/hi/cpp-things/cpp-vs-rust-destructor/">
       <meta property="og:type" content="article">
-      <meta property="og:title" content="C++ 与 Rust 析构对比 | C++那些事">
-      <meta property="og:description" content="在Rust中mem::forget用于防止对象的析构，跳过清理工作，从而让资源的释放交给其他机制管理。">
+      <meta property="og:title" content="C++ 与 Rust 析构对比：如何在 C++ 中实现 mem::forget 与 ManuallyDrop | C++那些事">
+      <meta property="og:description" content="深入对比 Rust mem::forget / ManuallyDrop 与 C++ 跳过析构函数的 4 种实现方案（placement new、自定义空删除器、C++11 非受限 union 原理与静态堆对象），附完整可运行代码与工程场景。">
       <meta property="og:url" content="https://light-city.github.io/stories_things/zh/cpp-things/cpp-vs-rust-destructor/">
       <meta property="og:site_name" content="C++那些事">
       <meta property="og:locale" content="zh_CN">
@@ -100,11 +100,11 @@
       <meta name="twitter:image:alt" content="C++那些事">
       <link rel="alternate" type="application/rss+xml" title="C++那些事" href="https://light-city.github.io/stories_things/feed.xml">
       <meta name="twitter:card" content="summary_large_image">
-      <meta name="twitter:title" content="C++ 与 Rust 析构对比 | C++那些事">
-      <meta name="twitter:description" content="在Rust中mem::forget用于防止对象的析构，跳过清理工作，从而让资源的释放交给其他机制管理。">
+      <meta name="twitter:title" content="C++ 与 Rust 析构对比：如何在 C++ 中实现 mem::forget 与 ManuallyDrop | C++那些事">
+      <meta name="twitter:description" content="深入对比 Rust mem::forget / ManuallyDrop 与 C++ 跳过析构函数的 4 种实现方案（placement new、自定义空删除器、C++11 非受限 union 原理与静态堆对象），附完整可运行代码与工程场景。">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ 与 Rust 析构对比 | C++那些事", "description": "在Rust中mem::forget用于防止对象的析构，跳过清理工作，从而让资源的释放交给其他机制管理。", "inLanguage": "zh", "url": "https://light-city.github.io/stories_things/zh/cpp-things/cpp-vs-rust-destructor/", "mainEntityOfPage": "https://light-city.github.io/stories_things/zh/cpp-things/cpp-vs-rust-destructor/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-10-13", "dateModified": "2026-10-13"}</script>
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "语言机制深入", "item": "https://light-city.github.io/stories_things/zh/cpp-things/cpp-mutable-keyword/"}, {"@type": "ListItem", "position": 3, "name": "基础进阶", "item": "https://light-city.github.io/stories_things/zh/cpp-things/const/"}, {"@type": "ListItem", "position": 4, "name": "C++ 与 Rust 析构对比 | C++那些事", "item": "https://light-city.github.io/stories_things/zh/cpp-things/cpp-vs-rust-destructor/"}]}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ 与 Rust 析构对比：如何在 C++ 中实现 mem::forget 与 ManuallyDrop | C++那些事", "description": "深入对比 Rust mem::forget / ManuallyDrop 与 C++ 跳过析构函数的 4 种实现方案（placement new、自定义空删除器、C++11 非受限 union 原理与静态堆对象），附完整可运行代码与工程场景。", "inLanguage": "zh", "url": "https://light-city.github.io/stories_things/zh/cpp-things/cpp-vs-rust-destructor/", "mainEntityOfPage": "https://light-city.github.io/stories_things/zh/cpp-things/cpp-vs-rust-destructor/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-10-13", "dateModified": "2026-10-13"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "语言机制深入", "item": "https://light-city.github.io/stories_things/zh/cpp-things/cpp-mutable-keyword/"}, {"@type": "ListItem", "position": 3, "name": "基础进阶", "item": "https://light-city.github.io/stories_things/zh/cpp-things/const/"}, {"@type": "ListItem", "position": 4, "name": "C++ 与 Rust 析构对比：如何在 C++ 中实现 mem::forget 与 ManuallyDrop | C++那些事", "item": "https://light-city.github.io/stories_things/zh/cpp-things/cpp-vs-rust-destructor/"}]}</script>
   </head>
   
   
@@ -122,7 +122,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#c-rust" class="md-skip">
+        <a href="#c-rust-c" class="md-skip">
           跳转至
         </a>
       
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              C++ 与 Rust 析构对比 | C++那些事
+              C++ 与 Rust 析构对比：如何在 C++ 中实现 mem::forget 与 ManuallyDrop | C++那些事
             
           </span>
         </div>
@@ -1681,27 +1681,60 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-placement-new" class="md-nav__link">
+  <a href="#1" class="md-nav__link">
     <span class="md-ellipsis">
-      1. placement new
+      1. 方案对比总览
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#2" class="md-nav__link">
+  <a href="#2-c11-union-rust-manuallydropt" class="md-nav__link">
     <span class="md-ellipsis">
-      2. 使用智能指针的自定义删除器
+      2. 方案一：C++11 非受限 union（最优雅，等价于 Rust ManuallyDrop&lt;T&gt;）
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. 方案一：C++11 非受限 union（最优雅，等价于 Rust ManuallyDrop&lt;T&gt;）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#union" class="md-nav__link">
+    <span class="md-ellipsis">
+      为什么 union 能跳过成员析构？（核心原理）
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-alignas-placement-new" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. 方案二：alignas 原始缓冲区 + placement new
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#3union" class="md-nav__link">
+  <a href="#4-stdunique_ptr" class="md-nav__link">
     <span class="md-ellipsis">
-      3.union
+      4. 方案三：std::unique_ptr 自定义空删除器
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. 为什么生产环境真的需要“故意不析构”？
     </span>
   </a>
   
@@ -1880,6 +1913,8 @@
   
     
     
+      
+        
       
         
       
@@ -2271,6 +2306,28 @@
   
   <span class="md-ellipsis">
     STL unordered_map 源码剖析
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../stl-source-analysis/unordered-map-vs-swisstable/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    unordered_map vs SwissTable 剖析
     
   </span>
   
@@ -3740,6 +3797,8 @@
       
         
       
+        
+      
     
     
       
@@ -4187,6 +4246,28 @@
   
   
     <li class="md-nav__item">
+      <a href="../../cpp-memory-debug/sanitizers-asan-tsan-ubsan/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    ASan / TSan / UBSan 生产排错指南
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../cpp-memory-debug/cpp-memory-leak-detection/" class="md-nav__link">
         
   
@@ -4242,6 +4323,8 @@
       
         
           
+        
+      
         
       
         
@@ -4328,6 +4411,28 @@
   
   <span class="md-ellipsis">
     C++ string SSO 性能测试
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cpp-benchmarks/smart-pointer-overhead/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    智能指针开销：unique_ptr vs shared_ptr
     
   </span>
   
@@ -5449,27 +5554,60 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-placement-new" class="md-nav__link">
+  <a href="#1" class="md-nav__link">
     <span class="md-ellipsis">
-      1. placement new
+      1. 方案对比总览
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#2" class="md-nav__link">
+  <a href="#2-c11-union-rust-manuallydropt" class="md-nav__link">
     <span class="md-ellipsis">
-      2. 使用智能指针的自定义删除器
+      2. 方案一：C++11 非受限 union（最优雅，等价于 Rust ManuallyDrop&lt;T&gt;）
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. 方案一：C++11 非受限 union（最优雅，等价于 Rust ManuallyDrop&lt;T&gt;）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#union" class="md-nav__link">
+    <span class="md-ellipsis">
+      为什么 union 能跳过成员析构？（核心原理）
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-alignas-placement-new" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. 方案二：alignas 原始缓冲区 + placement new
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#3union" class="md-nav__link">
+  <a href="#4-stdunique_ptr" class="md-nav__link">
     <span class="md-ellipsis">
-      3.union
+      4. 方案三：std::unique_ptr 自定义空删除器
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. 为什么生产环境真的需要“故意不析构”？
     </span>
   </a>
   
@@ -5505,43 +5643,155 @@
 
 
 <blockquote>
+<p>💡 <strong>一分钟速览</strong>：深入对比 Rust mem::forget / ManuallyDrop 与 C++ 跳过析构函数的 4 种实现方案（placement new、自定义空删除器、C++11 非受限 union 原理与静态堆对象），附完整可运行代码与工程场景。</p>
 <p><strong>最后更新：2026-10-13</strong></p>
 </blockquote>
-<h1 id="c-rust">C++ 与 Rust 析构对比<a class="headerlink" href="#c-rust" title="Permanent link">&para;</a></h1>
-<p>在Rust中mem::forget用于防止对象的析构，跳过清理工作，从而让资源的释放交给其他机制管理。</p>
-<p>例如：</p>
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">let</span><span class="w"> </span><span class="n">file</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">File</span><span class="o">::</span><span class="n">open</span><span class="p">(</span><span class="s">"foo.txt"</span><span class="p">).</span><span class="n">unwrap</span><span class="p">();</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">mem</span><span class="o">::</span><span class="n">forget</span><span class="p">(</span><span class="n">file</span><span class="p">);</span>
+<h1 id="c-rust-c">C++ 与 Rust 析构对比：如何在 C++ 中跳过析构函数？<a class="headerlink" href="#c-rust-c" title="Permanent link">&para;</a></h1>
+<p>在 Rust 中，标准库原生提供了 <code>std::mem::forget(val)</code> 与 <code>std::mem::ManuallyDrop&lt;T&gt;</code>，用于**主动放弃对象的自动析构（<code>Drop</code>）**，常用于 FFI 跨语言转移所有权、避免进程退出时耗时的全局静态对象析构（Immortal Singleton）等场景：</p>
+<div class="language-rust highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">fs</span><span class="p">::</span><span class="n">File</span><span class="p">;</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">mem</span><span class="p">;</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">file</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">File</span><span class="p">::</span><span class="n">open</span><span class="p">(</span><span class="s">"foo.txt"</span><span class="p">).</span><span class="n">unwrap</span><span class="p">();</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="n">mem</span><span class="p">::</span><span class="n">forget</span><span class="p">(</span><span class="n">file</span><span class="p">);</span><span class="w"> </span><span class="c1">// 跳过 Drop，不关闭 fd（资源转交或进程退出由 OS 回收）</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="p">}</span>
 </span></code></pre></div>
-<p>那么在C++中如何防止析构？即跳过析构函数呢？</p>
-<p><strong>本节将给出三种办法，完整代码示例也放于星球。</strong></p>
-<h2 id="1-placement-new">1. <code>placement new</code><a class="headerlink" href="#1-placement-new" title="Permanent link">&para;</a></h2>
-<p><code>placement new</code>可以让我们手动管理对象的构造和析构。如果不手动调用对象的析构函数，我们就可以跳过对象的析构，从而实现类似<code>mem::forget</code>的效果。</p>
-<p>例如：</p>
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">alignas</span><span class="p">(</span><span class="n">Foo</span><span class="p">)</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">byte</span><span class="w"> </span><span class="n">storage</span><span class="p">[</span><span class="k">sizeof</span><span class="p">(</span><span class="n">Foo</span><span class="p">)];</span><span class="w">  </span><span class="c1">// 分配对齐的原始内存块</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">Foo</span><span class="o">*</span><span class="w"> </span><span class="n">pfoo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="p">(</span><span class="n">storage</span><span class="p">)</span><span class="w"> </span><span class="n">Foo</span><span class="p">();</span><span class="w">  </span><span class="c1">// 在这块内存上构造Foo对象</span>
+<p>在 C++ 中，RAII 默认在作用域结束时自动调用析构函数。如果出于底层工程需要，确实想在 C++ 中实现类似 <code>mem::forget</code> / <code>ManuallyDrop&lt;T&gt;</code> 的效果，有哪些规范做法？下面给出完整可编译实现与底层原理解析。</p>
+<hr />
+<h2 id="1">1. 方案对比总览<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">方案</th>
+<th style="text-align: left;">内存位置</th>
+<th style="text-align: center;">支持任意构造参数</th>
+<th style="text-align: center;">后续可手动析构</th>
+<th style="text-align: left;">典型场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>1. <code>union</code> 包装器（最接近 <code>ManuallyDrop</code>）</strong></td>
+<td style="text-align: left;">栈 / 成员内联</td>
+<td style="text-align: center;">是</td>
+<td style="text-align: center;">是</td>
+<td style="text-align: left;">零开销实现 <code>ManuallyDrop&lt;T&gt;</code>、不朽单例</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>2. <code>alignas</code> + <code>placement new</code></strong></td>
+<td style="text-align: left;">栈 / 静态区</td>
+<td style="text-align: center;">是</td>
+<td style="text-align: center;">是</td>
+<td style="text-align: left;">底层内存池、延迟初始化</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>3. <code>unique_ptr</code> + 空删除器</strong></td>
+<td style="text-align: left;">堆</td>
+<td style="text-align: center;">是</td>
+<td style="text-align: center;">需手动 <code>delete</code></td>
+<td style="text-align: left;">将堆对象转为永不释放</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>4. 静态局部裸指针（<code>static auto* p = new T()</code>）</strong></td>
+<td style="text-align: left;">堆（全局单例）</td>
+<td style="text-align: center;">是</td>
+<td style="text-align: center;">否（由 OS 回收）</td>
+<td style="text-align: left;">解决静态析构顺序灾难（Static Destruction Order Fiasco）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2-c11-union-rust-manuallydropt">2. 方案一：C++11 非受限 <code>union</code>（最优雅，等价于 Rust <code>ManuallyDrop&lt;T&gt;</code>）<a class="headerlink" href="#2-c11-union-rust-manuallydropt" title="Permanent link">&para;</a></h2>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;utility&gt;</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="k">union</span><span class="w"> </span><span class="nc">ManuallyDrop</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">    </span><span class="n">T</span><span class="w"> </span><span class="n">value</span><span class="p">;</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">    </span><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="p">...</span><span class="w"> </span><span class="n">Args</span><span class="o">&gt;</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">    </span><span class="k">explicit</span><span class="w"> </span><span class="n">ManuallyDrop</span><span class="p">(</span><span class="n">Args</span><span class="o">&amp;&amp;</span><span class="p">...</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">value</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">forward</span><span class="o">&lt;</span><span class="n">Args</span><span class="o">&gt;</span><span class="p">(</span><span class="n">args</span><span class="p">)...)</span><span class="w"> </span><span class="p">{}</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">    </span><span class="c1">// 关键：自定义空析构函数，编译器不会自动析构 union 中的任何成员！</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="w">    </span><span class="o">~</span><span class="n">ManuallyDrop</span><span class="p">()</span><span class="w"> </span><span class="p">{}</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="w">    </span><span class="c1">// 禁止隐式拷贝/移动，避免误触发未初始化成员操作</span>
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="w">    </span><span class="n">ManuallyDrop</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">ManuallyDrop</span><span class="o">&amp;</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">delete</span><span class="p">;</span>
+</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="w">    </span><span class="n">ManuallyDrop</span><span class="o">&amp;</span><span class="w"> </span><span class="k">operator</span><span class="o">=</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">ManuallyDrop</span><span class="o">&amp;</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">delete</span><span class="p">;</span>
+</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>
+</span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">drop</span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">value</span><span class="p">.</span><span class="o">~</span><span class="n">T</span><span class="p">();</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a><span class="p">};</span>
+</span><span id="__span-1-20"><a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>
+</span><span id="__span-1-21"><a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a><span class="k">struct</span><span class="w"> </span><span class="nc">Foo</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-22"><a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a><span class="w">    </span><span class="n">Foo</span><span class="p">()</span><span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Foo()</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-1-23"><a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a><span class="w">    </span><span class="o">~</span><span class="n">Foo</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"~Foo()</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-1-24"><a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a><span class="p">};</span>
+</span><span id="__span-1-25"><a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a>
+</span><span id="__span-1-26"><a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-27"><a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a><span class="w">    </span><span class="n">ManuallyDrop</span><span class="o">&lt;</span><span class="n">Foo</span><span class="o">&gt;</span><span class="w"> </span><span class="n">guard</span><span class="p">;</span><span class="w"> </span><span class="c1">// 输出 Foo()，离开作用域时不会输出 ~Foo()</span>
+</span><span id="__span-1-28"><a id="__codelineno-1-28" name="__codelineno-1-28" href="#__codelineno-1-28"></a><span class="w">    </span><span class="c1">// 如确实需要手动释放，可调用：guard.drop();</span>
+</span><span id="__span-1-29"><a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a><span class="p">}</span>
 </span></code></pre></div>
-<p>在上面的代码中，<code>placement new</code>创建了对象<code>pfoo</code>，但我们不调用析构函数，这样可以跳过对象的清理逻辑。</p>
-<h2 id="2">2. 使用智能指针的自定义删除器<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
-<p>另一种实现类似功能的方法是通过自定义智能指针的删除器，防止对象被销毁。我们可以定义一个不执行任何操作的删除器，从而避免析构函数的调用。</p>
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">std</span><span class="o">::</span><span class="n">unique_ptr</span><span class="o">&lt;</span><span class="n">Foo</span><span class="p">,</span><span class="w"> </span><span class="n">NoOpDeleter</span><span class="o">&gt;</span><span class="w"> </span><span class="n">pfoo</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">Foo</span><span class="p">(),</span><span class="w"> </span><span class="n">NoOpDeleter</span><span class="p">{});</span>
+<h3 id="union">为什么 <code>union</code> 能跳过成员析构？（核心原理）<a class="headerlink" href="#union" title="Permanent link">&para;</a></h3>
+<p>根据 C++11 标准（<code>[class.union]</code>）：
+- 编译器无法在编译期确定 <code>union</code> 析构时究竟哪个成员处于活跃状态；
+- 因此，如果 <code>union</code> 显式定义了 <code>~ManuallyDrop() {}</code>，<strong>编译器不会为 <code>union</code> 的任何非静态数据成员自动生成析构调用</strong>；
+- 相比 <code>std::byte</code> 数组 + <code>placement new</code>，<code>union</code> 方式**天然保留了正确的类型对齐、无须 <code>std::launder</code>**，且在 C++20 中甚至支持 <code>constexpr</code>！这正是 Rust <code>ManuallyDrop&lt;T&gt;</code> 底层（<code>#[lang = "manually_drop"]</code>）的 C++ 镜像实现。</p>
+<hr />
+<h2 id="3-alignas-placement-new">3. 方案二：<code>alignas</code> 原始缓冲区 + <code>placement new</code><a class="headerlink" href="#3-alignas-placement-new" title="Permanent link">&para;</a></h2>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cstddef&gt;</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;new&gt;</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="k">struct</span><span class="w"> </span><span class="nc">Foo</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">id</span><span class="p">;</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">    </span><span class="k">explicit</span><span class="w"> </span><span class="n">Foo</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">id</span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Foo("</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">")</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">    </span><span class="o">~</span><span class="n">Foo</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"~Foo("</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">")</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="p">};</span>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="w">    </span><span class="k">alignas</span><span class="p">(</span><span class="n">Foo</span><span class="p">)</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">byte</span><span class="w"> </span><span class="n">storage</span><span class="p">[</span><span class="k">sizeof</span><span class="p">(</span><span class="n">Foo</span><span class="p">)];</span>
+</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="w">    </span><span class="n">Foo</span><span class="o">*</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="p">(</span><span class="n">storage</span><span class="p">)</span><span class="w"> </span><span class="n">Foo</span><span class="p">(</span><span class="mi">42</span><span class="p">);</span><span class="w"> </span><span class="c1">// 在栈缓冲区原位构造</span>
+</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"id = "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">p</span><span class="o">-&gt;</span><span class="n">id</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span>
+</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="w">    </span><span class="c1">// 故意不调用 p-&gt;~Foo()，离开作用域时仅回收栈帧，不执行 ~Foo()</span>
+</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="p">}</span>
 </span></code></pre></div>
-<p>使用自定义的删除器<code>NoOpDeleter</code>，我们可以防止<code>std::unique_ptr</code>在离开作用域时调用析构函数，从而实现类似<code>mem::forget</code>的效果。</p>
-<h2 id="3union">3.union<a class="headerlink" href="#3union" title="Permanent link">&para;</a></h2>
-<p>union的方案很神奇，大家知道原理吗？欢迎留言区一起讨论～</p>
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="k">union</span><span class="w"> </span><span class="nc">Wrapper</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">  </span><span class="n">T</span><span class="w"> </span><span class="n">value</span><span class="p">;</span>
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">  </span><span class="o">~</span><span class="n">Wrapper</span><span class="p">()</span><span class="w"> </span><span class="p">{}</span>
-</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="p">};</span>
-</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>
-</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="k">struct</span><span class="w"> </span><span class="nc">Foo</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="w">  </span><span class="o">~</span><span class="n">Foo</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"dtor foo</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
-</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="p">};</span>
-</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>
-</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="n">Wrapper</span><span class="o">&lt;</span><span class="n">Foo</span><span class="o">&gt;</span><span class="w"> </span><span class="n">f</span><span class="p">;</span><span class="w"> </span>
-</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="c1">// f.value.~Foo);  必须手动调用</span>
+<ul>
+<li>注意：如果后续需要通过 <code>storage</code> 指针重新访问该对象，在 C++17+ 中严格规范的做法是通过 <code>std::launder(reinterpret_cast&lt;Foo*&gt;(storage))</code> 获取指针，而直接保存 <code>placement new</code> 返回的 <code>p</code> 则无需 <code>std::launder</code>。</li>
+</ul>
+<hr />
+<h2 id="4-stdunique_ptr">4. 方案三：<code>std::unique_ptr</code> 自定义空删除器<a class="headerlink" href="#4-stdunique_ptr" title="Permanent link">&para;</a></h2>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;memory&gt;</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="k">struct</span><span class="w"> </span><span class="nc">NoOpDeleter</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">    </span><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="k">operator</span><span class="p">()(</span><span class="n">T</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="p">{}</span><span class="w"> </span><span class="c1">// 什么都不做，跳过 delete 与析构</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="p">};</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="k">struct</span><span class="w"> </span><span class="nc">Foo</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="w">    </span><span class="o">~</span><span class="n">Foo</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"~Foo()</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="p">};</span>
+</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>
+</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">unique_ptr</span><span class="o">&lt;</span><span class="n">Foo</span><span class="p">,</span><span class="w"> </span><span class="n">NoOpDeleter</span><span class="o">&gt;</span><span class="w"> </span><span class="n">ptr</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">Foo</span><span class="p">());</span>
+</span><span id="__span-3-15"><a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="w">    </span><span class="c1">// 离开作用域时不调用 ~Foo()，也不释放堆内存</span>
+</span><span id="__span-3-16"><a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a><span class="p">}</span>
 </span></code></pre></div>
+<ul>
+<li>相比直接 <code>ptr.release()</code>，自定义 <code>NoOpDeleter</code> 在 API 签名上能显式表达“不负责销毁”的契约，常用于对接外部内存池或 FFI 托管句柄。</li>
+</ul>
+<hr />
+<h2 id="5">5. 为什么生产环境真的需要“故意不析构”？<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
+<p>并不是只有“内存泄漏”才会跳过析构，在大型 C++ 服务（如 Google Abseil <code>absl::NoDestructor&lt;T&gt;</code>、Chromium <code>base::NoDestructor&lt;T&gt;</code>）中，**故意跳过全局单例析构**是公认的最佳实践：</p>
+<ol>
+<li><strong>避免静态析构顺序灾难</strong>：进程退出时，后台线程可能仍在访问某个全局日志器或指标单例；如果主线程已经析构了该单例，就会在退出瞬间触发 Use-After-Free 崩溃。</li>
+<li><strong>加速进程退出</strong>：进程退出时操作系统会瞬间回收整个虚拟地址空间，逐个释放几百万个全局哈希表节点纯属浪费 CPU 时间。</li>
+<li><strong>注意与 ASan/LSan 配合</strong>：刻意不释放堆对象可能被 LeakSanitizer 报漏，优先使用 <code>union</code>（静态存储期）而非 <code>new</code> 可同时避免 LSan 误报。</li>
+</ol>
+<blockquote>
+<p>相关阅读：<a href="../union/">C++ <code>union</code> 联合体详解</a> · <a href="../../cpp-idioms/raii/">RAII 资源管理</a> · <a href="../../design-patterns/singleton-pattern/">C++ 线程安全单例模式</a></p>
+</blockquote>
 <h2 id="_1">相关主题<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../abstract/">C++ 纯虚函数与抽象类 | C++那些事</a></li>

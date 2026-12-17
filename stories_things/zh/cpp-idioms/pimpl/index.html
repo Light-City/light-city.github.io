@@ -7,7 +7,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="“指向实现的指针”或“pImpl”是一种 C++ 编程技巧,它将类的实现细节从对象表示中移除，放到一个分离的类中，并以一个不透明的指针进行访问。">
+        <meta name="description" content="深入讲解 C++ PImpl（Pointer to Implementation）编译防火墙惯用法：std::unique_ptr 现代写法、析构函数不完整类型陷阱、移动/拷贝语义、ABI 二进制兼容性与 Fast PImpl 优化。">
       
       
         <meta name="author" content="光城">
@@ -28,7 +28,7 @@
 
     
       
-        <title>C++ Pimpl 惯用法 | C++那些事</title>
+        <title>C++ PImpl 惯用法详解：编译防火墙、unique_ptr 陷阱与 ABI 兼容 | C++那些事</title>
       
     
     
@@ -82,8 +82,8 @@
       <link rel="alternate" hreflang="pt" href="https://light-city.github.io/stories_things/pt/cpp-idioms/pimpl/">
       <link rel="alternate" hreflang="hi" href="https://light-city.github.io/stories_things/hi/cpp-idioms/pimpl/">
       <meta property="og:type" content="article">
-      <meta property="og:title" content="C++ Pimpl 惯用法 | C++那些事">
-      <meta property="og:description" content="“指向实现的指针”或“pImpl”是一种 C++ 编程技巧,它将类的实现细节从对象表示中移除，放到一个分离的类中，并以一个不透明的指针进行访问。">
+      <meta property="og:title" content="C++ PImpl 惯用法详解：编译防火墙、unique_ptr 陷阱与 ABI 兼容 | C++那些事">
+      <meta property="og:description" content="深入讲解 C++ PImpl（Pointer to Implementation）编译防火墙惯用法：std::unique_ptr 现代写法、析构函数不完整类型陷阱、移动/拷贝语义、ABI 二进制兼容性与 Fast PImpl 优化。">
       <meta property="og:url" content="https://light-city.github.io/stories_things/zh/cpp-idioms/pimpl/">
       <meta property="og:site_name" content="C++那些事">
       <meta property="og:locale" content="zh_CN">
@@ -100,11 +100,12 @@
       <meta name="twitter:image:alt" content="C++那些事">
       <link rel="alternate" type="application/rss+xml" title="C++那些事" href="https://light-city.github.io/stories_things/feed.xml">
       <meta name="twitter:card" content="summary_large_image">
-      <meta name="twitter:title" content="C++ Pimpl 惯用法 | C++那些事">
-      <meta name="twitter:description" content="“指向实现的指针”或“pImpl”是一种 C++ 编程技巧,它将类的实现细节从对象表示中移除，放到一个分离的类中，并以一个不透明的指针进行访问。">
+      <meta name="twitter:title" content="C++ PImpl 惯用法详解：编译防火墙、unique_ptr 陷阱与 ABI 兼容 | C++那些事">
+      <meta name="twitter:description" content="深入讲解 C++ PImpl（Pointer to Implementation）编译防火墙惯用法：std::unique_ptr 现代写法、析构函数不完整类型陷阱、移动/拷贝语义、ABI 二进制兼容性与 Fast PImpl 优化。">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ Pimpl 惯用法 | C++那些事", "description": "“指向实现的指针”或“pImpl”是一种 C++ 编程技巧,它将类的实现细节从对象表示中移除，放到一个分离的类中，并以一个不透明的指针进行访问。", "inLanguage": "zh", "url": "https://light-city.github.io/stories_things/zh/cpp-idioms/pimpl/", "mainEntityOfPage": "https://light-city.github.io/stories_things/zh/cpp-idioms/pimpl/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-10-13", "dateModified": "2026-10-13"}</script>
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "惯用法", "item": "https://light-city.github.io/stories_things/zh/cpp-idioms/class-initializer-list/"}, {"@type": "ListItem", "position": 3, "name": "C++ Pimpl 惯用法 | C++那些事", "item": "https://light-city.github.io/stories_things/zh/cpp-idioms/pimpl/"}]}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ PImpl 惯用法详解：编译防火墙、unique_ptr 陷阱与 ABI 兼容 | C++那些事", "description": "深入讲解 C++ PImpl（Pointer to Implementation）编译防火墙惯用法：std::unique_ptr 现代写法、析构函数不完整类型陷阱、移动/拷贝语义、ABI 二进制兼容性与 Fast PImpl 优化。", "inLanguage": "zh", "url": "https://light-city.github.io/stories_things/zh/cpp-idioms/pimpl/", "mainEntityOfPage": "https://light-city.github.io/stories_things/zh/cpp-idioms/pimpl/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-10-13", "dateModified": "2026-10-13"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "惯用法", "item": "https://light-city.github.io/stories_things/zh/cpp-idioms/class-initializer-list/"}, {"@type": "ListItem", "position": 3, "name": "C++ PImpl 惯用法详解：编译防火墙、unique_ptr 陷阱与 ABI 兼容 | C++那些事", "item": "https://light-city.github.io/stories_things/zh/cpp-idioms/pimpl/"}]}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "C++ PImpl 惯用法详解：编译防火墙、unique_ptr 陷阱与 ABI 兼容 | C++那些事", "inLanguage": "zh", "step": [{"@type": "HowToStep", "name": "1. 为什么大型 C++ 库广泛使用 PImpl？"}, {"@type": "HowToStep", "name": "2. 现代 C++ 规范实现（"}, {"@type": "HowToStep", "name": "3. 最经典的坑：为什么"}, {"@type": "HowToStep", "name": "4."}, {"@type": "HowToStep", "name": "5. 性能开销与 Fast PImpl 优化"}, {"@type": "HowToStep", "name": "6. 适用场景决策清单"}]}</script>
   </head>
   
   
@@ -161,7 +162,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              C++ Pimpl 惯用法 | C++那些事
+              C++ PImpl 惯用法详解：编译防火墙、unique_ptr 陷阱与 ABI 兼容 | C++那些事
             
           </span>
         </div>
@@ -1830,6 +1831,8 @@
       
         
       
+        
+      
     
     
       
@@ -2201,6 +2204,28 @@
   
   
     <li class="md-nav__item">
+      <a href="../../stl-source-analysis/unordered-map-vs-swisstable/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    unordered_map vs SwissTable 剖析
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../stl-source-analysis/cpp-string-deep-dive/" class="md-nav__link">
         
   
@@ -2486,6 +2511,84 @@
       目录
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-c-pimpl" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. 为什么大型 C++ 库广泛使用 PImpl？
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-c-stdunique_ptr" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. 现代 C++ 规范实现（std::unique_ptr 版本）
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. 现代 C++ 规范实现（std::unique_ptr 版本）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#widgethpp" class="md-nav__link">
+    <span class="md-ellipsis">
+      头文件 widget.hpp
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#widgetcpp" class="md-nav__link">
+    <span class="md-ellipsis">
+      源文件 widget.cpp
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-widget" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. 最经典的坑：为什么 ~Widget() 不能省略或写在头文件里？
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-const-stdexperimentalpropagate_const" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. const 传播陷阱与 std::experimental::propagate_const
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-fast-pimpl" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. 性能开销与 Fast PImpl 优化
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. 适用场景决策清单
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#_1" class="md-nav__link">
@@ -3708,6 +3811,8 @@
       
         
       
+        
+      
     
     
       
@@ -4155,6 +4260,28 @@
   
   
     <li class="md-nav__item">
+      <a href="../../cpp-memory-debug/sanitizers-asan-tsan-ubsan/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    ASan / TSan / UBSan 生产排错指南
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../cpp-memory-debug/cpp-memory-leak-detection/" class="md-nav__link">
         
   
@@ -4210,6 +4337,8 @@
       
         
           
+        
+      
         
       
         
@@ -4296,6 +4425,28 @@
   
   <span class="md-ellipsis">
     C++ string SSO 性能测试
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cpp-benchmarks/smart-pointer-overhead/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    智能指针开销：unique_ptr vs shared_ptr
     
   </span>
   
@@ -5417,6 +5568,84 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#1-c-pimpl" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. 为什么大型 C++ 库广泛使用 PImpl？
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-c-stdunique_ptr" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. 现代 C++ 规范实现（std::unique_ptr 版本）
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. 现代 C++ 规范实现（std::unique_ptr 版本）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#widgethpp" class="md-nav__link">
+    <span class="md-ellipsis">
+      头文件 widget.hpp
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#widgetcpp" class="md-nav__link">
+    <span class="md-ellipsis">
+      源文件 widget.cpp
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-widget" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. 最经典的坑：为什么 ~Widget() 不能省略或写在头文件里？
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-const-stdexperimentalpropagate_const" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. const 传播陷阱与 std::experimental::propagate_const
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-fast-pimpl" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. 性能开销与 Fast PImpl 优化
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. 适用场景决策清单
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       相关主题
@@ -5446,50 +5675,152 @@
 
 
 <blockquote>
+<p>💡 <strong>一分钟速览</strong>：深入讲解 C++ PImpl（Pointer to Implementation）编译防火墙惯用法：std::unique_ptr 现代写法、析构函数不完整类型陷阱、移动/拷贝语义、ABI 二进制兼容性与 Fast PImpl 优化。</p>
 <p><strong>最后更新：2026-10-13</strong></p>
 </blockquote>
-<h1 id="c-pimpl">C++ Pimpl 惯用法<a class="headerlink" href="#c-pimpl" title="Permanent link">&para;</a></h1>
-<p>“指向实现的指针”或“pImpl”是一种 C++ 编程技巧,它将类的实现细节从对象表示中移除，放到一个分离的类中，并以一个不透明的指针进行访问。</p>
-<p>使用pImpl惯用法的原因如下：</p>
-<p>考虑如下例子：</p>
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">X</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="p">{</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">private</span><span class="o">:</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">  </span><span class="n">C</span><span class="w"> </span><span class="n">c</span><span class="p">;</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">  </span><span class="n">D</span><span class="w"> </span><span class="n">d</span><span class="p">;</span><span class="w">  </span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="p">}</span><span class="w"> </span><span class="p">;</span>
+<h1 id="c-pimpl">C++ PImpl 惯用法详解：编译防火墙与二进制兼容<a class="headerlink" href="#c-pimpl" title="Permanent link">&para;</a></h1>
+<p><strong>PImpl（Pointer to Implementation，指向实现的指针）</strong> 又称 <strong>编译防火墙（Compilation Firewall）</strong> 或 <strong>Opaque Pointer（不透明指针）</strong>。它的核心思想是：把类的私有成员变量与实现依赖从公开头文件（<code>.h</code>）中彻底剥离，放进源文件（<code>.cpp</code>）里的独立结构体 <code>Impl</code> 中，公开类只保留一个指向 <code>Impl</code> 的智能指针。</p>
+<hr />
+<h2 id="1-c-pimpl">1. 为什么大型 C++ 库广泛使用 PImpl？<a class="headerlink" href="#1-c-pimpl" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">收益</th>
+<th style="text-align: left;">原理说明</th>
+<th style="text-align: left;">典型案例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>大幅降低编译依赖</strong></td>
+<td style="text-align: left;">头文件不再 <code>#include</code> 第三方重型库（如 Boost、OpenSSL、Protobuf），修改私有成员只重编 1 个 <code>.cpp</code></td>
+<td style="text-align: left;">Qt (<code>d-pointer</code>)、LLVM、数据库 SDK</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>保持 ABI 二进制兼容</strong></td>
+<td style="text-align: left;">公开类 <code>sizeof(Widget)</code> 恒等于一个指针大小（8 字节）；动态库升级增删私有字段不会破坏调用方二进制布局</td>
+<td style="text-align: left;">商业/系统共享库（<code>.so</code> / <code>.dll</code>）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>真正的接口信息隐藏</strong></td>
+<td style="text-align: left;">公开头文件不暴露内部算法结构与专有依赖</td>
+<td style="text-align: left;">闭源 SDK 与跨团队组件接口</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2-c-stdunique_ptr">2. 现代 C++ 规范实现（<code>std::unique_ptr</code> 版本）<a class="headerlink" href="#2-c-stdunique_ptr" title="Permanent link">&para;</a></h2>
+<h3 id="widgethpp">头文件 <code>widget.hpp</code><a class="headerlink" href="#widgethpp" title="Permanent link">&para;</a></h3>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="cp">#pragma once</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;memory&gt;</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string&gt;</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="k">class</span><span class="w"> </span><span class="nc">Widget</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="k">public</span><span class="o">:</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span><span class="k">explicit</span><span class="w"> </span><span class="n">Widget</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">name</span><span class="p">);</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">    </span><span class="o">~</span><span class="n">Widget</span><span class="p">();</span><span class="w"> </span><span class="c1">// 必须在此声明，并在 .cpp 中定义！</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">    </span><span class="c1">// 移动语义：同样必须在 .cpp 中定义（或声明后在 .cpp = default）</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">    </span><span class="n">Widget</span><span class="p">(</span><span class="n">Widget</span><span class="o">&amp;&amp;</span><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span><span class="p">;</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">    </span><span class="n">Widget</span><span class="o">&amp;</span><span class="w"> </span><span class="k">operator</span><span class="o">=</span><span class="p">(</span><span class="n">Widget</span><span class="o">&amp;&amp;</span><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span><span class="p">;</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">    </span><span class="c1">// 如需拷贝语义，需自定义深拷贝</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="w">    </span><span class="n">Widget</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Widget</span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span><span class="p">);</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="w">    </span><span class="n">Widget</span><span class="o">&amp;</span><span class="w"> </span><span class="k">operator</span><span class="o">=</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Widget</span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span><span class="p">);</span>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">draw</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="nf">name</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="k">private</span><span class="o">:</span>
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">Impl</span><span class="p">;</span><span class="w"> </span><span class="c1">// 前置声明（不完整类型）</span>
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">unique_ptr</span><span class="o">&lt;</span><span class="n">Impl</span><span class="o">&gt;</span><span class="w"> </span><span class="n">pimpl_</span><span class="p">;</span>
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="p">};</span>
 </span></code></pre></div>
-<p>变成pImpl就是下面这样子</p>
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">X</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="p">{</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">private</span><span class="o">:</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">  </span><span class="k">struct</span><span class="w"> </span><span class="nc">XImpl</span><span class="p">;</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">  </span><span class="n">XImpl</span><span class="o">*</span><span class="w"> </span><span class="n">pImpl</span><span class="p">;</span><span class="w">       </span>
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="p">};</span>
+<h3 id="widgetcpp">源文件 <code>widget.cpp</code><a class="headerlink" href="#widgetcpp" title="Permanent link">&para;</a></h3>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">"widget.hpp"</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;vector&gt;</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="k">struct</span><span class="w"> </span><span class="nc">Widget</span><span class="o">::</span><span class="n">Impl</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">name</span><span class="p">;</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">cache</span><span class="p">;</span><span class="w"> </span><span class="c1">// 增删此字段不影响 widget.hpp 的任何调用方！</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">    </span><span class="k">explicit</span><span class="w"> </span><span class="n">Impl</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">name</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">n</span><span class="p">))</span><span class="w"> </span><span class="p">{}</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">draw</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Drawing widget: "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="p">};</span>
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>
+</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="n">Widget</span><span class="o">::</span><span class="n">Widget</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">name</span><span class="p">)</span>
+</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="w">    </span><span class="o">:</span><span class="w"> </span><span class="n">pimpl_</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">make_unique</span><span class="o">&lt;</span><span class="n">Impl</span><span class="o">&gt;</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">name</span><span class="p">)))</span><span class="w"> </span><span class="p">{}</span>
+</span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>
+</span><span id="__span-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a><span class="c1">// 关键：此时 Widget::Impl 已是完整类型，default_delete&lt;Impl&gt; 可以安全调用 delete</span>
+</span><span id="__span-1-20"><a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a><span class="n">Widget</span><span class="o">::~</span><span class="n">Widget</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span><span class="p">;</span>
+</span><span id="__span-1-21"><a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a>
+</span><span id="__span-1-22"><a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a><span class="n">Widget</span><span class="o">::</span><span class="n">Widget</span><span class="p">(</span><span class="n">Widget</span><span class="o">&amp;&amp;</span><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span><span class="p">;</span>
+</span><span id="__span-1-23"><a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a><span class="n">Widget</span><span class="o">&amp;</span><span class="w"> </span><span class="n">Widget</span><span class="o">::</span><span class="k">operator</span><span class="o">=</span><span class="p">(</span><span class="n">Widget</span><span class="o">&amp;&amp;</span><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span><span class="p">;</span>
+</span><span id="__span-1-24"><a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a>
+</span><span id="__span-1-25"><a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a><span class="n">Widget</span><span class="o">::</span><span class="n">Widget</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Widget</span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span><span class="p">)</span>
+</span><span id="__span-1-26"><a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a><span class="w">    </span><span class="o">:</span><span class="w"> </span><span class="n">pimpl_</span><span class="p">(</span><span class="n">other</span><span class="p">.</span><span class="n">pimpl_</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">make_unique</span><span class="o">&lt;</span><span class="n">Impl</span><span class="o">&gt;</span><span class="p">(</span><span class="o">*</span><span class="n">other</span><span class="p">.</span><span class="n">pimpl_</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nb">nullptr</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+</span><span id="__span-1-27"><a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a>
+</span><span id="__span-1-28"><a id="__codelineno-1-28" name="__codelineno-1-28" href="#__codelineno-1-28"></a><span class="n">Widget</span><span class="o">&amp;</span><span class="w"> </span><span class="n">Widget</span><span class="o">::</span><span class="k">operator</span><span class="o">=</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Widget</span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-29"><a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="k">this</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">other</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-30"><a id="__codelineno-1-30" name="__codelineno-1-30" href="#__codelineno-1-30"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">other</span><span class="p">.</span><span class="n">pimpl_</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-31"><a id="__codelineno-1-31" name="__codelineno-1-31" href="#__codelineno-1-31"></a><span class="w">            </span><span class="n">pimpl_</span><span class="p">.</span><span class="n">reset</span><span class="p">();</span>
+</span><span id="__span-1-32"><a id="__codelineno-1-32" name="__codelineno-1-32" href="#__codelineno-1-32"></a><span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">pimpl_</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-33"><a id="__codelineno-1-33" name="__codelineno-1-33" href="#__codelineno-1-33"></a><span class="w">            </span><span class="o">*</span><span class="n">pimpl_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="n">other</span><span class="p">.</span><span class="n">pimpl_</span><span class="p">;</span>
+</span><span id="__span-1-34"><a id="__codelineno-1-34" name="__codelineno-1-34" href="#__codelineno-1-34"></a><span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-35"><a id="__codelineno-1-35" name="__codelineno-1-35" href="#__codelineno-1-35"></a><span class="w">            </span><span class="n">pimpl_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">make_unique</span><span class="o">&lt;</span><span class="n">Impl</span><span class="o">&gt;</span><span class="p">(</span><span class="o">*</span><span class="n">other</span><span class="p">.</span><span class="n">pimpl_</span><span class="p">);</span>
+</span><span id="__span-1-36"><a id="__codelineno-1-36" name="__codelineno-1-36" href="#__codelineno-1-36"></a><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-1-37"><a id="__codelineno-1-37" name="__codelineno-1-37" href="#__codelineno-1-37"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-1-38"><a id="__codelineno-1-38" name="__codelineno-1-38" href="#__codelineno-1-38"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="o">*</span><span class="k">this</span><span class="p">;</span>
+</span><span id="__span-1-39"><a id="__codelineno-1-39" name="__codelineno-1-39" href="#__codelineno-1-39"></a><span class="p">}</span>
+</span><span id="__span-1-40"><a id="__codelineno-1-40" name="__codelineno-1-40" href="#__codelineno-1-40"></a>
+</span><span id="__span-1-41"><a id="__codelineno-1-41" name="__codelineno-1-41" href="#__codelineno-1-41"></a><span class="kt">void</span><span class="w"> </span><span class="n">Widget</span><span class="o">::</span><span class="n">draw</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">pimpl_</span><span class="o">-&gt;</span><span class="n">draw</span><span class="p">();</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-1-42"><a id="__codelineno-1-42" name="__codelineno-1-42" href="#__codelineno-1-42"></a><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">Widget</span><span class="o">::</span><span class="n">name</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">pimpl_</span><span class="o">-&gt;</span><span class="n">name</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
 </span></code></pre></div>
-<p>CPP定义：</p>
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">struct</span><span class="w"> </span><span class="nc">X</span><span class="o">::</span><span class="n">XImpl</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="p">{</span>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="n">C</span><span class="w"> </span><span class="n">c</span><span class="p">;</span>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">  </span><span class="n">D</span><span class="w"> </span><span class="n">d</span><span class="p">;</span>
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="p">};</span>
+<hr />
+<h2 id="3-widget">3. 最经典的坑：为什么 <code>~Widget()</code> 不能省略或写在头文件里？<a class="headerlink" href="#3-widget" title="Permanent link">&para;</a></h2>
+<p>如果你在 <code>widget.hpp</code> 里**不声明 <code>~Widget()</code>**（或写成 <code>~Widget() = default;</code>），在调用方包含 <code>widget.hpp</code> 并创建 <code>Widget w("a");</code> 时，编译器会报错：</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>error: invalid application of 'sizeof' to incomplete type 'Widget::Impl'
 </span></code></pre></div>
-<ul>
-<li>二进制兼容性</li>
-</ul>
-<p>开发库时，可以在不破坏与客户端的二进制兼容性的情况下向XImpl添加/修改字段（这将导致崩溃！）。 由于在向Ximpl类添加新字段时X类的二进制布局不会更改，因此可以安全地在次要版本更新中向库添加新功能。</p>
-<p>当然，您也可以在不破坏二进制兼容性的情况下向X / XImpl添加新的公共/私有非虚拟方法，但这与标准的标头/实现技术相当。</p>
-<ul>
-<li>数据隐藏</li>
-</ul>
-<p>如果您正在开发一个库，尤其是专有库，则可能不希望公开用于实现库公共接口的其他库/实现技术。 要么是由于知识产权问题，要么是因为您认为用户可能会被诱使对实现进行危险的假设，或者只是通过使用可怕的转换技巧来破坏封装。 PIMPL解决/缓解了这一难题。</p>
-<ul>
-<li>编译时间</li>
-</ul>
-<p>编译时间减少了，因为当您向XImpl类添加/删除字段和/或方法时（仅映射到标准技术中添加私有字段/方法的情况），仅需要重建X的源（实现）文件。 实际上，这是一种常见的操作。</p>
-<p>使用标准的标头/实现技术（没有PIMPL），当您向X添加新字段时，曾经重新分配X（在堆栈或堆上）的每个客户端都需要重新编译，因为它必须调整分配的大小 。 好吧，每个从未分配X的客户端也都需要重新编译，但这只是开销（客户端上的结果代码是相同的）。</p>
+<p><strong>底层原因</strong>：
+1. 编译器隐式生成的 <code>~Widget()</code> 是 <code>inline</code> 函数，会在**调用方的翻译单元**里实例化 <code>std::unique_ptr&lt;Impl&gt;::~unique_ptr()</code>。
+2. <code>std::default_delete&lt;Impl&gt;::operator()</code> 内部包含 <code>static_assert(sizeof(Impl) &gt; 0)</code>，要求 <code>Impl</code> 必须是**完整类型**。
+3. 在调用方翻译单元里，只能看到 <code>struct Impl;</code> 的前置声明，看不到定义，因此编译失败。
+4. 同理，**移动构造函数与移动赋值运算符**也会触发 <code>unique_ptr</code> 的析构或销毁旧值逻辑，因此也必须在 <code>.hpp</code> 声明、在 <code>.cpp</code> 中 <code>= default</code>。</p>
 <blockquote>
-<p><a href="https://stackoverflow.com/questions/8972588/is-the-pimpl-idiom-really-used-in-practices">https://stackoverflow.com/questions/8972588/is-the-pimpl-idiom-really-used-in-practices</a></p>
+<p>如果改用 <code>std::shared_ptr&lt;Impl&gt;</code>，由于删除器在构造时就被类型擦除进控制块，头文件中不写析构也能编过；但 <code>shared_ptr</code> 带来额外的原子引用计数与控制块开销，绝大多数场景下 <strong><code>std::unique_ptr</code> + <code>.cpp</code> 中 <code>= default</code></strong> 是更优选择。</p>
+</blockquote>
+<hr />
+<h2 id="4-const-stdexperimentalpropagate_const">4. <code>const</code> 传播陷阱与 <code>std::experimental::propagate_const</code><a class="headerlink" href="#4-const-stdexperimentalpropagate_const" title="Permanent link">&para;</a></h2>
+<p>在 <code>const</code> 成员函数（如 <code>void Widget::draw() const</code>）里，<code>pimpl_</code> 的类型是 <code>const std::unique_ptr&lt;Impl&gt;</code>——它只保证**指针本身不可重新指向**，并不阻止你修改 <code>pimpl_-&gt;name = "hack"</code>！</p>
+<ul>
+<li><strong>工程建议</strong>：在 <code>.cpp</code> 中显式封装访问辅助函数，避免 <code>const</code> 成员函数意外修改 <code>Impl</code> 状态：
+  <div class="language-cpp highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">const</span><span class="w"> </span><span class="n">Impl</span><span class="o">*</span><span class="w"> </span><span class="nf">impl</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">pimpl_</span><span class="p">.</span><span class="n">get</span><span class="p">();</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">Impl</span><span class="o">*</span><span class="w"> </span><span class="nf">impl</span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">pimpl_</span><span class="p">.</span><span class="n">get</span><span class="p">();</span><span class="w"> </span><span class="p">}</span>
+</span></code></pre></div></li>
+</ul>
+<hr />
+<h2 id="5-fast-pimpl">5. 性能开销与 Fast PImpl 优化<a class="headerlink" href="#5-fast-pimpl" title="Permanent link">&para;</a></h2>
+<p>PImpl 并非零成本，它的主要代价是：
+1. <strong>每次构造多一次堆分配</strong>（<code>std::make_unique&lt;Impl&gt;</code>）；
+2. <strong>多一次指针间接寻址</strong>，降低 CPU 缓存局部性，并阻止跨翻译单元内联。</p>
+<p>如果处在性能敏感路径又需要编译防火墙，可以使用 <strong>Fast PImpl（栈上对齐缓冲区）</strong>：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1">// 在头文件中预留固定大小与对齐的存储，在 .cpp 中用 placement new 构造 Impl</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="k">alignas</span><span class="p">(</span><span class="n">kImplAlign</span><span class="p">)</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">byte</span><span class="w"> </span><span class="n">storage_</span><span class="p">[</span><span class="n">kImplSize</span><span class="p">];</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="c1">// 并在 .cpp 中用 static_assert(sizeof(Impl) &lt;= kImplSize &amp;&amp; alignof(Impl) &lt;= kImplAlign) 校验</span>
+</span></code></pre></div>
+<p>Fast PImpl 消除了堆分配，但当 <code>Impl</code> 尺寸超过预设缓冲区时需调大 <code>kImplSize</code>（会破坏 ABI 兼容），适合**内部模块降编译时间**而非跨版本动态库 ABI 稳定。</p>
+<hr />
+<h2 id="6">6. 适用场景决策清单<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>强烈推荐用 PImpl</strong>：对外发布的 C++ SDK、大型工程顶层管理器类（编译扇出大）、需要严格 ABI 稳定的动态库接口。</li>
+<li><strong>不建议用 PImpl</strong>：高频创建销毁的小值类型（<code>Vec3</code>、<code>Color</code>、<code>Timestamp</code>）、模板类（实现本身就在头文件）、性能极致敏感的内层循环对象。</li>
+</ul>
+<blockquote>
+<p>相关阅读：<a href="../copy-swap/">Copy-and-Swap 惯用法</a> · <a href="../raii/">RAII 资源管理</a> · <a href="../">C++ 惯用法专栏</a></p>
 </blockquote>
 <h2 id="_1">相关主题<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <ul>

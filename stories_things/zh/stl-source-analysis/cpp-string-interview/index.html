@@ -7,7 +7,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="今天给大家分享一个字符串相关的面试题目，总共有4个case，可以在留言区评论，说出这四处会发生什么。">
+        <meta name="description" content="深度解析 C++17 std::string 与 std::string_view 经典面试题：悬空视图（Dangling View）未定义行为、字面量 s 与 sv 的生命周期差异、SSO 短字符串优化与安全编码准则。">
       
       
         <meta name="author" content="光城">
@@ -28,7 +28,7 @@
 
     
       
-        <title>STL string 面试题精讲 | C++那些事</title>
+        <title>STL std::string 与 std::string_view 面试题精讲：悬空视图与生命周期陷阱 | C++那些事</title>
       
     
     
@@ -82,8 +82,8 @@
       <link rel="alternate" hreflang="pt" href="https://light-city.github.io/stories_things/pt/stl-source-analysis/cpp-string-interview/">
       <link rel="alternate" hreflang="hi" href="https://light-city.github.io/stories_things/hi/stl-source-analysis/cpp-string-interview/">
       <meta property="og:type" content="article">
-      <meta property="og:title" content="STL string 面试题精讲 | C++那些事">
-      <meta property="og:description" content="今天给大家分享一个字符串相关的面试题目，总共有4个case，可以在留言区评论，说出这四处会发生什么。">
+      <meta property="og:title" content="STL std::string 与 std::string_view 面试题精讲：悬空视图与生命周期陷阱 | C++那些事">
+      <meta property="og:description" content="深度解析 C++17 std::string 与 std::string_view 经典面试题：悬空视图（Dangling View）未定义行为、字面量 s 与 sv 的生命周期差异、SSO 短字符串优化与安全编码准则。">
       <meta property="og:url" content="https://light-city.github.io/stories_things/zh/stl-source-analysis/cpp-string-interview/">
       <meta property="og:site_name" content="C++那些事">
       <meta property="og:locale" content="zh_CN">
@@ -100,11 +100,11 @@
       <meta name="twitter:image:alt" content="C++那些事">
       <link rel="alternate" type="application/rss+xml" title="C++那些事" href="https://light-city.github.io/stories_things/feed.xml">
       <meta name="twitter:card" content="summary_large_image">
-      <meta name="twitter:title" content="STL string 面试题精讲 | C++那些事">
-      <meta name="twitter:description" content="今天给大家分享一个字符串相关的面试题目，总共有4个case，可以在留言区评论，说出这四处会发生什么。">
+      <meta name="twitter:title" content="STL std::string 与 std::string_view 面试题精讲：悬空视图与生命周期陷阱 | C++那些事">
+      <meta name="twitter:description" content="深度解析 C++17 std::string 与 std::string_view 经典面试题：悬空视图（Dangling View）未定义行为、字面量 s 与 sv 的生命周期差异、SSO 短字符串优化与安全编码准则。">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "STL string 面试题精讲 | C++那些事", "description": "今天给大家分享一个字符串相关的面试题目，总共有4个case，可以在留言区评论，说出这四处会发生什么。", "inLanguage": "zh", "url": "https://light-city.github.io/stories_things/zh/stl-source-analysis/cpp-string-interview/", "mainEntityOfPage": "https://light-city.github.io/stories_things/zh/stl-source-analysis/cpp-string-interview/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-10-13", "dateModified": "2026-10-13"}</script>
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "源码剖析", "item": "https://light-city.github.io/stories_things/zh/stl-source-analysis/array/"}, {"@type": "ListItem", "position": 3, "name": "STL string 面试题精讲 | C++那些事", "item": "https://light-city.github.io/stories_things/zh/stl-source-analysis/cpp-string-interview/"}]}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "STL std::string 与 std::string_view 面试题精讲：悬空视图与生命周期陷阱 | C++那些事", "description": "深度解析 C++17 std::string 与 std::string_view 经典面试题：悬空视图（Dangling View）未定义行为、字面量 s 与 sv 的生命周期差异、SSO 短字符串优化与安全编码准则。", "inLanguage": "zh", "url": "https://light-city.github.io/stories_things/zh/stl-source-analysis/cpp-string-interview/", "mainEntityOfPage": "https://light-city.github.io/stories_things/zh/stl-source-analysis/cpp-string-interview/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-10-13", "dateModified": "2026-10-13"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "源码剖析", "item": "https://light-city.github.io/stories_things/zh/stl-source-analysis/array/"}, {"@type": "ListItem", "position": 3, "name": "STL std::string 与 std::string_view 面试题精讲：悬空视图与生命周期陷阱 | C++那些事", "item": "https://light-city.github.io/stories_things/zh/stl-source-analysis/cpp-string-interview/"}]}</script>
   </head>
   
   
@@ -122,7 +122,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#stl-string" class="md-skip">
+        <a href="#stl-stdstring-stdstring_view" class="md-skip">
           跳转至
         </a>
       
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              STL string 面试题精讲 | C++那些事
+              STL std::string 与 std::string_view 面试题精讲：悬空视图与生命周期陷阱 | C++那些事
             
           </span>
         </div>
@@ -1832,6 +1832,8 @@
       
         
       
+        
+      
     
     
       
@@ -2206,6 +2208,28 @@
   
   
     <li class="md-nav__item">
+      <a href="../unordered-map-vs-swisstable/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    unordered_map vs SwissTable 剖析
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../cpp-string-deep-dive/" class="md-nav__link">
         
   
@@ -2274,6 +2298,57 @@
       目录
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. 经典面试题：下面 4 处输出分别会发生什么？
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. 逐条深度解析
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. 逐条深度解析">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#case-2-case-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      为什么 Case 2 / Case 3 在你本机“看起来”有时还能打印出来？
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-stdstring-sso" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. std::string 的底层内存模型（SSO 对比）
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-stdstring_view-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. 工程中安全使用 std::string_view 的 4 条黄金法则
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#_1" class="md-nav__link">
@@ -3708,6 +3783,8 @@
       
         
       
+        
+      
     
     
       
@@ -4155,6 +4232,28 @@
   
   
     <li class="md-nav__item">
+      <a href="../../cpp-memory-debug/sanitizers-asan-tsan-ubsan/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    ASan / TSan / UBSan 生产排错指南
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../cpp-memory-debug/cpp-memory-leak-detection/" class="md-nav__link">
         
   
@@ -4210,6 +4309,8 @@
       
         
           
+        
+      
         
       
         
@@ -4296,6 +4397,28 @@
   
   <span class="md-ellipsis">
     C++ string SSO 性能测试
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cpp-benchmarks/smart-pointer-overhead/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    智能指针开销：unique_ptr vs shared_ptr
     
   </span>
   
@@ -5417,6 +5540,57 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#1-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. 经典面试题：下面 4 处输出分别会发生什么？
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. 逐条深度解析
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. 逐条深度解析">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#case-2-case-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      为什么 Case 2 / Case 3 在你本机“看起来”有时还能打印出来？
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-stdstring-sso" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. std::string 的底层内存模型（SSO 对比）
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-stdstring_view-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. 工程中安全使用 std::string_view 的 4 条黄金法则
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       相关主题
@@ -5446,32 +5620,137 @@
 
 
 <blockquote>
+<p>💡 <strong>一分钟速览</strong>：深度解析 C++17 std::string 与 std::string_view 经典面试题：悬空视图（Dangling View）未定义行为、字面量 s 与 sv 的生命周期差异、SSO 短字符串优化与安全编码准则。</p>
 <p><strong>最后更新：2026-10-13</strong></p>
 </blockquote>
-<h1 id="stl-string">STL string 面试题精讲<a class="headerlink" href="#stl-string" title="Permanent link">&para;</a></h1>
-<p>今天给大家分享一个字符串相关的面试题目，总共有4个case，可以在留言区评论，说出这四处会发生什么。</p>
-<p>std::string大家应该非常熟悉了，std::string_view是17之后引入的视图，不懂的可以查阅一下，下面有两个字面量，分别是string子面量与string_view字面量，用<code>s</code>、<code>sv</code>代表。</p>
-<p>前两个问题都是函数返回一个std::string_view，但有些区别，一个是基于c-style string，另一个基于string。</p>
-<p>后面两个问题是从string字面量与string_view字面量构建。</p>
-<p>好了，问题描述清楚了，可以在留言区见了～</p>
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">std</span><span class="o">::</span><span class="n">string_view</span><span class="w"> </span><span class="nf">getBar</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">b</span><span class="p">{</span><span class="s">"it is bar."</span><span class="p">};</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="p">}</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">std</span><span class="o">::</span><span class="n">string_view</span><span class="w"> </span><span class="nf">getFoo</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="s">"It is foo."</span><span class="p">;</span>
+<h1 id="stl-stdstring-stdstring_view">STL <code>std::string</code> 与 <code>std::string_view</code> 面试题精讲<a class="headerlink" href="#stl-stdstring-stdstring_view" title="Permanent link">&para;</a></h1>
+<p><code>std::string_view</code>（C++17）是一个**非拥有（non-owning）<strong>的字符串只读视图，内部通常仅包含两个字段：<code>const char* data_</code> 和 <code>size_t size_</code>（16 字节）。它能避免大量不必要的堆拷贝，但也因此带来了 C++ 面试与工程中最常见的一类 Bug——**悬空视图（Dangling View）</strong>。</p>
+<hr />
+<h2 id="1-4">1. 经典面试题：下面 4 处输出分别会发生什么？<a class="headerlink" href="#1-4" title="Permanent link">&para;</a></h2>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string&gt;</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string_view&gt;</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">std</span><span class="o">::</span><span class="n">string_view</span><span class="w"> </span><span class="nf">getBar</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">b</span><span class="p">{</span><span class="s">"it is bar."</span><span class="p">};</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
 </span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="p">}</span>
 </span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="o">::</span><span class="nn">string_literals</span><span class="p">;</span>
-</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="o">::</span><span class="nn">string_view_literals</span><span class="p">;</span>
-</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">getFoo</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span><span class="w">   </span><span class="c1">// 1</span>
-</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">getBar</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span><span class="w">   </span><span class="c1">// 2</span>
-</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="n">std</span><span class="o">::</span><span class="n">string_view</span><span class="w"> </span><span class="n">svf</span><span class="p">{</span><span class="s">"Hello foo"</span><span class="n">s</span><span class="p">};</span><span class="w">  </span>
-</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">svf</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span><span class="w">              </span><span class="c1">// 3</span>
-</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="n">std</span><span class="o">::</span><span class="n">string_view</span><span class="w"> </span><span class="n">svff</span><span class="p">{</span><span class="s">"Hello foo"</span><span class="n">sv</span><span class="p">};</span><span class="w"> </span>
-</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">svff</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span><span class="w">             </span><span class="c1">// 4</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="n">std</span><span class="o">::</span><span class="n">string_view</span><span class="w"> </span><span class="nf">getFoo</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="s">"It is foo."</span><span class="p">;</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="p">}</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="w">    </span><span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="o">::</span><span class="nn">string_literals</span><span class="p">;</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="w">    </span><span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="o">::</span><span class="nn">string_view_literals</span><span class="p">;</span>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">getFoo</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span><span class="w">    </span><span class="c1">// Case 1</span>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">getBar</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span><span class="w">    </span><span class="c1">// Case 2</span>
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">string_view</span><span class="w"> </span><span class="n">svf</span><span class="p">{</span><span class="s">"Hello foo"</span><span class="n">s</span><span class="p">};</span>
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">svf</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span><span class="w">         </span><span class="c1">// Case 3</span>
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">string_view</span><span class="w"> </span><span class="n">svff</span><span class="p">{</span><span class="s">"Hello foo"</span><span class="n">sv</span><span class="p">};</span>
+</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">svff</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span><span class="w">        </span><span class="c1">// Case 4</span>
+</span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a><span class="p">}</span>
 </span></code></pre></div>
+<hr />
+<h2 id="2">2. 逐条深度解析<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Case</th>
+<th style="text-align: left;">结果</th>
+<th style="text-align: left;">底层原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Case 1: <code>getFoo()</code></strong></td>
+<td style="text-align: left;"><strong>安全，正常输出 <code>"It is foo."</code></strong></td>
+<td style="text-align: left;">字符串字面量 <code>"It is foo."</code> 具有**静态存储期（static storage duration）**，存于只读数据段（<code>.rodata</code>），整个程序运行期间有效。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Case 2: <code>getBar()</code></strong></td>
+<td style="text-align: left;"><strong>未定义行为（UB）！悬空视图</strong></td>
+<td style="text-align: left;"><code>b</code> 是函数内的局部 <code>std::string</code>。函数返回时 <code>b</code> 被销毁，其内部缓冲区（无论是 SSO 栈缓冲区还是堆内存）立即失效，返回的 <code>string_view</code> 指向已释放内存。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Case 3: <code>svf{"Hello foo"s}</code></strong></td>
+<td style="text-align: left;"><strong>未定义行为（UB）！悬空视图</strong></td>
+<td style="text-align: left;"><code>"Hello foo"s</code> 生成的是一个**临时 <code>std::string</code> 对象**。该完整表达式结束（分号处）时临时 <code>std::string</code> 立即析构，<code>svf</code> 成为悬空视图。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Case 4: <code>svff{"Hello foo"sv}</code></strong></td>
+<td style="text-align: left;"><strong>安全，正常输出 <code>"Hello foo"</code></strong></td>
+<td style="text-align: left;"><code>"Hello foo"sv</code> 是 <code>constexpr</code> 构造的 <code>std::string_view</code>，直接指向静态存储期的字符串字面量，不存在临时 <code>std::string</code> 的销毁问题。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="case-2-case-3">为什么 Case 2 / Case 3 在你本机“看起来”有时还能打印出来？<a class="headerlink" href="#case-2-case-3" title="Permanent link">&para;</a></h3>
+<p>这是面试高频追问：
+1. 对于短字符串（如 <code>"Hello foo"</code>，仅 9 字节），现代 <code>std::string</code> 会触发 <strong>SSO（Small String Optimization，短字符串优化）</strong>，字符直接存在栈上对象内部而非堆上。
+2. 临时对象析构后，栈帧上的旧字节在尚未被下一次函数调用覆写前可能暂时“残留”，造成“看似正常”的假象。
+3. 一旦开启 <strong>AddressSanitizer (<code>-fsanitize=address</code>)</strong> 或编译优化（<code>-O2</code>）或换成长字符串触发堆释放，立刻暴露 <code>heap-use-after-free</code> / <code>stack-use-after-scope</code> 崩溃！</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># 用 ASan 一键捕获悬空视图</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>g++<span class="w"> </span>-std<span class="o">=</span>c++17<span class="w"> </span>-g<span class="w"> </span>-O1<span class="w"> </span>-fsanitize<span class="o">=</span>address,undefined<span class="w"> </span>test_sv.cpp<span class="w"> </span>-o<span class="w"> </span>test_sv<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./test_sv
+</span></code></pre></div>
+<hr />
+<h2 id="3-stdstring-sso">3. <code>std::string</code> 的底层内存模型（SSO 对比）<a class="headerlink" href="#3-stdstring-sso" title="Permanent link">&para;</a></h2>
+<p>面试官常顺带追问主流标准库中 <code>std::string</code> 的实现差异（64 位平台）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">标准库</th>
+<th style="text-align: center;"><code>sizeof(std::string)</code></th>
+<th style="text-align: center;">SSO 最大容量（不含 <code>\0</code>）</th>
+<th style="text-align: left;">实现特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>GCC libstdc++ (C++11 ABI)</strong></td>
+<td style="text-align: center;">32 字节</td>
+<td style="text-align: center;">15 字节</td>
+<td style="text-align: left;">指针 + 长度 + 16 字节内联缓冲区（联合体存 capacity）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>LLVM libc++</strong></td>
+<td style="text-align: center;">24 字节</td>
+<td style="text-align: center;">22 字节</td>
+<td style="text-align: left;">利用最低/最高位标志位复用空间，极致紧凑</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>MSVC STL</strong></td>
+<td style="text-align: center;">32 字节</td>
+<td style="text-align: center;">15 字节</td>
+<td style="text-align: left;">16 字节内联缓冲区 + size + capacity</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>GCC 旧版 COW ABI (GCC 4.x)</strong></td>
+<td style="text-align: center;">8 字节</td>
+<td style="text-align: center;">无（堆分配）</td>
+<td style="text-align: left;">写时拷贝（Copy-On-Write），C++11 因线程安全与迭代器失效规则已废弃</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-stdstring_view-4">4. 工程中安全使用 <code>std::string_view</code> 的 4 条黄金法则<a class="headerlink" href="#4-stdstring_view-4" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>首选作为函数只读形参（按值传递）</strong>：
+   <div class="language-cpp highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1">// 推荐：可零拷贝接收 const char*、std::string、std::string_view</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kt">bool</span><span class="w"> </span><span class="nf">starts_with_http</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">string_view</span><span class="w"> </span><span class="n">url</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">url</span><span class="p">.</span><span class="n">substr</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"http://"</span><span class="p">;</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="p">}</span>
+</span></code></pre></div>
+   按值传递 <code>std::string_view</code> 在 x86-64 System V ABI 下直接通过 2 个寄存器传递，比 <code>const std::string&amp;</code> 更快且避免隐式构造临时 <code>std::string</code>。</li>
+<li><strong>慎作函数返回值与类成员变量</strong>：除非能明确证明底层字符缓冲区的生命周期**严格长于**视图本身（如返回指向成员 <code>std::string</code> 或静态字面量的切片）。</li>
+<li><strong>不要假设 <code>sv.data()</code> 以 <code>'\0'</code> 结尾</strong>：<code>std::string_view</code> 可能是更大字符串的中间子串（<code>substr</code>），将其直接传给 <code>printf("%s", sv.data())</code> 或 C API（如 <code>fopen</code>）会导致越界读取！必须使用 <code>printf("%.*s", (int)sv.size(), sv.data())</code> 或先构造 <code>std::string</code>。</li>
+<li><strong>开启编译器静态告警</strong>：GCC 13+ / Clang 16+ 的 <code>-Wdangling</code> 与 <code>clang-tidy</code> 的 <code>bugprone-dangling-handle</code> 能在编译期直接拦下 Case 2 / Case 3 这类 Bug。</li>
+</ol>
+<blockquote>
+<p>相关阅读：<a href="../../modern-cpp/cpp17/cpp-string-view/">C++17 <code>std::string_view</code> 详解</a> · <a href="../../cpp-things/cpp-string-abi-compatibility/">C++ <code>std::string</code> ABI 兼容性</a></p>
+</blockquote>
 <h2 id="_1">相关主题<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../array/">STL array 源码剖析 | C++那些事</a></li>

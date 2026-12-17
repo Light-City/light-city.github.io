@@ -7,7 +7,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="1. std::variant 的默认构造行为如何？ 2. 当 std::variant 包含类型不具有默认构造函数时会发生什么？">
+        <meta name="description" content="系统解析 C++17 std::variant 的默认构造规则、std::monostate、std::visit 访问者模式、内存布局与异常安全（valueless_by_exception），并对比 union 与虚函数多态。">
       
       
         <meta name="author" content="光城">
@@ -28,7 +28,7 @@
 
     
       
-        <title>C++17 std::variant | C++那些事</title>
+        <title>C++17 std::variant 详解：内存布局、std::monostate 与访问者模式 | C++那些事</title>
       
     
     
@@ -82,8 +82,8 @@
       <link rel="alternate" hreflang="pt" href="https://light-city.github.io/stories_things/pt/modern-cpp/cpp17/std-variant/">
       <link rel="alternate" hreflang="hi" href="https://light-city.github.io/stories_things/hi/modern-cpp/cpp17/std-variant/">
       <meta property="og:type" content="article">
-      <meta property="og:title" content="C++17 std::variant | C++那些事">
-      <meta property="og:description" content="1. std::variant 的默认构造行为如何？ 2. 当 std::variant 包含类型不具有默认构造函数时会发生什么？">
+      <meta property="og:title" content="C++17 std::variant 详解：内存布局、std::monostate 与访问者模式 | C++那些事">
+      <meta property="og:description" content="系统解析 C++17 std::variant 的默认构造规则、std::monostate、std::visit 访问者模式、内存布局与异常安全（valueless_by_exception），并对比 union 与虚函数多态。">
       <meta property="og:url" content="https://light-city.github.io/stories_things/zh/modern-cpp/cpp17/std-variant/">
       <meta property="og:site_name" content="C++那些事">
       <meta property="og:locale" content="zh_CN">
@@ -100,11 +100,11 @@
       <meta name="twitter:image:alt" content="C++那些事">
       <link rel="alternate" type="application/rss+xml" title="C++那些事" href="https://light-city.github.io/stories_things/feed.xml">
       <meta name="twitter:card" content="summary_large_image">
-      <meta name="twitter:title" content="C++17 std::variant | C++那些事">
-      <meta name="twitter:description" content="1. std::variant 的默认构造行为如何？ 2. 当 std::variant 包含类型不具有默认构造函数时会发生什么？">
+      <meta name="twitter:title" content="C++17 std::variant 详解：内存布局、std::monostate 与访问者模式 | C++那些事">
+      <meta name="twitter:description" content="系统解析 C++17 std::variant 的默认构造规则、std::monostate、std::visit 访问者模式、内存布局与异常安全（valueless_by_exception），并对比 union 与虚函数多态。">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++17 std::variant | C++那些事", "description": "1. std::variant 的默认构造行为如何？ 2. 当 std::variant 包含类型不具有默认构造函数时会发生什么？", "inLanguage": "zh", "url": "https://light-city.github.io/stories_things/zh/modern-cpp/cpp17/std-variant/", "mainEntityOfPage": "https://light-city.github.io/stories_things/zh/modern-cpp/cpp17/std-variant/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-10-13", "dateModified": "2026-10-13"}</script>
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "C++17", "item": "https://light-city.github.io/stories_things/zh/modern-cpp/cpp17/"}, {"@type": "ListItem", "position": 3, "name": "现代C++", "item": "https://light-city.github.io/stories_things/zh/modern-cpp/cpp11/"}, {"@type": "ListItem", "position": 4, "name": "C++17 std::variant | C++那些事", "item": "https://light-city.github.io/stories_things/zh/modern-cpp/cpp17/std-variant/"}]}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++17 std::variant 详解：内存布局、std::monostate 与访问者模式 | C++那些事", "description": "系统解析 C++17 std::variant 的默认构造规则、std::monostate、std::visit 访问者模式、内存布局与异常安全（valueless_by_exception），并对比 union 与虚函数多态。", "inLanguage": "zh", "url": "https://light-city.github.io/stories_things/zh/modern-cpp/cpp17/std-variant/", "mainEntityOfPage": "https://light-city.github.io/stories_things/zh/modern-cpp/cpp17/std-variant/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-10-13", "dateModified": "2026-10-13"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "C++17", "item": "https://light-city.github.io/stories_things/zh/modern-cpp/cpp17/"}, {"@type": "ListItem", "position": 3, "name": "现代C++", "item": "https://light-city.github.io/stories_things/zh/modern-cpp/cpp11/"}, {"@type": "ListItem", "position": 4, "name": "C++17 std::variant 详解：内存布局、std::monostate 与访问者模式 | C++那些事", "item": "https://light-city.github.io/stories_things/zh/modern-cpp/cpp17/std-variant/"}]}</script>
   </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              C++17 std::variant | C++那些事
+              C++17 std::variant 详解：内存布局、std::monostate 与访问者模式 | C++那些事
             
           </span>
         </div>
@@ -1832,6 +1832,8 @@
       
         
       
+        
+      
     
     
       
@@ -2186,6 +2188,28 @@
   
   <span class="md-ellipsis">
     STL unordered_map 源码剖析
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../stl-source-analysis/unordered-map-vs-swisstable/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    unordered_map vs SwissTable 剖析
     
   </span>
   
@@ -3190,6 +3214,108 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. 一句话核心结论
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-stdmonostate" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. 默认构造规则与 std::monostate
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. 默认构造规则与 std::monostate">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1stdvariant" class="md-nav__link">
+    <span class="md-ellipsis">
+      问题 1：std::variant 默认构造会构造几个类型？
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      问题 2：所有类型都没有默认构造函数怎么办？
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. 安全访问值的三种方式
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. 安全访问值的三种方式">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-stdget-stdget_if" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.1 std::get 与 std::get_if
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-stdvisit-overloaded" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.2 std::visit + overloaded 模式（最推荐）
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. 内存布局与性能特征
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-valueless_by_exception" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. 异常安全陷阱：valueless_by_exception
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. 常见面试追问
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       相关主题
@@ -3721,6 +3847,8 @@
       
         
       
+        
+      
     
     
       
@@ -4168,6 +4296,28 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../cpp-memory-debug/sanitizers-asan-tsan-ubsan/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    ASan / TSan / UBSan 生产排错指南
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../cpp-memory-debug/cpp-memory-leak-detection/" class="md-nav__link">
         
   
@@ -4223,6 +4373,8 @@
       
         
           
+        
+      
         
       
         
@@ -4309,6 +4461,28 @@
   
   <span class="md-ellipsis">
     C++ string SSO 性能测试
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cpp-benchmarks/smart-pointer-overhead/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    智能指针开销：unique_ptr vs shared_ptr
     
   </span>
   
@@ -5430,6 +5604,108 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. 一句话核心结论
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-stdmonostate" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. 默认构造规则与 std::monostate
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. 默认构造规则与 std::monostate">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1stdvariant" class="md-nav__link">
+    <span class="md-ellipsis">
+      问题 1：std::variant 默认构造会构造几个类型？
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      问题 2：所有类型都没有默认构造函数怎么办？
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. 安全访问值的三种方式
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. 安全访问值的三种方式">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-stdget-stdget_if" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.1 std::get 与 std::get_if
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-stdvisit-overloaded" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.2 std::visit + overloaded 模式（最推荐）
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. 内存布局与性能特征
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-valueless_by_exception" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. 异常安全陷阱：valueless_by_exception
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. 常见面试追问
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       相关主题
@@ -5459,55 +5735,172 @@
 
 
 <blockquote>
-<p>💡 <strong>一分钟速览</strong>：1. std::variant 的默认构造行为如何？ 2. 当 std::variant 包含类型不具有默认构造函数时会发生什么？</p>
+<p>💡 <strong>一分钟速览</strong>：系统解析 C++17 std::variant 的默认构造规则、std::monostate、std::visit 访问者模式、内存布局与异常安全（valueless_by_exception），并对比 union 与虚函数多态。</p>
 <p><strong>最后更新：2026-10-13</strong></p>
 </blockquote>
-<h1 id="c17-stdvariant">C++17 std::variant<a class="headerlink" href="#c17-stdvariant" title="Permanent link">&para;</a></h1>
-<p>最近想出一些有趣的问题，做一个小总结，你能回答上来几个？</p>
-<p>注：完整答案会在星球揭秘。</p>
-<p><strong>问题1：std::variant构造函数会调用几个类型构造，1个？2个？n个？</strong></p>
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">std</span><span class="o">::</span><span class="n">variant</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">a1</span><span class="p">;</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">std</span><span class="o">::</span><span class="n">variant</span><span class="o">&lt;</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">Y</span><span class="o">&gt;</span><span class="w"> </span><span class="n">a2</span><span class="p">;</span>
+<h1 id="c17-stdvariant">C++17 <code>std::variant</code> 详解：类型安全的联合体<a class="headerlink" href="#c17-stdvariant" title="Permanent link">&para;</a></h1>
+<p><code>std::variant</code> 是 C++17 引入的**类型安全联合体（type-safe union）<strong>，定义在 <code>&lt;variant&gt;</code> 头文件中。与传统 <code>union</code> 相比，它会在编译期与运行期严格追踪当前活跃的类型索引，自动调用非平凡类型（如 <code>std::string</code>、<code>std::vector</code>）的构造与析构函数，同时**不涉及任何堆内存分配</strong>。</p>
+<hr />
+<h2 id="1">1. 一句话核心结论<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">维度</th>
+<th style="text-align: left;"><code>std::variant&lt;Ts...&gt;</code></th>
+<th style="text-align: left;">传统 <code>union</code></th>
+<th style="text-align: left;">虚函数多态（基类指针）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>类型安全</strong></td>
+<td style="text-align: left;">编译期 + 运行期检查（<code>std::bad_variant_access</code>）</td>
+<td style="text-align: left;">无类型记录，读错成员即 UB</td>
+<td style="text-align: left;">运行期安全（<code>dynamic_cast</code>）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>内存分配</strong></td>
+<td style="text-align: left;">栈上内联（<code>max(sizeof(Ts)) + index</code>）</td>
+<td style="text-align: left;">栈上内联（<code>max(sizeof(Ts))</code>）</td>
+<td style="text-align: left;">通常需堆分配（<code>unique_ptr</code> / <code>new</code>）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>非平凡类型管理</strong></td>
+<td style="text-align: left;">自动构造、拷贝、移动、析构</td>
+<td style="text-align: left;">需手动 placement new 与显式析构</td>
+<td style="text-align: left;">自动管理</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>扩展性</strong></td>
+<td style="text-align: left;">适合**封闭类型集合**（如 AST 节点、状态机、错误码）</td>
+<td style="text-align: left;">适合底层协议/位表示</td>
+<td style="text-align: left;">适合**开放类型集合**（插件架构）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2-stdmonostate">2. 默认构造规则与 <code>std::monostate</code><a class="headerlink" href="#2-stdmonostate" title="Permanent link">&para;</a></h2>
+<h3 id="1stdvariant">问题 1：<code>std::variant</code> 默认构造会构造几个类型？<a class="headerlink" href="#1stdvariant" title="Permanent link">&para;</a></h3>
+<p><strong>答案：只构造第 1 个备选类型（索引 <code>0</code>）。</strong></p>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string&gt;</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;variant&gt;</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="k">struct</span><span class="w"> </span><span class="nc">A</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="n">A</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"A()</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="p">};</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="k">struct</span><span class="w"> </span><span class="nc">B</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">    </span><span class="n">B</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"B()</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="p">};</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">variant</span><span class="o">&lt;</span><span class="n">A</span><span class="p">,</span><span class="w"> </span><span class="n">B</span><span class="o">&gt;</span><span class="w"> </span><span class="n">v</span><span class="p">;</span><span class="w">          </span><span class="c1">// 只输出 "A()"，v.index() == 0</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">variant</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">s</span><span class="p">;</span><span class="w"> </span><span class="c1">// 构造空 std::string，s.index() == 0</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="p">}</span>
 </span></code></pre></div>
-<p><strong>相关问题：</strong></p>
-<ol>
-<li><code>std::variant</code> 的默认构造行为如何？</li>
-<li>当 <code>std::variant</code> 包含类型不具有默认构造函数时会发生什么？</li>
-<li>如何指定 <code>std::variant</code> 的初始值类型？</li>
-</ol>
-<p><strong>问题2：下面代码可以正常运行吗？如果可以运行说明理由，否则给出几个解决方案。</strong></p>
+<ul>
+<li><code>std::variant</code> 默认构造时总是值初始化**第一个类型 <code>T0</code>**。</li>
+<li>如果 <code>T0</code> 没有默认构造函数，<strong>即使后面的 <code>T1</code>、<code>T2</code> 有默认构造函数，默认构造 <code>std::variant</code> 也会直接编译失败</strong>。</li>
+</ul>
+<h3 id="2">问题 2：所有类型都没有默认构造函数怎么办？<a class="headerlink" href="#2" title="Permanent link">&para;</a></h3>
 <div class="language-cpp highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">struct</span><span class="w"> </span><span class="nc">X</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="n">X</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">v_</span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="k">explicit</span><span class="w"> </span><span class="n">X</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">v_</span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">v_</span><span class="p">;</span>
 </span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="p">};</span>
 </span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>
 </span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="k">struct</span><span class="w"> </span><span class="nc">Y</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">    </span><span class="n">Y</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">v_</span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">    </span><span class="k">explicit</span><span class="w"> </span><span class="n">Y</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">v_</span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
 </span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">v_</span><span class="p">;</span>
 </span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="p">};</span>
 </span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>
-</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="n">std</span><span class="o">::</span><span class="n">variant</span><span class="o">&lt;</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">Y</span><span class="o">&gt;</span><span class="w"> </span><span class="n">a1</span><span class="p">;</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="c1">// std::variant&lt;X, Y&gt; a1;  // 编译错误！X 不可默认构造</span>
 </span></code></pre></div>
-<p><strong>相关问题：</strong></p>
+<p>有 3 种常见解决方式：</p>
 <ol>
-<li>如何为 <code>std::variant</code> 添加具有默认构造函数的类型？</li>
-<li>当 <code>std::variant</code> 的类型列表中没有默认构造函数时，有哪些解决方案？</li>
-<li>如何显式构造 <code>std::variant</code> 以避免默认构造问题？</li>
+<li><strong>在首位加入 <code>std::monostate</code>（推荐，用于表示“空状态”）</strong>：
+   <div class="language-cpp highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">std</span><span class="o">::</span><span class="n">variant</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">monostate</span><span class="p">,</span><span class="w"> </span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">Y</span><span class="o">&gt;</span><span class="w"> </span><span class="n">a1</span><span class="p">;</span><span class="w"> </span><span class="c1">// OK，默认处于 std::monostate（index == 0）</span>
+</span></code></pre></div>
+   <code>std::monostate</code> 是标准库提供的空结构体占位类型（大小通常为 1 字节，支持默认构造、比较与哈希），专门用于让不包含可默认构造类型的 <code>std::variant</code> 支持默认构造，或表达“尚未初始化”的语义。</li>
+<li><strong>显式提供初始值或使用 <code>std::in_place_type</code> / <code>std::in_place_index</code> 原位构造</strong>：
+   <div class="language-cpp highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">std</span><span class="o">::</span><span class="n">variant</span><span class="o">&lt;</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">Y</span><span class="o">&gt;</span><span class="w"> </span><span class="n">a2</span><span class="p">(</span><span class="n">X</span><span class="p">{</span><span class="mi">42</span><span class="p">});</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">std</span><span class="o">::</span><span class="n">variant</span><span class="o">&lt;</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">Y</span><span class="o">&gt;</span><span class="w"> </span><span class="n">a3</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">in_place_type</span><span class="o">&lt;</span><span class="n">Y</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="mf">3.14</span><span class="p">);</span><span class="w"> </span><span class="c1">// 零临时对象原位构造</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">std</span><span class="o">::</span><span class="n">variant</span><span class="o">&lt;</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">Y</span><span class="o">&gt;</span><span class="w"> </span><span class="n">a4</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">in_place_index</span><span class="o">&lt;</span><span class="mi">0</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">);</span>
+</span></code></pre></div></li>
+<li><strong>调整类型顺序</strong>：如果某个备选类型本身可默认构造且适合作为默认值，把它放在第一位。</li>
 </ol>
-<p><strong>问题3：什么是monostate，解决了什么问题？</strong></p>
-<p><strong>相关问题：</strong></p>
+<hr />
+<h2 id="3">3. 安全访问值的三种方式<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
+<h3 id="31-stdget-stdget_if">3.1 <code>std::get</code> 与 <code>std::get_if</code><a class="headerlink" href="#31-stdget-stdget_if" title="Permanent link">&para;</a></h3>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">std</span><span class="o">::</span><span class="n">variant</span><span class="o">&lt;</span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&gt;</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"hello"</span><span class="p">;</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="c1">// 方式 1：std::get —— 类型不匹配会抛出 std::bad_variant_access</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">get</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&gt;</span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">get</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span><span class="w"> </span><span class="c1">// 抛异常</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">bad_variant_access</span><span class="o">&amp;</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cerr</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Access error: "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">what</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span>
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="p">}</span>
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>
+</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="c1">// 方式 2：std::get_if —— 传指针，不匹配返回 nullptr（零异常开销）</span>
+</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="k">auto</span><span class="o">*</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">get_if</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&gt;</span><span class="p">(</span><span class="o">&amp;</span><span class="n">v</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-4-13"><a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"string value = "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="o">*</span><span class="n">p</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span>
+</span><span id="__span-4-14"><a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="p">}</span>
+</span></code></pre></div>
+<h3 id="32-stdvisit-overloaded">3.2 <code>std::visit</code> + <code>overloaded</code> 模式（最推荐）<a class="headerlink" href="#32-stdvisit-overloaded" title="Permanent link">&para;</a></h3>
+<p>在工程中，用 <code>std::visit</code> 配合经典的 <code>overloaded</code> 辅助模板可以实现**编译期穷尽检查（exhaustive matching）**——一旦往 <code>variant</code> 里新增类型而漏写分支，编译器会直接报错：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string&gt;</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;variant&gt;</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">class</span><span class="p">...</span><span class="w"> </span><span class="n">Ts</span><span class="o">&gt;</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="k">struct</span><span class="w"> </span><span class="nc">overloaded</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Ts</span><span class="p">...</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">    </span><span class="k">using</span><span class="w"> </span><span class="n">Ts</span><span class="o">::</span><span class="k">operator</span><span class="p">()...;</span>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="p">};</span>
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="c1">// C++17 需要显式推导指引；C++20 起可省略</span>
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">class</span><span class="p">...</span><span class="w"> </span><span class="n">Ts</span><span class="o">&gt;</span>
+</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="n">overloaded</span><span class="p">(</span><span class="n">Ts</span><span class="p">...)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">overloaded</span><span class="o">&lt;</span><span class="n">Ts</span><span class="p">...</span><span class="o">&gt;</span><span class="p">;</span>
+</span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>
+</span><span id="__span-5-13"><a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="k">using</span><span class="w"> </span><span class="n">Value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">variant</span><span class="o">&lt;</span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&gt;</span><span class="p">;</span>
+</span><span id="__span-5-14"><a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a>
+</span><span id="__span-5-15"><a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a><span class="kt">void</span><span class="w"> </span><span class="nf">print_value</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Value</span><span class="o">&amp;</span><span class="w"> </span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-5-16"><a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">visit</span><span class="p">(</span><span class="n">overloaded</span><span class="p">{</span>
+</span><span id="__span-5-17"><a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a><span class="w">        </span><span class="p">[](</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"int: "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span><span class="w"> </span><span class="p">},</span>
+</span><span id="__span-5-18"><a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a><span class="w">        </span><span class="p">[](</span><span class="kt">double</span><span class="w"> </span><span class="n">d</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"double: "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span><span class="w"> </span><span class="p">},</span>
+</span><span id="__span-5-19"><a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a><span class="w">        </span><span class="p">[](</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"string: "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span><span class="w"> </span><span class="p">},</span>
+</span><span id="__span-5-20"><a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a><span class="w">    </span><span class="p">},</span><span class="w"> </span><span class="n">v</span><span class="p">);</span>
+</span><span id="__span-5-21"><a id="__codelineno-5-21" name="__codelineno-5-21" href="#__codelineno-5-21"></a><span class="p">}</span>
+</span></code></pre></div>
+<hr />
+<h2 id="4">4. 内存布局与性能特征<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
+<p>在 x86-64 GCC (libstdc++) / Clang (libc++) 上，<code>std::variant&lt;Ts...&gt;</code> 的内存大小遵循：</p>
+<div class="arithmatex">\[\text{sizeof(variant)} = \text{align\_up}\Big(\max_i \text{sizeof}(T_i) + \text{sizeof}(\text{index\_t}),\ \max_i \text{alignof}(T_i)\Big)\]</div>
+<ul>
+<li>当备选类型数 <span class="arithmatex">\(\le 255\)</span> 时，<code>index_t</code> 通常只占 <strong>1 字节</strong>（<code>unsigned char</code>）。</li>
+<li>例如 <code>std::variant&lt;int, double&gt;</code>：最大成员 8 字节 + 1 字节索引，按 8 字节对齐后为 <strong>16 字节</strong>。</li>
+<li><strong>避免大小失衡</strong>：如果把一个 256 字节的 <code>BigStruct</code> 和一个 4 字节的 <code>int</code> 放进同一个 <code>variant</code>，哪怕存的是 <code>int</code>，每个对象也会占 264 字节。此时应将超大成员包装为 <code>std::unique_ptr&lt;BigStruct&gt;</code>。</li>
+<li><strong><code>std::visit</code> 分发开销</strong>：标准库通常生成静态函数指针跳转表（jump table），时间复杂度 <span class="arithmatex">\(O(1)\)</span>，在开启 <code>-O2</code> 且访问者足够简单时常被编译器完全内联。</li>
+</ul>
+<hr />
+<h2 id="5-valueless_by_exception">5. 异常安全陷阱：<code>valueless_by_exception</code><a class="headerlink" href="#5-valueless_by_exception" title="Permanent link">&para;</a></h2>
+<p>如果从一个活跃类型 <code>A</code> 切换赋值给另一个类型 <code>B</code>，在销毁旧对象 <code>A</code> 之后、构造新对象 <code>B</code> 时**抛出异常**，<code>std::variant</code> 会进入特殊的空壳状态：<code>v.valueless_by_exception() == true</code>（此时 <code>v.index() == std::variant_npos</code>）。</p>
+<ul>
+<li><strong>如何避免</strong>：尽量让备选类型的移动构造函数标记为 <code>noexcept</code>，或使用 <code>emplace</code> 时做好异常边界处理。</li>
+<li>处于 <code>valueless_by_exception</code> 状态的对象，重新 <code>emplace</code> 或赋值合法值后可恢复正常。</li>
+</ul>
+<hr />
+<h2 id="6">6. 常见面试追问<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <ol>
-<li>如何在 <code>std::variant</code> 中使用 <code>std::monostate</code>？</li>
-<li><code>std::monostate</code> 的引入对 <code>std::variant</code> 的设计有哪些影响？</li>
-<li>在什么情况下使用 <code>std::monostate</code> 是合适的？</li>
+<li><strong><code>std::variant</code> 和 <code>std::any</code> 有什么区别？</strong></li>
+<li><code>std::variant</code> 是**封闭类型集合**、编译期已知大小、无堆分配；<code>std::any</code> 可存任意可拷贝类型（开放集合），超过小对象优化（SBO）阈值时会触发堆分配和类型擦除。</li>
+<li><strong><code>std::variant</code> 能不能存引用或数组或 <code>void</code>？</strong></li>
+<li>不能。若要存引用，可使用 <code>std::reference_wrapper&lt;T&gt;</code> 或指针；若要表示空状态，使用 <code>std::monostate</code>。</li>
+<li><strong>如何用 <code>std::variant</code> 替代虚函数实现零堆分配状态机？</strong></li>
+<li>将每个状态定义为独立结构体（<code>struct Idle {}; struct Running { int fd; }; struct Closed {};</code>），用 <code>std::variant&lt;Idle, Running, Closed&gt;</code> 存储当前状态，配合 <code>std::visit</code> 处理事件迁移，既有缓存局部性，又免去了堆分配与虚表指针开销。</li>
 </ol>
-<p><strong>问题4：defer_lock_t、try_to_lock_t、adopt_lock_t这三者的区别是什么？什么场景下使用？</strong></p>
-<p><strong>相关问题：</strong></p>
-<ol>
-<li><code>defer_lock_t</code> 的使用场景和实现机制是什么？</li>
-<li><code>try_to_lock_t</code> 如何处理互斥锁的尝试锁定？</li>
-<li><code>adopt_lock_t</code> 在接管已有锁的所有权时有什么注意事项？</li>
-</ol>
+<blockquote>
+<p>相关阅读：<a href="../../../cpp-things/union/">C++ <code>union</code> 联合体详解</a> · <a href="../">C++17 核心特性总览</a></p>
+</blockquote>
 <h2 id="_1">相关主题<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../cpp-nodiscard/">C++17 [[nodiscard]] 属性 | C++那些事</a></li>

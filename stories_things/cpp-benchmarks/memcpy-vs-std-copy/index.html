@@ -7,7 +7,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="While doing some performance tuning recently, I noticed that some of the code uses std::copy and some uses memcpy. The two are functionally similar, so how do they affect performance?">
+        <meta name="description" content="Deep comparison of memcpy vs std::copy in C++: how libstdc++ dispatches to __builtin_memmove for trivially copyable types, overlapping memory rules, Quick-Bench results, and C++20 std::bit_cast.">
       
       
         <meta name="author" content="光城">
@@ -28,7 +28,7 @@
 
     
       
-        <title>memcpy vs std::copy Performance Comparison | C++那些事</title>
+        <title>memcpy vs std::copy in C++: Performance, Safety & Compiler Optimizations | Stories About C++ - C++那些事</title>
       
     
     
@@ -82,8 +82,8 @@
       <link rel="alternate" hreflang="pt" href="https://light-city.github.io/stories_things/pt/cpp-benchmarks/memcpy-vs-std-copy/">
       <link rel="alternate" hreflang="hi" href="https://light-city.github.io/stories_things/hi/cpp-benchmarks/memcpy-vs-std-copy/">
       <meta property="og:type" content="article">
-      <meta property="og:title" content="memcpy vs std::copy Performance Comparison | C++那些事">
-      <meta property="og:description" content="While doing some performance tuning recently, I noticed that some of the code uses std::copy and some uses memcpy. The two are functionally similar, so how do they affect performance?">
+      <meta property="og:title" content="memcpy vs std::copy in C++: Performance, Safety &amp; Compiler Optimizations | Stories About C++">
+      <meta property="og:description" content="Deep comparison of memcpy vs std::copy in C++: how libstdc++ dispatches to __builtin_memmove for trivially copyable types, overlapping memory rules, Quick-Bench results, and C++20 std::bit_cast.">
       <meta property="og:url" content="https://light-city.github.io/stories_things/cpp-benchmarks/memcpy-vs-std-copy/">
       <meta property="og:site_name" content="C++那些事">
       <meta property="og:locale" content="en_US">
@@ -99,11 +99,11 @@
       <meta property="og:image:alt" content="C++那些事">
       <meta name="twitter:image:alt" content="C++那些事">
       <meta name="twitter:card" content="summary_large_image">
-      <meta name="twitter:title" content="memcpy vs std::copy Performance Comparison | C++那些事">
-      <meta name="twitter:description" content="While doing some performance tuning recently, I noticed that some of the code uses std::copy and some uses memcpy. The two are functionally similar, so how do they affect performance?">
+      <meta name="twitter:title" content="memcpy vs std::copy in C++: Performance, Safety &amp; Compiler Optimizations | Stories About C++">
+      <meta name="twitter:description" content="Deep comparison of memcpy vs std::copy in C++: how libstdc++ dispatches to __builtin_memmove for trivially copyable types, overlapping memory rules, Quick-Bench results, and C++20 std::bit_cast.">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "memcpy vs std::copy Performance Comparison | C++那些事", "description": "While doing some performance tuning recently, I noticed that some of the code uses std::copy and some uses memcpy. The two are functionally similar, so how do they affect performance?", "inLanguage": "en", "url": "https://light-city.github.io/stories_things/cpp-benchmarks/memcpy-vs-std-copy/", "mainEntityOfPage": "https://light-city.github.io/stories_things/cpp-benchmarks/memcpy-vs-std-copy/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-10-13", "dateModified": "2026-10-13"}</script>
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "Benchmarks", "item": "https://light-city.github.io/stories_things/cpp-benchmarks/"}, {"@type": "ListItem", "position": 3, "name": "memcpy vs std::copy Performance Comparison | C++那些事", "item": "https://light-city.github.io/stories_things/cpp-benchmarks/memcpy-vs-std-copy/"}]}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "memcpy vs std::copy in C++: Performance, Safety & Compiler Optimizations | Stories About C++", "description": "Deep comparison of memcpy vs std::copy in C++: how libstdc++ dispatches to __builtin_memmove for trivially copyable types, overlapping memory rules, Quick-Bench results, and C++20 std::bit_cast.", "inLanguage": "en", "url": "https://light-city.github.io/stories_things/cpp-benchmarks/memcpy-vs-std-copy/", "mainEntityOfPage": "https://light-city.github.io/stories_things/cpp-benchmarks/memcpy-vs-std-copy/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-10-13", "dateModified": "2026-10-13"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "Benchmarks", "item": "https://light-city.github.io/stories_things/cpp-benchmarks/"}, {"@type": "ListItem", "position": 3, "name": "memcpy vs std::copy in C++: Performance, Safety & Compiler Optimizations | Stories About C++", "item": "https://light-city.github.io/stories_things/cpp-benchmarks/memcpy-vs-std-copy/"}]}</script>
   </head>
   
   
@@ -121,7 +121,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#memcpy-vs-stdcopy-performance-comparison" class="md-skip">
+        <a href="#memcpy-vs-stdcopy-in-c-performance-safety-internals" class="md-skip">
           Skip to content
         </a>
       
@@ -160,7 +160,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              memcpy vs std::copy Performance Comparison | C++那些事
+              memcpy vs std::copy in C++: Performance, Safety & Compiler Optimizations | Stories About C++
             
           </span>
         </div>
@@ -1829,6 +1829,8 @@
       
         
       
+        
+      
     
     
       
@@ -2183,6 +2185,28 @@
   
   <span class="md-ellipsis">
     STL Source-Code Analysis: unordered_map
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../stl-source-analysis/unordered-map-vs-swisstable/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    unordered_map vs SwissTable
     
   </span>
   
@@ -3652,6 +3676,8 @@
       
         
       
+        
+      
     
     
       
@@ -4099,6 +4125,28 @@
   
   
     <li class="md-nav__item">
+      <a href="../../cpp-memory-debug/sanitizers-asan-tsan-ubsan/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    ASan, TSan & UBSan Playbook
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../cpp-memory-debug/cpp-memory-leak-detection/" class="md-nav__link">
         
   
@@ -4156,6 +4204,8 @@
       
         
           
+        
+      
         
       
         
@@ -4266,18 +4316,45 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#memcpy-a-theoretical-performance-edge" class="md-nav__link">
+  <a href="#1-comparison-matrix" class="md-nav__link">
     <span class="md-ellipsis">
-      memcpy: A Theoretical Performance Edge
+      1. Comparison Matrix
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#how-to-choose" class="md-nav__link">
+  <a href="#2-why-stdcopy-matches-memcpy-under-the-hood" class="md-nav__link">
     <span class="md-ellipsis">
-      How to Choose?
+      2. Why std::copy Matches memcpy Under the Hood
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-quick-bench-measurement" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Quick-Bench Measurement
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-common-pitfalls-modern-alternatives" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Common Pitfalls &amp; Modern Alternatives
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-practical-rule-of-thumb" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Practical Rule of Thumb
     </span>
   </a>
   
@@ -4313,6 +4390,28 @@
   
   <span class="md-ellipsis">
     std::string SSO Benchmarks
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../smart-pointer-overhead/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Smart Pointer Overhead: unique_ptr vs shared_ptr
     
   </span>
   
@@ -5434,18 +5533,45 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#memcpy-a-theoretical-performance-edge" class="md-nav__link">
+  <a href="#1-comparison-matrix" class="md-nav__link">
     <span class="md-ellipsis">
-      memcpy: A Theoretical Performance Edge
+      1. Comparison Matrix
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#how-to-choose" class="md-nav__link">
+  <a href="#2-why-stdcopy-matches-memcpy-under-the-hood" class="md-nav__link">
     <span class="md-ellipsis">
-      How to Choose?
+      2. Why std::copy Matches memcpy Under the Hood
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-quick-bench-measurement" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Quick-Bench Measurement
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-common-pitfalls-modern-alternatives" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Common Pitfalls &amp; Modern Alternatives
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-practical-rule-of-thumb" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Practical Rule of Thumb
     </span>
   </a>
   
@@ -5481,27 +5607,101 @@
 
 
 <blockquote>
+<p>💡 <strong>TL;DR</strong>：Deep comparison of memcpy vs std::copy in C++: how libstdc++ dispatches to __builtin_memmove for trivially copyable types, overlapping memory rules, Quick-Bench results, and C++20 std::bit_cast.</p>
 <p><strong>Last updated：2026-10-13</strong></p>
 </blockquote>
-<h1 id="memcpy-vs-stdcopy-performance-comparison">memcpy vs std::copy Performance Comparison<a class="headerlink" href="#memcpy-vs-stdcopy-performance-comparison" title="Permanent link">&para;</a></h1>
-<p>While doing some performance tuning recently, I noticed that some of the code uses std::copy and some uses memcpy. The two are functionally similar, so how do they affect performance?</p>
-<p>So this article will explore some of their use cases.</p>
-<h2 id="memcpy-a-theoretical-performance-edge">memcpy: A Theoretical Performance Edge<a class="headerlink" href="#memcpy-a-theoretical-performance-edge" title="Permanent link">&para;</a></h2>
-<p>In theory, <code>memcpy</code> may have a slight performance advantage, owing to its different requirements compared with <code>std::copy</code>. When copying data, <code>memcpy</code> is allowed to ignore the possibility of overlapping data, whereas <code>std::copy</code> has to handle some differing cases (memmove underneath). In practice, however, this performance difference is usually hard to notice, especially for small-scale copy operations.</p>
-<p>It is worth noting that <code>memcpy</code> can only handle C-style POD structures, so it is not a viable choice when dealing with non-POD types.</p>
-<p>I ran a benchmark on quick-bench; as you can see, there is no significant difference in performance.</p>
+<h1 id="memcpy-vs-stdcopy-in-c-performance-safety-internals"><code>memcpy</code> vs <code>std::copy</code> in C++: Performance, Safety &amp; Internals<a class="headerlink" href="#memcpy-vs-stdcopy-in-c-performance-safety-internals" title="Permanent link">&para;</a></h1>
+<p>Should you replace <code>std::copy</code> with <code>std::memcpy</code> for speed?</p>
+<p><strong>Short answer</strong>: For contiguous ranges of <strong>trivially copyable</strong> types (<code>std::is_trivially_copyable_v&lt;T&gt;</code>), GCC <code>libstdc++</code>, Clang <code>libc++</code>, and MSVC STL automatically lower <code>std::copy</code> to <code>__builtin_memmove</code> / SIMD instructions under <code>-O2</code>/<code>-O3</code>. Runtime performance is virtually identical, while <code>std::copy</code> remains type-safe and immune to silent UB when structs evolve.</p>
+<hr />
+<h2 id="1-comparison-matrix">1. Comparison Matrix<a class="headerlink" href="#1-comparison-matrix" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Dimension</th>
+<th style="text-align: left;"><code>std::copy</code></th>
+<th style="text-align: left;"><code>std::memcpy</code></th>
+<th style="text-align: left;"><code>std::memmove</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Supported types</strong></td>
+<td style="text-align: left;">Any copy-assignable type (<code>std::string</code>, custom classes)</td>
+<td style="text-align: left;"><strong>Only <code>std::is_trivially_copyable</code></strong> (else UB)</td>
+<td style="text-align: left;"><strong>Only <code>std::is_trivially_copyable</code></strong> (else UB)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Overlapping ranges</strong></td>
+<td style="text-align: left;">Safe unless <code>d_first</code> is inside <code>[first, last)</code></td>
+<td style="text-align: left;"><strong>Strictly forbidden (UB)</strong></td>
+<td style="text-align: left;"><strong>Always safe</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Null pointer + 0 bytes</strong></td>
+<td style="text-align: left;">Safe (<code>std::copy(p, p, q)</code>)</td>
+<td style="text-align: left;"><strong>UB (<code>memcpy(nullptr, nullptr, 0)</code>)</strong></td>
+<td style="text-align: left;"><strong>UB (<code>memmove(nullptr, nullptr, 0)</code>)</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Optimization</strong></td>
+<td style="text-align: left;">Auto-dispatches to <code>memmove</code>/SIMD for trivial contiguous data</td>
+<td style="text-align: left;">Builtin vectorized copy</td>
+<td style="text-align: left;">Builtin vectorized copy + direction check</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2-why-stdcopy-matches-memcpy-under-the-hood">2. Why <code>std::copy</code> Matches <code>memcpy</code> Under the Hood<a class="headerlink" href="#2-why-stdcopy-matches-memcpy-under-the-hood" title="Permanent link">&para;</a></h2>
+<p>Inside GCC <code>libstdc++</code> (<code>&lt;bits/stl_algobase.h&gt;</code>), <code>std::copy</code> inspects iterator category and type traits at compile time:</p>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">T</span><span class="o">*</span><span class="w"> </span><span class="n">__copy_move_a</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">T</span><span class="o">*</span><span class="w"> </span><span class="n">first</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">T</span><span class="o">*</span><span class="w"> </span><span class="n">last</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="o">*</span><span class="w"> </span><span class="n">result</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">ptrdiff_t</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">last</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">first</span><span class="p">;</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">is_trivially_copy_assignable_v</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">            </span><span class="n">__builtin_memmove</span><span class="p">(</span><span class="n">result</span><span class="p">,</span><span class="w"> </span><span class="n">first</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">T</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">n</span><span class="p">);</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">n</span><span class="p">;</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(;</span><span class="w"> </span><span class="n">first</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">last</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">first</span><span class="p">,</span><span class="w"> </span><span class="o">++</span><span class="n">result</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="n">first</span><span class="p">;</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">result</span><span class="p">;</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="p">}</span>
+</span></code></pre></div>
+<ul>
+<li>The <code>n &gt; 0</code> guard prevents null-pointer UB on empty ranges.</li>
+<li>If someone later adds a <code>std::string</code> field to a struct, <code>std::copy</code> automatically switches to element-wise copy assignment, whereas <code>memcpy</code> would silently corrupt heap pointers and trigger double-free crashes.</li>
+</ul>
+<hr />
+<h2 id="3-quick-bench-measurement">3. Quick-Bench Measurement<a class="headerlink" href="#3-quick-bench-measurement" title="Permanent link">&para;</a></h2>
 <blockquote>
-<p><a href="https://quick-bench.com/q/QER6YyI5f33kmqNqV7_Zdw8P5AE">https://quick-bench.com/q/QER6YyI5f33kmqNqV7_Zdw8P5AE</a></p>
+<p>Benchmark link: <a href="https://quick-bench.com/q/QER6YyI5f33kmqNqV7_Zdw8P5AE">Quick-Bench: <code>std::copy</code> vs <code>memcpy</code></a></p>
 </blockquote>
-<p><img width="1736" height="1076" alt="memcpy vs std::copy Performance Comparison | C++那些事" src="../../assets/images/2024/bench/img/copy_memcpy.png"  loading="lazy" decoding="async"/></p>
-<h2 id="how-to-choose">How to Choose?<a class="headerlink" href="#how-to-choose" title="Permanent link">&para;</a></h2>
-<p>In a real project, choosing between <code>memcpy</code> and <code>std::copy</code> depends on the specific requirements. If you are dealing with POD types and want to stay flexible, choosing <code>std::copy</code> is the wiser option. For most application scenarios, <code>std::copy</code> provides a more general and safer way to copy data.</p>
-<p>When chasing the last bit of performance, however, you can consider <code>memcpy</code>, especially when processing large volumes of data. But when making that choice, be sure to take the actual application scenario into account and use profiling tools to test and optimize thoroughly.</p>
-<p>All in all, <code>memcpy</code> and <code>std::copy</code> each have their strengths and weaknesses, and we need to weigh performance against flexibility based on the project's concrete requirements. In practice, choosing the safer and more general <code>std::copy</code> is usually the more reliable option.</p>
+<p><img width="1736" height="1076" alt="memcpy vs std::copy in C++: Performance, Safety &amp; Compiler Optimizations | Stories About C++" src="../../assets/images/2024/bench/img/copy_memcpy.png"  loading="lazy" decoding="async"/></p>
+<p>Both execute within measurement noise under <code>-O3</code>.</p>
+<hr />
+<h2 id="4-common-pitfalls-modern-alternatives">4. Common Pitfalls &amp; Modern Alternatives<a class="headerlink" href="#4-common-pitfalls-modern-alternatives" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Type punning (<code>float</code> ↔ <code>uint32_t</code>)</strong>: Use C++20 <code>std::bit_cast&lt;uint32_t&gt;(f)</code> instead of <code>memcpy</code> or UB <code>reinterpret_cast</code>.</li>
+<li><strong>Guarded raw <code>memcpy</code> for verified hot paths</strong>:
+  <div class="language-cpp highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="kt">void</span><span class="w"> </span><span class="n">fast_copy_non_overlapping</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">T</span><span class="o">*</span><span class="w"> </span><span class="k">__restrict</span><span class="w"> </span><span class="n">src</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="o">*</span><span class="w"> </span><span class="k">__restrict</span><span class="w"> </span><span class="n">dst</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">count</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="k">static_assert</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">is_trivially_copyable_v</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="s">"T must be trivially copyable"</span><span class="p">);</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">count</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">memcpy</span><span class="p">(</span><span class="n">dst</span><span class="p">,</span><span class="w"> </span><span class="n">src</span><span class="p">,</span><span class="w"> </span><span class="n">count</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">T</span><span class="p">));</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="p">}</span>
+</span></code></pre></div></li>
+</ul>
+<hr />
+<h2 id="5-practical-rule-of-thumb">5. Practical Rule of Thumb<a class="headerlink" href="#5-practical-rule-of-thumb" title="Permanent link">&para;</a></h2>
+<p>Default to <strong><code>std::copy</code> / <code>std::ranges::copy</code></strong>. Reach for <code>std::memcpy</code> only when deserializing raw byte buffers (with <code>static_assert(std::is_trivially_copyable_v&lt;T&gt;)</code>) or after profiling proves an actual bottleneck.</p>
+<blockquote>
+<p>Related: <a href="../">C++ Benchmarks Hub</a> · <a href="../../stl-source-analysis/">GCC STL Source Analysis</a></p>
+</blockquote>
 <h2 id="related-topics">Related Topics<a class="headerlink" href="#related-topics" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../cpp-sso-benchmark/">C++ std::string SSO (Small String Optimization) Benchmark: GCC vs Clang vs MSVC Thresholds | C++那些事</a></li>
 <li><a href="../polymorphism-crtp-variant-virtual/">C++ Polymorphism: Virtual Functions, CRTP, and variant | C++那些事</a></li>
+<li><a href="../smart-pointer-overhead/">std::unique_ptr vs std::shared_ptr Overhead: Control Blocks, Atomics &amp; make_shared | Stories About C++</a></li>
 </ul>
 
 
@@ -5699,7 +5899,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Performance Benchmarks · Article Index | C++那些事">
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: C++ Benchmarks &amp; Performance Hub | Stories About C++">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -5709,7 +5909,7 @@
                 Previous
               </span>
               <div class="md-ellipsis">
-                Performance Benchmarks · Article Index | C++那些事
+                C++ Benchmarks & Performance Hub | Stories About C++
               </div>
             </div>
           </a>

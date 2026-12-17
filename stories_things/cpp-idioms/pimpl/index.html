@@ -7,7 +7,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content=""Pointer to implementation", or "pImpl", is a C++ programming technique that removes the implementation details of a class from its object representation, puts them in a separate class, and accesses them through an opaque pointer.">
+        <meta name="description" content="Deep dive into the C++ PImpl (Pointer to Implementation) idiom: modern std::unique_ptr implementation, incomplete-type destructor pitfall, const propagation, ABI stability, and Fast PImpl.">
       
       
         <meta name="author" content="光城">
@@ -28,7 +28,7 @@
 
     
       
-        <title>C++ Pimpl Idiom | C++那些事</title>
+        <title>C++ PImpl Idiom: Compilation Firewall, unique_ptr Pitfalls & ABI Stability | Stories About C++ - C++那些事</title>
       
     
     
@@ -82,8 +82,8 @@
       <link rel="alternate" hreflang="pt" href="https://light-city.github.io/stories_things/pt/cpp-idioms/pimpl/">
       <link rel="alternate" hreflang="hi" href="https://light-city.github.io/stories_things/hi/cpp-idioms/pimpl/">
       <meta property="og:type" content="article">
-      <meta property="og:title" content="C++ Pimpl Idiom | C++那些事">
-      <meta property="og:description" content="&quot;Pointer to implementation&quot;, or &quot;pImpl&quot;, is a C++ programming technique that removes the implementation details of a class from its object representation, puts them in a separate class, and accesses them through an opaque pointer.">
+      <meta property="og:title" content="C++ PImpl Idiom: Compilation Firewall, unique_ptr Pitfalls &amp; ABI Stability | Stories About C++">
+      <meta property="og:description" content="Deep dive into the C++ PImpl (Pointer to Implementation) idiom: modern std::unique_ptr implementation, incomplete-type destructor pitfall, const propagation, ABI stability, and Fast PImpl.">
       <meta property="og:url" content="https://light-city.github.io/stories_things/cpp-idioms/pimpl/">
       <meta property="og:site_name" content="C++那些事">
       <meta property="og:locale" content="en_US">
@@ -99,11 +99,11 @@
       <meta property="og:image:alt" content="C++那些事">
       <meta name="twitter:image:alt" content="C++那些事">
       <meta name="twitter:card" content="summary_large_image">
-      <meta name="twitter:title" content="C++ Pimpl Idiom | C++那些事">
-      <meta name="twitter:description" content="&quot;Pointer to implementation&quot;, or &quot;pImpl&quot;, is a C++ programming technique that removes the implementation details of a class from its object representation, puts them in a separate class, and accesses them through an opaque pointer.">
+      <meta name="twitter:title" content="C++ PImpl Idiom: Compilation Firewall, unique_ptr Pitfalls &amp; ABI Stability | Stories About C++">
+      <meta name="twitter:description" content="Deep dive into the C++ PImpl (Pointer to Implementation) idiom: modern std::unique_ptr implementation, incomplete-type destructor pitfall, const propagation, ABI stability, and Fast PImpl.">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ Pimpl Idiom | C++那些事", "description": "\"Pointer to implementation\", or \"pImpl\", is a C++ programming technique that removes the implementation details of a class from its object representation, puts them in a separate class, and accesses them through an opaque pointer.", "inLanguage": "en", "url": "https://light-city.github.io/stories_things/cpp-idioms/pimpl/", "mainEntityOfPage": "https://light-city.github.io/stories_things/cpp-idioms/pimpl/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-10-13", "dateModified": "2026-10-13"}</script>
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "Idioms", "item": "https://light-city.github.io/stories_things/cpp-idioms/class-initializer-list/"}, {"@type": "ListItem", "position": 3, "name": "C++ Pimpl Idiom | C++那些事", "item": "https://light-city.github.io/stories_things/cpp-idioms/pimpl/"}]}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ PImpl Idiom: Compilation Firewall, unique_ptr Pitfalls & ABI Stability | Stories About C++", "description": "Deep dive into the C++ PImpl (Pointer to Implementation) idiom: modern std::unique_ptr implementation, incomplete-type destructor pitfall, const propagation, ABI stability, and Fast PImpl.", "inLanguage": "en", "url": "https://light-city.github.io/stories_things/cpp-idioms/pimpl/", "mainEntityOfPage": "https://light-city.github.io/stories_things/cpp-idioms/pimpl/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-10-13", "dateModified": "2026-10-13"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "Idioms", "item": "https://light-city.github.io/stories_things/cpp-idioms/class-initializer-list/"}, {"@type": "ListItem", "position": 3, "name": "C++ PImpl Idiom: Compilation Firewall, unique_ptr Pitfalls & ABI Stability | Stories About C++", "item": "https://light-city.github.io/stories_things/cpp-idioms/pimpl/"}]}</script>
   </head>
   
   
@@ -121,7 +121,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#c-pimpl-idiom" class="md-skip">
+        <a href="#c-pimpl-idiom-compilation-firewall-abi-stability" class="md-skip">
           Skip to content
         </a>
       
@@ -160,7 +160,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              C++ Pimpl Idiom | C++那些事
+              C++ PImpl Idiom: Compilation Firewall, unique_ptr Pitfalls & ABI Stability | Stories About C++
             
           </span>
         </div>
@@ -1829,6 +1829,8 @@
       
         
       
+        
+      
     
     
       
@@ -2200,6 +2202,28 @@
   
   
     <li class="md-nav__item">
+      <a href="../../stl-source-analysis/unordered-map-vs-swisstable/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    unordered_map vs SwissTable
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../stl-source-analysis/cpp-string-deep-dive/" class="md-nav__link">
         
   
@@ -2485,6 +2509,84 @@
       Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-why-production-c-libraries-use-pimpl" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Why Production C++ Libraries Use PImpl
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-modern-c-implementation-stdunique_ptr" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Modern C++ Implementation (std::unique_ptr)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Modern C++ Implementation (std::unique_ptr)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#public-header-widgethpp" class="md-nav__link">
+    <span class="md-ellipsis">
+      Public Header (widget.hpp)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#source-file-widgetcpp" class="md-nav__link">
+    <span class="md-ellipsis">
+      Source File (widget.cpp)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-the-classic-pitfall-why-widget-must-be-defined-in-cpp" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. The Classic Pitfall: Why ~Widget() Must Be Defined in .cpp
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-const-propagation-caveat" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. const-Propagation Caveat
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-runtime-cost-fast-pimpl" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Runtime Cost &amp; Fast PImpl
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-when-to-use-and-avoid-pimpl" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. When to Use (and Avoid) PImpl
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#related-topics" class="md-nav__link">
@@ -3707,6 +3809,8 @@
       
         
       
+        
+      
     
     
       
@@ -4154,6 +4258,28 @@
   
   
     <li class="md-nav__item">
+      <a href="../../cpp-memory-debug/sanitizers-asan-tsan-ubsan/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    ASan, TSan & UBSan Playbook
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../cpp-memory-debug/cpp-memory-leak-detection/" class="md-nav__link">
         
   
@@ -4209,6 +4335,8 @@
       
         
           
+        
+      
         
       
         
@@ -4295,6 +4423,28 @@
   
   <span class="md-ellipsis">
     std::string SSO Benchmarks
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cpp-benchmarks/smart-pointer-overhead/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Smart Pointer Overhead: unique_ptr vs shared_ptr
     
   </span>
   
@@ -5416,6 +5566,84 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#1-why-production-c-libraries-use-pimpl" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Why Production C++ Libraries Use PImpl
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-modern-c-implementation-stdunique_ptr" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Modern C++ Implementation (std::unique_ptr)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Modern C++ Implementation (std::unique_ptr)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#public-header-widgethpp" class="md-nav__link">
+    <span class="md-ellipsis">
+      Public Header (widget.hpp)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#source-file-widgetcpp" class="md-nav__link">
+    <span class="md-ellipsis">
+      Source File (widget.cpp)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-the-classic-pitfall-why-widget-must-be-defined-in-cpp" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. The Classic Pitfall: Why ~Widget() Must Be Defined in .cpp
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-const-propagation-caveat" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. const-Propagation Caveat
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-runtime-cost-fast-pimpl" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Runtime Cost &amp; Fast PImpl
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-when-to-use-and-avoid-pimpl" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. When to Use (and Avoid) PImpl
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#related-topics" class="md-nav__link">
     <span class="md-ellipsis">
       Related Topics
@@ -5445,50 +5673,128 @@
 
 
 <blockquote>
+<p>💡 <strong>TL;DR</strong>：Deep dive into the C++ PImpl (Pointer to Implementation) idiom: modern std::unique_ptr implementation, incomplete-type destructor pitfall, const propagation, ABI stability, and Fast PImpl.</p>
 <p><strong>Last updated：2026-10-13</strong></p>
 </blockquote>
-<h1 id="c-pimpl-idiom">C++ Pimpl Idiom<a class="headerlink" href="#c-pimpl-idiom" title="Permanent link">&para;</a></h1>
-<p>"Pointer to implementation", or "pImpl", is a C++ programming technique that removes the implementation details of a class from its object representation, puts them in a separate class, and accesses them through an opaque pointer.</p>
-<p>The reasons for using the pImpl idiom are as follows:</p>
-<p>Consider the following example:</p>
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">X</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="p">{</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">private</span><span class="o">:</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">  </span><span class="n">C</span><span class="w"> </span><span class="n">c</span><span class="p">;</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">  </span><span class="n">D</span><span class="w"> </span><span class="n">d</span><span class="p">;</span><span class="w">  </span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="p">}</span><span class="w"> </span><span class="p">;</span>
+<h1 id="c-pimpl-idiom-compilation-firewall-abi-stability">C++ PImpl Idiom: Compilation Firewall &amp; ABI Stability<a class="headerlink" href="#c-pimpl-idiom-compilation-firewall-abi-stability" title="Permanent link">&para;</a></h1>
+<p><strong>PImpl (Pointer to Implementation)</strong> — also known as the <strong>Compilation Firewall</strong> or <strong>Opaque Pointer</strong> idiom — moves a class's private data members and heavy implementation headers out of the public header (<code>.hpp</code>) into a separate <code>Impl</code> struct defined solely in the source file (<code>.cpp</code>).</p>
+<hr />
+<h2 id="1-why-production-c-libraries-use-pimpl">1. Why Production C++ Libraries Use PImpl<a class="headerlink" href="#1-why-production-c-libraries-use-pimpl" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Benefit</th>
+<th style="text-align: left;">Mechanism</th>
+<th style="text-align: left;">Real-World Usage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Faster incremental builds</strong></td>
+<td style="text-align: left;">Public headers drop heavy third-party <code>#include</code>s; editing private members recompiles only one <code>.cpp</code></td>
+<td style="text-align: left;">Qt (<code>d-pointer</code>), LLVM, database SDKs</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>ABI stability</strong></td>
+<td style="text-align: left;"><code>sizeof(Widget)</code> remains one pointer (8 bytes); adding/reordering private fields does not break binary layout</td>
+<td style="text-align: left;">Shared libraries (<code>.so</code> / <code>.dll</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>True encapsulation</strong></td>
+<td style="text-align: left;">Internal algorithms and proprietary dependencies stay invisible in public headers</td>
+<td style="text-align: left;">Commercial SDKs</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2-modern-c-implementation-stdunique_ptr">2. Modern C++ Implementation (<code>std::unique_ptr</code>)<a class="headerlink" href="#2-modern-c-implementation-stdunique_ptr" title="Permanent link">&para;</a></h2>
+<h3 id="public-header-widgethpp">Public Header (<code>widget.hpp</code>)<a class="headerlink" href="#public-header-widgethpp" title="Permanent link">&para;</a></h3>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="cp">#pragma once</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;memory&gt;</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string&gt;</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="k">class</span><span class="w"> </span><span class="nc">Widget</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="k">public</span><span class="o">:</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span><span class="k">explicit</span><span class="w"> </span><span class="n">Widget</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">name</span><span class="p">);</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">    </span><span class="o">~</span><span class="n">Widget</span><span class="p">();</span><span class="w"> </span><span class="c1">// Must be declared here and defined in widget.cpp!</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">    </span><span class="n">Widget</span><span class="p">(</span><span class="n">Widget</span><span class="o">&amp;&amp;</span><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span><span class="p">;</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">    </span><span class="n">Widget</span><span class="o">&amp;</span><span class="w"> </span><span class="k">operator</span><span class="o">=</span><span class="p">(</span><span class="n">Widget</span><span class="o">&amp;&amp;</span><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span><span class="p">;</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">    </span><span class="n">Widget</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Widget</span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span><span class="p">);</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">    </span><span class="n">Widget</span><span class="o">&amp;</span><span class="w"> </span><span class="k">operator</span><span class="o">=</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Widget</span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span><span class="p">);</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">draw</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="nf">name</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="k">private</span><span class="o">:</span>
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">Impl</span><span class="p">;</span><span class="w"> </span><span class="c1">// Forward declaration (incomplete type)</span>
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">unique_ptr</span><span class="o">&lt;</span><span class="n">Impl</span><span class="o">&gt;</span><span class="w"> </span><span class="n">pimpl_</span><span class="p">;</span>
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="p">};</span>
 </span></code></pre></div>
-<p>Turned into pImpl, it looks like this</p>
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">X</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="p">{</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">private</span><span class="o">:</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">  </span><span class="k">struct</span><span class="w"> </span><span class="nc">XImpl</span><span class="p">;</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">  </span><span class="n">XImpl</span><span class="o">*</span><span class="w"> </span><span class="n">pImpl</span><span class="p">;</span><span class="w">       </span>
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="p">};</span>
+<h3 id="source-file-widgetcpp">Source File (<code>widget.cpp</code>)<a class="headerlink" href="#source-file-widgetcpp" title="Permanent link">&para;</a></h3>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">"widget.hpp"</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;vector&gt;</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="k">struct</span><span class="w"> </span><span class="nc">Widget</span><span class="o">::</span><span class="n">Impl</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">name</span><span class="p">;</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">cache</span><span class="p">;</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">    </span><span class="k">explicit</span><span class="w"> </span><span class="n">Impl</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">name</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">n</span><span class="p">))</span><span class="w"> </span><span class="p">{}</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">draw</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Drawing widget: "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="p">};</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="n">Widget</span><span class="o">::</span><span class="n">Widget</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">name</span><span class="p">)</span>
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="w">    </span><span class="o">:</span><span class="w"> </span><span class="n">pimpl_</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">make_unique</span><span class="o">&lt;</span><span class="n">Impl</span><span class="o">&gt;</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">name</span><span class="p">)))</span><span class="w"> </span><span class="p">{}</span>
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>
+</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="c1">// Defined where Widget::Impl is complete so default_delete&lt;Impl&gt; compiles</span>
+</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="n">Widget</span><span class="o">::~</span><span class="n">Widget</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span><span class="p">;</span>
+</span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="n">Widget</span><span class="o">::</span><span class="n">Widget</span><span class="p">(</span><span class="n">Widget</span><span class="o">&amp;&amp;</span><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span><span class="p">;</span>
+</span><span id="__span-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a><span class="n">Widget</span><span class="o">&amp;</span><span class="w"> </span><span class="n">Widget</span><span class="o">::</span><span class="k">operator</span><span class="o">=</span><span class="p">(</span><span class="n">Widget</span><span class="o">&amp;&amp;</span><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span><span class="p">;</span>
+</span><span id="__span-1-20"><a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>
+</span><span id="__span-1-21"><a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a><span class="n">Widget</span><span class="o">::</span><span class="n">Widget</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Widget</span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span><span class="p">)</span>
+</span><span id="__span-1-22"><a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a><span class="w">    </span><span class="o">:</span><span class="w"> </span><span class="n">pimpl_</span><span class="p">(</span><span class="n">other</span><span class="p">.</span><span class="n">pimpl_</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">make_unique</span><span class="o">&lt;</span><span class="n">Impl</span><span class="o">&gt;</span><span class="p">(</span><span class="o">*</span><span class="n">other</span><span class="p">.</span><span class="n">pimpl_</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nb">nullptr</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+</span><span id="__span-1-23"><a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a>
+</span><span id="__span-1-24"><a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a><span class="n">Widget</span><span class="o">&amp;</span><span class="w"> </span><span class="n">Widget</span><span class="o">::</span><span class="k">operator</span><span class="o">=</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Widget</span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-25"><a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="k">this</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">other</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-26"><a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">other</span><span class="p">.</span><span class="n">pimpl_</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-27"><a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a><span class="w">            </span><span class="n">pimpl_</span><span class="p">.</span><span class="n">reset</span><span class="p">();</span>
+</span><span id="__span-1-28"><a id="__codelineno-1-28" name="__codelineno-1-28" href="#__codelineno-1-28"></a><span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">pimpl_</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-29"><a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a><span class="w">            </span><span class="o">*</span><span class="n">pimpl_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="n">other</span><span class="p">.</span><span class="n">pimpl_</span><span class="p">;</span>
+</span><span id="__span-1-30"><a id="__codelineno-1-30" name="__codelineno-1-30" href="#__codelineno-1-30"></a><span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-31"><a id="__codelineno-1-31" name="__codelineno-1-31" href="#__codelineno-1-31"></a><span class="w">            </span><span class="n">pimpl_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">make_unique</span><span class="o">&lt;</span><span class="n">Impl</span><span class="o">&gt;</span><span class="p">(</span><span class="o">*</span><span class="n">other</span><span class="p">.</span><span class="n">pimpl_</span><span class="p">);</span>
+</span><span id="__span-1-32"><a id="__codelineno-1-32" name="__codelineno-1-32" href="#__codelineno-1-32"></a><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-1-33"><a id="__codelineno-1-33" name="__codelineno-1-33" href="#__codelineno-1-33"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-1-34"><a id="__codelineno-1-34" name="__codelineno-1-34" href="#__codelineno-1-34"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="o">*</span><span class="k">this</span><span class="p">;</span>
+</span><span id="__span-1-35"><a id="__codelineno-1-35" name="__codelineno-1-35" href="#__codelineno-1-35"></a><span class="p">}</span>
+</span><span id="__span-1-36"><a id="__codelineno-1-36" name="__codelineno-1-36" href="#__codelineno-1-36"></a>
+</span><span id="__span-1-37"><a id="__codelineno-1-37" name="__codelineno-1-37" href="#__codelineno-1-37"></a><span class="kt">void</span><span class="w"> </span><span class="n">Widget</span><span class="o">::</span><span class="n">draw</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">pimpl_</span><span class="o">-&gt;</span><span class="n">draw</span><span class="p">();</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-1-38"><a id="__codelineno-1-38" name="__codelineno-1-38" href="#__codelineno-1-38"></a><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">Widget</span><span class="o">::</span><span class="n">name</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">pimpl_</span><span class="o">-&gt;</span><span class="n">name</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
 </span></code></pre></div>
-<p>The CPP definition:</p>
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">struct</span><span class="w"> </span><span class="nc">X</span><span class="o">::</span><span class="n">XImpl</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="p">{</span>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="n">C</span><span class="w"> </span><span class="n">c</span><span class="p">;</span>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">  </span><span class="n">D</span><span class="w"> </span><span class="n">d</span><span class="p">;</span>
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="p">};</span>
+<hr />
+<h2 id="3-the-classic-pitfall-why-widget-must-be-defined-in-cpp">3. The Classic Pitfall: Why <code>~Widget()</code> Must Be Defined in <code>.cpp</code><a class="headerlink" href="#3-the-classic-pitfall-why-widget-must-be-defined-in-cpp" title="Permanent link">&para;</a></h2>
+<p>If you omit <code>~Widget()</code> (or write <code>~Widget() = default;</code> in the header), callers hit:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>error: invalid application of 'sizeof' to incomplete type 'Widget::Impl'
 </span></code></pre></div>
+<p><strong>Why</strong>: The compiler-generated destructor is inline and instantiates <code>std::default_delete&lt;Impl&gt;</code> in the caller's translation unit, where <code>Impl</code> is still incomplete. The same applies to move constructors and move assignment operators. Declaring them in <code>.hpp</code> and defaulting them in <code>.cpp</code> after <code>struct Widget::Impl { ... };</code> completely solves the issue without paying <code>std::shared_ptr</code>'s atomic ref-count overhead.</p>
+<hr />
+<h2 id="4-const-propagation-caveat">4. <code>const</code>-Propagation Caveat<a class="headerlink" href="#4-const-propagation-caveat" title="Permanent link">&para;</a></h2>
+<p>Inside a <code>const</code> member function, <code>pimpl_</code> is <code>const std::unique_ptr&lt;Impl&gt;</code>, which prevents reassigning the pointer but <strong>still allows mutating <code>*pimpl_</code></strong>. Guard against accidental mutation with paired accessors:</p>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">const</span><span class="w"> </span><span class="n">Impl</span><span class="o">*</span><span class="w"> </span><span class="nf">impl</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">pimpl_</span><span class="p">.</span><span class="n">get</span><span class="p">();</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">Impl</span><span class="o">*</span><span class="w"> </span><span class="nf">impl</span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">pimpl_</span><span class="p">.</span><span class="n">get</span><span class="p">();</span><span class="w"> </span><span class="p">}</span>
+</span></code></pre></div>
+<hr />
+<h2 id="5-runtime-cost-fast-pimpl">5. Runtime Cost &amp; Fast PImpl<a class="headerlink" href="#5-runtime-cost-fast-pimpl" title="Permanent link">&para;</a></h2>
+<p>Standard PImpl adds one heap allocation per object and one pointer indirection. When you want a compilation firewall without heap allocation, <strong>Fast PImpl</strong> stores an <code>alignas(kAlign) std::byte storage_[kSize]</code> buffer inline in the header and constructs <code>Impl</code> via placement <code>new</code> in the <code>.cpp</code>, guarded by <code>static_assert(sizeof(Impl) &lt;= kSize &amp;&amp; alignof(Impl) &lt;= kAlign)</code>.</p>
+<hr />
+<h2 id="6-when-to-use-and-avoid-pimpl">6. When to Use (and Avoid) PImpl<a class="headerlink" href="#6-when-to-use-and-avoid-pimpl" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Binary compatibility</li>
+<li><strong>Use</strong>: Public C++ SDKs, high fan-out subsystems, shared libraries requiring ABI compatibility.</li>
+<li><strong>Avoid</strong>: Tiny value types (<code>Vec3</code>, <code>Timestamp</code>), header-only templates, hot inner-loop objects.</li>
 </ul>
-<p>When developing a library, you can add/modify fields of XImpl without breaking binary compatibility with clients (doing so without pImpl would cause crashes!). Since the binary layout of class X does not change when new fields are added to the XImpl class, new functionality can safely be added to the library in a minor-version update.</p>
-<p>Of course, you can also add new public/private non-virtual methods to X/XImpl without breaking binary compatibility, but that is on par with the standard header/implementation technique.</p>
-<ul>
-<li>Data hiding</li>
-</ul>
-<p>If you are developing a library, especially a proprietary one, you may not want to expose the other libraries/implementation techniques used to implement the library's public interface — whether because of intellectual-property concerns, or because you think users might be tempted to make dangerous assumptions about the implementation, or simply to break encapsulation with the aid of dreadful casting tricks. PIMPL solves/mitigates this problem.</p>
-<ul>
-<li>Compilation time</li>
-</ul>
-<p>Compilation time decreases, because when you add/remove fields and/or methods to/from the XImpl class (which only maps to adding private fields/methods under the standard technique), only X's source (implementation) file needs to be rebuilt. In practice, this is a common operation.</p>
-<p>With the standard header/implementation technique (no PIMPL), when you add a new field to X, every client that used to allocate X (on the stack or on the heap) needs to be recompiled, because it must adjust the size of the allocation. Well, every client that never allocated X also needs to be recompiled, but that is just overhead (the resulting code on the client side is the same).</p>
 <blockquote>
-<p><a href="https://stackoverflow.com/questions/8972588/is-the-pimpl-idiom-really-used-in-practices">https://stackoverflow.com/questions/8972588/is-the-pimpl-idiom-really-used-in-practices</a></p>
+<p>Related: <a href="../copy-swap/">Copy-and-Swap Idiom</a> · <a href="../raii/">RAII</a> · <a href="../">C++ Idioms Hub</a></p>
 </blockquote>
 <h2 id="related-topics">Related Topics<a class="headerlink" href="#related-topics" title="Permanent link">&para;</a></h2>
 <ul>

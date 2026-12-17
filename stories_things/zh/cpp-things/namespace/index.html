@@ -7,7 +7,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="具体代码见：maohao.cpphttps://github.com/Light-City/CPlusPlusThings/tree/master/basiccontent/maohao/maohao.">
+        <meta name="description" content="系统讲解 C++ 命名空间（namespace）与作用域运算符（::）：嵌套命名空间、匿名命名空间与 static 对比、inline namespace ABI 版本控制、ADL 参数依赖查找及头文件工程规范。">
       
       
         <meta name="author" content="光城">
@@ -28,7 +28,7 @@
 
     
       
-        <title>C++ 命名空间 | C++那些事</title>
+        <title>C++ 命名空间（namespace）与作用域运算符（::）详解 | C++那些事</title>
       
     
     
@@ -82,8 +82,8 @@
       <link rel="alternate" hreflang="pt" href="https://light-city.github.io/stories_things/pt/cpp-things/namespace/">
       <link rel="alternate" hreflang="hi" href="https://light-city.github.io/stories_things/hi/cpp-things/namespace/">
       <meta property="og:type" content="article">
-      <meta property="og:title" content="C++ 命名空间 | C++那些事">
-      <meta property="og:description" content="具体代码见：maohao.cpphttps://github.com/Light-City/CPlusPlusThings/tree/master/basiccontent/maohao/maohao.">
+      <meta property="og:title" content="C++ 命名空间（namespace）与作用域运算符（::）详解 | C++那些事">
+      <meta property="og:description" content="系统讲解 C++ 命名空间（namespace）与作用域运算符（::）：嵌套命名空间、匿名命名空间与 static 对比、inline namespace ABI 版本控制、ADL 参数依赖查找及头文件工程规范。">
       <meta property="og:url" content="https://light-city.github.io/stories_things/zh/cpp-things/namespace/">
       <meta property="og:site_name" content="C++那些事">
       <meta property="og:locale" content="zh_CN">
@@ -100,11 +100,11 @@
       <meta name="twitter:image:alt" content="C++那些事">
       <link rel="alternate" type="application/rss+xml" title="C++那些事" href="https://light-city.github.io/stories_things/feed.xml">
       <meta name="twitter:card" content="summary_large_image">
-      <meta name="twitter:title" content="C++ 命名空间 | C++那些事">
-      <meta name="twitter:description" content="具体代码见：maohao.cpphttps://github.com/Light-City/CPlusPlusThings/tree/master/basiccontent/maohao/maohao.">
+      <meta name="twitter:title" content="C++ 命名空间（namespace）与作用域运算符（::）详解 | C++那些事">
+      <meta name="twitter:description" content="系统讲解 C++ 命名空间（namespace）与作用域运算符（::）：嵌套命名空间、匿名命名空间与 static 对比、inline namespace ABI 版本控制、ADL 参数依赖查找及头文件工程规范。">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ 命名空间 | C++那些事", "description": "具体代码见：maohao.cpphttps://github.com/Light-City/CPlusPlusThings/tree/master/basiccontent/maohao/maohao.", "inLanguage": "zh", "url": "https://light-city.github.io/stories_things/zh/cpp-things/namespace/", "mainEntityOfPage": "https://light-city.github.io/stories_things/zh/cpp-things/namespace/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-10-13", "dateModified": "2026-10-13"}</script>
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "基础进阶", "item": "https://light-city.github.io/stories_things/zh/cpp-things/const/"}, {"@type": "ListItem", "position": 3, "name": "C++ 命名空间 | C++那些事", "item": "https://light-city.github.io/stories_things/zh/cpp-things/namespace/"}]}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ 命名空间（namespace）与作用域运算符（::）详解 | C++那些事", "description": "系统讲解 C++ 命名空间（namespace）与作用域运算符（::）：嵌套命名空间、匿名命名空间与 static 对比、inline namespace ABI 版本控制、ADL 参数依赖查找及头文件工程规范。", "inLanguage": "zh", "url": "https://light-city.github.io/stories_things/zh/cpp-things/namespace/", "mainEntityOfPage": "https://light-city.github.io/stories_things/zh/cpp-things/namespace/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-10-13", "dateModified": "2026-10-13"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "基础进阶", "item": "https://light-city.github.io/stories_things/zh/cpp-things/const/"}, {"@type": "ListItem", "position": 3, "name": "C++ 命名空间（namespace）与作用域运算符（::）详解 | C++那些事", "item": "https://light-city.github.io/stories_things/zh/cpp-things/namespace/"}]}</script>
   </head>
   
   
@@ -122,7 +122,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#c" class="md-skip">
+        <a href="#c-namespace" class="md-skip">
           跳转至
         </a>
       
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              C++ 命名空间 | C++那些事
+              C++ 命名空间（namespace）与作用域运算符（::）详解 | C++那些事
             
           </span>
         </div>
@@ -1361,16 +1361,76 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#1" class="md-nav__link">
     <span class="md-ellipsis">
-      关于作者：
+      1. 作用域解析运算符 :: 的三种用法
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#2-c" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. 现代 C++ 命名空间语法演进
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. 现代 C++ 命名空间语法演进">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-c17" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.1 嵌套命名空间简化（C++17）与命名空间别名
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-vs-static" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.2 匿名命名空间 vs static
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-inline-namespace-abi-c11" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.3 inline namespace：库版本演进与 ABI 隔离（C++11）
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-adlkoenig-lookup" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. ADL（参数依赖查找，Koenig Lookup）
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-using-namespace-std" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. 工程避坑：为什么严禁在头文件写 using namespace std;？
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       相关主题
     </span>
@@ -1897,6 +1957,8 @@
       
         
       
+        
+      
     
     
       
@@ -2251,6 +2313,28 @@
   
   <span class="md-ellipsis">
     STL unordered_map 源码剖析
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../stl-source-analysis/unordered-map-vs-swisstable/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    unordered_map vs SwissTable 剖析
     
   </span>
   
@@ -3720,6 +3804,8 @@
       
         
       
+        
+      
     
     
       
@@ -4167,6 +4253,28 @@
   
   
     <li class="md-nav__item">
+      <a href="../../cpp-memory-debug/sanitizers-asan-tsan-ubsan/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    ASan / TSan / UBSan 生产排错指南
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../cpp-memory-debug/cpp-memory-leak-detection/" class="md-nav__link">
         
   
@@ -4222,6 +4330,8 @@
       
         
           
+        
+      
         
       
         
@@ -4308,6 +4418,28 @@
   
   <span class="md-ellipsis">
     C++ string SSO 性能测试
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cpp-benchmarks/smart-pointer-overhead/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    智能指针开销：unique_ptr vs shared_ptr
     
   </span>
   
@@ -5429,16 +5561,76 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#1" class="md-nav__link">
     <span class="md-ellipsis">
-      关于作者：
+      1. 作用域解析运算符 :: 的三种用法
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#2-c" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. 现代 C++ 命名空间语法演进
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. 现代 C++ 命名空间语法演进">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-c17" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.1 嵌套命名空间简化（C++17）与命名空间别名
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-vs-static" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.2 匿名命名空间 vs static
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-inline-namespace-abi-c11" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.3 inline namespace：库版本演进与 ABI 隔离（C++11）
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-adlkoenig-lookup" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. ADL（参数依赖查找，Koenig Lookup）
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-using-namespace-std" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. 工程避坑：为什么严禁在头文件写 using namespace std;？
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       相关主题
     </span>
@@ -5467,20 +5659,125 @@
 
 
 <blockquote>
-<p>💡 <strong>一分钟速览</strong>：具体代码见：maohao.cpphttps://github.com/Light-City/CPlusPlusThings/tree/master/basiccontent/maohao/maohao.</p>
+<p>💡 <strong>一分钟速览</strong>：系统讲解 C++ 命名空间（namespace）与作用域运算符（::）：嵌套命名空间、匿名命名空间与 static 对比、inline namespace ABI 版本控制、ADL 参数依赖查找及头文件工程规范。</p>
 <p><strong>最后更新：2026-10-13</strong></p>
 </blockquote>
-<h1 id="c">C++ 命名空间<a class="headerlink" href="#c" title="Permanent link">&para;</a></h1>
-<h2 id="_1">关于作者：<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
-<p>个人公众号：</p>
-<p><img alt="C++ 命名空间 | C++那些事" src="https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg"  loading="lazy" decoding="async"/></p>
+<h1 id="c-namespace">C++ 命名空间（<code>namespace</code>）与作用域运算符（<code>::</code>）详解<a class="headerlink" href="#c-namespace" title="Permanent link">&para;</a></h1>
+<p>命名空间（<code>namespace</code>）用于将大型工程中的类、函数、变量与类型别名划分到逻辑作用域中，从根本上避免全局符号冲突。</p>
+<hr />
+<h2 id="1">1. 作用域解析运算符 <code>::</code> 的三种用法<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="kt">int</span><span class="w"> </span><span class="n">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="c1">// 全局命名空间变量</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="k">namespace</span><span class="w"> </span><span class="nn">net</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="p">}</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="k">class</span><span class="w"> </span><span class="nc">Server</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="k">public</span><span class="o">:</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">count</span><span class="p">;</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">show</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">99</span><span class="p">;</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"local   = "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">count</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span><span class="w">         </span><span class="c1">// 99</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"global  = "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="o">::</span><span class="n">count</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span><span class="w">       </span><span class="c1">// 0  （全局作用域符）</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"net     = "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">net</span><span class="o">::</span><span class="n">count</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span><span class="w">    </span><span class="c1">// 10 （命名空间作用域符）</span>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Server  = "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">Server</span><span class="o">::</span><span class="n">count</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span><span class="w"> </span><span class="c1">// 42 （类作用域符）</span>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="p">};</span>
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="kt">int</span><span class="w"> </span><span class="n">Server</span><span class="o">::</span><span class="n">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">42</span><span class="p">;</span>
+</span></code></pre></div>
 <ul>
-<li>全局作用域符（::name）：用于类型名称（类、类成员、成员函数、变量等）前，表示作用域为全局命名空间</li>
-<li>类作用域符（class::name）：用于表示指定类型的作用域范围是具体某个类的</li>
-<li>命名空间作用域符（namespace::name）:用于表示指定类型的作用域范围是具体某个命名空间的</li>
+<li><strong>全局作用域符 <code>::name</code></strong>：当局部变量遮蔽全局符号时，显式访问全局命名空间。</li>
+<li><strong>命名空间作用域符 <code>ns::name</code></strong>：限定符号属于指定命名空间。</li>
+<li><strong>类作用域符 <code>Class::name</code></strong>：访问类的静态成员、嵌套类型或在类外定义成员函数。</li>
 </ul>
-<p>具体代码见：<a href="https://github.com/Light-City/CPlusPlusThings/tree/master/basic_content/maohao/maohao.cpp">maohao.cpp</a></p>
-<h2 id="_2">相关主题<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<hr />
+<h2 id="2-c">2. 现代 C++ 命名空间语法演进<a class="headerlink" href="#2-c" title="Permanent link">&para;</a></h2>
+<h3 id="21-c17">2.1 嵌套命名空间简化（C++17）与命名空间别名<a class="headerlink" href="#21-c17" title="Permanent link">&para;</a></h3>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1">// C++17 起可直接扁平化书写，无需层层缩进</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">namespace</span><span class="w"> </span><span class="nn">company</span><span class="o">::</span><span class="nn">storage</span><span class="o">::</span><span class="nn">v2</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">Engine</span><span class="w"> </span><span class="p">{};</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="p">}</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="c1">// 命名空间别名：缩短长前缀，且不污染作用域</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="k">namespace</span><span class="w"> </span><span class="nn">store</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">company</span><span class="o">::</span><span class="nn">storage</span><span class="o">::</span><span class="nn">v2</span><span class="p">;</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="n">store</span><span class="o">::</span><span class="n">Engine</span><span class="w"> </span><span class="n">engine</span><span class="p">;</span>
+</span></code></pre></div>
+<h3 id="22-vs-static">2.2 匿名命名空间 vs <code>static</code><a class="headerlink" href="#22-vs-static" title="Permanent link">&para;</a></h3>
+<p>在 <code>.cpp</code> 源文件中隐藏仅限本翻译单元使用的辅助函数与类时，<strong>现代 C++ 推荐使用匿名命名空间</strong>（而非 C 风格 <code>static</code>）：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">namespace</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="c1">// 拥有内部链接（internal linkage），其他 .cpp 文件无法链接到这些符号</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">helper_counter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">LocalHelper</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* static 无法修饰类定义，但匿名命名空间可以！ */</span><span class="w"> </span><span class="p">};</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">parse_internal</span><span class="p">()</span><span class="w"> </span><span class="p">{}</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="p">}</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">维度</th>
+<th style="text-align: left;"><code>namespace { ... }</code>（推荐）</th>
+<th style="text-align: left;">文件作用域 <code>static</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">可修饰对象</td>
+<td style="text-align: left;">函数、变量、<strong>类、结构体、模板、枚举</strong></td>
+<td style="text-align: left;">仅函数与变量</td>
+</tr>
+<tr>
+<td style="text-align: left;">链接属性</td>
+<td style="text-align: left;">内部链接（C++11 起）</td>
+<td style="text-align: left;">内部链接</td>
+</tr>
+<tr>
+<td style="text-align: left;">模板实参</td>
+<td style="text-align: left;">可作为模板类型参数</td>
+<td style="text-align: left;">不适用</td>
+</tr>
+</tbody>
+</table>
+<h3 id="23-inline-namespace-abi-c11">2.3 <code>inline namespace</code>：库版本演进与 ABI 隔离（C++11）<a class="headerlink" href="#23-inline-namespace-abi-c11" title="Permanent link">&para;</a></h3>
+<p><code>inline namespace</code> 中的符号会自动提升到外层命名空间，同时在符号修饰（name mangling）中保留版本号，是大型库（如 GCC <code>libstdc++</code> 的 <code>std::__cxx11</code>）实现多 ABI 并存的标准机制：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">namespace</span><span class="w"> </span><span class="nn">mylib</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="k">namespace</span><span class="w"> </span><span class="nn">v1</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">        </span><span class="k">struct</span><span class="w"> </span><span class="nc">Config</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">timeout</span><span class="p">;</span><span class="w"> </span><span class="p">};</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">    </span><span class="kr">inline</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">v2</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">        </span><span class="k">struct</span><span class="w"> </span><span class="nc">Config</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">timeout</span><span class="p">;</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">retries</span><span class="p">;</span><span class="w"> </span><span class="p">};</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="p">}</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="n">mylib</span><span class="o">::</span><span class="n">Config</span><span class="w"> </span><span class="n">cfg</span><span class="p">;</span><span class="w">     </span><span class="c1">// 默认使用最新的 v2::Config</span>
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="n">mylib</span><span class="o">::</span><span class="n">v1</span><span class="o">::</span><span class="n">Config</span><span class="w"> </span><span class="n">old</span><span class="p">;</span><span class="w"> </span><span class="c1">// 老代码仍可显式指定 v1::Config，且两者符号名不同不会冲突</span>
+</span></code></pre></div>
+<hr />
+<h2 id="3-adlkoenig-lookup">3. ADL（参数依赖查找，Koenig Lookup）<a class="headerlink" href="#3-adlkoenig-lookup" title="Permanent link">&para;</a></h2>
+<p>调用非限定函数 <code>f(x)</code> 时，编译器不仅在当前作用域查找 <code>f</code>，还会自动到**实参 <code>x</code> 所属类型的命名空间**里查找 <code>f</code>。这就是为什么你写 <code>std::cout &lt;&lt; "hi"</code> 时无需写 <code>std::operator&lt;&lt;(std::cout, "hi")</code>，以及为什么泛型代码中常用经典的 <code>using std::swap; swap(a, b);</code> 写法：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">namespace</span><span class="w"> </span><span class="nn">geo</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">Point</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">;</span><span class="w"> </span><span class="p">};</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">swap</span><span class="p">(</span><span class="n">Point</span><span class="o">&amp;</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">Point</span><span class="o">&amp;</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* 自定义高效交换 */</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="p">}</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="kt">void</span><span class="w"> </span><span class="n">generic_swap</span><span class="p">(</span><span class="n">T</span><span class="o">&amp;</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="o">&amp;</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">    </span><span class="k">using</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">swap</span><span class="p">;</span><span class="w"> </span><span class="c1">// 兜底：若 T 没有自定义 swap 则调用 std::swap</span>
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="w">    </span><span class="n">swap</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">);</span><span class="w">      </span><span class="c1">// ADL 优先找到 geo::swap(Point&amp;, Point&amp;)</span>
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="p">}</span>
+</span></code></pre></div>
+<hr />
+<h2 id="4-using-namespace-std">4. 工程避坑：为什么严禁在头文件写 <code>using namespace std;</code>？<a class="headerlink" href="#4-using-namespace-std" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>污染所有间接包含该头文件的翻译单元</strong>，调用方无法撤销该指令；</li>
+<li><strong>极易引发静默重载劫持或编译歧义</strong>：例如 <code>std::distance</code>、<code>std::count</code>、<code>std::size</code>、<code>std::byte</code> 与业务代码同名，升级 C++17/20 标准时可能突然编译报错或悄悄调用到错误重载；</li>
+<li><strong>规范做法</strong>：头文件一律写完整前缀 <code>std::string</code>；<code>.cpp</code> 源文件内最多按需引入单个符号（如 <code>using std::cout;</code>）。</li>
+</ol>
+<blockquote>
+<p>配套源码：<a href="https://github.com/Light-City/CPlusPlusThings/tree/master/basic_content/maohao/maohao.cpp"><code>basic_content/maohao/maohao.cpp</code></a> · 相关阅读：<a href="../using/">C++ <code>using</code> 声明与别名</a> · <a href="../extern/">C++ <code>extern</code> 与链接属性</a></p>
+</blockquote>
+<h2 id="_1">相关主题<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../abstract/">C++ 纯虚函数与抽象类 | C++那些事</a></li>
 <li><a href="../assert/">C++ assert 断言 | C++那些事</a></li>

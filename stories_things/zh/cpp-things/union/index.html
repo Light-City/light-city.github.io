@@ -7,7 +7,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="联合（union）是一种节省空间的特殊的类，一个 union 可以有多个数据成员，但是在任意时刻只有一个数据成员可以有值。">
+        <meta name="description" content="全面讲解 C++ union 联合体的内存布局、对齐规则、C++11 非受限联合体（含非平凡类型与显式析构）、匿名 union、活跃成员未定义行为规则及与 C++17 std::variant 的对比。">
       
       
         <meta name="author" content="光城">
@@ -28,7 +28,7 @@
 
     
       
-        <title>C++ union 联合体 | C++那些事</title>
+        <title>C++ union 联合体详解：内存布局、非受限联合体与 std::variant 对比 | C++那些事</title>
       
     
     
@@ -82,8 +82,8 @@
       <link rel="alternate" hreflang="pt" href="https://light-city.github.io/stories_things/pt/cpp-things/union/">
       <link rel="alternate" hreflang="hi" href="https://light-city.github.io/stories_things/hi/cpp-things/union/">
       <meta property="og:type" content="article">
-      <meta property="og:title" content="C++ union 联合体 | C++那些事">
-      <meta property="og:description" content="联合（union）是一种节省空间的特殊的类，一个 union 可以有多个数据成员，但是在任意时刻只有一个数据成员可以有值。">
+      <meta property="og:title" content="C++ union 联合体详解：内存布局、非受限联合体与 std::variant 对比 | C++那些事">
+      <meta property="og:description" content="全面讲解 C++ union 联合体的内存布局、对齐规则、C++11 非受限联合体（含非平凡类型与显式析构）、匿名 union、活跃成员未定义行为规则及与 C++17 std::variant 的对比。">
       <meta property="og:url" content="https://light-city.github.io/stories_things/zh/cpp-things/union/">
       <meta property="og:site_name" content="C++那些事">
       <meta property="og:locale" content="zh_CN">
@@ -100,11 +100,11 @@
       <meta name="twitter:image:alt" content="C++那些事">
       <link rel="alternate" type="application/rss+xml" title="C++那些事" href="https://light-city.github.io/stories_things/feed.xml">
       <meta name="twitter:card" content="summary_large_image">
-      <meta name="twitter:title" content="C++ union 联合体 | C++那些事">
-      <meta name="twitter:description" content="联合（union）是一种节省空间的特殊的类，一个 union 可以有多个数据成员，但是在任意时刻只有一个数据成员可以有值。">
+      <meta name="twitter:title" content="C++ union 联合体详解：内存布局、非受限联合体与 std::variant 对比 | C++那些事">
+      <meta name="twitter:description" content="全面讲解 C++ union 联合体的内存布局、对齐规则、C++11 非受限联合体（含非平凡类型与显式析构）、匿名 union、活跃成员未定义行为规则及与 C++17 std::variant 的对比。">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ union 联合体 | C++那些事", "description": "联合（union）是一种节省空间的特殊的类，一个 union 可以有多个数据成员，但是在任意时刻只有一个数据成员可以有值。", "inLanguage": "zh", "url": "https://light-city.github.io/stories_things/zh/cpp-things/union/", "mainEntityOfPage": "https://light-city.github.io/stories_things/zh/cpp-things/union/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-10-13", "dateModified": "2026-10-13"}</script>
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "基础进阶", "item": "https://light-city.github.io/stories_things/zh/cpp-things/const/"}, {"@type": "ListItem", "position": 3, "name": "C++ union 联合体 | C++那些事", "item": "https://light-city.github.io/stories_things/zh/cpp-things/union/"}]}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ union 联合体详解：内存布局、非受限联合体与 std::variant 对比 | C++那些事", "description": "全面讲解 C++ union 联合体的内存布局、对齐规则、C++11 非受限联合体（含非平凡类型与显式析构）、匿名 union、活跃成员未定义行为规则及与 C++17 std::variant 的对比。", "inLanguage": "zh", "url": "https://light-city.github.io/stories_things/zh/cpp-things/union/", "mainEntityOfPage": "https://light-city.github.io/stories_things/zh/cpp-things/union/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-10-13", "dateModified": "2026-10-13"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "基础进阶", "item": "https://light-city.github.io/stories_things/zh/cpp-things/const/"}, {"@type": "ListItem", "position": 3, "name": "C++ union 联合体详解：内存布局、非受限联合体与 std::variant 对比 | C++那些事", "item": "https://light-city.github.io/stories_things/zh/cpp-things/union/"}]}</script>
   </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              C++ union 联合体 | C++那些事
+              C++ union 联合体详解：内存布局、非受限联合体与 std::variant 对比 | C++那些事
             
           </span>
         </div>
@@ -1273,16 +1273,52 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#1" class="md-nav__link">
     <span class="md-ellipsis">
-      关于作者：
+      1. 核心规则与内存布局
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#2-c11-unrestricted-union" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. C++11 非受限联合体（Unrestricted Union）
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-anonymous-union" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. 匿名联合体（Anonymous Union）
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-type-punning" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. 活跃成员与类型双关（Type Punning）陷阱
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-union-vs-struct-vs-stdvariant" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. union vs struct vs std::variant
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       相关主题
     </span>
@@ -1897,6 +1933,8 @@
       
         
       
+        
+      
     
     
       
@@ -2251,6 +2289,28 @@
   
   <span class="md-ellipsis">
     STL unordered_map 源码剖析
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../stl-source-analysis/unordered-map-vs-swisstable/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    unordered_map vs SwissTable 剖析
     
   </span>
   
@@ -3720,6 +3780,8 @@
       
         
       
+        
+      
     
     
       
@@ -4167,6 +4229,28 @@
   
   
     <li class="md-nav__item">
+      <a href="../../cpp-memory-debug/sanitizers-asan-tsan-ubsan/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    ASan / TSan / UBSan 生产排错指南
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../cpp-memory-debug/cpp-memory-leak-detection/" class="md-nav__link">
         
   
@@ -4222,6 +4306,8 @@
       
         
           
+        
+      
         
       
         
@@ -4308,6 +4394,28 @@
   
   <span class="md-ellipsis">
     C++ string SSO 性能测试
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cpp-benchmarks/smart-pointer-overhead/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    智能指针开销：unique_ptr vs shared_ptr
     
   </span>
   
@@ -5429,16 +5537,52 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#1" class="md-nav__link">
     <span class="md-ellipsis">
-      关于作者：
+      1. 核心规则与内存布局
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#2-c11-unrestricted-union" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. C++11 非受限联合体（Unrestricted Union）
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-anonymous-union" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. 匿名联合体（Anonymous Union）
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-type-punning" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. 活跃成员与类型双关（Type Punning）陷阱
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-union-vs-struct-vs-stdvariant" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. union vs struct vs std::variant
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       相关主题
     </span>
@@ -5467,24 +5611,133 @@
 
 
 <blockquote>
+<p>💡 <strong>一分钟速览</strong>：全面讲解 C++ union 联合体的内存布局、对齐规则、C++11 非受限联合体（含非平凡类型与显式析构）、匿名 union、活跃成员未定义行为规则及与 C++17 std::variant 的对比。</p>
 <p><strong>最后更新：2026-10-13</strong></p>
 </blockquote>
-<h1 id="c-union">C++ union 联合体<a class="headerlink" href="#c-union" title="Permanent link">&para;</a></h1>
-<h2 id="_1">关于作者：<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
-<p>个人公众号：</p>
-<p><img alt="C++ union 联合体 | C++那些事" src="https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg"  loading="lazy" decoding="async"/></p>
-<p>联合（union）是一种节省空间的特殊的类，一个 union 可以有多个数据成员，但是在任意时刻只有一个数据成员可以有值。当某个成员被赋值后其他成员变为未定义状态。联合有如下特点：</p>
+<h1 id="c-union">C++ <code>union</code> 联合体详解<a class="headerlink" href="#c-union" title="Permanent link">&para;</a></h1>
+<p><code>union</code>（联合体）是一种所有非静态数据成员**共享同一块起始内存**的特殊类类型。任意时刻最多只有一个数据成员处于“活跃（active）”状态，适合节省内存、实现带标签联合（tagged union）或对接底层 C 协议结构。</p>
+<hr />
+<h2 id="1">1. 核心规则与内存布局<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cstdint&gt;</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="k">union</span><span class="w"> </span><span class="nc">Data</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="kt">uint8_t</span><span class="w">  </span><span class="n">bytes</span><span class="p">[</span><span class="mi">4</span><span class="p">];</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">word</span><span class="p">;</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span><span class="kt">double</span><span class="w">   </span><span class="n">real</span><span class="p">;</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="p">};</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"sizeof(Data)  = "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Data</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span><span class="w">   </span><span class="c1">// 8</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"alignof(Data) = "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="k">alignof</span><span class="p">(</span><span class="n">Data</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span><span class="w">  </span><span class="c1">// 8</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="p">}</span>
+</span></code></pre></div>
 <ul>
-<li>默认访问控制符为 public</li>
-<li>可以含有构造函数、析构函数</li>
-<li>不能含有引用类型的成员</li>
-<li>不能继承自其他类，不能作为基类</li>
-<li>不能含有虚函数</li>
-<li>匿名 union 在定义所在作用域可直接访问 union 成员</li>
-<li>匿名 union 不能包含 protected 成员或 private 成员</li>
-<li>全局匿名联合必须是静态（static）的</li>
+<li><strong>大小与对齐</strong>：<code>sizeof(U)</code> 为最大成员大小并按所有成员中**最大对齐值**向上取整。</li>
+<li><strong>默认访问权限</strong>：与 <code>struct</code> 一致，默认 <code>public</code>。</li>
+<li><strong>受限特性</strong>：</li>
+<li>不能继承其他类，也不能作为基类被继承；</li>
+<li>不能包含虚函数；</li>
+<li>不能包含引用类型成员（如 <code>int&amp;</code>）。</li>
 </ul>
-<h2 id="_2">相关主题<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<hr />
+<h2 id="2-c11-unrestricted-union">2. C++11 非受限联合体（Unrestricted Union）<a class="headerlink" href="#2-c11-unrestricted-union" title="Permanent link">&para;</a></h2>
+<p>C++98 禁止 <code>union</code> 包含带有自定义构造/析构函数的非平凡类型（如 <code>std::string</code>）。<strong>C++11 放开了该限制</strong>，但编译器不知道析构时哪个成员处于活跃状态，因此会**隐式将 <code>union</code> 的默认构造/析构函数标记为 <code>= delete</code>**，需要开发者结合标签枚举 + <code>placement new</code> + 显式析构来手动管理生命周期：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;new&gt;</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string&gt;</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="k">struct</span><span class="w"> </span><span class="nc">TaggedValue</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">    </span><span class="k">enum</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Kind</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Int</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="n">kind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Kind</span><span class="o">::</span><span class="n">Int</span><span class="p">;</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">    </span><span class="k">union</span><span class="w"> </span><span class="nc">Storage</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="p">;</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">s</span><span class="p">;</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">        </span><span class="n">Storage</span><span class="p">()</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">i</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="w">        </span><span class="o">~</span><span class="n">Storage</span><span class="p">()</span><span class="w"> </span><span class="p">{}</span><span class="w"> </span><span class="c1">// 必须手动定义空析构，由外层根据 kind 显式析构</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="n">storage</span><span class="p">;</span>
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="w">    </span><span class="k">explicit</span><span class="w"> </span><span class="n">TaggedValue</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">kind</span><span class="p">(</span><span class="n">Kind</span><span class="o">::</span><span class="n">Int</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">storage</span><span class="p">.</span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">v</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="w">    </span><span class="k">explicit</span><span class="w"> </span><span class="n">TaggedValue</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">kind</span><span class="p">(</span><span class="n">Kind</span><span class="o">::</span><span class="n">String</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="w">        </span><span class="k">new</span><span class="w"> </span><span class="p">(</span><span class="o">&amp;</span><span class="n">storage</span><span class="p">.</span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">v</span><span class="p">));</span>
+</span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>
+</span><span id="__span-1-20"><a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a><span class="w">    </span><span class="o">~</span><span class="n">TaggedValue</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-21"><a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">kind</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">Kind</span><span class="o">::</span><span class="n">String</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-22"><a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a><span class="w">            </span><span class="n">storage</span><span class="p">.</span><span class="n">s</span><span class="p">.</span><span class="o">~</span><span class="n">basic_string</span><span class="p">();</span><span class="w"> </span><span class="c1">// 显式调用析构函数</span>
+</span><span id="__span-1-23"><a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-1-24"><a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-1-25"><a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a><span class="p">};</span>
+</span></code></pre></div>
+<blockquote>
+<p>在 C++17 及以上，除非你在实现极其底层的内存分配器或标准库组件，否则**强烈建议直接使用 <a href="../../modern-cpp/cpp17/std-variant/"><code>std::variant</code></a>** 替代手写 Tagged Union。</p>
+</blockquote>
+<hr />
+<h2 id="3-anonymous-union">3. 匿名联合体（Anonymous Union）<a class="headerlink" href="#3-anonymous-union" title="Permanent link">&para;</a></h2>
+<p>匿名 <code>union</code> 可以直接把成员暴露到外层作用域，常用于封装协议包或变体结构：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">struct</span><span class="w"> </span><span class="nc">Packet</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">type</span><span class="p">;</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="k">union</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">        </span><span class="kt">int</span><span class="w">   </span><span class="n">int_payload</span><span class="p">;</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">        </span><span class="kt">float</span><span class="w"> </span><span class="n">float_payload</span><span class="p">;</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">    </span><span class="p">};</span><span class="w"> </span><span class="c1">// 可直接访问 pkt.int_payload / pkt.float_payload</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="p">};</span>
+</span></code></pre></div>
+<ul>
+<li>匿名 <code>union</code> 不能包含 <code>private</code> / <code>protected</code> 成员，也不能定义成员函数。</li>
+<li>定义在命名空间或全局作用域的匿名 <code>union</code> 必须声明为 <code>static</code>。</li>
+</ul>
+<hr />
+<h2 id="4-type-punning">4. 活跃成员与类型双关（Type Punning）陷阱<a class="headerlink" href="#4-type-punning" title="Permanent link">&para;</a></h2>
+<p>在 <strong>C++ 标准</strong>（不同于 C99/C11）中，<strong>写入 <code>union</code> 的成员 <code>a</code> 后再去读取非活跃成员 <code>b</code> 属于未定义行为（UB）</strong>！</p>
+<ul>
+<li>唯一例外：两个成员均为标准布局结构体且共享相同前缀（common initial sequence）。</li>
+<li>如果你需要把 <code>float</code> 的二进制位解释为 <code>uint32_t</code>，<strong>不要用 <code>union</code> 做类型双关</strong>，应使用：</li>
+<li>C++20：<code>std::bit_cast&lt;uint32_t&gt;(f)</code></li>
+<li>C++11/17：<code>std::memcpy(&amp;u, &amp;f, sizeof(u))</code>（编译器会优化为单条寄存器指令）</li>
+</ul>
+<hr />
+<h2 id="5-union-vs-struct-vs-stdvariant">5. <code>union</code> vs <code>struct</code> vs <code>std::variant</code><a class="headerlink" href="#5-union-vs-struct-vs-stdvariant" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">特性</th>
+<th style="text-align: left;"><code>struct</code></th>
+<th style="text-align: left;"><code>union</code></th>
+<th style="text-align: left;"><code>std::variant</code>（C++17）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">内存占用</td>
+<td style="text-align: left;">各成员之和 + 对齐填充</td>
+<td style="text-align: left;">最大成员大小 + 对齐填充</td>
+<td style="text-align: left;">最大成员 + 1 字节类型索引</td>
+</tr>
+<tr>
+<td style="text-align: left;">同时活跃成员</td>
+<td style="text-align: left;">全部</td>
+<td style="text-align: left;">至多 1 个</td>
+<td style="text-align: left;">恰好 1 个（异常时可能为空）</td>
+</tr>
+<tr>
+<td style="text-align: left;">非平凡类型管理</td>
+<td style="text-align: left;">自动</td>
+<td style="text-align: left;">需手写 placement new 与析构</td>
+<td style="text-align: left;">自动</td>
+</tr>
+<tr>
+<td style="text-align: left;">类型安全</td>
+<td style="text-align: left;">编译期强类型</td>
+<td style="text-align: left;">无运行期检查</td>
+<td style="text-align: left;">编译期 + 运行期检查</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>配套源码：<a href="https://github.com/Light-City/CPlusPlusThings/tree/master/basic_content/union"><code>basic_content/union</code></a> · 相关阅读：<a href="../../modern-cpp/cpp17/std-variant/">C++17 <code>std::variant</code> 详解</a> · <a href="../cpp-vs-rust-destructor/">C++ 与 Rust 析构对比</a></p>
+</blockquote>
+<h2 id="_1">相关主题<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../abstract/">C++ 纯虚函数与抽象类 | C++那些事</a></li>
 <li><a href="../assert/">C++ assert 断言 | C++那些事</a></li>

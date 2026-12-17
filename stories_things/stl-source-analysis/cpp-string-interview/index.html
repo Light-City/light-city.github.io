@@ -7,7 +7,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Today I am sharing a string-related interview question with 4 cases in total. You can leave a comment in the discussion section saying what will happen in each of these four places.">
+        <meta name="description" content="In-depth analysis of classic C++17 std::string and std::string_view interview traps: dangling views, s vs sv literals, Small String Optimization (SSO) across libstdc++/libc++/MSVC, and safe usage rules.">
       
       
         <meta name="author" content="光城">
@@ -28,7 +28,7 @@
 
     
       
-        <title>STL string interview questions in depth | C++那些事</title>
+        <title>STL std::string & std::string_view Interview Traps: Dangling Views & SSO | Stories About C++ - C++那些事</title>
       
     
     
@@ -82,8 +82,8 @@
       <link rel="alternate" hreflang="pt" href="https://light-city.github.io/stories_things/pt/stl-source-analysis/cpp-string-interview/">
       <link rel="alternate" hreflang="hi" href="https://light-city.github.io/stories_things/hi/stl-source-analysis/cpp-string-interview/">
       <meta property="og:type" content="article">
-      <meta property="og:title" content="STL string interview questions in depth | C++那些事">
-      <meta property="og:description" content="Today I am sharing a string-related interview question with 4 cases in total. You can leave a comment in the discussion section saying what will happen in each of these four places.">
+      <meta property="og:title" content="STL std::string &amp; std::string_view Interview Traps: Dangling Views &amp; SSO | Stories About C++">
+      <meta property="og:description" content="In-depth analysis of classic C++17 std::string and std::string_view interview traps: dangling views, s vs sv literals, Small String Optimization (SSO) across libstdc++/libc++/MSVC, and safe usage rules.">
       <meta property="og:url" content="https://light-city.github.io/stories_things/stl-source-analysis/cpp-string-interview/">
       <meta property="og:site_name" content="C++那些事">
       <meta property="og:locale" content="en_US">
@@ -99,11 +99,11 @@
       <meta property="og:image:alt" content="C++那些事">
       <meta name="twitter:image:alt" content="C++那些事">
       <meta name="twitter:card" content="summary_large_image">
-      <meta name="twitter:title" content="STL string interview questions in depth | C++那些事">
-      <meta name="twitter:description" content="Today I am sharing a string-related interview question with 4 cases in total. You can leave a comment in the discussion section saying what will happen in each of these four places.">
+      <meta name="twitter:title" content="STL std::string &amp; std::string_view Interview Traps: Dangling Views &amp; SSO | Stories About C++">
+      <meta name="twitter:description" content="In-depth analysis of classic C++17 std::string and std::string_view interview traps: dangling views, s vs sv literals, Small String Optimization (SSO) across libstdc++/libc++/MSVC, and safe usage rules.">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "STL string interview questions in depth | C++那些事", "description": "Today I am sharing a string-related interview question with 4 cases in total. You can leave a comment in the discussion section saying what will happen in each of these four places.", "inLanguage": "en", "url": "https://light-city.github.io/stories_things/stl-source-analysis/cpp-string-interview/", "mainEntityOfPage": "https://light-city.github.io/stories_things/stl-source-analysis/cpp-string-interview/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-10-13", "dateModified": "2026-10-13"}</script>
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "Source-Code Analysis", "item": "https://light-city.github.io/stories_things/stl-source-analysis/array/"}, {"@type": "ListItem", "position": 3, "name": "STL string interview questions in depth | C++那些事", "item": "https://light-city.github.io/stories_things/stl-source-analysis/cpp-string-interview/"}]}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "STL std::string & std::string_view Interview Traps: Dangling Views & SSO | Stories About C++", "description": "In-depth analysis of classic C++17 std::string and std::string_view interview traps: dangling views, s vs sv literals, Small String Optimization (SSO) across libstdc++/libc++/MSVC, and safe usage rules.", "inLanguage": "en", "url": "https://light-city.github.io/stories_things/stl-source-analysis/cpp-string-interview/", "mainEntityOfPage": "https://light-city.github.io/stories_things/stl-source-analysis/cpp-string-interview/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-10-13", "dateModified": "2026-10-13"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "Source-Code Analysis", "item": "https://light-city.github.io/stories_things/stl-source-analysis/array/"}, {"@type": "ListItem", "position": 3, "name": "STL std::string & std::string_view Interview Traps: Dangling Views & SSO | Stories About C++", "item": "https://light-city.github.io/stories_things/stl-source-analysis/cpp-string-interview/"}]}</script>
   </head>
   
   
@@ -121,7 +121,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#stl-string-interview-questions-in-depth" class="md-skip">
+        <a href="#stl-stdstring-stdstring_view-interview-traps" class="md-skip">
           Skip to content
         </a>
       
@@ -160,7 +160,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              STL string interview questions in depth | C++那些事
+              STL std::string & std::string_view Interview Traps: Dangling Views & SSO | Stories About C++
             
           </span>
         </div>
@@ -1831,6 +1831,8 @@
       
         
       
+        
+      
     
     
       
@@ -2205,6 +2207,28 @@
   
   
     <li class="md-nav__item">
+      <a href="../unordered-map-vs-swisstable/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    unordered_map vs SwissTable
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../cpp-string-deep-dive/" class="md-nav__link">
         
   
@@ -2273,6 +2297,57 @@
       Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-classic-interview-question-what-happens-in-each-of-the-4-cases" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Classic Interview Question: What Happens in Each of the 4 Cases?
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-case-by-case-breakdown" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Case-by-Case Breakdown
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Case-by-Case Breakdown">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#why-case-2-3-sometimes-appear-to-work-locally" class="md-nav__link">
+    <span class="md-ellipsis">
+      Why Case 2 &amp; 3 Sometimes "Appear to Work" Locally
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-stdstring-sso-layouts-across-standard-libraries-64-bit" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. std::string SSO Layouts Across Standard Libraries (64-bit)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-four-production-rules-for-stdstring_view" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Four Production Rules for std::string_view
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#related-topics" class="md-nav__link">
@@ -3707,6 +3782,8 @@
       
         
       
+        
+      
     
     
       
@@ -4154,6 +4231,28 @@
   
   
     <li class="md-nav__item">
+      <a href="../../cpp-memory-debug/sanitizers-asan-tsan-ubsan/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    ASan, TSan & UBSan Playbook
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../cpp-memory-debug/cpp-memory-leak-detection/" class="md-nav__link">
         
   
@@ -4209,6 +4308,8 @@
       
         
           
+        
+      
         
       
         
@@ -4295,6 +4396,28 @@
   
   <span class="md-ellipsis">
     std::string SSO Benchmarks
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cpp-benchmarks/smart-pointer-overhead/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Smart Pointer Overhead: unique_ptr vs shared_ptr
     
   </span>
   
@@ -5416,6 +5539,57 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#1-classic-interview-question-what-happens-in-each-of-the-4-cases" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Classic Interview Question: What Happens in Each of the 4 Cases?
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-case-by-case-breakdown" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Case-by-Case Breakdown
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Case-by-Case Breakdown">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#why-case-2-3-sometimes-appear-to-work-locally" class="md-nav__link">
+    <span class="md-ellipsis">
+      Why Case 2 &amp; 3 Sometimes "Appear to Work" Locally
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-stdstring-sso-layouts-across-standard-libraries-64-bit" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. std::string SSO Layouts Across Standard Libraries (64-bit)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-four-production-rules-for-stdstring_view" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Four Production Rules for std::string_view
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#related-topics" class="md-nav__link">
     <span class="md-ellipsis">
       Related Topics
@@ -5445,32 +5619,126 @@
 
 
 <blockquote>
+<p>💡 <strong>TL;DR</strong>：In-depth analysis of classic C++17 std::string and std::string_view interview traps: dangling views, s vs sv literals, Small String Optimization (SSO) across libstdc++/libc++/MSVC, and safe usage rules.</p>
 <p><strong>Last updated：2026-10-13</strong></p>
 </blockquote>
-<h1 id="stl-string-interview-questions-in-depth">STL string interview questions in depth<a class="headerlink" href="#stl-string-interview-questions-in-depth" title="Permanent link">&para;</a></h1>
-<p>Today I am sharing a string-related interview question with a total of 4 cases. You can leave a comment in the discussion section saying what will happen in each of these four places.</p>
-<p>Everyone should be quite familiar with std::string, and std::string_view is a view introduced after C++17 — look it up if you are not familiar with it. Below are two literals, a string literal and a string_view literal, represented by <code>s</code> and <code>sv</code>.</p>
-<p>The first two questions both involve a function returning a std::string_view, but with a difference: one is based on a c-style string, the other on a string.</p>
-<p>The last two questions involve construction from a string literal and a string_view literal.</p>
-<p>Alright, the problem is now described clearly — see you in the comments~</p>
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">std</span><span class="o">::</span><span class="n">string_view</span><span class="w"> </span><span class="nf">getBar</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">b</span><span class="p">{</span><span class="s">"it is bar."</span><span class="p">};</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="p">}</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">std</span><span class="o">::</span><span class="n">string_view</span><span class="w"> </span><span class="nf">getFoo</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="s">"It is foo."</span><span class="p">;</span>
+<h1 id="stl-stdstring-stdstring_view-interview-traps">STL <code>std::string</code> &amp; <code>std::string_view</code> Interview Traps<a class="headerlink" href="#stl-stdstring-stdstring_view-interview-traps" title="Permanent link">&para;</a></h1>
+<p><code>std::string_view</code> (C++17) is a <strong>non-owning</strong>, read-only view over a contiguous character sequence — typically just <code>{ const char* data; size_t size; }</code> (16 bytes). While it eliminates unnecessary copies, it also introduces one of the most frequent bugs in modern C++: <strong>dangling views</strong>.</p>
+<hr />
+<h2 id="1-classic-interview-question-what-happens-in-each-of-the-4-cases">1. Classic Interview Question: What Happens in Each of the 4 Cases?<a class="headerlink" href="#1-classic-interview-question-what-happens-in-each-of-the-4-cases" title="Permanent link">&para;</a></h2>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string&gt;</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string_view&gt;</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">std</span><span class="o">::</span><span class="n">string_view</span><span class="w"> </span><span class="nf">getBar</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">b</span><span class="p">{</span><span class="s">"it is bar."</span><span class="p">};</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
 </span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="p">}</span>
 </span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="o">::</span><span class="nn">string_literals</span><span class="p">;</span>
-</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="o">::</span><span class="nn">string_view_literals</span><span class="p">;</span>
-</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">getFoo</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span><span class="w">   </span><span class="c1">// 1</span>
-</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">getBar</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span><span class="w">   </span><span class="c1">// 2</span>
-</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="n">std</span><span class="o">::</span><span class="n">string_view</span><span class="w"> </span><span class="n">svf</span><span class="p">{</span><span class="s">"Hello foo"</span><span class="n">s</span><span class="p">};</span><span class="w">  </span>
-</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">svf</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span><span class="w">              </span><span class="c1">// 3</span>
-</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="n">std</span><span class="o">::</span><span class="n">string_view</span><span class="w"> </span><span class="n">svff</span><span class="p">{</span><span class="s">"Hello foo"</span><span class="n">sv</span><span class="p">};</span><span class="w"> </span>
-</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">svff</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span><span class="w">             </span><span class="c1">// 4</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="n">std</span><span class="o">::</span><span class="n">string_view</span><span class="w"> </span><span class="nf">getFoo</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="s">"It is foo."</span><span class="p">;</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="p">}</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="w">    </span><span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="o">::</span><span class="nn">string_literals</span><span class="p">;</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="w">    </span><span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="o">::</span><span class="nn">string_view_literals</span><span class="p">;</span>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">getFoo</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span><span class="w">    </span><span class="c1">// Case 1</span>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">getBar</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span><span class="w">    </span><span class="c1">// Case 2</span>
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">string_view</span><span class="w"> </span><span class="n">svf</span><span class="p">{</span><span class="s">"Hello foo"</span><span class="n">s</span><span class="p">};</span>
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">svf</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span><span class="w">         </span><span class="c1">// Case 3</span>
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">string_view</span><span class="w"> </span><span class="n">svff</span><span class="p">{</span><span class="s">"Hello foo"</span><span class="n">sv</span><span class="p">};</span>
+</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">svff</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span><span class="w">        </span><span class="c1">// Case 4</span>
+</span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a><span class="p">}</span>
 </span></code></pre></div>
+<hr />
+<h2 id="2-case-by-case-breakdown">2. Case-by-Case Breakdown<a class="headerlink" href="#2-case-by-case-breakdown" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Case</th>
+<th style="text-align: left;">Outcome</th>
+<th style="text-align: left;">Root Cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Case 1: <code>getFoo()</code></strong></td>
+<td style="text-align: left;"><strong>Safe</strong> — prints <code>"It is foo."</code></td>
+<td style="text-align: left;">The string literal has <strong>static storage duration</strong> (<code>.rodata</code>) and outlives the entire program.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Case 2: <code>getBar()</code></strong></td>
+<td style="text-align: left;"><strong>Undefined Behavior (Dangling View)</strong></td>
+<td style="text-align: left;">Local <code>std::string b</code> is destroyed upon returning; the returned <code>string_view</code> points into freed/dead storage.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Case 3: <code>svf{"Hello foo"s}</code></strong></td>
+<td style="text-align: left;"><strong>Undefined Behavior (Dangling View)</strong></td>
+<td style="text-align: left;"><code>"Hello foo"s</code> constructs a <strong>temporary <code>std::string</code></strong> destroyed at the semicolon, leaving <code>svf</code> dangling immediately.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Case 4: <code>svff{"Hello foo"sv}</code></strong></td>
+<td style="text-align: left;"><strong>Safe</strong> — prints <code>"Hello foo"</code></td>
+<td style="text-align: left;"><code>"Hello foo"sv</code> creates a <code>constexpr</code> <code>string_view</code> pointing directly at the static literal.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="why-case-2-3-sometimes-appear-to-work-locally">Why Case 2 &amp; 3 Sometimes "Appear to Work" Locally<a class="headerlink" href="#why-case-2-3-sometimes-appear-to-work-locally" title="Permanent link">&para;</a></h3>
+<p>Short strings trigger <strong>SSO (Small String Optimization)</strong>, storing bytes inline on the stack. Until a subsequent call overwrites those stack bytes, reading them may accidentally print the old characters. Enabling <strong>AddressSanitizer</strong> exposes the bug immediately:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>g++<span class="w"> </span>-std<span class="o">=</span>c++17<span class="w"> </span>-g<span class="w"> </span>-O1<span class="w"> </span>-fsanitize<span class="o">=</span>address,undefined<span class="w"> </span>test_sv.cpp<span class="w"> </span>-o<span class="w"> </span>test_sv<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./test_sv
+</span></code></pre></div>
+<hr />
+<h2 id="3-stdstring-sso-layouts-across-standard-libraries-64-bit">3. <code>std::string</code> SSO Layouts Across Standard Libraries (64-bit)<a class="headerlink" href="#3-stdstring-sso-layouts-across-standard-libraries-64-bit" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Implementation</th>
+<th style="text-align: center;"><code>sizeof(std::string)</code></th>
+<th style="text-align: center;">Max Inline SSO Capacity</th>
+<th style="text-align: left;">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>GCC libstdc++ (C++11 ABI)</strong></td>
+<td style="text-align: center;">32 bytes</td>
+<td style="text-align: center;">15 chars</td>
+<td style="text-align: left;">Pointer + size + 16-byte union buffer</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>LLVM libc++</strong></td>
+<td style="text-align: center;">24 bytes</td>
+<td style="text-align: center;">22 chars</td>
+<td style="text-align: left;">Bit-packed layout using flag bit in length/capacity</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>MSVC STL</strong></td>
+<td style="text-align: center;">32 bytes</td>
+<td style="text-align: center;">15 chars</td>
+<td style="text-align: left;">16-byte inline buffer + size + capacity</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Legacy GCC COW (4.x)</strong></td>
+<td style="text-align: center;">8 bytes</td>
+<td style="text-align: center;">None</td>
+<td style="text-align: left;">Copy-on-write; deprecated by C++11 thread-safety rules</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-four-production-rules-for-stdstring_view">4. Four Production Rules for <code>std::string_view</code><a class="headerlink" href="#4-four-production-rules-for-stdstring_view" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Pass by value as a read-only parameter</strong>: Fits in two registers under System V x86-64 ABI and accepts <code>const char*</code>, <code>std::string</code>, and <code>std::string_view</code> with zero allocations.</li>
+<li><strong>Be cautious returning or storing <code>std::string_view</code></strong>: Only do so when the backing buffer's lifetime is guaranteed to outlive the view.</li>
+<li><strong>Never assume null-termination</strong>: <code>sv.data()</code> on a <code>substr</code> is not null-terminated; never pass it directly to C APIs expecting C-strings (<code>fopen</code>, <code>printf("%s", ...)</code>).</li>
+<li><strong>Enable static diagnostics</strong>: Use GCC/Clang <code>-Wdangling</code> and <code>clang-tidy</code>'s <code>bugprone-dangling-handle</code>.</li>
+</ol>
+<blockquote>
+<p>Related: <a href="../../modern-cpp/cpp17/cpp-string-view/">C++17 <code>std::string_view</code></a> · <a href="../../cpp-things/cpp-string-abi-compatibility/"><code>std::string</code> ABI Compatibility</a></p>
+</blockquote>
 <h2 id="related-topics">Related Topics<a class="headerlink" href="#related-topics" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../array/">STL array source code analysis | C++那些事</a></li>
