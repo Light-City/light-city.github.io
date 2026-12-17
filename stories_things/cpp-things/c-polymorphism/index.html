@@ -7,7 +7,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Polymorphism in C++: C++ maintains a virtual function table, and by the assignment compatibility rules we know that a base class pointer or reference can point to a derived class object.">
+        <meta name="description" content="How to implement C++ encapsulation, inheritance, and runtime polymorphism in pure C using struct embedding and read-only function pointer vtables, with memory layout and Linux kernel comparisons.">
       
       
         <meta name="author" content="光城">
@@ -28,7 +28,7 @@
 
     
       
-        <title>Implementing C++ Polymorphism in C | C++那些事</title>
+        <title>Implementing C++ Polymorphism in Pure C (vtable & Struct Embedding) | Stories About C++ - C++那些事</title>
       
     
     
@@ -82,8 +82,8 @@
       <link rel="alternate" hreflang="pt" href="https://light-city.github.io/stories_things/pt/cpp-things/c-polymorphism/">
       <link rel="alternate" hreflang="hi" href="https://light-city.github.io/stories_things/hi/cpp-things/c-polymorphism/">
       <meta property="og:type" content="article">
-      <meta property="og:title" content="Implementing C++ Polymorphism in C | C++那些事">
-      <meta property="og:description" content="Polymorphism in C++: C++ maintains a virtual function table, and by the assignment compatibility rules we know that a base class pointer or reference can point to a derived class object.">
+      <meta property="og:title" content="Implementing C++ Polymorphism in Pure C (vtable &amp; Struct Embedding) | Stories About C++">
+      <meta property="og:description" content="How to implement C++ encapsulation, inheritance, and runtime polymorphism in pure C using struct embedding and read-only function pointer vtables, with memory layout and Linux kernel comparisons.">
       <meta property="og:url" content="https://light-city.github.io/stories_things/cpp-things/c-polymorphism/">
       <meta property="og:site_name" content="C++那些事">
       <meta property="og:locale" content="en_US">
@@ -99,11 +99,11 @@
       <meta property="og:image:alt" content="C++那些事">
       <meta name="twitter:image:alt" content="C++那些事">
       <meta name="twitter:card" content="summary_large_image">
-      <meta name="twitter:title" content="Implementing C++ Polymorphism in C | C++那些事">
-      <meta name="twitter:description" content="Polymorphism in C++: C++ maintains a virtual function table, and by the assignment compatibility rules we know that a base class pointer or reference can point to a derived class object.">
+      <meta name="twitter:title" content="Implementing C++ Polymorphism in Pure C (vtable &amp; Struct Embedding) | Stories About C++">
+      <meta name="twitter:description" content="How to implement C++ encapsulation, inheritance, and runtime polymorphism in pure C using struct embedding and read-only function pointer vtables, with memory layout and Linux kernel comparisons.">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Implementing C++ Polymorphism in C | C++那些事", "description": "Polymorphism in C++: C++ maintains a virtual function table, and by the assignment compatibility rules we know that a base class pointer or reference can point to a derived class object.", "inLanguage": "en", "url": "https://light-city.github.io/stories_things/cpp-things/c-polymorphism/", "mainEntityOfPage": "https://light-city.github.io/stories_things/cpp-things/c-polymorphism/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-10-13", "dateModified": "2026-10-13"}</script>
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "Fundamentals & Beyond", "item": "https://light-city.github.io/stories_things/cpp-things/const/"}, {"@type": "ListItem", "position": 3, "name": "Implementing C++ Polymorphism in C | C++那些事", "item": "https://light-city.github.io/stories_things/cpp-things/c-polymorphism/"}]}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Implementing C++ Polymorphism in Pure C (vtable & Struct Embedding) | Stories About C++", "description": "How to implement C++ encapsulation, inheritance, and runtime polymorphism in pure C using struct embedding and read-only function pointer vtables, with memory layout and Linux kernel comparisons.", "inLanguage": "en", "url": "https://light-city.github.io/stories_things/cpp-things/c-polymorphism/", "mainEntityOfPage": "https://light-city.github.io/stories_things/cpp-things/c-polymorphism/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-10-13", "dateModified": "2026-10-13"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "Fundamentals & Beyond", "item": "https://light-city.github.io/stories_things/cpp-things/const/"}, {"@type": "ListItem", "position": 3, "name": "Implementing C++ Polymorphism in Pure C (vtable & Struct Embedding) | Stories About C++", "item": "https://light-city.github.io/stories_things/cpp-things/c-polymorphism/"}]}</script>
   </head>
   
   
@@ -121,7 +121,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#implementing-c-polymorphism-in-c" class="md-skip">
+        <a href="#implementing-c-polymorphism-in-pure-c" class="md-skip">
           Skip to content
         </a>
       
@@ -160,7 +160,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Implementing C++ Polymorphism in C | C++那些事
+              Implementing C++ Polymorphism in Pure C (vtable & Struct Embedding) | Stories About C++
             
           </span>
         </div>
@@ -964,27 +964,9 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#about-the-author" class="md-nav__link">
+  <a href="#1-idiomatic-c-vtable-struct-embedding" class="md-nav__link">
     <span class="md-ellipsis">
-      About the Author
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#1-a-c-implementation-example" class="md-nav__link">
-    <span class="md-ellipsis">
-      1. A C++ Implementation Example
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#2-c-implementation" class="md-nav__link">
-    <span class="md-ellipsis">
-      2. C Implementation
+      1. Idiomatic C vtable + Struct Embedding
     </span>
   </a>
   
@@ -5518,27 +5500,9 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#about-the-author" class="md-nav__link">
+  <a href="#1-idiomatic-c-vtable-struct-embedding" class="md-nav__link">
     <span class="md-ellipsis">
-      About the Author
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#1-a-c-implementation-example" class="md-nav__link">
-    <span class="md-ellipsis">
-      1. A C++ Implementation Example
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#2-c-implementation" class="md-nav__link">
-    <span class="md-ellipsis">
-      2. C Implementation
+      1. Idiomatic C vtable + Struct Embedding
     </span>
   </a>
   
@@ -5574,33 +5538,35 @@
 
 
 <blockquote>
+<p>💡 <strong>TL;DR</strong>：How to implement C++ encapsulation, inheritance, and runtime polymorphism in pure C using struct embedding and read-only function pointer vtables, with memory layout and Linux kernel comparisons.</p>
 <p><strong>Last updated：2026-10-13</strong></p>
 </blockquote>
-<h1 id="implementing-c-polymorphism-in-c">Implementing C++ Polymorphism in C<a class="headerlink" href="#implementing-c-polymorphism-in-c" title="Permanent link">&para;</a></h1>
-<h2 id="about-the-author">About the Author<a class="headerlink" href="#about-the-author" title="Permanent link">&para;</a></h2>
-<p>WeChat official account:</p>
-<p><img alt="Implementing C++ Polymorphism in C | C++那些事" src="https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg"  loading="lazy" decoding="async"/></p>
-<h2 id="1-a-c-implementation-example">1. A C++ Implementation Example<a class="headerlink" href="#1-a-c-implementation-example" title="Permanent link">&para;</a></h2>
-<p>Polymorphism in C++: C++ maintains a virtual function table, and by the assignment compatibility rules we know that a base class pointer or reference can point to a derived class object.</p>
-<p>If a base class pointer or reference calls a virtual function of the base class, that base class pointer looks up the function address in its own virtual function table. If the base class pointer or reference points to a derived class object, and that derived class has overridden the base class's virtual function, then the pointer calls the derived class's overridden virtual function.</p>
-<p>See the example code at: <a href="https://github.com/Light-City/CPlusPlusThings/tree/master/basic_content/c_poly/c++_examp.cpp">c++_examp.cpp</a></p>
-<h2 id="2-c-implementation">2. C Implementation<a class="headerlink" href="#2-c-implementation" title="Permanent link">&para;</a></h2>
-<ul>
-<li>Encapsulation</li>
-</ul>
-<p>The C language has no concept of a class, but it does have structs, so we can consider using a struct to simulate one;</p>
-<p>Use function pointers to encapsulate attributes and methods inside a struct.</p>
-<ul>
-<li>Inheritance</li>
-</ul>
-<p>Struct nesting</p>
-<ul>
-<li>Polymorphism</li>
-</ul>
-<p>The function pointers of a class and of its subclass differ</p>
-<p>Inside a C-language struct there are no member functions, so how do we implement a function shared by the parent struct and the child struct? We can consider simulating it with function pointers. But that approach has a flaw: the parent's and the child's own function pointers point not to something like the virtual function table maintained in C++ but to a block of physical memory; if too many functions are simulated this way, it becomes hard to maintain.</p>
-<p>To simulate polymorphism, the function pointer variables must stay aligned (identical in content and identical in variable alignment). Otherwise, a parent class pointer pointing to a child class object will crash at run time!</p>
-<p>See the example code at: <a href="https://github.com/Light-City/CPlusPlusThings/tree/master/basic_content/c_poly/c_examp.c">c_examp.c</a></p>
+<h1 id="implementing-c-polymorphism-in-pure-c">Implementing C++ Polymorphism in Pure C<a class="headerlink" href="#implementing-c-polymorphism-in-pure-c" title="Permanent link">&para;</a></h1>
+<p>Building a manual <code>vtable</code> in pure C is the fastest way to demystify C++ dynamic dispatch — and it is the exact pattern used in the Linux kernel (<code>struct file_operations</code>), GObject, and SQLite.</p>
+<hr />
+<h2 id="1-idiomatic-c-vtable-struct-embedding">1. Idiomatic C <code>vtable</code> + Struct Embedding<a class="headerlink" href="#1-idiomatic-c-vtable-struct-embedding" title="Permanent link">&para;</a></h2>
+<p>Place the base struct as the <strong>very first member</strong> of every derived struct so the C standard guarantees <code>(Shape*)&amp;circle</code> has zero offset:</p>
+<div class="language-c highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">Shape</span><span class="w"> </span><span class="n">Shape</span><span class="p">;</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="n">area</span><span class="p">)(</span><span class="k">const</span><span class="w"> </span><span class="n">Shape</span><span class="o">*</span><span class="w"> </span><span class="n">self</span><span class="p">);</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="kt">void</span><span class="w">   </span><span class="p">(</span><span class="o">*</span><span class="n">draw</span><span class="p">)(</span><span class="k">const</span><span class="w"> </span><span class="n">Shape</span><span class="o">*</span><span class="w"> </span><span class="n">self</span><span class="p">);</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="p">}</span><span class="w"> </span><span class="n">ShapeVTable</span><span class="p">;</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="k">struct</span><span class="w"> </span><span class="nc">Shape</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ShapeVTable</span><span class="o">*</span><span class="w"> </span><span class="n">vptr</span><span class="p">;</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">name</span><span class="p">;</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="p">};</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">    </span><span class="n">Shape</span><span class="w">  </span><span class="n">base</span><span class="p">;</span><span class="w">   </span><span class="c1">// Must be first member (offset 0)</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">radius</span><span class="p">;</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="p">}</span><span class="w"> </span><span class="n">Circle</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Every <code>Circle</code> instance carries only a single 8-byte <code>vptr</code> pointing to a shared <code>static const ShapeVTable</code> in <code>.rodata</code> — matching how C++ compilers lay out single-inheritance polymorphic objects.</p>
+<blockquote>
+<p>Source: <a href="https://github.com/Light-City/CPlusPlusThings/tree/master/basic_content/c_poly/c_examp.c"><code>basic_content/c_poly/c_examp.c</code></a> · Related: <a href="../vptr-vtable/">C++ <code>vptr</code> &amp; <code>vtable</code> Internals</a></p>
+</blockquote>
 <h2 id="related-topics">Related Topics<a class="headerlink" href="#related-topics" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../abstract/">C++ Pure Virtual Functions and Abstract Classes | C++那些事</a></li>

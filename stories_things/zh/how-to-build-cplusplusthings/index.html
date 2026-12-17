@@ -7,7 +7,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="克隆、编译与运行 CPlusPlusThings 仓库：Bazel、Docker、g++ 等方式与配套视频说明。">
+        <meta name="description" content="完整编译与运行 CPlusPlusThings 仓库指南：支持 CMake + CTest 一键构建、ASan/TSan 内存与并发检测开关、Bazel (Bzlmod)、Docker 镜像与 g++/clang++ 单文件编译。">
       
       
         <meta name="author" content="光城">
@@ -28,7 +28,7 @@
 
     
       
-        <title>编译与运行指南 | C++那些事</title>
+        <title>编译与运行 CPlusPlusThings 指南（CMake / Bazel / ASan / Docker） | C++那些事</title>
       
     
     
@@ -82,8 +82,8 @@
       <link rel="alternate" hreflang="pt" href="https://light-city.github.io/stories_things/pt/how-to-build-cplusplusthings/">
       <link rel="alternate" hreflang="hi" href="https://light-city.github.io/stories_things/hi/how-to-build-cplusplusthings/">
       <meta property="og:type" content="article">
-      <meta property="og:title" content="编译与运行指南 | C++那些事">
-      <meta property="og:description" content="克隆、编译与运行 CPlusPlusThings 仓库：Bazel、Docker、g++ 等方式与配套视频说明。">
+      <meta property="og:title" content="编译与运行 CPlusPlusThings 指南（CMake / Bazel / ASan / Docker） | C++那些事">
+      <meta property="og:description" content="完整编译与运行 CPlusPlusThings 仓库指南：支持 CMake + CTest 一键构建、ASan/TSan 内存与并发检测开关、Bazel (Bzlmod)、Docker 镜像与 g++/clang++ 单文件编译。">
       <meta property="og:url" content="https://light-city.github.io/stories_things/zh/how-to-build-cplusplusthings/">
       <meta property="og:site_name" content="C++那些事">
       <meta property="og:locale" content="zh_CN">
@@ -100,12 +100,12 @@
       <meta name="twitter:image:alt" content="C++那些事">
       <link rel="alternate" type="application/rss+xml" title="C++那些事" href="https://light-city.github.io/stories_things/feed.xml">
       <meta name="twitter:card" content="summary_large_image">
-      <meta name="twitter:title" content="编译与运行指南 | C++那些事">
-      <meta name="twitter:description" content="克隆、编译与运行 CPlusPlusThings 仓库：Bazel、Docker、g++ 等方式与配套视频说明。">
+      <meta name="twitter:title" content="编译与运行 CPlusPlusThings 指南（CMake / Bazel / ASan / Docker） | C++那些事">
+      <meta name="twitter:description" content="完整编译与运行 CPlusPlusThings 仓库指南：支持 CMake + CTest 一键构建、ASan/TSan 内存与并发检测开关、Bazel (Bzlmod)、Docker 镜像与 g++/clang++ 单文件编译。">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "编译与运行指南 | C++那些事", "description": "克隆、编译与运行 CPlusPlusThings 仓库：Bazel、Docker、g++ 等方式与配套视频说明。", "inLanguage": "zh", "url": "https://light-city.github.io/stories_things/zh/how-to-build-cplusplusthings/", "mainEntityOfPage": "https://light-city.github.io/stories_things/zh/how-to-build-cplusplusthings/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-10-13", "dateModified": "2026-10-13"}</script>
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "编译与运行指南 | C++那些事", "item": "https://light-city.github.io/stories_things/zh/how-to-build-cplusplusthings/"}]}</script>
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "编译与运行指南 | C++那些事", "inLanguage": "zh", "step": [{"@type": "HowToStep", "name": "1.下载"}, {"@type": "HowToStep", "name": "2.编译环境"}, {"@type": "HowToStep", "name": "3.编译本项目"}]}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "编译与运行 CPlusPlusThings 指南（CMake / Bazel / ASan / Docker） | C++那些事", "description": "完整编译与运行 CPlusPlusThings 仓库指南：支持 CMake + CTest 一键构建、ASan/TSan 内存与并发检测开关、Bazel (Bzlmod)、Docker 镜像与 g++/clang++ 单文件编译。", "inLanguage": "zh", "url": "https://light-city.github.io/stories_things/zh/how-to-build-cplusplusthings/", "mainEntityOfPage": "https://light-city.github.io/stories_things/zh/how-to-build-cplusplusthings/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-10-13", "dateModified": "2026-10-13"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "编译与运行 CPlusPlusThings 指南（CMake / Bazel / ASan / Docker） | C++那些事", "item": "https://light-city.github.io/stories_things/zh/how-to-build-cplusplusthings/"}]}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "编译与运行 CPlusPlusThings 指南（CMake / Bazel / ASan / Docker） | C++那些事", "inLanguage": "zh", "step": [{"@type": "HowToStep", "name": "1. 环境要求与克隆仓库"}, {"@type": "HowToStep", "name": "2. 方式一：CMake + CTest 一键构建（推荐）"}, {"@type": "HowToStep", "name": "3. 方式二：Bazel (Bzlmod)"}, {"@type": "HowToStep", "name": "4. 方式三：Docker 免配置开发环境"}, {"@type": "HowToStep", "name": "5. 方式四：单文件快速编译（"}]}</script>
   </head>
   
   
@@ -123,7 +123,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#_1" class="md-skip">
+        <a href="#cplusplusthings" class="md-skip">
           跳转至
         </a>
       
@@ -162,7 +162,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              编译与运行指南 | C++那些事
+              编译与运行 CPlusPlusThings 指南（CMake / Bazel / ASan / Docker） | C++那些事
             
           </span>
         </div>
@@ -783,25 +783,58 @@
         <li class="md-nav__item">
   <a href="#1" class="md-nav__link">
     <span class="md-ellipsis">
-      1.下载
+      1. 环境要求与克隆仓库
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#2" class="md-nav__link">
+  <a href="#2-cmake-ctest" class="md-nav__link">
     <span class="md-ellipsis">
-      2.编译环境
+      2. 方式一：CMake + CTest 一键构建（推荐）
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. 方式一：CMake + CTest 一键构建（推荐）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#addresssanitizer-threadsanitizer" class="md-nav__link">
+    <span class="md-ellipsis">
+      开启 AddressSanitizer / ThreadSanitizer 检测
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-bazel-bzlmod" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. 方式二：Bazel (Bzlmod)
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#3" class="md-nav__link">
+  <a href="#4-docker" class="md-nav__link">
     <span class="md-ellipsis">
-      3.编译本项目
+      4. 方式三：Docker 免配置开发环境
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-g-clang" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. 方式四：单文件快速编译（g++ / clang++）
     </span>
   </a>
   
@@ -5505,25 +5538,58 @@
         <li class="md-nav__item">
   <a href="#1" class="md-nav__link">
     <span class="md-ellipsis">
-      1.下载
+      1. 环境要求与克隆仓库
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#2" class="md-nav__link">
+  <a href="#2-cmake-ctest" class="md-nav__link">
     <span class="md-ellipsis">
-      2.编译环境
+      2. 方式一：CMake + CTest 一键构建（推荐）
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. 方式一：CMake + CTest 一键构建（推荐）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#addresssanitizer-threadsanitizer" class="md-nav__link">
+    <span class="md-ellipsis">
+      开启 AddressSanitizer / ThreadSanitizer 检测
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-bazel-bzlmod" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. 方式二：Bazel (Bzlmod)
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#3" class="md-nav__link">
+  <a href="#4-docker" class="md-nav__link">
     <span class="md-ellipsis">
-      3.编译本项目
+      4. 方式三：Docker 免配置开发环境
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-g-clang" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. 方式四：单文件快速编译（g++ / clang++）
     </span>
   </a>
   
@@ -5550,31 +5616,73 @@
 
 
 <blockquote>
-<p>💡 <strong>一分钟速览</strong>：克隆、编译与运行 CPlusPlusThings 仓库：Bazel、Docker、g++ 等方式与配套视频说明。</p>
+<p>💡 <strong>一分钟速览</strong>：完整编译与运行 CPlusPlusThings 仓库指南：支持 CMake + CTest 一键构建、ASan/TSan 内存与并发检测开关、Bazel (Bzlmod)、Docker 镜像与 g++/clang++ 单文件编译。</p>
 <p><strong>最后更新：2026-10-13</strong></p>
 </blockquote>
-<h1 id="_1">编译与运行指南<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
-<h2 id="1">1.下载<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
-<p>安装好git，使用下面命令：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>git clone git@github.com:Light-City/CPlusPlusThings.git
-</span></code></pre></div>
-<h2 id="2">2.编译环境<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<h1 id="cplusplusthings">编译与运行 <code>CPlusPlusThings</code> 指南<a class="headerlink" href="#cplusplusthings" title="Permanent link">&para;</a></h1>
+<p><a href="https://github.com/Light-City/CPlusPlusThings"><code>Light-City/CPlusPlusThings</code></a> 内置 <strong>250+ 可独立编译的 C++ 示例目标</strong>（覆盖基础语法、C++11/17/20、STL 源码、并发、惯用法与实战练习），并已在 GitHub Actions 的 Ubuntu GCC / Clang 矩阵下持续验证。</p>
+<hr />
+<h2 id="1">1. 环境要求与克隆仓库<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
 <ul>
-<li>IDE推荐</li>
+<li><strong>编译器</strong>：GCC 9+ / Clang 10+ / MSVC 2019+（支持 C++17；C++20 示例需 GCC 10+ / Clang 13+）</li>
+<li><strong>构建工具</strong>：CMake 3.16+（推荐）或 Bazel 7+，也可直接用 <code>g++</code> / <code>clang++</code> 编译单文件</li>
 </ul>
-<p><a href="https://www.jetbrains.com/clion/">CLION</a></p>
-<ul>
-<li>编译器</li>
-</ul>
-<p><a href="https://ftp.gnu.org/gnu/gcc/">GCC/G++</a></p>
-<h2 id="3">3.编译本项目<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
-<p>方式一: vscode + bazel</p>
-<p><a href="https://www.bilibili.com/video/BV1Rv4y1H7LB/?vd_source=bb6532dcd5b1d6b26125da900adb618e">第一期：Step By Step上手编译本项目</a></p>
-<p>方式二: 免开发环境docker</p>
-<p><a href="https://www.bilibili.com/video/BV1oz4y1a7Pu/?vd_source=bb6532dcd5b1d6b26125da900adb618e">第二期：免开发环境docker</a></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>docker pull xingfranics/cplusplusthings:latest
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/Light-City/CPlusPlusThings.git
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">cd</span><span class="w"> </span>CPlusPlusThings
 </span></code></pre></div>
-<p>方式三: gcc/g++</p>
+<hr />
+<h2 id="2-cmake-ctest">2. 方式一：CMake + CTest 一键构建（推荐）<a class="headerlink" href="#2-cmake-ctest" title="Permanent link">&para;</a></h2>
+<p>支持 CLion、VS Code（CMake Tools）与 Visual Studio 开箱即用，自动生成 <code>compile_commands.json</code> 供 <code>clangd</code> 跳转：</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># 配置并编译全部目标</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>cmake<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-DCMAKE_BUILD_TYPE<span class="o">=</span>Debug<span class="w"> </span>-DCMAKE_EXPORT_COMPILE_COMMANDS<span class="o">=</span>ON
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>-j
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="c1"># 运行内置 CTest 冒烟测试（含 C++17/20 示例自检）</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>ctest<span class="w"> </span>--test-dir<span class="w"> </span>build<span class="w"> </span>--output-on-failure
+</span></code></pre></div>
+<h3 id="addresssanitizer-threadsanitizer">开启 AddressSanitizer / ThreadSanitizer 检测<a class="headerlink" href="#addresssanitizer-threadsanitizer" title="Permanent link">&para;</a></h3>
+<p>仓库顶层 <code>CMakeLists.txt</code> 已内置 <code>-DENABLE_ASAN=ON</code>（ASan + UBSan）与 <code>-DENABLE_TSAN=ON</code> 开关，可按需编译并检测单个模块：</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># 以 ASan + UBSan 编译并运行 C++17 / C++20 示例</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>cmake<span class="w"> </span>-B<span class="w"> </span>build-asan<span class="w"> </span>-DENABLE_ASAN<span class="o">=</span>ON
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>cmake<span class="w"> </span>--build<span class="w"> </span>build-asan<span class="w"> </span>--target<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">  </span>cpp2_0_cpp17__std_variant<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">  </span>cpp2_0_cpp17__string_view_safety<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">  </span>cpp2_0_cpp17__structured_bindings<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">  </span>cpp2_0_cpp20__concepts_and_ranges<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">  </span>cpp2_0_cpp20__bit_cast_and_span<span class="w"> </span>-j
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>ctest<span class="w"> </span>--test-dir<span class="w"> </span>build-asan<span class="w"> </span>-R<span class="w"> </span><span class="s2">"cpp2_0_cpp"</span><span class="w"> </span>--output-on-failure
+</span></code></pre></div>
+<hr />
+<h2 id="3-bazel-bzlmod">3. 方式二：Bazel (Bzlmod)<a class="headerlink" href="#3-bazel-bzlmod" title="Permanent link">&para;</a></h2>
+<p>根目录已配置 <code>MODULE.bazel</code> 与 <code>WORKSPACE</code>，适合习惯按单一目标运行学习的同学：</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>bazel<span class="w"> </span>run<span class="w"> </span>//codingStyleIdioms/3_RAII:RAII
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>bazel<span class="w"> </span>run<span class="w"> </span>//cpp2.0/cpp17:std_variant
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>bazel<span class="w"> </span>run<span class="w"> </span>//cpp2.0/cpp20:concepts_and_ranges
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>bazel<span class="w"> </span>run<span class="w"> </span>//concurrency/Threading_In_CPlusPlus/1.thread:intro
+</span></code></pre></div>
+<blockquote>
+<p>配套视频：<a href="https://www.bilibili.com/video/BV1Rv4y1H7LB/">第 1 期：Step by Step 上手编译本项目</a></p>
+</blockquote>
+<hr />
+<h2 id="4-docker">4. 方式三：Docker 免配置开发环境<a class="headerlink" href="#4-docker" title="Permanent link">&para;</a></h2>
+<p>不想在宿主机折腾工具链，可直接拉取预置镜像：</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>docker<span class="w"> </span>pull<span class="w"> </span>xingfranics/cplusplusthings:latest
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>docker<span class="w"> </span>run<span class="w"> </span>-it<span class="w"> </span>--rm<span class="w"> </span>xingfranics/cplusplusthings:latest<span class="w"> </span>bash
+</span></code></pre></div>
+<blockquote>
+<p>配套视频：<a href="https://www.bilibili.com/video/BV1oz4y1a7Pu/">第 2 期：免开发环境 Docker 上手</a></p>
+</blockquote>
+<hr />
+<h2 id="5-g-clang">5. 方式四：单文件快速编译（<code>g++</code> / <code>clang++</code>）<a class="headerlink" href="#5-g-clang" title="Permanent link">&para;</a></h2>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># 编译 C++17 示例</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>g++<span class="w"> </span>-std<span class="o">=</span>c++17<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>-pthread<span class="w"> </span>cpp2.0/cpp17/std_variant.cpp<span class="w"> </span>-o<span class="w"> </span>std_variant<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./std_variant
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="c1"># 编译 C++20 示例</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>g++<span class="w"> </span>-std<span class="o">=</span>c++20<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>cpp2.0/cpp20/concepts_and_ranges.cpp<span class="w"> </span>-o<span class="w"> </span>concepts_and_ranges<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./concepts_and_ranges
+</span></code></pre></div>
+<blockquote>
+<p>相关阅读：<a href="../cpp-tools/cmake-essentials/">CMake 入门与实战</a> · <a href="../cpp-memory-debug/sanitizers-asan-tsan-ubsan/">ASan / TSan / UBSan 生产排错指南</a></p>
+</blockquote>
 
 
 

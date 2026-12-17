@@ -7,7 +7,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="C++中的多态:在C++中会维护一张虚函数表，根据赋值兼容规则，我们知道父类的指针或者引用是可以指向子类对象的。">
+        <meta name="description" content="手把手演示如何用纯 C 语言结构体嵌套与函数指针表（vtable）模拟 C++ 的封装、继承与运行时多态，剖析内存布局对齐原理，并结合 Linux 内核 file_operations 实战案例对比 C++ 虚表机制。">
       
       
         <meta name="author" content="光城">
@@ -28,7 +28,7 @@
 
     
       
-        <title>C 语言实现 C++ 多态 | C++那些事</title>
+        <title>C 语言如何实现 C++ 多态：手写虚函数表（vtable）与内存布局剖析 | C++那些事</title>
       
     
     
@@ -82,8 +82,8 @@
       <link rel="alternate" hreflang="pt" href="https://light-city.github.io/stories_things/pt/cpp-things/c-polymorphism/">
       <link rel="alternate" hreflang="hi" href="https://light-city.github.io/stories_things/hi/cpp-things/c-polymorphism/">
       <meta property="og:type" content="article">
-      <meta property="og:title" content="C 语言实现 C++ 多态 | C++那些事">
-      <meta property="og:description" content="C++中的多态:在C++中会维护一张虚函数表，根据赋值兼容规则，我们知道父类的指针或者引用是可以指向子类对象的。">
+      <meta property="og:title" content="C 语言如何实现 C++ 多态：手写虚函数表（vtable）与内存布局剖析 | C++那些事">
+      <meta property="og:description" content="手把手演示如何用纯 C 语言结构体嵌套与函数指针表（vtable）模拟 C++ 的封装、继承与运行时多态，剖析内存布局对齐原理，并结合 Linux 内核 file_operations 实战案例对比 C++ 虚表机制。">
       <meta property="og:url" content="https://light-city.github.io/stories_things/zh/cpp-things/c-polymorphism/">
       <meta property="og:site_name" content="C++那些事">
       <meta property="og:locale" content="zh_CN">
@@ -100,11 +100,11 @@
       <meta name="twitter:image:alt" content="C++那些事">
       <link rel="alternate" type="application/rss+xml" title="C++那些事" href="https://light-city.github.io/stories_things/feed.xml">
       <meta name="twitter:card" content="summary_large_image">
-      <meta name="twitter:title" content="C 语言实现 C++ 多态 | C++那些事">
-      <meta name="twitter:description" content="C++中的多态:在C++中会维护一张虚函数表，根据赋值兼容规则，我们知道父类的指针或者引用是可以指向子类对象的。">
+      <meta name="twitter:title" content="C 语言如何实现 C++ 多态：手写虚函数表（vtable）与内存布局剖析 | C++那些事">
+      <meta name="twitter:description" content="手把手演示如何用纯 C 语言结构体嵌套与函数指针表（vtable）模拟 C++ 的封装、继承与运行时多态，剖析内存布局对齐原理，并结合 Linux 内核 file_operations 实战案例对比 C++ 虚表机制。">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C 语言实现 C++ 多态 | C++那些事", "description": "C++中的多态:在C++中会维护一张虚函数表，根据赋值兼容规则，我们知道父类的指针或者引用是可以指向子类对象的。", "inLanguage": "zh", "url": "https://light-city.github.io/stories_things/zh/cpp-things/c-polymorphism/", "mainEntityOfPage": "https://light-city.github.io/stories_things/zh/cpp-things/c-polymorphism/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-10-13", "dateModified": "2026-10-13"}</script>
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "基础进阶", "item": "https://light-city.github.io/stories_things/zh/cpp-things/const/"}, {"@type": "ListItem", "position": 3, "name": "C 语言实现 C++ 多态 | C++那些事", "item": "https://light-city.github.io/stories_things/zh/cpp-things/c-polymorphism/"}]}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C 语言如何实现 C++ 多态：手写虚函数表（vtable）与内存布局剖析 | C++那些事", "description": "手把手演示如何用纯 C 语言结构体嵌套与函数指针表（vtable）模拟 C++ 的封装、继承与运行时多态，剖析内存布局对齐原理，并结合 Linux 内核 file_operations 实战案例对比 C++ 虚表机制。", "inLanguage": "zh", "url": "https://light-city.github.io/stories_things/zh/cpp-things/c-polymorphism/", "mainEntityOfPage": "https://light-city.github.io/stories_things/zh/cpp-things/c-polymorphism/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-10-13", "dateModified": "2026-10-13"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "基础进阶", "item": "https://light-city.github.io/stories_things/zh/cpp-things/const/"}, {"@type": "ListItem", "position": 3, "name": "C 语言如何实现 C++ 多态：手写虚函数表（vtable）与内存布局剖析 | C++那些事", "item": "https://light-city.github.io/stories_things/zh/cpp-things/c-polymorphism/"}]}</script>
   </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              C 语言实现 C++ 多态 | C++那些事
+              C 语言如何实现 C++ 多态：手写虚函数表（vtable）与内存布局剖析 | C++那些事
             
           </span>
         </div>
@@ -965,34 +965,34 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. 映射关系一览
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-c-vtable" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. 工业级 C 多态实现（带独立 vtable，无对象膨胀）
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. 内存布局与关键安全约束
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      关于作者：
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#1c" class="md-nav__link">
-    <span class="md-ellipsis">
-      1.C++实现案例
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#2c" class="md-nav__link">
-    <span class="md-ellipsis">
-      2.C实现
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       相关主题
     </span>
@@ -5519,34 +5519,34 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. 映射关系一览
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-c-vtable" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. 工业级 C 多态实现（带独立 vtable，无对象膨胀）
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. 内存布局与关键安全约束
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      关于作者：
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#1c" class="md-nav__link">
-    <span class="md-ellipsis">
-      1.C++实现案例
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#2c" class="md-nav__link">
-    <span class="md-ellipsis">
-      2.C实现
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       相关主题
     </span>
@@ -5575,34 +5575,112 @@
 
 
 <blockquote>
+<p>💡 <strong>一分钟速览</strong>：手把手演示如何用纯 C 语言结构体嵌套与函数指针表（vtable）模拟 C++ 的封装、继承与运行时多态，剖析内存布局对齐原理，并结合 Linux 内核 file_operations 实战案例对比 C++ 虚表机制。</p>
 <p><strong>最后更新：2026-10-13</strong></p>
 </blockquote>
-<h1 id="c-c">C 语言实现 C++ 多态<a class="headerlink" href="#c-c" title="Permanent link">&para;</a></h1>
-<h2 id="_1">关于作者：<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
-<p>个人公众号：</p>
-<p><img alt="C 语言实现 C++ 多态 | C++那些事" src="https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg"  loading="lazy" decoding="async"/></p>
-<h2 id="1c">1.C++实现案例<a class="headerlink" href="#1c" title="Permanent link">&para;</a></h2>
-<p>C++中的多态:在C++中会维护一张虚函数表，根据赋值兼容规则，我们知道父类的指针或者引用是可以指向子类对象的。</p>
-<p>如果一个父类的指针或者引用调用父类的虚函数则该父类的指针会在自己的虚函数表中查找自己的函数地址，如果该父类对象的指针或者引用指向的是子类的对象，而且该子类已经重写了父类的虚函数，则该指针会调用子类的已经重写的虚函数。</p>
-<p>学习案例代码见:<a href="https://github.com/Light-City/CPlusPlusThings/tree/master/basic_content/c_poly/c++_examp.cpp">c++_examp.cpp</a></p>
-<h2 id="2c">2.C实现<a class="headerlink" href="#2c" title="Permanent link">&para;</a></h2>
-<ul>
-<li>封装</li>
-</ul>
-<p>C语言中是没有class类这个概念的，但是有struct结构体，我们可以考虑使用struct来模拟；</p>
-<p>使用函数指针把属性与方法封装到结构体中。</p>
-<ul>
-<li>继承</li>
-</ul>
-<p>结构体嵌套</p>
-<ul>
-<li>多态</li>
-</ul>
-<p>类与子类方法的函数指针不同</p>
-<p>在C语言的结构体内部是没有成员函数的，如果实现这个父结构体和子结构体共有的函数呢？我们可以考虑使用函数指针来模拟。但是这样处理存在一个缺陷就是：父子各自的函数指针之间指向的不是类似C++中维护的虚函数表而是一块物理内存，如果模拟的函数过多的话就会不容易维护了。</p>
-<p>模拟多态，必须保持函数指针变量对齐(在内容上完全一致，而且变量对齐上也完全一致)。否则父类指针指向子类对象，运行崩溃！</p>
-<p>学习案例代码见:<a href="https://github.com/Light-City/CPlusPlusThings/tree/master/basic_content/c_poly/c_examp.c">c_examp.c</a></p>
-<h2 id="_2">相关主题<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h1 id="c-c">C 语言如何实现 C++ 的封装、继承与多态？<a class="headerlink" href="#c-c" title="Permanent link">&para;</a></h1>
+<p>理解 C++ 面向对象底层机制的最佳方法，就是**用纯 C 语言手写一遍封装、继承和虚函数表（<code>vtable</code>）**。事实上，Linux 内核的 VFS（<code>struct file_operations</code>）、GObject（GTK）与 SQLite 虚拟表引擎，本质上都在使用这套模式。</p>
+<hr />
+<h2 id="1">1. 映射关系一览<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">C++ 面向对象特性</th>
+<th style="text-align: left;">纯 C 语言底层等价实现</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>封装（<code>class</code>）</strong></td>
+<td style="text-align: left;"><code>struct</code> 存放数据 + <code>.c</code> 隐藏静态辅助函数 + 函数指针接口</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>单继承（<code>class Derived : Base</code>）</strong></td>
+<td style="text-align: left;"><strong>将基类 <code>Base</code> 作为派生类 <code>Derived</code> 的第一个成员</strong>（保证首地址完全重合，支持安全指针强转）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>运行时多态（<code>virtual</code>）</strong></td>
+<td style="text-align: left;">基类头部放一个 <code>const VTable* vptr</code>，指向各具体类型共享的静态只读函数指针表</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2-c-vtable">2. 工业级 C 多态实现（带独立 <code>vtable</code>，无对象膨胀）<a class="headerlink" href="#2-c-vtable" title="Permanent link">&para;</a></h2>
+<p>早期简单示例常把函数指针直接塞进每个对象里（每个对象都要多背一份指针拷贝）；更贴近 C++ 真实编译器实现的做法是**将所有虚函数指针抽到静态只读 <code>VTable</code> 结构体中，每个对象只保存 1 个 <code>vptr</code> 指针（8 字节）**：</p>
+<div class="language-c highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">Shape</span><span class="w"> </span><span class="n">Shape</span><span class="p">;</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="cm">/* 1. 虚函数表（每个具体类型全局仅存一份，存放在 .rodata 只读段） */</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="n">area</span><span class="p">)(</span><span class="k">const</span><span class="w"> </span><span class="n">Shape</span><span class="o">*</span><span class="w"> </span><span class="n">self</span><span class="p">);</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">    </span><span class="kt">void</span><span class="w">   </span><span class="p">(</span><span class="o">*</span><span class="n">draw</span><span class="p">)(</span><span class="k">const</span><span class="w"> </span><span class="n">Shape</span><span class="o">*</span><span class="w"> </span><span class="n">self</span><span class="p">);</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="p">}</span><span class="w"> </span><span class="n">ShapeVTable</span><span class="p">;</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="cm">/* 2. 基类：首字段为 vptr */</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="k">struct</span><span class="w"> </span><span class="nc">Shape</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ShapeVTable</span><span class="o">*</span><span class="w"> </span><span class="n">vptr</span><span class="p">;</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">name</span><span class="p">;</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="p">};</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="cm">/* 统一多态派发辅助函数（等价于 C++ 的 s-&gt;draw()） */</span>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="k">static</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">shape_draw</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Shape</span><span class="o">*</span><span class="w"> </span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">s</span><span class="o">-&gt;</span><span class="n">vptr</span><span class="o">-&gt;</span><span class="n">draw</span><span class="p">(</span><span class="n">s</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="k">static</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="nf">shape_area</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Shape</span><span class="o">*</span><span class="w"> </span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">s</span><span class="o">-&gt;</span><span class="n">vptr</span><span class="o">-&gt;</span><span class="n">area</span><span class="p">(</span><span class="n">s</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="cm">/* 3. 派生类 Circle：基类 Shape 必须是第一个成员！ */</span>
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="w">    </span><span class="n">Shape</span><span class="w">  </span><span class="n">base</span><span class="p">;</span><span class="w">   </span><span class="cm">/* offsetof(Circle, base) == 0 */</span>
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">radius</span><span class="p">;</span>
+</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="p">}</span><span class="w"> </span><span class="n">Circle</span><span class="p">;</span>
+</span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>
+</span><span id="__span-0-27"><a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a><span class="k">static</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="nf">circle_area</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Shape</span><span class="o">*</span><span class="w"> </span><span class="n">self</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-28"><a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Circle</span><span class="o">*</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Circle</span><span class="o">*</span><span class="p">)</span><span class="n">self</span><span class="p">;</span><span class="w"> </span><span class="cm">/* C 标准保证首成员地址与结构体地址相同 */</span>
+</span><span id="__span-0-29"><a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mf">3.1415926535</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">c</span><span class="o">-&gt;</span><span class="n">radius</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">c</span><span class="o">-&gt;</span><span class="n">radius</span><span class="p">;</span>
+</span><span id="__span-0-30"><a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a><span class="p">}</span>
+</span><span id="__span-0-31"><a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>
+</span><span id="__span-0-32"><a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">circle_draw</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Shape</span><span class="o">*</span><span class="w"> </span><span class="n">self</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-33"><a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Circle</span><span class="o">*</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Circle</span><span class="o">*</span><span class="p">)</span><span class="n">self</span><span class="p">;</span>
+</span><span id="__span-0-34"><a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Circle(%s): r=%.2f, area=%.2f</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="o">-&gt;</span><span class="n">base</span><span class="p">.</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="o">-&gt;</span><span class="n">radius</span><span class="p">,</span><span class="w"> </span><span class="n">circle_area</span><span class="p">(</span><span class="n">self</span><span class="p">));</span>
+</span><span id="__span-0-35"><a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a><span class="p">}</span>
+</span><span id="__span-0-36"><a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a>
+</span><span id="__span-0-37"><a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a><span class="k">static</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">ShapeVTable</span><span class="w"> </span><span class="n">kCircleVTable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-38"><a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a><span class="w">    </span><span class="p">.</span><span class="n">area</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">circle_area</span><span class="p">,</span>
+</span><span id="__span-0-39"><a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a><span class="w">    </span><span class="p">.</span><span class="n">draw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">circle_draw</span><span class="p">,</span>
+</span><span id="__span-0-40"><a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a><span class="p">};</span>
+</span><span id="__span-0-41"><a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a>
+</span><span id="__span-0-42"><a id="__codelineno-0-42" name="__codelineno-0-42" href="#__codelineno-0-42"></a><span class="kt">void</span><span class="w"> </span><span class="nf">circle_init</span><span class="p">(</span><span class="n">Circle</span><span class="o">*</span><span class="w"> </span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">r</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-43"><a id="__codelineno-0-43" name="__codelineno-0-43" href="#__codelineno-0-43"></a><span class="w">    </span><span class="n">c</span><span class="o">-&gt;</span><span class="n">base</span><span class="p">.</span><span class="n">vptr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">kCircleVTable</span><span class="p">;</span>
+</span><span id="__span-0-44"><a id="__codelineno-0-44" name="__codelineno-0-44" href="#__codelineno-0-44"></a><span class="w">    </span><span class="n">c</span><span class="o">-&gt;</span><span class="n">base</span><span class="p">.</span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">name</span><span class="p">;</span>
+</span><span id="__span-0-45"><a id="__codelineno-0-45" name="__codelineno-0-45" href="#__codelineno-0-45"></a><span class="w">    </span><span class="n">c</span><span class="o">-&gt;</span><span class="n">radius</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="n">r</span><span class="p">;</span>
+</span><span id="__span-0-46"><a id="__codelineno-0-46" name="__codelineno-0-46" href="#__codelineno-0-46"></a><span class="p">}</span>
+</span><span id="__span-0-47"><a id="__codelineno-0-47" name="__codelineno-0-47" href="#__codelineno-0-47"></a>
+</span><span id="__span-0-48"><a id="__codelineno-0-48" name="__codelineno-0-48" href="#__codelineno-0-48"></a><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-49"><a id="__codelineno-0-49" name="__codelineno-0-49" href="#__codelineno-0-49"></a><span class="w">    </span><span class="n">Circle</span><span class="w"> </span><span class="n">c</span><span class="p">;</span>
+</span><span id="__span-0-50"><a id="__codelineno-0-50" name="__codelineno-0-50" href="#__codelineno-0-50"></a><span class="w">    </span><span class="n">circle_init</span><span class="p">(</span><span class="o">&amp;</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="s">"c1"</span><span class="p">,</span><span class="w"> </span><span class="mf">3.0</span><span class="p">);</span>
+</span><span id="__span-0-51"><a id="__codelineno-0-51" name="__codelineno-0-51" href="#__codelineno-0-51"></a>
+</span><span id="__span-0-52"><a id="__codelineno-0-52" name="__codelineno-0-52" href="#__codelineno-0-52"></a><span class="w">    </span><span class="n">Shape</span><span class="o">*</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">Shape</span><span class="o">*</span><span class="p">)</span><span class="o">&amp;</span><span class="n">c</span><span class="p">;</span><span class="w"> </span><span class="cm">/* 基类指针指向派生类对象 */</span>
+</span><span id="__span-0-53"><a id="__codelineno-0-53" name="__codelineno-0-53" href="#__codelineno-0-53"></a><span class="w">    </span><span class="n">shape_draw</span><span class="p">(</span><span class="n">s</span><span class="p">);</span><span class="w">         </span><span class="cm">/* 运行时通过 vptr-&gt;draw 动态派发到 circle_draw */</span>
+</span><span id="__span-0-54"><a id="__codelineno-0-54" name="__codelineno-0-54" href="#__codelineno-0-54"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span id="__span-0-55"><a id="__codelineno-0-55" name="__codelineno-0-55" href="#__codelineno-0-55"></a><span class="p">}</span>
+</span></code></pre></div>
+<hr />
+<h2 id="3">3. 内存布局与关键安全约束<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Circle 对象内存布局:
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>  +0x00: [ base.vptr ] ──▶ kCircleVTable { &amp;circle_area, &amp;circle_draw }
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>  +0x08: [ base.name ] ──▶ "c1"
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>  +0x10: [ radius    ] = 3.0
+</span></code></pre></div>
+<ol>
+<li><strong>为什么 <code>Shape base</code> 必须是第一个成员？</strong></li>
+<li>C 标准明确规定：指向结构体的指针可以安全转换为指向其**第一个成员**的指针（反之亦然，无头部填充字节）。如果把 <code>base</code> 放错位置，<code>(Shape*)&amp;c</code> 强转后解引用会立刻越界崩溃！</li>
+<li><strong>与 C++ 编译器自动生成虚表的区别</strong>：</li>
+<li>C++ 编译器会在构造函数中自动填充 <code>vptr</code>、在多重继承时自动调整 <code>this</code> 指针偏移量（thunk）、支持 <code>dynamic_cast</code> RTTI 与虚析构函数链；</li>
+<li>纯 C 实现需要手工维护 <code>vtable</code> 初始化与类型转换，一旦虚函数增多维护成本高，但拥有**零 C++ 运行时依赖、明确 ABI 布局**的优势（如 Linux 内核驱动接口 <code>struct file_operations</code>）。</li>
+</ol>
+<blockquote>
+<p>配套源码：<a href="https://github.com/Light-City/CPlusPlusThings/tree/master/basic_content/c_poly/c_examp.c"><code>basic_content/c_poly/c_examp.c</code></a> · <a href="https://github.com/Light-City/CPlusPlusThings/tree/master/basic_content/c_poly/c++_examp.cpp"><code>c++_examp.cpp</code></a> · 相关阅读：<a href="../vptr-vtable/">C++ <code>vptr</code> 与 <code>vtable</code> 虚表机制</a></p>
+</blockquote>
+<h2 id="_1">相关主题<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../abstract/">C++ 纯虚函数与抽象类 | C++那些事</a></li>
 <li><a href="../assert/">C++ assert 断言 | C++那些事</a></li>

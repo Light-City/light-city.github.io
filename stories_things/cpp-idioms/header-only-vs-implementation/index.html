@@ -7,7 +7,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="I have recently seen some friends ask a few rather interesting questions, so here is a round-up. These are questions that have come up in real interviews — see how many you know and test your fundamentals.">
+        <meta name="description" content="Complete guide to Header-Only vs separate compilation in C++: trade-offs, why templates/inline/constexpr require visible definitions, and 3 ways to separate template implementations (.tpp, explicit instantiation, C++20 Modules).">
       
       
         <meta name="author" content="光城">
@@ -28,7 +28,7 @@
 
     
       
-        <title>C++ Header-Only vs Implementation Separation | C++那些事</title>
+        <title>C++ Header-Only vs Separate Compilation & Separating Templates | Stories About C++ - C++那些事</title>
       
     
     
@@ -82,8 +82,8 @@
       <link rel="alternate" hreflang="pt" href="https://light-city.github.io/stories_things/pt/cpp-idioms/header-only-vs-implementation/">
       <link rel="alternate" hreflang="hi" href="https://light-city.github.io/stories_things/hi/cpp-idioms/header-only-vs-implementation/">
       <meta property="og:type" content="article">
-      <meta property="og:title" content="C++ Header-Only vs Implementation Separation | C++那些事">
-      <meta property="og:description" content="I have recently seen some friends ask a few rather interesting questions, so here is a round-up. These are questions that have come up in real interviews — see how many you know and test your fundamentals.">
+      <meta property="og:title" content="C++ Header-Only vs Separate Compilation &amp; Separating Templates | Stories About C++">
+      <meta property="og:description" content="Complete guide to Header-Only vs separate compilation in C++: trade-offs, why templates/inline/constexpr require visible definitions, and 3 ways to separate template implementations (.tpp, explicit instantiation, C++20 Modules).">
       <meta property="og:url" content="https://light-city.github.io/stories_things/cpp-idioms/header-only-vs-implementation/">
       <meta property="og:site_name" content="C++那些事">
       <meta property="og:locale" content="en_US">
@@ -99,11 +99,11 @@
       <meta property="og:image:alt" content="C++那些事">
       <meta name="twitter:image:alt" content="C++那些事">
       <meta name="twitter:card" content="summary_large_image">
-      <meta name="twitter:title" content="C++ Header-Only vs Implementation Separation | C++那些事">
-      <meta name="twitter:description" content="I have recently seen some friends ask a few rather interesting questions, so here is a round-up. These are questions that have come up in real interviews — see how many you know and test your fundamentals.">
+      <meta name="twitter:title" content="C++ Header-Only vs Separate Compilation &amp; Separating Templates | Stories About C++">
+      <meta name="twitter:description" content="Complete guide to Header-Only vs separate compilation in C++: trade-offs, why templates/inline/constexpr require visible definitions, and 3 ways to separate template implementations (.tpp, explicit instantiation, C++20 Modules).">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ Header-Only vs Implementation Separation | C++那些事", "description": "I have recently seen some friends ask a few rather interesting questions, so here is a round-up. These are questions that have come up in real interviews — see how many you know and test your fundamentals.", "inLanguage": "en", "url": "https://light-city.github.io/stories_things/cpp-idioms/header-only-vs-implementation/", "mainEntityOfPage": "https://light-city.github.io/stories_things/cpp-idioms/header-only-vs-implementation/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-10-13", "dateModified": "2026-10-13"}</script>
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "Idioms", "item": "https://light-city.github.io/stories_things/cpp-idioms/class-initializer-list/"}, {"@type": "ListItem", "position": 3, "name": "C++ Header-Only vs Implementation Separation | C++那些事", "item": "https://light-city.github.io/stories_things/cpp-idioms/header-only-vs-implementation/"}]}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ Header-Only vs Separate Compilation & Separating Templates | Stories About C++", "description": "Complete guide to Header-Only vs separate compilation in C++: trade-offs, why templates/inline/constexpr require visible definitions, and 3 ways to separate template implementations (.tpp, explicit instantiation, C++20 Modules).", "inLanguage": "en", "url": "https://light-city.github.io/stories_things/cpp-idioms/header-only-vs-implementation/", "mainEntityOfPage": "https://light-city.github.io/stories_things/cpp-idioms/header-only-vs-implementation/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-10-13", "dateModified": "2026-10-13"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "Idioms", "item": "https://light-city.github.io/stories_things/cpp-idioms/class-initializer-list/"}, {"@type": "ListItem", "position": 3, "name": "C++ Header-Only vs Separate Compilation & Separating Templates | Stories About C++", "item": "https://light-city.github.io/stories_things/cpp-idioms/header-only-vs-implementation/"}]}</script>
   </head>
   
   
@@ -121,7 +121,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#c-header-only-vs-implementation-separation" class="md-skip">
+        <a href="#c-header-only-vs-separate-compilation" class="md-skip">
           Skip to content
         </a>
       
@@ -160,7 +160,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              C++ Header-Only vs Implementation Separation | C++那些事
+              C++ Header-Only vs Separate Compilation & Separating Templates | Stories About C++
             
           </span>
         </div>
@@ -2641,6 +2641,33 @@
       Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-trade-off-matrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Trade-Off Matrix
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-why-cant-all-functions-be-separated-into-cpp" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Why Can't All Functions Be Separated into .cpp?
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-three-ways-to-separate-template-declarations-and-definitions" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Three Ways to Separate Template Declarations and Definitions
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#related-topics" class="md-nav__link">
@@ -5488,6 +5515,33 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#1-trade-off-matrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Trade-Off Matrix
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-why-cant-all-functions-be-separated-into-cpp" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Why Can't All Functions Be Separated into .cpp?
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-three-ways-to-separate-template-declarations-and-definitions" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Three Ways to Separate Template Declarations and Definitions
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#related-topics" class="md-nav__link">
     <span class="md-ellipsis">
       Related Topics
@@ -5517,13 +5571,55 @@
 
 
 <blockquote>
+<p>💡 <strong>TL;DR</strong>：Complete guide to Header-Only vs separate compilation in C++: trade-offs, why templates/inline/constexpr require visible definitions, and 3 ways to separate template implementations (.tpp, explicit instantiation, C++20 Modules).</p>
 <p><strong>Last updated：2026-10-13</strong></p>
 </blockquote>
-<h1 id="c-header-only-vs-implementation-separation">C++ Header-Only vs Implementation Separation<a class="headerlink" href="#c-header-only-vs-implementation-separation" title="Permanent link">&para;</a></h1>
-<p>I have recently seen some friends ask a few rather interesting questions, so here is a round-up. These are questions that have come up in real interviews — see how many you know and test your fundamentals.</p>
-<p><strong>Interview question 1: What style do you usually write code in? Header-only? Or declaration separated from implementation?</strong></p>
-<p><strong>Interview question 2: In C++, can every function have its implementation separated from its declaration? Why?</strong></p>
-<p><strong>Interview question 3: What methods exist for separating a template's declaration from its implementation? Please illustrate the pros and cons of each with examples, along with their applicable scenarios?</strong></p>
+<h1 id="c-header-only-vs-separate-compilation">C++ Header-Only vs Separate Compilation<a class="headerlink" href="#c-header-only-vs-separate-compilation" title="Permanent link">&para;</a></h1>
+<p>Choosing between <strong>header-only</strong> and <strong><code>.hpp</code>/<code>.cpp</code> separation</strong> tests your understanding of C++ translation units, linkage, and the One Definition Rule (ODR).</p>
+<hr />
+<h2 id="1-trade-off-matrix">1. Trade-Off Matrix<a class="headerlink" href="#1-trade-off-matrix" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Aspect</th>
+<th style="text-align: left;">Header-Only</th>
+<th style="text-align: left;"><code>.hpp</code> + <code>.cpp</code> Separation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Integration</strong></td>
+<td style="text-align: left;">Drop-in (no linker config; e.g., <code>nlohmann/json</code>, Eigen)</td>
+<td style="text-align: left;">Requires linking <code>.a</code>/<code>.so</code>/<code>.lib</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Build speed</strong></td>
+<td style="text-align: left;">Slower: re-parsed in every TU that includes it</td>
+<td style="text-align: left;"><strong>Fast incremental builds</strong>: editing <code>.cpp</code> recompiles 1 TU</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>ABI &amp; hiding</strong></td>
+<td style="text-align: left;">Exposes internals; hard to maintain binary compatibility</td>
+<td style="text-align: left;">Strong encapsulation &amp; ABI stability (especially with <a href="../pimpl/">PImpl</a>)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2-why-cant-all-functions-be-separated-into-cpp">2. Why Can't All Functions Be Separated into <code>.cpp</code>?<a class="headerlink" href="#2-why-cant-all-functions-be-separated-into-cpp" title="Permanent link">&para;</a></h2>
+<p>Three categories require visible definitions at the call site:
+1. <strong>Templates</strong>: Must be instantiated with concrete types at the call site (otherwise <code>undefined reference</code> at link time).
+2. <strong><code>inline</code> functions</strong>: Must be defined identically in every TU that ODR-uses them.
+3. <strong><code>constexpr</code> / <code>consteval</code> functions</strong>: Must be evaluated at compile time where called.</p>
+<hr />
+<h2 id="3-three-ways-to-separate-template-declarations-and-definitions">3. Three Ways to Separate Template Declarations and Definitions<a class="headerlink" href="#3-three-ways-to-separate-template-declarations-and-definitions" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong><code>.hpp</code> + <code>.tpp</code> / <code>.inl</code> inclusion</strong>: Keeps declaration headers readable by <code>#include "foo.tpp"</code> at the bottom of <code>foo.hpp</code> (does not cut compile time).</li>
+<li><strong>Explicit instantiation (<code>template class Solver&lt;double&gt;;</code> + <code>extern template</code>)</strong>: Truly hides implementation in <code>.cpp</code> and speeds up builds when the supported type set is closed.</li>
+<li><strong>C++20 Modules (<code>export module</code>)</strong>: Precompiles template interfaces into binary module interfaces (BMI) without repeated header parsing.</li>
+</ol>
+<blockquote>
+<p>Related: <a href="../pimpl/">PImpl Idiom</a> · <a href="../../modern-cpp/cpp20/cpp20-modules/">C++20 Modules</a> · <a href="../">C++ Idioms Hub</a></p>
+</blockquote>
 <h2 id="related-topics">Related Topics<a class="headerlink" href="#related-topics" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../avoid-default-constructor/">C++ Avoiding the Default Constructor | C++那些事</a></li>

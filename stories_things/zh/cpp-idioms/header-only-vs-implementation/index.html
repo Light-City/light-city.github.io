@@ -7,7 +7,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="最近看到一些小伙伴问到了几个比较有趣的问题，这里总结一下，这些都是实际面试中出现过的问题，看看你知道多少，考察一下底子。">
+        <meta name="description" content="深度解答 C++ Header-Only 与声明实现分离的三大面试核心问题：两者权衡对比、为什么模板与 inline/constexpr 函数不能常规分离，以及 .tpp 包含、显式实例化与 C++20 Modules 三种分离方案。">
       
       
         <meta name="author" content="光城">
@@ -28,7 +28,7 @@
 
     
       
-        <title>C++ Header-Only 与实现分离 | C++那些事</title>
+        <title>C++ Header-Only 与声明实现分离详解：模板分离的 3 种方案 | C++那些事</title>
       
     
     
@@ -82,8 +82,8 @@
       <link rel="alternate" hreflang="pt" href="https://light-city.github.io/stories_things/pt/cpp-idioms/header-only-vs-implementation/">
       <link rel="alternate" hreflang="hi" href="https://light-city.github.io/stories_things/hi/cpp-idioms/header-only-vs-implementation/">
       <meta property="og:type" content="article">
-      <meta property="og:title" content="C++ Header-Only 与实现分离 | C++那些事">
-      <meta property="og:description" content="最近看到一些小伙伴问到了几个比较有趣的问题，这里总结一下，这些都是实际面试中出现过的问题，看看你知道多少，考察一下底子。">
+      <meta property="og:title" content="C++ Header-Only 与声明实现分离详解：模板分离的 3 种方案 | C++那些事">
+      <meta property="og:description" content="深度解答 C++ Header-Only 与声明实现分离的三大面试核心问题：两者权衡对比、为什么模板与 inline/constexpr 函数不能常规分离，以及 .tpp 包含、显式实例化与 C++20 Modules 三种分离方案。">
       <meta property="og:url" content="https://light-city.github.io/stories_things/zh/cpp-idioms/header-only-vs-implementation/">
       <meta property="og:site_name" content="C++那些事">
       <meta property="og:locale" content="zh_CN">
@@ -100,11 +100,11 @@
       <meta name="twitter:image:alt" content="C++那些事">
       <link rel="alternate" type="application/rss+xml" title="C++那些事" href="https://light-city.github.io/stories_things/feed.xml">
       <meta name="twitter:card" content="summary_large_image">
-      <meta name="twitter:title" content="C++ Header-Only 与实现分离 | C++那些事">
-      <meta name="twitter:description" content="最近看到一些小伙伴问到了几个比较有趣的问题，这里总结一下，这些都是实际面试中出现过的问题，看看你知道多少，考察一下底子。">
+      <meta name="twitter:title" content="C++ Header-Only 与声明实现分离详解：模板分离的 3 种方案 | C++那些事">
+      <meta name="twitter:description" content="深度解答 C++ Header-Only 与声明实现分离的三大面试核心问题：两者权衡对比、为什么模板与 inline/constexpr 函数不能常规分离，以及 .tpp 包含、显式实例化与 C++20 Modules 三种分离方案。">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ Header-Only 与实现分离 | C++那些事", "description": "最近看到一些小伙伴问到了几个比较有趣的问题，这里总结一下，这些都是实际面试中出现过的问题，看看你知道多少，考察一下底子。", "inLanguage": "zh", "url": "https://light-city.github.io/stories_things/zh/cpp-idioms/header-only-vs-implementation/", "mainEntityOfPage": "https://light-city.github.io/stories_things/zh/cpp-idioms/header-only-vs-implementation/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-10-13", "dateModified": "2026-10-13"}</script>
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "惯用法", "item": "https://light-city.github.io/stories_things/zh/cpp-idioms/class-initializer-list/"}, {"@type": "ListItem", "position": 3, "name": "C++ Header-Only 与实现分离 | C++那些事", "item": "https://light-city.github.io/stories_things/zh/cpp-idioms/header-only-vs-implementation/"}]}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ Header-Only 与声明实现分离详解：模板分离的 3 种方案 | C++那些事", "description": "深度解答 C++ Header-Only 与声明实现分离的三大面试核心问题：两者权衡对比、为什么模板与 inline/constexpr 函数不能常规分离，以及 .tpp 包含、显式实例化与 C++20 Modules 三种分离方案。", "inLanguage": "zh", "url": "https://light-city.github.io/stories_things/zh/cpp-idioms/header-only-vs-implementation/", "mainEntityOfPage": "https://light-city.github.io/stories_things/zh/cpp-idioms/header-only-vs-implementation/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-10-13", "dateModified": "2026-10-13"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "惯用法", "item": "https://light-city.github.io/stories_things/zh/cpp-idioms/class-initializer-list/"}, {"@type": "ListItem", "position": 3, "name": "C++ Header-Only 与声明实现分离详解：模板分离的 3 种方案 | C++那些事", "item": "https://light-city.github.io/stories_things/zh/cpp-idioms/header-only-vs-implementation/"}]}</script>
   </head>
   
   
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              C++ Header-Only 与实现分离 | C++那些事
+              C++ Header-Only 与声明实现分离详解：模板分离的 3 种方案 | C++那些事
             
           </span>
         </div>
@@ -2642,6 +2642,66 @@
       目录
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-header-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Header-Only 与声明实现分离怎么选？
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-c" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. C++ 里所有函数都能声明与实现分离吗？为什么？
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. 模板的声明与实现分离：3 种工程方案对比
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. 模板的声明与实现分离：3 种工程方案对比">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hpp-tpp-inl" class="md-nav__link">
+    <span class="md-ellipsis">
+      方案一：.hpp + .tpp（或 .inl）文件拆分（最常用）
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#explicit-instantiation" class="md-nav__link">
+    <span class="md-ellipsis">
+      方案二：显式模板实例化（Explicit Instantiation，适合类型集合有限）
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c20-modules" class="md-nav__link">
+    <span class="md-ellipsis">
+      方案三：C++20 Modules（现代终极解）
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#_1" class="md-nav__link">
@@ -5489,6 +5549,66 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#1-header-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Header-Only 与声明实现分离怎么选？
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-c" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. C++ 里所有函数都能声明与实现分离吗？为什么？
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. 模板的声明与实现分离：3 种工程方案对比
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. 模板的声明与实现分离：3 种工程方案对比">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hpp-tpp-inl" class="md-nav__link">
+    <span class="md-ellipsis">
+      方案一：.hpp + .tpp（或 .inl）文件拆分（最常用）
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#explicit-instantiation" class="md-nav__link">
+    <span class="md-ellipsis">
+      方案二：显式模板实例化（Explicit Instantiation，适合类型集合有限）
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c20-modules" class="md-nav__link">
+    <span class="md-ellipsis">
+      方案三：C++20 Modules（现代终极解）
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       相关主题
@@ -5518,13 +5638,115 @@
 
 
 <blockquote>
+<p>💡 <strong>一分钟速览</strong>：深度解答 C++ Header-Only 与声明实现分离的三大面试核心问题：两者权衡对比、为什么模板与 inline/constexpr 函数不能常规分离，以及 .tpp 包含、显式实例化与 C++20 Modules 三种分离方案。</p>
 <p><strong>最后更新：2026-10-13</strong></p>
 </blockquote>
-<h1 id="c-header-only">C++ Header-Only 与实现分离<a class="headerlink" href="#c-header-only" title="Permanent link">&para;</a></h1>
-<p>最近看到一些小伙伴问到了几个比较有趣的问题，这里总结一下，这些都是实际面试中出现过的问题，看看你知道多少，考察一下底子。</p>
-<p><strong>面试问题1：你通常编写代码的风格是什么？Header-Only？还是声明与实现分离？</strong></p>
-<p><strong>面试问题2：C++里面是否所有的函数可以分离实现与声明？为什么？</strong></p>
-<p><strong>面试问题3：模版的声明与实现分离有哪些方法？请举例说明各自优缺点，适用场景？</strong></p>
+<h1 id="c-header-only">C++ Header-Only 与声明实现分离详解<a class="headerlink" href="#c-header-only" title="Permanent link">&para;</a></h1>
+<p>在 C++ 面试与库架构设计中，“Header-Only vs 声明与实现分离（<code>.hpp/.cpp</code>）”是最能考察工程师对**编译链接模型（Translation Unit &amp; ODR）**理解深度的经典问题。</p>
+<hr />
+<h2 id="1-header-only">1. Header-Only 与声明实现分离怎么选？<a class="headerlink" href="#1-header-only" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">维度</th>
+<th style="text-align: left;">Header-Only（全头文件）</th>
+<th style="text-align: left;">声明与实现分离（<code>.hpp</code> + <code>.cpp</code>）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>接入成本</strong></td>
+<td style="text-align: left;">极低：拷贝头文件即可，无需链接 <code>.a</code>/<code>.so</code>（如 <code>nlohmann/json</code>、<code>fmt</code>、Eigen）</td>
+<td style="text-align: left;">需要配置构建系统链接静态库/动态库</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>编译速度</strong></td>
+<td style="text-align: left;">差：每个 <code>#include</code> 它的 <code>.cpp</code> 都要重复解析与编译，改动一行引发大面积重编</td>
+<td style="text-align: left;"><strong>优秀</strong>：修改 <code>.cpp</code> 实现只需重编 1 个翻译单元</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>内联优化</strong></td>
+<td style="text-align: left;">天然支持跨模块内联（不依赖 LTO）</td>
+<td style="text-align: left;">非 LTO 模式下跨翻译单元难以内联</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>ABI 与信息隐藏</strong></td>
+<td style="text-align: left;">无法隐藏实现细节，难以维护二进制兼容</td>
+<td style="text-align: left;">配合 <a href="../pimpl/">PImpl 惯用法</a> 可实现强 ABI 稳定与代码隐藏</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>典型适用场景</strong></td>
+<td style="text-align: left;">高度泛型模板库、轻量工具库</td>
+<td style="text-align: left;">大型业务工程、底层引擎、闭源 SDK 与共享库</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2-c">2. C++ 里所有函数都能声明与实现分离吗？为什么？<a class="headerlink" href="#2-c" title="Permanent link">&para;</a></h2>
+<p><strong>答案：不能。</strong> 以下三类实体在传统编译模型下必须让编译器在**调用点可见其完整定义**：</p>
+<ol>
+<li><strong>函数模板与类模板的成员函数</strong>：模板不是真正的机器码，而是“代码生成蓝图”。当 <code>main.cpp</code> 调用 <code>max_val&lt;int&gt;(1, 2)</code> 时，编译器必须在当前翻译单元看到模板定义才能实例化出 <code>max_val&lt;int&gt;</code>；如果定义藏在 <code>math.cpp</code> 里且未显式实例化，链接阶段必然报 <code>undefined reference</code>。</li>
+<li><strong><code>inline</code> 函数</strong>：C++ 要求 <code>inline</code> 函数在**每一个使用它的翻译单元**中都有完全一致的定义（满足 ODR 规则），否则无法完成内联展开且行为未定义。</li>
+<li><strong><code>constexpr</code> / <code>consteval</code> 函数</strong>：编译期求值需要编译器在调用点直接解释执行函数体，因此定义必须放在头文件中。</li>
+</ol>
+<hr />
+<h2 id="3-3">3. 模板的声明与实现分离：3 种工程方案对比<a class="headerlink" href="#3-3" title="Permanent link">&para;</a></h2>
+<p>如果你希望头文件保持干净，或者必须把模板实现拆出主头文件，有 3 种主流方案：</p>
+<h3 id="hpp-tpp-inl">方案一：<code>.hpp</code> + <code>.tpp</code>（或 <code>.inl</code>）文件拆分（最常用）<a class="headerlink" href="#hpp-tpp-inl" title="Permanent link">&para;</a></h3>
+<p>在头文件末尾 <code>#include "matrix.tpp"</code>，逻辑上分离声明与实现，编译期仍合并在同一翻译单元：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1">// matrix.hpp</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="cp">#pragma once</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="k">class</span><span class="w"> </span><span class="nc">Matrix</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="k">public</span><span class="o">:</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="k">explicit</span><span class="w"> </span><span class="n">Matrix</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">n</span><span class="p">);</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span><span class="n">T</span><span class="w"> </span><span class="nf">trace</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="p">};</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">"matrix.tpp"</span><span class="w"> </span><span class="c1">// 放在声明之后</span>
+</span></code></pre></div>
+<ul>
+<li><strong>优点</strong>：头文件清爽易读，支持任意类型 <code>T</code> 实例化。</li>
+<li><strong>缺点</strong>：并未减少编译时间（本质上仍是头文件包含）。</li>
+</ul>
+<h3 id="explicit-instantiation">方案二：显式模板实例化（Explicit Instantiation，适合类型集合有限）<a class="headerlink" href="#explicit-instantiation" title="Permanent link">&para;</a></h3>
+<p>如果你明确知道模板只会用于少数几种类型（如 <code>float</code>、<code>double</code>），可以把实现真正放进 <code>.cpp</code>，并在 <code>.cpp</code> 末尾显式实例化，同时在 <code>.hpp</code> 用 <code>extern template</code> 禁止调用方重复实例化：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1">// solver.hpp</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="cp">#pragma once</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="k">class</span><span class="w"> </span><span class="nc">Solver</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="k">public</span><span class="o">:</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">    </span><span class="n">T</span><span class="w"> </span><span class="n">solve</span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="p">};</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="k">extern</span><span class="w"> </span><span class="k">template</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Solver</span><span class="o">&lt;</span><span class="kt">float</span><span class="o">&gt;</span><span class="p">;</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="k">extern</span><span class="w"> </span><span class="k">template</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Solver</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="p">;</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="c1">// solver.cpp</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">"solver.hpp"</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="n">T</span><span class="w"> </span><span class="n">Solver</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;::</span><span class="n">solve</span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">T</span><span class="p">{</span><span class="mi">1</span><span class="p">};</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>
+</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="k">template</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Solver</span><span class="o">&lt;</span><span class="kt">float</span><span class="o">&gt;</span><span class="p">;</span>
+</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="k">template</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Solver</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="p">;</span>
+</span></code></pre></div>
+<ul>
+<li><strong>优点</strong>：<strong>真正大幅缩短编译时间</strong>，且彻底隐藏实现源码。</li>
+<li><strong>缺点</strong>：调用方无法对未列出的自定义类型进行实例化（会链接报错）。</li>
+</ul>
+<h3 id="c20-modules">方案三：C++20 Modules（现代终极解）<a class="headerlink" href="#c20-modules" title="Permanent link">&para;</a></h3>
+<p>使用 C++20 <code>export module</code> 将模板接口编译为二进制模块接口（BMI），既支持任意类型实例化，又避免文本级 <code>#include</code> 重复解析：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1">// math.ixx</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">export</span><span class="w"> </span><span class="k">module</span><span class="w"> </span><span class="n">mymath</span><span class="p">;</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="k">export</span><span class="w"> </span><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">T</span><span class="w"> </span><span class="n">add</span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</span></code></pre></div>
+<ul>
+<li><strong>优点</strong>：消除宏污染，显著加速大型模板工程编译。</li>
+<li><strong>缺点</strong>：目前仍受限于团队编译器版本与 CMake/Bazel 构建链成熟度。</li>
+</ul>
+<blockquote>
+<p>相关阅读：<a href="../pimpl/">C++ PImpl 编译防火墙</a> · <a href="../../modern-cpp/cpp20/cpp20-modules/">C++20 模块 Modules</a> · <a href="../">C++ 惯用法专栏</a></p>
+</blockquote>
 <h2 id="_1">相关主题<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../avoid-default-constructor/">C++ 避免默认构造函数 | C++那些事</a></li>

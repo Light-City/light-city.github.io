@@ -7,7 +7,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Clone, build, and run the CPlusPlusThings repository: with Bazel, Docker, g++, and other options, plus notes on the companion videos.">
+        <meta name="description" content="How to build and run CPlusPlusThings: CMake + CTest with built-in ASan/TSan options, Bazel (Bzlmod), Docker, and standalone g++/clang++ single-file builds.">
       
       
         <meta name="author" content="光城">
@@ -28,7 +28,7 @@
 
     
       
-        <title>Build and Run Guide | C++那些事</title>
+        <title>Build & Run Guide for CPlusPlusThings (CMake, Bazel, ASan & Docker) | Stories About C++ - C++那些事</title>
       
     
     
@@ -82,8 +82,8 @@
       <link rel="alternate" hreflang="pt" href="https://light-city.github.io/stories_things/pt/how-to-build-cplusplusthings/">
       <link rel="alternate" hreflang="hi" href="https://light-city.github.io/stories_things/hi/how-to-build-cplusplusthings/">
       <meta property="og:type" content="article">
-      <meta property="og:title" content="Build and Run Guide | C++那些事">
-      <meta property="og:description" content="Clone, build, and run the CPlusPlusThings repository: with Bazel, Docker, g++, and other options, plus notes on the companion videos.">
+      <meta property="og:title" content="Build &amp; Run Guide for CPlusPlusThings (CMake, Bazel, ASan &amp; Docker) | Stories About C++">
+      <meta property="og:description" content="How to build and run CPlusPlusThings: CMake + CTest with built-in ASan/TSan options, Bazel (Bzlmod), Docker, and standalone g++/clang++ single-file builds.">
       <meta property="og:url" content="https://light-city.github.io/stories_things/how-to-build-cplusplusthings/">
       <meta property="og:site_name" content="C++那些事">
       <meta property="og:locale" content="en_US">
@@ -99,12 +99,12 @@
       <meta property="og:image:alt" content="C++那些事">
       <meta name="twitter:image:alt" content="C++那些事">
       <meta name="twitter:card" content="summary_large_image">
-      <meta name="twitter:title" content="Build and Run Guide | C++那些事">
-      <meta name="twitter:description" content="Clone, build, and run the CPlusPlusThings repository: with Bazel, Docker, g++, and other options, plus notes on the companion videos.">
+      <meta name="twitter:title" content="Build &amp; Run Guide for CPlusPlusThings (CMake, Bazel, ASan &amp; Docker) | Stories About C++">
+      <meta name="twitter:description" content="How to build and run CPlusPlusThings: CMake + CTest with built-in ASan/TSan options, Bazel (Bzlmod), Docker, and standalone g++/clang++ single-file builds.">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Build and Run Guide | C++那些事", "description": "Clone, build, and run the CPlusPlusThings repository: with Bazel, Docker, g++, and other options, plus notes on the companion videos.", "inLanguage": "en", "url": "https://light-city.github.io/stories_things/how-to-build-cplusplusthings/", "mainEntityOfPage": "https://light-city.github.io/stories_things/how-to-build-cplusplusthings/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-10-13", "dateModified": "2026-10-13"}</script>
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "Build and Run Guide | C++那些事", "item": "https://light-city.github.io/stories_things/how-to-build-cplusplusthings/"}]}</script>
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Build and Run Guide | C++那些事", "inLanguage": "en", "step": [{"@type": "HowToStep", "name": "1. Download"}, {"@type": "HowToStep", "name": "2. Build Environment"}, {"@type": "HowToStep", "name": "3. Building This Project"}]}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Build & Run Guide for CPlusPlusThings (CMake, Bazel, ASan & Docker) | Stories About C++", "description": "How to build and run CPlusPlusThings: CMake + CTest with built-in ASan/TSan options, Bazel (Bzlmod), Docker, and standalone g++/clang++ single-file builds.", "inLanguage": "en", "url": "https://light-city.github.io/stories_things/how-to-build-cplusplusthings/", "mainEntityOfPage": "https://light-city.github.io/stories_things/how-to-build-cplusplusthings/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-10-13", "dateModified": "2026-10-13"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "Build & Run Guide for CPlusPlusThings (CMake, Bazel, ASan & Docker) | Stories About C++", "item": "https://light-city.github.io/stories_things/how-to-build-cplusplusthings/"}]}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Build & Run Guide for CPlusPlusThings (CMake, Bazel, ASan & Docker) | Stories About C++", "inLanguage": "en", "step": [{"@type": "HowToStep", "name": "1. Clone &amp;amp; Prerequisites"}, {"@type": "HowToStep", "name": "2. Option 1: CMake + CTest (Recommended)"}, {"@type": "HowToStep", "name": "3. Option 2: Bazel (Bzlmod)"}, {"@type": "HowToStep", "name": "4. Option 3: Docker or Single-File"}]}</script>
   </head>
   
   
@@ -122,7 +122,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#build-and-run-guide" class="md-skip">
+        <a href="#build-run-guide-for-cplusplusthings" class="md-skip">
           Skip to content
         </a>
       
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Build and Run Guide | C++那些事
+              Build & Run Guide for CPlusPlusThings (CMake, Bazel, ASan & Docker) | Stories About C++
             
           </span>
         </div>
@@ -780,27 +780,51 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-download" class="md-nav__link">
+  <a href="#1-clone-prerequisites" class="md-nav__link">
     <span class="md-ellipsis">
-      1. Download
+      1. Clone &amp; Prerequisites
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-build-environment" class="md-nav__link">
+  <a href="#2-option-1-cmake-ctest-recommended" class="md-nav__link">
     <span class="md-ellipsis">
-      2. Build Environment
+      2. Option 1: CMake + CTest (Recommended)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Option 1: CMake + CTest (Recommended)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#enable-addresssanitizer-ubsan" class="md-nav__link">
+    <span class="md-ellipsis">
+      Enable AddressSanitizer + UBSan
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-option-2-bazel-bzlmod" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Option 2: Bazel (Bzlmod)
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-building-this-project" class="md-nav__link">
+  <a href="#4-option-3-docker-or-single-file-g-clang" class="md-nav__link">
     <span class="md-ellipsis">
-      3. Building This Project
+      4. Option 3: Docker or Single-File g++ / clang++
     </span>
   </a>
   
@@ -5502,27 +5526,51 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-download" class="md-nav__link">
+  <a href="#1-clone-prerequisites" class="md-nav__link">
     <span class="md-ellipsis">
-      1. Download
+      1. Clone &amp; Prerequisites
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-build-environment" class="md-nav__link">
+  <a href="#2-option-1-cmake-ctest-recommended" class="md-nav__link">
     <span class="md-ellipsis">
-      2. Build Environment
+      2. Option 1: CMake + CTest (Recommended)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Option 1: CMake + CTest (Recommended)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#enable-addresssanitizer-ubsan" class="md-nav__link">
+    <span class="md-ellipsis">
+      Enable AddressSanitizer + UBSan
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-option-2-bazel-bzlmod" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Option 2: Bazel (Bzlmod)
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-building-this-project" class="md-nav__link">
+  <a href="#4-option-3-docker-or-single-file-g-clang" class="md-nav__link">
     <span class="md-ellipsis">
-      3. Building This Project
+      4. Option 3: Docker or Single-File g++ / clang++
     </span>
   </a>
   
@@ -5549,31 +5597,46 @@
 
 
 <blockquote>
-<p>💡 <strong>TL;DR</strong>：Clone, build, and run the CPlusPlusThings repository: with Bazel, Docker, g++, and other options, plus notes on the companion videos.</p>
+<p>💡 <strong>TL;DR</strong>：How to build and run CPlusPlusThings: CMake + CTest with built-in ASan/TSan options, Bazel (Bzlmod), Docker, and standalone g++/clang++ single-file builds.</p>
 <p><strong>Last updated：2026-10-13</strong></p>
 </blockquote>
-<h1 id="build-and-run-guide">Build and Run Guide<a class="headerlink" href="#build-and-run-guide" title="Permanent link">&para;</a></h1>
-<h2 id="1-download">1. Download<a class="headerlink" href="#1-download" title="Permanent link">&para;</a></h2>
-<p>Once git is installed, use the following command:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>git clone git@github.com:Light-City/CPlusPlusThings.git
-</span></code></pre></div>
-<h2 id="2-build-environment">2. Build Environment<a class="headerlink" href="#2-build-environment" title="Permanent link">&para;</a></h2>
+<h1 id="build-run-guide-for-cplusplusthings">Build &amp; Run Guide for <code>CPlusPlusThings</code><a class="headerlink" href="#build-run-guide-for-cplusplusthings" title="Permanent link">&para;</a></h1>
+<p><a href="https://github.com/Light-City/CPlusPlusThings"><code>Light-City/CPlusPlusThings</code></a> ships with <strong>250+ compilable C++ targets</strong> (including C++17/20 self-checking examples) continuously verified on GCC and Clang via GitHub Actions.</p>
+<hr />
+<h2 id="1-clone-prerequisites">1. Clone &amp; Prerequisites<a class="headerlink" href="#1-clone-prerequisites" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Recommended IDE</li>
+<li><strong>Compiler</strong>: GCC 9+, Clang 10+, or MSVC 2019+ (GCC 10+ / Clang 13+ for C++20 targets)</li>
+<li><strong>Build tool</strong>: CMake 3.16+ (recommended) or Bazel 7+</li>
 </ul>
-<p><a href="https://www.jetbrains.com/clion/">CLION</a></p>
-<ul>
-<li>Compiler</li>
-</ul>
-<p><a href="https://ftp.gnu.org/gnu/gcc/">GCC/G++</a></p>
-<h2 id="3-building-this-project">3. Building This Project<a class="headerlink" href="#3-building-this-project" title="Permanent link">&para;</a></h2>
-<p>Option 1: vscode + bazel</p>
-<p><a href="https://www.bilibili.com/video/BV1Rv4y1H7LB/?vd_source=bb6532dcd5b1d6b26125da900adb618e">Episode 1: Step By Step — Building This Project</a></p>
-<p>Option 2: docker, no dev environment required</p>
-<p><a href="https://www.bilibili.com/video/BV1oz4y1a7Pu/?vd_source=bb6532dcd5b1d6b26125da900adb618e">Episode 2: docker without a dev environment</a></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>docker pull xingfranics/cplusplusthings:latest
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/Light-City/CPlusPlusThings.git
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">cd</span><span class="w"> </span>CPlusPlusThings
 </span></code></pre></div>
-<p>Option 3: gcc/g++</p>
+<hr />
+<h2 id="2-option-1-cmake-ctest-recommended">2. Option 1: CMake + CTest (Recommended)<a class="headerlink" href="#2-option-1-cmake-ctest-recommended" title="Permanent link">&para;</a></h2>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>cmake<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-DCMAKE_BUILD_TYPE<span class="o">=</span>Debug<span class="w"> </span>-DCMAKE_EXPORT_COMPILE_COMMANDS<span class="o">=</span>ON
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>-j
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>ctest<span class="w"> </span>--test-dir<span class="w"> </span>build<span class="w"> </span>--output-on-failure
+</span></code></pre></div>
+<h3 id="enable-addresssanitizer-ubsan">Enable AddressSanitizer + UBSan<a class="headerlink" href="#enable-addresssanitizer-ubsan" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>cmake<span class="w"> </span>-B<span class="w"> </span>build-asan<span class="w"> </span>-DENABLE_ASAN<span class="o">=</span>ON
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>cmake<span class="w"> </span>--build<span class="w"> </span>build-asan<span class="w"> </span>--target<span class="w"> </span>cpp2_0_cpp17__std_variant<span class="w"> </span>cpp2_0_cpp20__concepts_and_ranges<span class="w"> </span>-j
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>ctest<span class="w"> </span>--test-dir<span class="w"> </span>build-asan<span class="w"> </span>-R<span class="w"> </span><span class="s2">"cpp2_0_cpp"</span><span class="w"> </span>--output-on-failure
+</span></code></pre></div>
+<hr />
+<h2 id="3-option-2-bazel-bzlmod">3. Option 2: Bazel (Bzlmod)<a class="headerlink" href="#3-option-2-bazel-bzlmod" title="Permanent link">&para;</a></h2>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>bazel<span class="w"> </span>run<span class="w"> </span>//codingStyleIdioms/3_RAII:RAII
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>bazel<span class="w"> </span>run<span class="w"> </span>//cpp2.0/cpp17:std_variant
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>bazel<span class="w"> </span>run<span class="w"> </span>//cpp2.0/cpp20:concepts_and_ranges
+</span></code></pre></div>
+<hr />
+<h2 id="4-option-3-docker-or-single-file-g-clang">4. Option 3: Docker or Single-File <code>g++</code> / <code>clang++</code><a class="headerlink" href="#4-option-3-docker-or-single-file-g-clang" title="Permanent link">&para;</a></h2>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>docker<span class="w"> </span>pull<span class="w"> </span>xingfranics/cplusplusthings:latest
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="c1"># Or compile a single file directly:</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>g++<span class="w"> </span>-std<span class="o">=</span>c++20<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>cpp2.0/cpp20/bit_cast_and_span.cpp<span class="w"> </span>-o<span class="w"> </span>bit_cast_and_span<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./bit_cast_and_span
+</span></code></pre></div>
+<blockquote>
+<p>Related: <a href="../cpp-tools/cmake-essentials/">CMake Essentials</a> · <a href="../cpp-memory-debug/sanitizers-asan-tsan-ubsan/">ASan, TSan &amp; UBSan Playbook</a></p>
+</blockquote>
 
 
 
