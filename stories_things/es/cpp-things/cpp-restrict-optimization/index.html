@@ -7,7 +7,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="https://github.com/ClickHouse/ClickHouse/pull/19946">
+        <meta name="description" content="Cómo el calificador __restrict en C++ elimina conflictos de aliasing de punteros, habilita la vectorización SIMD y mejora el rendimiento en bucles críticos.">
       
       
         <meta name="author" content="光城">
@@ -83,7 +83,7 @@
       <link rel="alternate" hreflang="hi" href="https://light-city.github.io/stories_things/hi/cpp-things/cpp-restrict-optimization/">
       <meta property="og:type" content="article">
       <meta property="og:title" content="C++ restrict y optimización del compilador | C++那些事">
-      <meta property="og:description" content="https://github.com/ClickHouse/ClickHouse/pull/19946">
+      <meta property="og:description" content="Cómo el calificador __restrict en C++ elimina conflictos de aliasing de punteros, habilita la vectorización SIMD y mejora el rendimiento en bucles críticos.">
       <meta property="og:url" content="https://light-city.github.io/stories_things/es/cpp-things/cpp-restrict-optimization/">
       <meta property="og:site_name" content="C++那些事">
       <meta property="og:locale" content="es_ES">
@@ -100,9 +100,9 @@
       <meta name="twitter:image:alt" content="C++那些事">
       <meta name="twitter:card" content="summary_large_image">
       <meta name="twitter:title" content="C++ restrict y optimización del compilador | C++那些事">
-      <meta name="twitter:description" content="https://github.com/ClickHouse/ClickHouse/pull/19946">
+      <meta name="twitter:description" content="Cómo el calificador __restrict en C++ elimina conflictos de aliasing de punteros, habilita la vectorización SIMD y mejora el rendimiento en bucles críticos.">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ restrict y optimización del compilador | C++那些事", "description": "https://github.com/ClickHouse/ClickHouse/pull/19946", "inLanguage": "es", "url": "https://light-city.github.io/stories_things/es/cpp-things/cpp-restrict-optimization/", "mainEntityOfPage": "https://light-city.github.io/stories_things/es/cpp-things/cpp-restrict-optimization/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-10-12", "dateModified": "2026-10-12"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ restrict y optimización del compilador | C++那些事", "description": "Cómo el calificador __restrict en C++ elimina conflictos de aliasing de punteros, habilita la vectorización SIMD y mejora el rendimiento en bucles críticos.", "inLanguage": "es", "url": "https://light-city.github.io/stories_things/es/cpp-things/cpp-restrict-optimization/", "mainEntityOfPage": "https://light-city.github.io/stories_things/es/cpp-things/cpp-restrict-optimization/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-12-19", "dateModified": "2026-12-19"}</script>
       <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "Mecanismos avanzados del lenguaje", "item": "https://light-city.github.io/stories_things/es/cpp-things/cpp-mutable-keyword/"}, {"@type": "ListItem", "position": 3, "name": "Fundamentos y más", "item": "https://light-city.github.io/stories_things/es/cpp-things/const/"}, {"@type": "ListItem", "position": 4, "name": "C++ restrict y optimización del compilador | C++那些事", "item": "https://light-city.github.io/stories_things/es/cpp-things/cpp-restrict-optimization/"}]}</script>
   </head>
   
@@ -5576,7 +5576,8 @@
 
 
 <blockquote>
-<p><strong>Última actualización：2026-10-12</strong></p>
+<p>💡 <strong>Resumen</strong>：Cómo el calificador __restrict en C++ elimina conflictos de aliasing de punteros, habilita la vectorización SIMD y mejora el rendimiento en bucles críticos.</p>
+<p><strong>Última actualización：2026-12-19</strong></p>
 </blockquote>
 <h1 id="c-restrict-y-optimizacion-del-compilador">C++ restrict y optimización del compilador<a class="headerlink" href="#c-restrict-y-optimizacion-del-compilador" title="Permanent link">&para;</a></h1>
 <p>Al revisar un PR de ClickHouse (<a href="https://github.com/ClickHouse/ClickHouse/pull/19946">ClickHouse#19946</a>) vi un uso real de <code>__restrict</code> y me puse a estudiarlo: ¿cuánto margen de optimización puede darle una sola palabra clave al compilador? Conclusión primero: <strong>en bucles calientes donde «el compilador no puede demostrar que dos punteros no se solapan», restrict aporta una mejora perfectamente visible</strong>.</p>

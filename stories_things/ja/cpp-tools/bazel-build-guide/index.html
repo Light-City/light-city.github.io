@@ -7,7 +7,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="gpadmin@gpadmin:~$ ./bazel-6.1.1-installer-linux-x8664.sh --user Bazel installer">
+        <meta name="description" content="Bazel で C++ プロジェクトをビルドする実践ガイド：インストール手順、WORKSPACE/BUILD の書き方、cc_binary と cc_library の活用。">
       
       
         <meta name="author" content="光城">
@@ -83,7 +83,7 @@
       <link rel="alternate" hreflang="hi" href="https://light-city.github.io/stories_things/hi/cpp-tools/bazel-build-guide/">
       <meta property="og:type" content="article">
       <meta property="og:title" content="Bazel で C++ プロジェクトをビルド | C++那些事">
-      <meta property="og:description" content="gpadmin@gpadmin:~$ ./bazel-6.1.1-installer-linux-x8664.sh --user Bazel installer">
+      <meta property="og:description" content="Bazel で C++ プロジェクトをビルドする実践ガイド：インストール手順、WORKSPACE/BUILD の書き方、cc_binary と cc_library の活用。">
       <meta property="og:url" content="https://light-city.github.io/stories_things/ja/cpp-tools/bazel-build-guide/">
       <meta property="og:site_name" content="C++那些事">
       <meta property="og:locale" content="ja_JP">
@@ -100,9 +100,9 @@
       <meta name="twitter:image:alt" content="C++那些事">
       <meta name="twitter:card" content="summary_large_image">
       <meta name="twitter:title" content="Bazel で C++ プロジェクトをビルド | C++那些事">
-      <meta name="twitter:description" content="gpadmin@gpadmin:~$ ./bazel-6.1.1-installer-linux-x8664.sh --user Bazel installer">
+      <meta name="twitter:description" content="Bazel で C++ プロジェクトをビルドする実践ガイド：インストール手順、WORKSPACE/BUILD の書き方、cc_binary と cc_library の活用。">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Bazel で C++ プロジェクトをビルド | C++那些事", "description": "gpadmin@gpadmin:~$ ./bazel-6.1.1-installer-linux-x8664.sh --user Bazel installer", "inLanguage": "ja", "url": "https://light-city.github.io/stories_things/ja/cpp-tools/bazel-build-guide/", "mainEntityOfPage": "https://light-city.github.io/stories_things/ja/cpp-tools/bazel-build-guide/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-10-15", "dateModified": "2026-10-15"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Bazel で C++ プロジェクトをビルド | C++那些事", "description": "Bazel で C++ プロジェクトをビルドする実践ガイド：インストール手順、WORKSPACE/BUILD の書き方、cc_binary と cc_library の活用。", "inLanguage": "ja", "url": "https://light-city.github.io/stories_things/ja/cpp-tools/bazel-build-guide/", "mainEntityOfPage": "https://light-city.github.io/stories_things/ja/cpp-tools/bazel-build-guide/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-10-15", "dateModified": "2026-10-15"}</script>
       <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "ツール", "item": "https://light-city.github.io/stories_things/ja/cpp-tools/"}, {"@type": "ListItem", "position": 3, "name": "Bazel で C++ プロジェクトをビルド | C++那些事", "item": "https://light-city.github.io/stories_things/ja/cpp-tools/bazel-build-guide/"}]}</script>
   </head>
   
@@ -3812,6 +3812,24 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#build-information" class="md-nav__link">
+    <span class="md-ellipsis">
+      Build information
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      関連トピック
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -5496,6 +5514,24 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#build-information" class="md-nav__link">
+    <span class="md-ellipsis">
+      Build information
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      関連トピック
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -5517,6 +5553,7 @@
 
 
 <blockquote>
+<p>💡 <strong>要約</strong>：Bazel で C++ プロジェクトをビルドする実践ガイド：インストール手順、WORKSPACE/BUILD の書き方、cc_binary と cc_library の活用。</p>
 <p><strong>最終更新：2026-10-15</strong></p>
 </blockquote>
 <h1 id="bazel-c">Bazel で C++ プロジェクトをビルド<a class="headerlink" href="#bazel-c" title="Permanent link">&para;</a></h1>
@@ -5529,7 +5566,6 @@ Bazel installer</p>
 <p>Bazel is bundled with software licensed under the GPLv2 with Classpath exception.
 You can find the sources next to the installer on our release page:
    <a href="https://github.com/bazelbuild/bazel/releases">https://github.com/bazelbuild/bazel/releases</a></p>
-<h1 id="_1"><a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
 <h2 id="build-information">Build information<a class="headerlink" href="#build-information" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="https://github.com/bazelbuild/bazel/commit/1a90fe5">Commit</a>
@@ -5566,7 +5602,7 @@ bazel build //...
 ```</p>
 <p>Bazel は依存関係の取得とビルド成果物のキャッシュを自動で行い、2 回目のビルドは基本的に数秒——これが伝統的な Make より速い核心です：<strong>コンテンツハッシュによるリモート／ローカルキャッシュ＋厳密な依存クロージャ</strong>。</p>
 <p>本サイトのプロジェクトをビルドする完全な実戦は Bilibili 動画をご覧ください：<a href="https://www.bilibili.com/video/BV1Rv4y1H7LB/">第 1 回 Step By Step で本プロジェクトをビルド</a>。本稿と合わせて読むとより効果的です。質問があればコメント欄でどうぞ〜</p>
-<h2 id="_2">関連トピック<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h2 id="_1">関連トピック<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../bazel-debugging/">Bazel と LLDB の連携デバッグ | C++那些事</a></li>
 <li><a href="../cmake-essentials/">CMake 入門と実践 | C++那些事</a></li>

@@ -7,7 +7,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="https://github.com/ClickHouse/ClickHouse/pull/19946">
+        <meta name="description" content="Como o qualificador __restrict em C++ elimina suposições de aliasing de ponteiros e habilita vetorização SIMD pelo compilador.">
       
       
         <meta name="author" content="光城">
@@ -83,7 +83,7 @@
       <link rel="alternate" hreflang="hi" href="https://light-city.github.io/stories_things/hi/cpp-things/cpp-restrict-optimization/">
       <meta property="og:type" content="article">
       <meta property="og:title" content="C++ restrict e otimização do compilador | C++那些事">
-      <meta property="og:description" content="https://github.com/ClickHouse/ClickHouse/pull/19946">
+      <meta property="og:description" content="Como o qualificador __restrict em C++ elimina suposições de aliasing de ponteiros e habilita vetorização SIMD pelo compilador.">
       <meta property="og:url" content="https://light-city.github.io/stories_things/pt/cpp-things/cpp-restrict-optimization/">
       <meta property="og:site_name" content="C++那些事">
       <meta property="og:locale" content="pt_BR">
@@ -100,9 +100,9 @@
       <meta name="twitter:image:alt" content="C++那些事">
       <meta name="twitter:card" content="summary_large_image">
       <meta name="twitter:title" content="C++ restrict e otimização do compilador | C++那些事">
-      <meta name="twitter:description" content="https://github.com/ClickHouse/ClickHouse/pull/19946">
+      <meta name="twitter:description" content="Como o qualificador __restrict em C++ elimina suposições de aliasing de ponteiros e habilita vetorização SIMD pelo compilador.">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ restrict e otimização do compilador | C++那些事", "description": "https://github.com/ClickHouse/ClickHouse/pull/19946", "inLanguage": "pt", "url": "https://light-city.github.io/stories_things/pt/cpp-things/cpp-restrict-optimization/", "mainEntityOfPage": "https://light-city.github.io/stories_things/pt/cpp-things/cpp-restrict-optimization/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-10-12", "dateModified": "2026-10-12"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ restrict e otimização do compilador | C++那些事", "description": "Como o qualificador __restrict em C++ elimina suposições de aliasing de ponteiros e habilita vetorização SIMD pelo compilador.", "inLanguage": "pt", "url": "https://light-city.github.io/stories_things/pt/cpp-things/cpp-restrict-optimization/", "mainEntityOfPage": "https://light-city.github.io/stories_things/pt/cpp-things/cpp-restrict-optimization/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-12-19", "dateModified": "2026-12-19"}</script>
       <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "Mecanismos avançados da linguagem", "item": "https://light-city.github.io/stories_things/pt/cpp-things/cpp-mutable-keyword/"}, {"@type": "ListItem", "position": 3, "name": "Fundamentos e além", "item": "https://light-city.github.io/stories_things/pt/cpp-things/const/"}, {"@type": "ListItem", "position": 4, "name": "C++ restrict e otimização do compilador | C++那些事", "item": "https://light-city.github.io/stories_things/pt/cpp-things/cpp-restrict-optimization/"}]}</script>
   </head>
   
@@ -5576,7 +5576,8 @@
 
 
 <blockquote>
-<p><strong>Última atualização：2026-10-12</strong></p>
+<p>💡 <strong>Resumo</strong>：Como o qualificador __restrict em C++ elimina suposições de aliasing de ponteiros e habilita vetorização SIMD pelo compilador.</p>
+<p><strong>Última atualização：2026-12-19</strong></p>
 </blockquote>
 <h1 id="c-restrict-e-otimizacao-do-compilador">C++ restrict e otimização do compilador<a class="headerlink" href="#c-restrict-e-otimizacao-do-compilador" title="Permanent link">&para;</a></h1>
 <p>Ao revisar um PR do ClickHouse (<a href="https://github.com/ClickHouse/ClickHouse/pull/19946">ClickHouse#19946</a>) vi um uso prático de <code>__restrict</code> e fui estudar o assunto: quanto espaço de otimização uma única palavra-chave pode dar ao compilador? A conclusão primeiro: <strong>em loops quentes onde «o compilador não consegue provar que dois ponteiros não se sobrepõem», o restrict traz um ganho visível a olho nu</strong>.</p>

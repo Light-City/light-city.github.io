@@ -7,7 +7,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="gpadmin@gpadmin:~$ ./bazel-6.1.1-installer-linux-x8664.sh --user Bazel installer">
+        <meta name="description" content="从零上手 Bazel 构建 C++ 项目实战指南：安装配置、WORKSPACE/MODULE.bazel、BUILD 文件编写及 cc_binary/cc_library 目标管理。">
       
       
         <meta name="author" content="光城">
@@ -83,7 +83,7 @@
       <link rel="alternate" hreflang="hi" href="https://light-city.github.io/stories_things/hi/cpp-tools/bazel-build-guide/">
       <meta property="og:type" content="article">
       <meta property="og:title" content="Bazel 构建 C++ 项目 | C++那些事">
-      <meta property="og:description" content="gpadmin@gpadmin:~$ ./bazel-6.1.1-installer-linux-x8664.sh --user Bazel installer">
+      <meta property="og:description" content="从零上手 Bazel 构建 C++ 项目实战指南：安装配置、WORKSPACE/MODULE.bazel、BUILD 文件编写及 cc_binary/cc_library 目标管理。">
       <meta property="og:url" content="https://light-city.github.io/stories_things/zh/cpp-tools/bazel-build-guide/">
       <meta property="og:site_name" content="C++那些事">
       <meta property="og:locale" content="zh_CN">
@@ -101,9 +101,9 @@
       <link rel="alternate" type="application/rss+xml" title="C++那些事" href="https://light-city.github.io/stories_things/feed.xml">
       <meta name="twitter:card" content="summary_large_image">
       <meta name="twitter:title" content="Bazel 构建 C++ 项目 | C++那些事">
-      <meta name="twitter:description" content="gpadmin@gpadmin:~$ ./bazel-6.1.1-installer-linux-x8664.sh --user Bazel installer">
+      <meta name="twitter:description" content="从零上手 Bazel 构建 C++ 项目实战指南：安装配置、WORKSPACE/MODULE.bazel、BUILD 文件编写及 cc_binary/cc_library 目标管理。">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Bazel 构建 C++ 项目 | C++那些事", "description": "gpadmin@gpadmin:~$ ./bazel-6.1.1-installer-linux-x8664.sh --user Bazel installer", "inLanguage": "zh", "url": "https://light-city.github.io/stories_things/zh/cpp-tools/bazel-build-guide/", "mainEntityOfPage": "https://light-city.github.io/stories_things/zh/cpp-tools/bazel-build-guide/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-10-15", "dateModified": "2026-10-13"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Bazel 构建 C++ 项目 | C++那些事", "description": "从零上手 Bazel 构建 C++ 项目实战指南：安装配置、WORKSPACE/MODULE.bazel、BUILD 文件编写及 cc_binary/cc_library 目标管理。", "inLanguage": "zh", "url": "https://light-city.github.io/stories_things/zh/cpp-tools/bazel-build-guide/", "mainEntityOfPage": "https://light-city.github.io/stories_things/zh/cpp-tools/bazel-build-guide/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-10-15", "dateModified": "2026-10-13"}</script>
       <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "工具篇", "item": "https://light-city.github.io/stories_things/zh/cpp-tools/"}, {"@type": "ListItem", "position": 3, "name": "Bazel 构建 C++ 项目 | C++那些事", "item": "https://light-city.github.io/stories_things/zh/cpp-tools/bazel-build-guide/"}]}</script>
   </head>
   
@@ -3813,6 +3813,24 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#build-information" class="md-nav__link">
+    <span class="md-ellipsis">
+      Build information
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      相关主题
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -5497,6 +5515,24 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#build-information" class="md-nav__link">
+    <span class="md-ellipsis">
+      Build information
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      相关主题
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -5518,6 +5554,7 @@
 
 
 <blockquote>
+<p>💡 <strong>一分钟速览</strong>：从零上手 Bazel 构建 C++ 项目实战指南：安装配置、WORKSPACE/MODULE.bazel、BUILD 文件编写及 cc_binary/cc_library 目标管理。</p>
 <p><strong>最后更新：2026-10-13</strong></p>
 </blockquote>
 <h1 id="bazel-c">Bazel 构建 C++ 项目<a class="headerlink" href="#bazel-c" title="Permanent link">&para;</a></h1>
@@ -5530,7 +5567,6 @@ Bazel installer</p>
 <p>Bazel is bundled with software licensed under the GPLv2 with Classpath exception.
 You can find the sources next to the installer on our release page:
    <a href="https://github.com/bazelbuild/bazel/releases">https://github.com/bazelbuild/bazel/releases</a></p>
-<h1 id="_1"><a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
 <h2 id="build-information">Build information<a class="headerlink" href="#build-information" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="https://github.com/bazelbuild/bazel/commit/1a90fe5">Commit</a>
@@ -5567,7 +5603,7 @@ bazel build //...
 ```</p>
 <p>Bazel 会自动拉依赖、缓存构建产物，第二次构建基本是秒级——这也是它比传统 Make 快的核心：<strong>按内容哈希的远程/本地缓存 + 严格的依赖闭包</strong>。</p>
 <p>编译本站项目的完整实战可以看 B 站视频：<a href="https://www.bilibili.com/video/BV1Rv4y1H7LB/">第一期 Step By Step 上手编译本项目</a>，配合本篇食用更佳。有问题欢迎留言区交流~</p>
-<h2 id="_2">相关主题<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h2 id="_1">相关主题<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../bazel-debugging/">Bazel 与 LLDB 联合调试 | C++那些事</a></li>
 <li><a href="../cmake-essentials/">CMake 入门与实战 | C++那些事</a></li>

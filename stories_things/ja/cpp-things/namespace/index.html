@@ -7,7 +7,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="基礎から一歩進んで：名前空間。">
+        <meta name="description" content="C++ の名前空間（namespace）とスコープ解決演算子（::）の解説：無名名前空間、inline namespace、ADL の仕組み。">
       
       
         <meta name="author" content="光城">
@@ -83,7 +83,7 @@
       <link rel="alternate" hreflang="hi" href="https://light-city.github.io/stories_things/hi/cpp-things/namespace/">
       <meta property="og:type" content="article">
       <meta property="og:title" content="C++ 名前空間 | C++那些事">
-      <meta property="og:description" content="基礎から一歩進んで：名前空間。">
+      <meta property="og:description" content="C++ の名前空間（namespace）とスコープ解決演算子（::）の解説：無名名前空間、inline namespace、ADL の仕組み。">
       <meta property="og:url" content="https://light-city.github.io/stories_things/ja/cpp-things/namespace/">
       <meta property="og:site_name" content="C++那些事">
       <meta property="og:locale" content="ja_JP">
@@ -100,9 +100,9 @@
       <meta name="twitter:image:alt" content="C++那些事">
       <meta name="twitter:card" content="summary_large_image">
       <meta name="twitter:title" content="C++ 名前空間 | C++那些事">
-      <meta name="twitter:description" content="基礎から一歩進んで：名前空間。">
+      <meta name="twitter:description" content="C++ の名前空間（namespace）とスコープ解決演算子（::）の解説：無名名前空間、inline namespace、ADL の仕組み。">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ 名前空間 | C++那些事", "description": "基礎から一歩進んで：名前空間。", "inLanguage": "ja", "url": "https://light-city.github.io/stories_things/ja/cpp-things/namespace/", "mainEntityOfPage": "https://light-city.github.io/stories_things/ja/cpp-things/namespace/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-10-12", "dateModified": "2026-10-12"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ 名前空間 | C++那些事", "description": "C++ の名前空間（namespace）とスコープ解決演算子（::）の解説：無名名前空間、inline namespace、ADL の仕組み。", "inLanguage": "ja", "url": "https://light-city.github.io/stories_things/ja/cpp-things/namespace/", "mainEntityOfPage": "https://light-city.github.io/stories_things/ja/cpp-things/namespace/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-12-19", "dateModified": "2026-12-19"}</script>
       <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "基礎から応用へ", "item": "https://light-city.github.io/stories_things/ja/cpp-things/const/"}, {"@type": "ListItem", "position": 3, "name": "C++ 名前空間 | C++那些事", "item": "https://light-city.github.io/stories_things/ja/cpp-things/namespace/"}]}</script>
   </head>
   
@@ -5538,7 +5538,8 @@
 
 
 <blockquote>
-<p><strong>最終更新：2026-10-12</strong></p>
+<p>💡 <strong>要約</strong>：C++ の名前空間（namespace）とスコープ解決演算子（::）の解説：無名名前空間、inline namespace、ADL の仕組み。</p>
+<p><strong>最終更新：2026-12-19</strong></p>
 </blockquote>
 <h1 id="c">C++ 名前空間<a class="headerlink" href="#c" title="Permanent link">&para;</a></h1>
 <h2 id="_1">著者について：<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
