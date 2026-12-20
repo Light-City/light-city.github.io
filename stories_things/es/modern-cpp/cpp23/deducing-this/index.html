@@ -7,7 +7,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Stories About C++ (CPlusPlusThings) — a structured, multi-language guide to modern C++11/14/17/20, STL internals, concurrency, idioms and hands-on projects, companion site of the open-source CPlusPlusThings repository.">
+        <meta name="description" content="Use C++23 deducing this in a recursive lambda and a member function that preserves const and value category. Check compiler requirements.">
       
       
         <meta name="author" content="光城">
@@ -28,7 +28,7 @@
 
     
       
-        <title>C++23 Deducing this - C++那些事</title>
+        <title>C++23 deducing this: lambdas and member functions | C++那些事</title>
       
     
     
@@ -73,38 +73,24 @@
     
     
     
-  <link rel="alternate" hreflang="en" href="https://light-city.github.io/stories_things/modern-cpp/cpp23/deducing-this/">
-      <link rel="alternate" hreflang="x-default" href="https://light-city.github.io/stories_things/modern-cpp/cpp23/deducing-this/">
-      <link rel="alternate" hreflang="zh" href="https://light-city.github.io/stories_things/zh/modern-cpp/cpp23/deducing-this/">
-      <link rel="alternate" hreflang="ja" href="https://light-city.github.io/stories_things/ja/modern-cpp/cpp23/deducing-this/">
-      <link rel="alternate" hreflang="es" href="https://light-city.github.io/stories_things/es/modern-cpp/cpp23/deducing-this/">
-      <link rel="alternate" hreflang="ru" href="https://light-city.github.io/stories_things/ru/modern-cpp/cpp23/deducing-this/">
-      <link rel="alternate" hreflang="pt" href="https://light-city.github.io/stories_things/pt/modern-cpp/cpp23/deducing-this/">
-      <link rel="alternate" hreflang="hi" href="https://light-city.github.io/stories_things/hi/modern-cpp/cpp23/deducing-this/">
-      <meta property="og:type" content="article">
-      <meta property="og:title" content="C++23 Deducing this">
-      <meta property="og:description" content="Stories About C++ (CPlusPlusThings) — a structured, multi-language guide to modern C++11/14/17/20, STL internals, concurrency, idioms and hands-on projects, companion site of the open-source CPlusPlusThings repository.">
+  <meta property="og:type" content="article">
+      <meta property="og:title" content="C++23 deducing this: lambdas and member functions | C++那些事">
+      <meta property="og:description" content="Use C++23 deducing this in a recursive lambda and a member function that preserves const and value category. Check compiler requirements.">
       <meta property="og:url" content="https://light-city.github.io/stories_things/es/modern-cpp/cpp23/deducing-this/">
       <meta property="og:site_name" content="C++那些事">
       <meta property="og:locale" content="es_ES">
-      <meta property="og:locale:alternate" content="zh_CN">
-      <meta property="og:locale:alternate" content="en_US">
-      <meta property="og:locale:alternate" content="ja_JP">
-      <meta property="og:locale:alternate" content="ru_RU">
-      <meta property="og:locale:alternate" content="pt_BR">
-      <meta property="og:locale:alternate" content="hi_IN">
       <meta property="og:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
       <meta property="og:image:width" content="1200">
       <meta property="og:image:height" content="630">
       <meta property="og:image:alt" content="C++那些事">
       <meta name="twitter:image:alt" content="C++那些事">
       <meta name="twitter:card" content="summary_large_image">
-      <meta name="twitter:title" content="C++23 Deducing this">
-      <meta name="twitter:description" content="Stories About C++ (CPlusPlusThings) — a structured, multi-language guide to modern C++11/14/17/20, STL internals, concurrency, idioms and hands-on projects, companion site of the open-source CPlusPlusThings repository.">
+      <meta name="twitter:title" content="C++23 deducing this: lambdas and member functions | C++那些事">
+      <meta name="twitter:description" content="Use C++23 deducing this in a recursive lambda and a member function that preserves const and value category. Check compiler requirements.">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
       <meta name="robots" content="noindex, follow">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++23 Deducing this", "description": "Stories About C++ (CPlusPlusThings) — a structured, multi-language guide to modern C++11/14/17/20, STL internals, concurrency, idioms and hands-on projects, companion site of the open-source CPlusPlusThings repository.", "inLanguage": "es", "url": "https://light-city.github.io/stories_things/es/modern-cpp/cpp23/deducing-this/", "mainEntityOfPage": "https://light-city.github.io/stories_things/es/modern-cpp/cpp23/deducing-this/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-10-31", "dateModified": "2026-10-31"}</script>
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "C++ moderno", "item": "https://light-city.github.io/stories_things/es/modern-cpp/cpp11/"}, {"@type": "ListItem", "position": 3, "name": "C++23 Deducing this", "item": "https://light-city.github.io/stories_things/es/modern-cpp/cpp23/deducing-this/"}]}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++23 deducing this: lambdas and member functions | C++那些事", "description": "Use C++23 deducing this in a recursive lambda and a member function that preserves const and value category. Check compiler requirements.", "inLanguage": "es", "url": "https://light-city.github.io/stories_things/es/modern-cpp/cpp23/deducing-this/", "mainEntityOfPage": "https://light-city.github.io/stories_things/es/modern-cpp/cpp23/deducing-this/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/es/#website"}, "datePublished": "2026-10-31", "dateModified": "2026-12-20"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/es/"}, {"@type": "ListItem", "position": 2, "name": "C++23 deducing this: lambdas and member functions | C++那些事", "item": "https://light-city.github.io/stories_things/es/modern-cpp/cpp23/deducing-this/"}]}</script>
   </head>
   
   
@@ -138,7 +124,8 @@
   <nav class="md-header__inner md-grid" aria-label="Cabecera">
     <a href="../../../" title="C++那些事" class="md-header__button md-logo" aria-label="C++那些事" data-md-component="logo">
       
-  <img src="../../../../assets/images/logo.svg" alt="logo" loading="lazy" decoding="async">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m10.5 15.97.41 2.44c-.26.14-.68.27-1.24.39-.57.13-1.24.2-2.01.2-2.21-.04-3.87-.7-4.98-1.96Q1 15.135 1 12.21c.05-2.31.72-4.08 2-5.32C4.32 5.64 5.96 5 7.94 5c.75 0 1.4.07 1.94.19s.94.25 1.2.4l-.58 2.49-1.06-.34c-.4-.1-.86-.15-1.39-.15-1.16-.01-2.12.36-2.87 1.1-.76.73-1.15 1.85-1.18 3.34 0 1.36.37 2.42 1.08 3.2.71.77 1.71 1.17 2.99 1.18l1.33-.12c.43-.08.79-.19 1.1-.32M11 11h2V9h2v2h2v2h-2v2h-2v-2h-2zm7 0h2V9h2v2h2v2h-2v2h-2v-2h-2z"/></svg>
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -148,11 +135,9 @@
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
-          <span class="md-ellipsis">
-            C++那些事
-          </span>
-          ——
-          <span class="md-ellipsis">
+          <a class="md-ellipsis" href="../../../">C++那些事</a>
+          <span class="md-ellipsis lab-link">
+            ·
             <a href="https://light-city.github.io/" target="_blank" rel="noopener">
               光城的实验室
             </a>
@@ -161,7 +146,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              C++23 Deducing this
+              C++23 deducing this: lambdas and member functions | C++那些事
             
           </span>
         </div>
@@ -397,7 +382,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../../cpp-things/const/" class="md-tabs__link">
+        <a href="../../../cpp-things/" class="md-tabs__link">
           
   
     
@@ -417,7 +402,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../../stl-source-analysis/array/" class="md-tabs__link">
+        <a href="../../../stl-source-analysis/" class="md-tabs__link">
           
   
     
@@ -437,7 +422,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../../cpp-idioms/class-initializer-list/" class="md-tabs__link">
+        <a href="../../../cpp-idioms/" class="md-tabs__link">
           
   
     
@@ -590,7 +575,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../../cpp-courses/modern-cpp-30-geektime/" class="md-tabs__link">
+        <a href="../../../resources/" class="md-tabs__link">
           
   
     
@@ -644,7 +629,8 @@
   <label class="md-nav__title" for="__drawer">
     <a href="../../../" title="C++那些事" class="md-nav__button md-logo" aria-label="C++那些事" data-md-component="logo">
       
-  <img src="../../../../assets/images/logo.svg" alt="logo" loading="lazy" decoding="async">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m10.5 15.97.41 2.44c-.26.14-.68.27-1.24.39-.57.13-1.24.2-2.01.2-2.21-.04-3.87-.7-4.98-1.96Q1 15.135 1 12.21c.05-2.31.72-4.08 2-5.32C4.32 5.64 5.96 5 7.94 5c.75 0 1.4.07 1.94.19s.94.25 1.2.4l-.58 2.49-1.06-.34c-.4-.1-.86-.15-1.39-.15-1.16-.01-2.12.36-2.87 1.1-.76.73-1.15 1.85-1.18 3.34 0 1.36.37 2.42 1.08 3.2.71.77 1.71 1.17 2.99 1.18l1.33-.12c.43-.08.79-.19 1.1-.32M11 11h2V9h2v2h2v2h-2v2h-2v-2h-2zm7 0h2V9h2v2h2v2h-2v2h-2v-2h-2z"/></svg>
 
     </a>
     C++那些事
@@ -758,6 +744,10 @@
     
       
         
+          
+        
+      
+        
       
         
       
@@ -822,8 +812,10 @@
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
         
           
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
-            
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../cpp-things/" class="md-nav__link ">
+              
   
   <span class="md-ellipsis">
     Fundamentos y más
@@ -831,8 +823,14 @@
   </span>
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_5">
@@ -840,6 +838,8 @@
             Fundamentos y más
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
             
               
                 
@@ -1420,10 +1420,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_25" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_26" >
         
           
-          <label class="md-nav__link" for="__nav_5_25" id="__nav_5_25_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_5_26" id="__nav_5_26_label" tabindex="0">
             
   
   <span class="md-ellipsis">
@@ -1435,8 +1435,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_25_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_25">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_26_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_26">
             <span class="md-nav__icon md-icon"></span>
             Mecanismos avanzados del lenguaje
           </label>
@@ -1797,6 +1797,10 @@
     
       
         
+          
+        
+      
+        
       
         
       
@@ -1849,8 +1853,10 @@
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
-            
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../stl-source-analysis/" class="md-nav__link ">
+              
   
   <span class="md-ellipsis">
     Análisis del código fuente
@@ -1858,8 +1864,14 @@
   </span>
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_6">
@@ -1867,6 +1879,8 @@
             Análisis del código fuente
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
             
               
                 
@@ -2303,6 +2317,10 @@
     
       
         
+          
+        
+      
+        
       
         
       
@@ -2347,8 +2365,10 @@
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
         
           
-          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
-            
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../cpp-idioms/" class="md-nav__link ">
+              
   
   <span class="md-ellipsis">
     Idioms
@@ -2356,8 +2376,14 @@
   </span>
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_7">
@@ -2365,6 +2391,8 @@
             Idioms
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
             
               
                 
@@ -3766,12 +3794,6 @@
       
         
       
-        
-      
-        
-      
-        
-      
     
     
       
@@ -4196,6 +4218,71 @@
   
   
   
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_19" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../cpp-memory-debug/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Depuración de memoria
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9_19" id="__nav_9_19_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_19_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_19">
+            <span class="md-nav__icon md-icon"></span>
+            Depuración de memoria
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../../../cpp-memory-debug/address-sanitizer-asan/" class="md-nav__link">
         
@@ -4273,6 +4360,14 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -5343,6 +5438,10 @@
     
       
         
+          
+        
+      
+        
       
         
       
@@ -5365,8 +5464,10 @@
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14" >
         
           
-          <label class="md-nav__link" for="__nav_14" id="__nav_14_label" tabindex="0">
-            
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../resources/" class="md-nav__link ">
+              
   
   <span class="md-ellipsis">
     Recursos de aprendizaje
@@ -5374,8 +5475,14 @@
   </span>
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_14" id="__nav_14_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_14">
@@ -5383,6 +5490,8 @@
             Recursos de aprendizaje
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
             
               
                 
@@ -5582,16 +5691,7 @@
   
 
 
-<blockquote>
-<p><strong>Last updated：2026-10-31</strong></p>
-</blockquote>
-<hr />
-<p>comments: true
-keywords: C++23 deducing this,explicit object parameter,recursive lambda,const ref overload
-description: "C++23 deducing this explained with two verified examples: recursive lambdas and one member function preserving const and value category. Includes compiler requirements and pitfalls."
-title: C++23 Deducing this: Recursive Lambdas and Member Functions | C++那些事</p>
-<hr />
-<h1 id="c23-deducing-this-explicit-object-parameters">C++23 <code>deducing this</code>: explicit object parameters<a class="headerlink" href="#c23-deducing-this-explicit-object-parameters" title="Permanent link">&para;</a></h1>
+<h1 id="c23-deducing-this-explicit-object-parameters">C++23 <code>deducing this</code>: explicit object parameters<a class="headerlink" href="#c23-deducing-this-explicit-object-parameters" title="Permanent link">&para;</a></h1><p class="article-context"><time datetime="2026-12-20">Última actualización 2026-12-20</time></p>
 <p>An <em>explicit object parameter</em> lets a member function or lambda name the object it is called on. The common name “deducing this” refers to the version where the type of that object is deduced. It is a C++23 language feature from <a href="https://open-std.org/JTC1/SC22/WG21/docs/papers/2021/p0847r7.html">WG21 P0847R7</a>, not a C++20 lambda feature.</p>
 <p>Use it when you need one operation to work across <code>const</code> and value categories, or when a recursive lambda needs to call itself. For an ordinary member function with no such need, a conventional implicit <code>this</code> is simpler.</p>
 <h2 id="recursive-lambda-without-stdfunction">Recursive lambda without <code>std::function</code><a class="headerlink" href="#recursive-lambda-without-stdfunction" title="Permanent link">&para;</a></h2>
@@ -5646,12 +5746,71 @@ title: C++23 Deducing this: Recursive Lambdas and Member Functions | C++那些�
 
 
 
+  
+  
+
 
 
   
 
 
 
+
+  <h2 id="__comments">Comentarios</h2>
+  <!-- Insert generated snippet here -->
+  <script src="https://giscus.app/client.js"
+          data-repo="Light-City/light-comments"
+          data-repo-id="R_kgDOLcVr-w"
+          data-category="Announcements"
+          data-category-id="DIC_kwDOLcVr-84CdwfH"
+          data-mapping="pathname"
+          data-strict="0"
+          data-reactions-enabled="1"
+          data-emit-metadata="0"
+          data-input-position="bottom"
+          data-theme="preferred_color_scheme"
+          data-lang="es"
+          crossorigin="anonymous"
+          async>
+  </script>
+
+  <!-- Synchronize Giscus theme with palette -->
+  <script>
+    var giscus = document.querySelector("script[src*=giscus]")
+
+    // Set palette on initial load
+    var palette = __md_get("__palette")
+    if (palette && palette.color && typeof palette.color === "object") {
+      var theme = palette.color.scheme === "slate"
+        ? "transparent_dark"
+        : "light"
+
+      // Instruct Giscus to set theme
+      if (giscus) giscus.setAttribute("data-theme", theme)
+    }
+
+    // A site with a single palette has no switcher.
+    document.addEventListener("DOMContentLoaded", function() {
+      var ref = document.querySelector("[data-md-component=palette]")
+      if (!ref) return
+      ref.addEventListener("change", function() {
+        var palette = __md_get("__palette")
+        if (palette && palette.color && typeof palette.color === "object") {
+          var theme = palette.color.scheme === "slate"
+            ? "transparent_dark"
+            : "light"
+
+          // Instruct Giscus to change theme
+          var frame = document.querySelector(".giscus-frame")
+          if (!frame || !frame.contentWindow) return
+          frame.contentWindow.postMessage(
+            { giscus: { setConfig: { theme } } },
+            "https://giscus.app"
+          )
+        }
+      })
+    })
+  </script>
 
                 
   
@@ -5671,22 +5830,6 @@ title: C++23 Deducing this: Recursive Lambdas and Member Functions | C++那些�
     </div>
   </aside>
   
-  <script>
-    document.addEventListener("DOMContentLoaded", function () {
-      var root = document.querySelector(".md-content__inner.md-typeset");
-      if (!root) return;
-      var h1 = root.querySelector("h1");
-      if (!h1 || h1.dataset.brandLogo) return;
-      var img = document.createElement("img");
-      img.src = "../../../../assets/images/logo.png";
-      img.alt = "C++那些事 | Stories About C Plus Plus";
-      img.className = "article-title-logo";
-      img.loading = "lazy";
-      img.decoding = "async";
-      h1.insertAdjacentElement("afterend", img);
-      h1.dataset.brandLogo = "1";
-    });
-  </script>
   
   <script>
     (function () {
@@ -5859,11 +6002,13 @@ title: C++23 Deducing this: Recursive Lambdas and Member Functions | C++那些�
     </div>
     
     
-    <script id="__config" type="application/json">{"base": "../../../..", "features": ["announce.dismiss", "content.code.annotate", "content.code.copy", "content.code.select", "content.tooltips", "navigation.footer", "navigation.indexes", "navigation.sections", "navigation.tabs", "navigation.top", "navigation.tracking", "search.highlight", "search.share", "search.suggest", "toc.follow"], "search": "../../../../assets/javascripts/workers/search.f8cc74c7.min.js", "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}}</script>
+    <script id="__config" type="application/json">{"base": "../../..", "features": ["announce.dismiss", "content.code.annotate", "content.code.copy", "content.code.select", "content.tooltips", "navigation.footer", "navigation.indexes", "navigation.sections", "navigation.tabs", "navigation.top", "navigation.tracking", "search.highlight", "search.share", "search.suggest", "toc.follow"], "search": "../../../../assets/javascripts/workers/search.f8cc74c7.min.js", "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}}</script>
     
     
   
       <script src="../../../../assets/javascripts/bundle.c8b220af.min.js"></script>
+      
+        <script src="../../../../assets/javascripts/ai-referrals.js"></script>
       
     
 

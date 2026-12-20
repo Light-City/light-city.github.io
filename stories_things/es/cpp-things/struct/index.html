@@ -7,7 +7,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Fundamentos avanzados: struct (estructuras).">
+        <meta name="description" content="Compara dos ejemplos en C11 y C++17 con punteros a funciones y métodos. Aprende a usar struct si una función oculta el nombre del tipo.">
       
       
         <meta name="author" content="光城">
@@ -28,7 +28,7 @@
 
     
       
-        <title>struct (estructuras) en C++ | C++那些事</title>
+        <title>struct en C y C++: typedef e inicialización | C++那些事</title>
       
     
     
@@ -81,9 +81,11 @@
       <link rel="alternate" hreflang="ru" href="https://light-city.github.io/stories_things/ru/cpp-things/struct/">
       <link rel="alternate" hreflang="pt" href="https://light-city.github.io/stories_things/pt/cpp-things/struct/">
       <link rel="alternate" hreflang="hi" href="https://light-city.github.io/stories_things/hi/cpp-things/struct/">
+      <link rel="alternate" type="text/markdown" href="https://light-city.github.io/stories_things/es/cpp-things/struct/index.md">
+      <link rel="describedby" type="text/plain" href="https://light-city.github.io/stories_things/es/llms.txt">
       <meta property="og:type" content="article">
-      <meta property="og:title" content="struct (estructuras) en C++ | C++那些事">
-      <meta property="og:description" content="Fundamentos avanzados: struct (estructuras).">
+      <meta property="og:title" content="struct en C y C++: typedef e inicialización | C++那些事">
+      <meta property="og:description" content="Compara dos ejemplos en C11 y C++17 con punteros a funciones y métodos. Aprende a usar struct si una función oculta el nombre del tipo.">
       <meta property="og:url" content="https://light-city.github.io/stories_things/es/cpp-things/struct/">
       <meta property="og:site_name" content="C++那些事">
       <meta property="og:locale" content="es_ES">
@@ -99,11 +101,11 @@
       <meta property="og:image:alt" content="C++那些事">
       <meta name="twitter:image:alt" content="C++那些事">
       <meta name="twitter:card" content="summary_large_image">
-      <meta name="twitter:title" content="struct (estructuras) en C++ | C++那些事">
-      <meta name="twitter:description" content="Fundamentos avanzados: struct (estructuras).">
+      <meta name="twitter:title" content="struct en C y C++: typedef e inicialización | C++那些事">
+      <meta name="twitter:description" content="Compara dos ejemplos en C11 y C++17 con punteros a funciones y métodos. Aprende a usar struct si una función oculta el nombre del tipo.">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "struct (estructuras) en C++ | C++那些事", "description": "Fundamentos avanzados: struct (estructuras).", "inLanguage": "es", "url": "https://light-city.github.io/stories_things/es/cpp-things/struct/", "mainEntityOfPage": "https://light-city.github.io/stories_things/es/cpp-things/struct/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-10-12", "dateModified": "2026-10-12"}</script>
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "Fundamentos y más", "item": "https://light-city.github.io/stories_things/es/cpp-things/const/"}, {"@type": "ListItem", "position": 3, "name": "struct (estructuras) en C++ | C++那些事", "item": "https://light-city.github.io/stories_things/es/cpp-things/struct/"}]}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "struct en C y C++: typedef e inicialización | C++那些事", "description": "Compara dos ejemplos en C11 y C++17 con punteros a funciones y métodos. Aprende a usar struct si una función oculta el nombre del tipo.", "inLanguage": "es", "url": "https://light-city.github.io/stories_things/es/cpp-things/struct/", "mainEntityOfPage": "https://light-city.github.io/stories_things/es/cpp-things/struct/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/es/#website"}, "datePublished": "2026-12-20", "dateModified": "2026-12-20"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/es/"}, {"@type": "ListItem", "position": 2, "name": "Fundamentos y más", "item": "https://light-city.github.io/stories_things/es/cpp-things/"}, {"@type": "ListItem", "position": 3, "name": "struct en C y C++: typedef e inicialización | C++那些事", "item": "https://light-city.github.io/stories_things/es/cpp-things/struct/"}]}</script>
   </head>
   
   
@@ -137,7 +139,8 @@
   <nav class="md-header__inner md-grid" aria-label="Cabecera">
     <a href="../../" title="C++那些事" class="md-header__button md-logo" aria-label="C++那些事" data-md-component="logo">
       
-  <img src="../../../assets/images/logo.svg" alt="logo" loading="lazy" decoding="async">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m10.5 15.97.41 2.44c-.26.14-.68.27-1.24.39-.57.13-1.24.2-2.01.2-2.21-.04-3.87-.7-4.98-1.96Q1 15.135 1 12.21c.05-2.31.72-4.08 2-5.32C4.32 5.64 5.96 5 7.94 5c.75 0 1.4.07 1.94.19s.94.25 1.2.4l-.58 2.49-1.06-.34c-.4-.1-.86-.15-1.39-.15-1.16-.01-2.12.36-2.87 1.1-.76.73-1.15 1.85-1.18 3.34 0 1.36.37 2.42 1.08 3.2.71.77 1.71 1.17 2.99 1.18l1.33-.12c.43-.08.79-.19 1.1-.32M11 11h2V9h2v2h2v2h-2v2h-2v-2h-2zm7 0h2V9h2v2h2v2h-2v2h-2v-2h-2z"/></svg>
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -147,11 +150,9 @@
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
-          <span class="md-ellipsis">
-            C++那些事
-          </span>
-          ——
-          <span class="md-ellipsis">
+          <a class="md-ellipsis" href="../../">C++那些事</a>
+          <span class="md-ellipsis lab-link">
+            ·
             <a href="https://light-city.github.io/" target="_blank" rel="noopener">
               光城的实验室
             </a>
@@ -160,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              struct (estructuras) en C++ | C++那些事
+              struct en C y C++: typedef e inicialización | C++那些事
             
           </span>
         </div>
@@ -398,7 +399,7 @@
     
     
       <li class="md-tabs__item md-tabs__item--active">
-        <a href="../const/" class="md-tabs__link">
+        <a href="../" class="md-tabs__link">
           
   
     
@@ -418,7 +419,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../stl-source-analysis/array/" class="md-tabs__link">
+        <a href="../../stl-source-analysis/" class="md-tabs__link">
           
   
     
@@ -438,7 +439,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../cpp-idioms/class-initializer-list/" class="md-tabs__link">
+        <a href="../../cpp-idioms/" class="md-tabs__link">
           
   
     
@@ -587,7 +588,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../cpp-courses/modern-cpp-30-geektime/" class="md-tabs__link">
+        <a href="../../resources/" class="md-tabs__link">
           
   
     
@@ -641,7 +642,8 @@
   <label class="md-nav__title" for="__drawer">
     <a href="../../" title="C++那些事" class="md-nav__button md-logo" aria-label="C++那些事" data-md-component="logo">
       
-  <img src="../../../assets/images/logo.svg" alt="logo" loading="lazy" decoding="async">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m10.5 15.97.41 2.44c-.26.14-.68.27-1.24.39-.57.13-1.24.2-2.01.2-2.21-.04-3.87-.7-4.98-1.96Q1 15.135 1 12.21c.05-2.31.72-4.08 2-5.32C4.32 5.64 5.96 5 7.94 5c.75 0 1.4.07 1.94.19s.94.25 1.2.4l-.58 2.49-1.06-.34c-.4-.1-.86-.15-1.39-.15-1.16-.01-2.12.36-2.87 1.1-.76.73-1.15 1.85-1.18 3.34 0 1.36.37 2.42 1.08 3.2.71.77 1.71 1.17 2.99 1.18l1.33-.12c.43-.08.79-.19 1.1-.32M11 11h2V9h2v2h2v2h-2v2h-2v-2h-2zm7 0h2V9h2v2h2v2h-2v2h-2v-2h-2z"/></svg>
 
     </a>
     C++那些事
@@ -757,6 +759,10 @@
     
       
         
+          
+        
+      
+        
       
         
       
@@ -824,8 +830,10 @@
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
         
           
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
-            
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
   
   <span class="md-ellipsis">
     Fundamentos y más
@@ -833,8 +841,14 @@
   </span>
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
           <label class="md-nav__title" for="__nav_5">
@@ -842,6 +856,8 @@
             Fundamentos y más
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
             
               
                 
@@ -1228,18 +1244,9 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#sobre-el-autor" class="md-nav__link">
-    <span class="md-ellipsis">
-      Sobre el autor:
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#1-struct-en-c" class="md-nav__link">
     <span class="md-ellipsis">
-      1. struct en C
+      C11 con una etiqueta, typedef y un puntero a función
     </span>
   </a>
   
@@ -1248,7 +1255,7 @@
         <li class="md-nav__item">
   <a href="#2-struct-en-c" class="md-nav__link">
     <span class="md-ellipsis">
-      2. struct en C++
+      Inicialización de agregados y herencia en C++17
     </span>
   </a>
   
@@ -1257,17 +1264,17 @@
         <li class="md-nav__item">
   <a href="#3-resumen" class="md-nav__link">
     <span class="md-ellipsis">
-      3. Resumen
+      ¿Cuándo necesita C++ la palabra struct?
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="3. Resumen">
+    <nav class="md-nav" aria-label="¿Cuándo necesita C++ la palabra struct?">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#diferencias-de-struct-entre-c-y-c" class="md-nav__link">
     <span class="md-ellipsis">
-      Diferencias de struct entre C y C++
+      Cómo diseñar la interfaz
     </span>
   </a>
   
@@ -1275,6 +1282,15 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sobre-el-autor" class="md-nav__link">
+    <span class="md-ellipsis">
+      Sobre el autor
+    </span>
+  </a>
   
 </li>
       
@@ -1526,10 +1542,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_25" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_26" >
         
           
-          <label class="md-nav__link" for="__nav_5_25" id="__nav_5_25_label" tabindex="">
+          <label class="md-nav__link" for="__nav_5_26" id="__nav_5_26_label" tabindex="">
             
   
   <span class="md-ellipsis">
@@ -1541,8 +1557,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_25_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_25">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_26_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_26">
             <span class="md-nav__icon md-icon"></span>
             Mecanismos avanzados del lenguaje
           </label>
@@ -1903,6 +1919,10 @@
     
       
         
+          
+        
+      
+        
       
         
       
@@ -1955,8 +1975,10 @@
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
-            
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../stl-source-analysis/" class="md-nav__link ">
+              
   
   <span class="md-ellipsis">
     Análisis del código fuente
@@ -1964,8 +1986,14 @@
   </span>
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_6">
@@ -1973,6 +2001,8 @@
             Análisis del código fuente
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
             
               
                 
@@ -2409,6 +2439,10 @@
     
       
         
+          
+        
+      
+        
       
         
       
@@ -2453,8 +2487,10 @@
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
         
           
-          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
-            
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../cpp-idioms/" class="md-nav__link ">
+              
   
   <span class="md-ellipsis">
     Idioms
@@ -2462,8 +2498,14 @@
   </span>
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_7">
@@ -2471,6 +2513,8 @@
             Idioms
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
             
               
                 
@@ -3781,12 +3825,6 @@
       
         
       
-        
-      
-        
-      
-        
-      
     
     
       
@@ -4211,6 +4249,71 @@
   
   
   
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_19" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../cpp-memory-debug/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Depuración de memoria
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9_19" id="__nav_9_19_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_19_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_19">
+            <span class="md-nav__icon md-icon"></span>
+            Depuración de memoria
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../../cpp-memory-debug/address-sanitizer-asan/" class="md-nav__link">
         
@@ -4288,6 +4391,14 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -5358,6 +5469,10 @@
     
       
         
+          
+        
+      
+        
       
         
       
@@ -5380,8 +5495,10 @@
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14" >
         
           
-          <label class="md-nav__link" for="__nav_14" id="__nav_14_label" tabindex="0">
-            
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../resources/" class="md-nav__link ">
+              
   
   <span class="md-ellipsis">
     Recursos de aprendizaje
@@ -5389,8 +5506,14 @@
   </span>
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_14" id="__nav_14_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_14">
@@ -5398,6 +5521,8 @@
             Recursos de aprendizaje
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
             
               
                 
@@ -5542,18 +5667,9 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#sobre-el-autor" class="md-nav__link">
-    <span class="md-ellipsis">
-      Sobre el autor:
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#1-struct-en-c" class="md-nav__link">
     <span class="md-ellipsis">
-      1. struct en C
+      C11 con una etiqueta, typedef y un puntero a función
     </span>
   </a>
   
@@ -5562,7 +5678,7 @@
         <li class="md-nav__item">
   <a href="#2-struct-en-c" class="md-nav__link">
     <span class="md-ellipsis">
-      2. struct en C++
+      Inicialización de agregados y herencia en C++17
     </span>
   </a>
   
@@ -5571,17 +5687,17 @@
         <li class="md-nav__item">
   <a href="#3-resumen" class="md-nav__link">
     <span class="md-ellipsis">
-      3. Resumen
+      ¿Cuándo necesita C++ la palabra struct?
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="3. Resumen">
+    <nav class="md-nav" aria-label="¿Cuándo necesita C++ la palabra struct?">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#diferencias-de-struct-entre-c-y-c" class="md-nav__link">
     <span class="md-ellipsis">
-      Diferencias de struct entre C y C++
+      Cómo diseñar la interfaz
     </span>
   </a>
   
@@ -5589,6 +5705,15 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sobre-el-autor" class="md-nav__link">
+    <span class="md-ellipsis">
+      Sobre el autor
+    </span>
+  </a>
   
 </li>
       
@@ -5621,246 +5746,114 @@
   
 
 
-<blockquote>
-<p>💡 <strong>Resumen</strong>：Fundamentos avanzados: struct (estructuras).</p>
-<p><strong>Última actualización：2026-10-12</strong></p>
-</blockquote>
-<h1 id="struct-estructuras-en-c">struct (estructuras) en C++<a class="headerlink" href="#struct-estructuras-en-c" title="Permanent link">&para;</a></h1>
-<h2 id="sobre-el-autor">Sobre el autor:<a class="headerlink" href="#sobre-el-autor" title="Permanent link">&para;</a></h2>
-<p>Cuenta pública personal:</p>
-<p><img alt="struct (estructuras) en C++ | C++那些事" src="https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg"  loading="lazy" decoding="async"/></p>
-<h2 id="1-struct-en-c">1. struct en C<a class="headerlink" href="#1-struct-en-c" title="Permanent link">&para;</a></h2>
-<ul>
-<li>En C, struct se usa únicamente como tipo compuesto de datos; es decir, en la declaración de la estructura solo pueden colocarse miembros de datos, no funciones.</li>
-<li>En la declaración de una estructura en C no se pueden usar los modificadores de acceso de C++, como public, protected y private, mientras que en C++ sí se pueden usar.</li>
-<li>Al definir una variable de estructura en C, si se usa la definición siguiente hay que añadir struct.</li>
-<li>Las estructuras de C no pueden heredar (no existe ese concepto).</li>
-<li>Si el nombre de una estructura coincide con el de una función, el programa se ejecuta con normalidad y la llamada se realiza correctamente! Por ejemplo: se puede definir un void Base() {} que no entra en conflicto con struct Base.</li>
-</ul>
-<p>Caso completo:</p>
-<div class="language-c highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="cp">#include</span><span class="cpf">&lt;stdio.h&gt;</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">struct</span><span class="w"> </span><span class="nc">Base</span><span class="w"> </span><span class="p">{</span><span class="w">            </span><span class="c1">// public</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">v1</span><span class="p">;</span><span class="w"> </span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="c1">//    public:      //error</span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">v2</span><span class="p">;</span><span class="w"> </span>
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span><span class="c1">//private:</span>
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">v3</span><span class="p">;</span><span class="w"> </span>
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">    </span><span class="c1">//void print(){       // c中不能在结构体中嵌入函数</span>
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">    </span><span class="c1">//    printf("%s\n","hello world");</span>
-</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">    </span><span class="c1">//};    //error!</span>
-</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="p">};</span>
-</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>
-</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="kt">void</span><span class="w"> </span><span class="nf">Base</span><span class="p">(){</span>
-</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"%s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="s">"I am Base func"</span><span class="p">);</span>
-</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="p">}</span>
-</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="c1">//struct Base base1;  //ok</span>
-</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="c1">//Base base2; //error</span>
-</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">Base</span><span class="w"> </span><span class="n">base</span><span class="p">;</span>
-</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="w">    </span><span class="n">base</span><span class="p">.</span><span class="n">v1</span><span class="o">=</span><span class="mi">1</span><span class="p">;</span>
-</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="w">    </span><span class="c1">//base.print();</span>
-</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"%d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="n">base</span><span class="p">.</span><span class="n">v1</span><span class="p">);</span>
-</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="w">    </span><span class="n">Base</span><span class="p">();</span>
-</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-</span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a><span class="p">}</span>
-</span></code></pre></div>
-<p>Salida final:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>1
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>I am Base func
-</span></code></pre></div>
-<p>El código completo puede verse en: <a href="https://github.com/Light-City/CPlusPlusThings/tree/master/basic_content/struct/struct_func.c">struct_func.c</a></p>
-<h2 id="2-struct-en-c">2. struct en C++<a class="headerlink" href="#2-struct-en-c" title="Permanent link">&para;</a></h2>
-<p>Comparado con C:</p>
-<ul>
-<li>En una estructura de C++ no solo se pueden definir datos, sino también funciones.</li>
-<li>En una estructura de C++ se pueden usar modificadores de acceso, como public, protected y private.</li>
-<li>Al usar una estructura de C++ se puede prescindir directamente de struct.</li>
-<li>Herencia en C++</li>
-<li>Si el nombre de una estructura coincide con el de una función, el programa se ejecuta con normalidad y la llamada se realiza correctamente! Pero al definir la variable de estructura solo se puede usar la forma con struct!</li>
-</ul>
-<p>Por ejemplo:</p>
-<blockquote>
-<p>Caso 1: no usar typedef para definir un alias de la estructura</p>
-</blockquote>
-<p>Antes de añadir la función con el mismo nombre:</p>
-<div class="language-c++ highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">struct</span><span class="w"> </span><span class="nc">Student</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="p">};</span>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="c1">//Student(){}</span>
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="k">struct</span><span class="w"> </span><span class="nc">Student</span><span class="w"> </span><span class="n">s</span><span class="p">;</span><span class="w"> </span><span class="c1">//ok</span>
-</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="n">Student</span><span class="w"> </span><span class="n">s</span><span class="p">;</span><span class="w">  </span><span class="c1">//ok</span>
-</span></code></pre></div>
-<p>Después de añadir la función con el mismo nombre:</p>
-<div class="language-c++ highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">struct</span><span class="w"> </span><span class="nc">Student</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="p">};</span>
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">Student</span><span class="p">(){}</span>
-</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="k">struct</span><span class="w"> </span><span class="nc">Student</span><span class="w"> </span><span class="n">s</span><span class="p">;</span><span class="w"> </span><span class="c1">//ok</span>
-</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="n">Student</span><span class="w"> </span><span class="n">s</span><span class="p">;</span><span class="w">  </span><span class="c1">//error</span>
-</span></code></pre></div>
-<blockquote>
-<p>Caso 2: usar typedef para definir un alias de la estructura</p>
-</blockquote>
-<div class="language-c++ highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">Base1</span><span class="w"> </span><span class="p">{</span><span class="w">         </span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">v1</span><span class="p">;</span>
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">v3</span><span class="p">;</span>
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">    </span><span class="k">public</span><span class="o">:</span><span class="w">     </span><span class="c1">//显示声明public</span>
-</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">v2</span><span class="p">;</span>
-</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">print</span><span class="p">(){</span><span class="w">       </span>
-</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"%s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="s">"hello world"</span><span class="p">);</span>
-</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">    </span><span class="p">};</span><span class="w">    </span>
-</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="p">}</span><span class="n">B</span><span class="p">;</span>
-</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="c1">//void B() {}  //error! 符号 "B" 已经被定义为一个 "struct Base1" 的别名</span>
-</span></code></pre></div>
-<blockquote>
-<p>Los tres casos anteriores</p>
-</blockquote>
-<div class="language-c++ highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="cp">#include</span><span class="cpf">&lt;iostream&gt;</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="cp">#include</span><span class="cpf">&lt;stdio.h&gt;</span>
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>
-</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="k">struct</span><span class="w"> </span><span class="nc">Base</span><span class="w"> </span><span class="p">{</span><span class="w">         </span>
-</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">v1</span><span class="p">;</span>
-</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="c1">//    private:   //error!</span>
-</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">v3</span><span class="p">;</span>
-</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="w">    </span><span class="k">public</span><span class="o">:</span><span class="w">     </span><span class="c1">//显示声明public</span>
-</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">v2</span><span class="p">;</span>
-</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">print</span><span class="p">(){</span><span class="w">       </span>
-</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"%s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="s">"hello world"</span><span class="p">);</span>
-</span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="w">    </span><span class="p">};</span><span class="w">    </span>
-</span><span id="__span-5-13"><a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="p">};</span>
-</span><span id="__span-5-14"><a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a>
-</span><span id="__span-5-15"><a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-5-16"><a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a><span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">Base</span><span class="w"> </span><span class="n">base1</span><span class="p">;</span><span class="w">  </span><span class="c1">//ok</span>
-</span><span id="__span-5-17"><a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a><span class="w">    </span><span class="n">Base</span><span class="w"> </span><span class="n">base2</span><span class="p">;</span><span class="w"> </span><span class="c1">//ok</span>
-</span><span id="__span-5-18"><a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a><span class="w">    </span><span class="n">Base</span><span class="w"> </span><span class="n">base</span><span class="p">;</span>
-</span><span id="__span-5-19"><a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a><span class="w">    </span><span class="n">base</span><span class="p">.</span><span class="n">v1</span><span class="o">=</span><span class="mi">1</span><span class="p">;</span>
-</span><span id="__span-5-20"><a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a><span class="w">    </span><span class="n">base</span><span class="p">.</span><span class="n">v3</span><span class="o">=</span><span class="mi">2</span><span class="p">;</span>
-</span><span id="__span-5-21"><a id="__codelineno-5-21" name="__codelineno-5-21" href="#__codelineno-5-21"></a><span class="w">    </span><span class="n">base</span><span class="p">.</span><span class="n">print</span><span class="p">();</span>
-</span><span id="__span-5-22"><a id="__codelineno-5-22" name="__codelineno-5-22" href="#__codelineno-5-22"></a><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"%d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="n">base</span><span class="p">.</span><span class="n">v1</span><span class="p">);</span>
-</span><span id="__span-5-23"><a id="__codelineno-5-23" name="__codelineno-5-23" href="#__codelineno-5-23"></a><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"%d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="n">base</span><span class="p">.</span><span class="n">v3</span><span class="p">);</span>
-</span><span id="__span-5-24"><a id="__codelineno-5-24" name="__codelineno-5-24" href="#__codelineno-5-24"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-</span><span id="__span-5-25"><a id="__codelineno-5-25" name="__codelineno-5-25" href="#__codelineno-5-25"></a><span class="p">}</span>
-</span></code></pre></div>
-<p>El código completo puede verse en: <a href="https://github.com/Light-City/CPlusPlusThings/tree/master/basic_content/struct/struct_func.cpp">struct_func.cpp</a></p>
-<blockquote>
-<p>Caso de herencia</p>
-</blockquote>
-<div class="language-c++ highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="cp">#include</span><span class="cpf">&lt;iostream&gt;</span>
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="cp">#include</span><span class="cpf">&lt;stdio.h&gt;</span>
-</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="k">struct</span><span class="w"> </span><span class="nc">Base</span><span class="w"> </span><span class="p">{</span><span class="w">         </span>
-</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">v1</span><span class="p">;</span>
-</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="c1">//    private:   //error!</span>
-</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">v3</span><span class="p">;</span>
-</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="w">    </span><span class="k">public</span><span class="o">:</span><span class="w">   </span><span class="c1">//显示声明public</span>
-</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">v2</span><span class="p">;</span>
-</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="w">    </span><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">print</span><span class="p">(){</span><span class="w">       </span>
-</span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"%s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="s">"Base"</span><span class="p">);</span>
-</span><span id="__span-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="w">    </span><span class="p">};</span><span class="w">    </span>
-</span><span id="__span-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="p">};</span>
-</span><span id="__span-6-13"><a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a><span class="k">struct</span><span class="w"> </span><span class="nc">Derived</span><span class="o">:</span><span class="n">Base</span><span class="w"> </span><span class="p">{</span><span class="w">         </span>
-</span><span id="__span-6-14"><a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>
-</span><span id="__span-6-15"><a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a><span class="w">    </span><span class="k">public</span><span class="o">:</span>
-</span><span id="__span-6-16"><a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a><span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">v2</span><span class="p">;</span>
-</span><span id="__span-6-17"><a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a><span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">print</span><span class="p">(){</span><span class="w">       </span>
-</span><span id="__span-6-18"><a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a><span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"%s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="s">"Derived"</span><span class="p">);</span>
-</span><span id="__span-6-19"><a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a><span class="w">    </span><span class="p">};</span><span class="w">    </span>
-</span><span id="__span-6-20"><a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a><span class="p">};</span>
-</span><span id="__span-6-21"><a id="__codelineno-6-21" name="__codelineno-6-21" href="#__codelineno-6-21"></a><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-6-22"><a id="__codelineno-6-22" name="__codelineno-6-22" href="#__codelineno-6-22"></a><span class="w">    </span><span class="n">Base</span><span class="w"> </span><span class="o">*</span><span class="n">b</span><span class="o">=</span><span class="k">new</span><span class="w"> </span><span class="n">Derived</span><span class="p">();</span>
-</span><span id="__span-6-23"><a id="__codelineno-6-23" name="__codelineno-6-23" href="#__codelineno-6-23"></a><span class="w">    </span><span class="n">b</span><span class="o">-&gt;</span><span class="n">print</span><span class="p">();</span>
-</span><span id="__span-6-24"><a id="__codelineno-6-24" name="__codelineno-6-24" href="#__codelineno-6-24"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-</span><span id="__span-6-25"><a id="__codelineno-6-25" name="__codelineno-6-25" href="#__codelineno-6-25"></a><span class="p">}</span>
-</span></code></pre></div>
-<p>El código completo puede verse en: <a href="https://github.com/Light-City/CPlusPlusThings/tree/master/basic_content/struct/ext_struct_func.cpp">ext_struct_func.cpp</a></p>
-<blockquote>
-<p>Función con el mismo nombre</p>
-</blockquote>
-<p><div class="language-c++ highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="cp">#include</span><span class="cpf">&lt;iostream&gt;</span>
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="cp">#include</span><span class="cpf">&lt;stdio.h&gt;</span>
-</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>
-</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="k">struct</span><span class="w"> </span><span class="nc">Base</span><span class="w"> </span><span class="p">{</span><span class="w">         </span>
-</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">v1</span><span class="p">;</span>
-</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="c1">//    private:   //error!</span>
-</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">v3</span><span class="p">;</span>
-</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="w">    </span><span class="k">public</span><span class="o">:</span><span class="w">     </span><span class="c1">//显示声明public</span>
-</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">v2</span><span class="p">;</span>
-</span><span id="__span-7-10"><a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">print</span><span class="p">(){</span><span class="w">       </span>
-</span><span id="__span-7-11"><a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a><span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"%s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="s">"hello world"</span><span class="p">);</span>
-</span><span id="__span-7-12"><a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a><span class="w">    </span><span class="p">};</span><span class="w">    </span>
-</span><span id="__span-7-13"><a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a><span class="p">};</span>
-</span><span id="__span-7-14"><a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a>
-</span><span id="__span-7-15"><a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">Base1</span><span class="w"> </span><span class="p">{</span><span class="w">         </span>
-</span><span id="__span-7-16"><a id="__codelineno-7-16" name="__codelineno-7-16" href="#__codelineno-7-16"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">v1</span><span class="p">;</span>
-</span><span id="__span-7-17"><a id="__codelineno-7-17" name="__codelineno-7-17" href="#__codelineno-7-17"></a><span class="c1">//    private:   //error!</span>
-</span><span id="__span-7-18"><a id="__codelineno-7-18" name="__codelineno-7-18" href="#__codelineno-7-18"></a><span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">v3</span><span class="p">;</span>
-</span><span id="__span-7-19"><a id="__codelineno-7-19" name="__codelineno-7-19" href="#__codelineno-7-19"></a><span class="w">    </span><span class="k">public</span><span class="o">:</span><span class="w">     </span><span class="c1">//显示声明public</span>
-</span><span id="__span-7-20"><a id="__codelineno-7-20" name="__codelineno-7-20" href="#__codelineno-7-20"></a><span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">v2</span><span class="p">;</span>
-</span><span id="__span-7-21"><a id="__codelineno-7-21" name="__codelineno-7-21" href="#__codelineno-7-21"></a><span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">print</span><span class="p">(){</span><span class="w">       </span>
-</span><span id="__span-7-22"><a id="__codelineno-7-22" name="__codelineno-7-22" href="#__codelineno-7-22"></a><span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"%s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="s">"hello world"</span><span class="p">);</span>
-</span><span id="__span-7-23"><a id="__codelineno-7-23" name="__codelineno-7-23" href="#__codelineno-7-23"></a><span class="w">    </span><span class="p">};</span><span class="w">    </span>
-</span><span id="__span-7-24"><a id="__codelineno-7-24" name="__codelineno-7-24" href="#__codelineno-7-24"></a><span class="p">}</span><span class="n">B</span><span class="p">;</span>
-</span><span id="__span-7-25"><a id="__codelineno-7-25" name="__codelineno-7-25" href="#__codelineno-7-25"></a><span class="kt">void</span><span class="w"> </span><span class="nf">Base</span><span class="p">(){</span>
-</span><span id="__span-7-26"><a id="__codelineno-7-26" name="__codelineno-7-26" href="#__codelineno-7-26"></a><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"%s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="s">"I am Base func"</span><span class="p">);</span>
-</span><span id="__span-7-27"><a id="__codelineno-7-27" name="__codelineno-7-27" href="#__codelineno-7-27"></a><span class="p">}</span>
-</span><span id="__span-7-28"><a id="__codelineno-7-28" name="__codelineno-7-28" href="#__codelineno-7-28"></a><span class="c1">//void B() {}  //error! 符号 "B" 已经被定义为一个 "struct Base1" 的别名</span>
-</span><span id="__span-7-29"><a id="__codelineno-7-29" name="__codelineno-7-29" href="#__codelineno-7-29"></a><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-7-30"><a id="__codelineno-7-30" name="__codelineno-7-30" href="#__codelineno-7-30"></a><span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">Base</span><span class="w"> </span><span class="n">base</span><span class="p">;</span><span class="w">  </span><span class="c1">//ok</span>
-</span><span id="__span-7-31"><a id="__codelineno-7-31" name="__codelineno-7-31" href="#__codelineno-7-31"></a><span class="w">    </span><span class="c1">//Base base1;  // error!</span>
-</span><span id="__span-7-32"><a id="__codelineno-7-32" name="__codelineno-7-32" href="#__codelineno-7-32"></a><span class="w">    </span><span class="n">base</span><span class="p">.</span><span class="n">v1</span><span class="o">=</span><span class="mi">1</span><span class="p">;</span>
-</span><span id="__span-7-33"><a id="__codelineno-7-33" name="__codelineno-7-33" href="#__codelineno-7-33"></a><span class="w">    </span><span class="n">base</span><span class="p">.</span><span class="n">v3</span><span class="o">=</span><span class="mi">2</span><span class="p">;</span>
-</span><span id="__span-7-34"><a id="__codelineno-7-34" name="__codelineno-7-34" href="#__codelineno-7-34"></a><span class="w">    </span><span class="n">base</span><span class="p">.</span><span class="n">print</span><span class="p">();</span>
-</span><span id="__span-7-35"><a id="__codelineno-7-35" name="__codelineno-7-35" href="#__codelineno-7-35"></a><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"%d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="n">base</span><span class="p">.</span><span class="n">v1</span><span class="p">);</span>
-</span><span id="__span-7-36"><a id="__codelineno-7-36" name="__codelineno-7-36" href="#__codelineno-7-36"></a><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"%d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="n">base</span><span class="p">.</span><span class="n">v3</span><span class="p">);</span>
-</span><span id="__span-7-37"><a id="__codelineno-7-37" name="__codelineno-7-37" href="#__codelineno-7-37"></a><span class="w">    </span><span class="n">Base</span><span class="p">();</span>
-</span><span id="__span-7-38"><a id="__codelineno-7-38" name="__codelineno-7-38" href="#__codelineno-7-38"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-</span><span id="__span-7-39"><a id="__codelineno-7-39" name="__codelineno-7-39" href="#__codelineno-7-39"></a><span class="p">}</span>
-</span></code></pre></div>
-El código completo puede verse en: <a href="https://github.com/Light-City/CPlusPlusThings/tree/master/basic_content/struct/struct_func_func.cpp">struct_func_func.cpp</a></p>
-<h2 id="3-resumen">3. Resumen<a class="headerlink" href="#3-resumen" title="Permanent link">&para;</a></h2>
-<h3 id="diferencias-de-struct-entre-c-y-c">Diferencias de struct entre C y C++<a class="headerlink" href="#diferencias-de-struct-entre-c-y-c" title="Permanent link">&para;</a></h3>
+<h1 id="struct-estructuras-en-c">¿Qué cambia al usar <code>struct</code> en C y C++?<a class="headerlink" href="#struct-estructuras-en-c" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">Fundamentos y más</a><time datetime="2026-12-20">Última actualización 2026-12-20</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
+<p>Si solo defines <code>struct Point { int x, y; };</code>, en C declaras <code>struct Point p;</code> y en C++ también puedes escribir <code>Point p;</code>. Una estructura de C++ admite métodos, constructores y clases base.</p>
 <table>
 <thead>
 <tr>
-<th>C</th>
-<th>C++</th>
+<th>Sin typedef</th>
+<th>C11</th>
+<th>C++17</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>No se pueden incluir funciones en la declaración de una estructura</td>
-<td>Se pueden incluir funciones en la declaración de una estructura</td>
+<td>Declaración</td>
+<td><code>struct Point p;</code></td>
+<td><code>Point p;</code></td>
 </tr>
 <tr>
-<td>En la declaración de una estructura en C no se pueden usar los modificadores de acceso de C++.</td>
-<td>public, protected y private sí pueden usarse en C++.</td>
+<td>Suma de coordenadas</td>
+<td><code>sum(&amp;p)</code></td>
+<td><code>p.sum()</code></td>
 </tr>
 <tr>
-<td>Al definir una variable de estructura en C, si se usa la definición siguiente hay que añadir struct.</td>
-<td>Se puede omitir struct</td>
+<td>Acceso predeterminado</td>
+<td>Sin especificadores de acceso</td>
+<td><code>public</code></td>
 </tr>
 <tr>
-<td>Las estructuras no pueden heredar (no existe ese concepto).</td>
-<td>Pueden heredar</td>
-</tr>
-<tr>
-<td>Si el nombre de una estructura coincide con el de una función, el programa se ejecuta con normalidad y la llamada es correcta!</td>
-<td>Si el nombre de una estructura coincide con el de una función, para usar la estructura solo se puede emplear la definición con struct!</td>
+<td>Herencia</td>
+<td>No disponible</td>
+<td><code>struct Pixel : Point {};</code></td>
 </tr>
 </tbody>
 </table>
+<h2 id="1-struct-en-c">C11 con una etiqueta, typedef y un puntero a función<a class="headerlink" href="#1-struct-en-c" title="Permanent link">&para;</a></h2>
+<p>Guarda el ejemplo en <code>point.c</code>. En C las etiquetas de estructura y los identificadores ordinarios tienen espacios de nombres distintos. El typedef añade un alias para el mismo tipo y permite omitir <code>struct</code>.</p>
+<div class="language-c highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">struct</span><span class="w"> </span><span class="nc">Point</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">;</span><span class="w"> </span><span class="p">};</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">Point</span><span class="w"> </span><span class="n">Point</span><span class="p">;</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="k">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Point</span><span class="w"> </span><span class="o">*</span><span class="n">p</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">p</span><span class="o">-&gt;</span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">p</span><span class="o">-&gt;</span><span class="n">y</span><span class="p">;</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="p">}</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">    </span><span class="n">Point</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{.</span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">};</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="n">operation</span><span class="p">)(</span><span class="k">const</span><span class="w"> </span><span class="n">Point</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sum</span><span class="p">;</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"%d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">operation</span><span class="p">(</span><span class="o">&amp;</span><span class="n">p</span><span class="p">));</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="p">}</span>
+</span></code></pre></div>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>cc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>point.c<span class="w"> </span>-o<span class="w"> </span>point_c<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./point_c
+</span></code></pre></div>
+<p>Imprime <code>7</code>. El puntero <code>operation</code> también podría ser un campo de la estructura. Apunta a una función independiente que recibe <code>&amp;p</code> explícitamente. Un campo no puede tener tipo función.</p>
+<h2 id="2-struct-en-c">Inicialización de agregados y herencia en C++17<a class="headerlink" href="#2-struct-en-c" title="Permanent link">&para;</a></h2>
+<p>Guarda el código en <code>point.cpp</code>. El <code>const</code> al final de <code>sum()</code> permite llamar al método en un objeto constante. Las llaves interiores inicializan la parte base y <code>255</code> inicializa <code>color</code>.</p>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="k">struct</span><span class="w"> </span><span class="nc">Point</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">    </span><span class="k">constexpr</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">sum</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">y</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="p">};</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="k">struct</span><span class="w"> </span><span class="nc">Pixel</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Point</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="p">};</span>
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>
+</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="w">    </span><span class="k">constexpr</span><span class="w"> </span><span class="n">Point</span><span class="w"> </span><span class="n">origin</span><span class="p">{};</span>
+</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="w">    </span><span class="k">constexpr</span><span class="w"> </span><span class="n">Point</span><span class="w"> </span><span class="n">axis</span><span class="p">{</span><span class="mi">3</span><span class="p">};</span>
+</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="w">    </span><span class="k">static_assert</span><span class="p">(</span><span class="n">origin</span><span class="p">.</span><span class="n">sum</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">axis</span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+</span><span id="__span-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="w">    </span><span class="n">Pixel</span><span class="w"> </span><span class="n">p</span><span class="p">{{</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">},</span><span class="w"> </span><span class="mi">255</span><span class="p">};</span>
+</span><span id="__span-2-18"><a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">sum</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span>
+</span><span id="__span-2-19"><a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="p">}</span>
+</span></code></pre></div>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>c++<span class="w"> </span>-std<span class="o">=</span>c++17<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>point.cpp<span class="w"> </span>-o<span class="w"> </span>point_cpp<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./point_cpp
+</span></code></pre></div>
+<p>También imprime <code>7</code>. En <code>axis{3}</code>, <code>y</code> usa su inicializador predeterminado. Ambos tipos son agregados en C++17. Añadir un dato privado a <code>Point</code> impediría que fuese un agregado. Consulta <a href="../cpp-iv-initialization/">inicialización y asignación</a>.</p>
+<h2 id="3-resumen">¿Cuándo necesita C++ la palabra <code>struct</code>?<a class="headerlink" href="#3-resumen" title="Permanent link">&para;</a></h2>
+<p>Guarda el ejemplo en <code>lookup.cpp</code>. La función oculta el tipo en la búsqueda ordinaria. <code>struct Record</code> busca un tipo y <code>Record()</code> en el inicializador llama a la función.</p>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="k">struct</span><span class="w"> </span><span class="nc">Record</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">id</span><span class="p">;</span><span class="w"> </span><span class="p">};</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="kt">int</span><span class="w"> </span><span class="nf">Record</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">9</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">Record</span><span class="w"> </span><span class="n">row</span><span class="p">{</span><span class="n">Record</span><span class="p">()};</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">row</span><span class="p">.</span><span class="n">id</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span>
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="p">}</span>
+</span></code></pre></div>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>c++<span class="w"> </span>-std<span class="o">=</span>c++17<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>lookup.cpp<span class="w"> </span>-o<span class="w"> </span>lookup<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./lookup
+</span></code></pre></div>
+<p>Imprime <code>9</code>. Cambia <code>struct Record row</code> por <code>Record row</code> y fallará la compilación. En C una etiqueta y una función pueden compartir nombre, pero un typedef con ese nombre entraría en conflicto con la función.</p>
+<h3 id="diferencias-de-struct-entre-c-y-c">Cómo diseñar la interfaz<a class="headerlink" href="#diferencias-de-struct-entre-c-y-c" title="Permanent link">&para;</a></h3>
+<p>En una cabecera compartida con C, usa una estructura compatible y pasa un puntero a una función. En C++ compara <a href="../struct-vs-class/">struct y class</a> y comprueba <a href="../sizeof/">sizeof y el relleno</a> antes de estimar el tamaño.</p>
+<ul>
+<li><a href="https://en.cppreference.com/w/c/language/struct">C · struct</a> · <a href="https://en.cppreference.com/w/cpp/language/elaborated_type_specifier">C++ · elaborated type specifiers</a> · <a href="https://en.cppreference.com/w/cpp/language/aggregate_initialization">C++ · aggregate initialization</a></li>
+<li>CPlusPlusThings · <a href="https://github.com/Light-City/CPlusPlusThings/blob/master/basic_content/struct/struct_func.c">struct_func.c</a> · <a href="https://github.com/Light-City/CPlusPlusThings/blob/master/basic_content/struct/struct_func.cpp">struct_func.cpp</a> · <a href="https://github.com/Light-City/CPlusPlusThings/blob/master/basic_content/struct/ext_struct_func.cpp">ext_struct_func.cpp</a> · <a href="https://github.com/Light-City/CPlusPlusThings/blob/master/basic_content/struct/struct_func_func.cpp">struct_func_func.cpp</a></li>
+</ul>
+<h2 id="sobre-el-autor">Sobre el autor<a class="headerlink" href="#sobre-el-autor" title="Permanent link">&para;</a></h2>
+<p><img width="258" height="258" alt="WeChat · Light City" src="../../../assets/images/wechat.jpg"  loading="lazy" decoding="async"/></p>
 <h2 id="temas-relacionados">Temas relacionados<a class="headerlink" href="#temas-relacionados" title="Permanent link">&para;</a></h2>
 <ul>
-<li><a href="../abstract/">Funciones virtuales puras y clases abstractas en C++ | C++那些事</a></li>
-<li><a href="../assert/">Aserciones assert en C++ | C++那些事</a></li>
-<li><a href="../bit/">Campos de bits en C++ | C++那些事</a></li>
-<li><a href="../c-polymorphism/">Implementar el polimorfismo de C++ en lenguaje C | C++那些事</a></li>
-<li><a href="../const/">const en C++ explicado: constantes y puntero const vs puntero a const | C++那些事</a></li>
-<li><a href="../cpp-const-family/">La familia completa de const en C++ | C++那些事</a></li>
-<li><a href="../cpp-dereference-operator/">El operador de desreferencia * en C++ | C++那些事</a></li>
-<li><a href="../cpp-iv-initialization/">Inicialización y asignación en C++ | C++那些事</a></li>
-<li><a href="../cpp-multiple-return-values/">Formas de devolver varios valores en C++ | C++那些事</a></li>
-<li><a href="../cpp-mutable-keyword/">La palabra clave mutable en C++ | C++那些事</a></li>
+<li><a href="../member-initializer-list-notes/">Puntos a tener en cuenta sobre la lista de inicialización de miembros en C++</a></li>
+<li><a href="../explicit/">explicit y la conversión explícita en C++</a></li>
+<li><a href="../union/">union (uniones) en C++</a></li>
+<li><a href="../bit/">Campos de bits en C++</a></li>
 </ul>
 
 
@@ -5903,27 +5896,29 @@ El código completo puede verse en: <a href="https://github.com/Light-City/CPlus
 
     // Set palette on initial load
     var palette = __md_get("__palette")
-    if (palette && typeof palette.color === "object") {
+    if (palette && palette.color && typeof palette.color === "object") {
       var theme = palette.color.scheme === "slate"
         ? "transparent_dark"
         : "light"
 
       // Instruct Giscus to set theme
-      giscus.setAttribute("data-theme", theme) 
+      if (giscus) giscus.setAttribute("data-theme", theme)
     }
 
-    // Register event handlers after documented loaded
+    // A site with a single palette has no switcher.
     document.addEventListener("DOMContentLoaded", function() {
       var ref = document.querySelector("[data-md-component=palette]")
+      if (!ref) return
       ref.addEventListener("change", function() {
         var palette = __md_get("__palette")
-        if (palette && typeof palette.color === "object") {
+        if (palette && palette.color && typeof palette.color === "object") {
           var theme = palette.color.scheme === "slate"
             ? "transparent_dark"
             : "light"
 
           // Instruct Giscus to change theme
           var frame = document.querySelector(".giscus-frame")
+          if (!frame || !frame.contentWindow) return
           frame.contentWindow.postMessage(
             { giscus: { setConfig: { theme } } },
             "https://giscus.app"
@@ -5951,22 +5946,6 @@ El código completo puede verse en: <a href="https://github.com/Light-City/CPlus
     </div>
   </aside>
   
-  <script>
-    document.addEventListener("DOMContentLoaded", function () {
-      var root = document.querySelector(".md-content__inner.md-typeset");
-      if (!root) return;
-      var h1 = root.querySelector("h1");
-      if (!h1 || h1.dataset.brandLogo) return;
-      var img = document.createElement("img");
-      img.src = "../../../assets/images/logo.png";
-      img.alt = "C++那些事 | Stories About C Plus Plus";
-      img.className = "article-title-logo";
-      img.loading = "lazy";
-      img.decoding = "async";
-      h1.insertAdjacentElement("afterend", img);
-      h1.dataset.brandLogo = "1";
-    });
-  </script>
   
   <script>
     (function () {
@@ -6139,11 +6118,13 @@ El código completo puede verse en: <a href="https://github.com/Light-City/CPlus
     </div>
     
     
-    <script id="__config" type="application/json">{"base": "../../..", "features": ["announce.dismiss", "content.code.annotate", "content.code.copy", "content.code.select", "content.tooltips", "navigation.footer", "navigation.indexes", "navigation.sections", "navigation.tabs", "navigation.top", "navigation.tracking", "search.highlight", "search.share", "search.suggest", "toc.follow"], "search": "../../../assets/javascripts/workers/search.f8cc74c7.min.js", "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}}</script>
+    <script id="__config" type="application/json">{"base": "../..", "features": ["announce.dismiss", "content.code.annotate", "content.code.copy", "content.code.select", "content.tooltips", "navigation.footer", "navigation.indexes", "navigation.sections", "navigation.tabs", "navigation.top", "navigation.tracking", "search.highlight", "search.share", "search.suggest", "toc.follow"], "search": "../../../assets/javascripts/workers/search.f8cc74c7.min.js", "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}}</script>
     
     
   
       <script src="../../../assets/javascripts/bundle.c8b220af.min.js"></script>
+      
+        <script src="../../../assets/javascripts/ai-referrals.js"></script>
       
     
 

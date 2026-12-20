@@ -7,7 +7,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Разберите макросы C++ на запускаемых примерах: # для преобразования в строку, ## для склейки токенов, продолжение строки и условную компиляцию через #if.">
+        <meta name="description" content="Посмотрите результат работы препроцессора с ключом -E, разберите два этапа раскрытия макросов и сравните #ifdef и #if при -DFEATURE=0.">
       
       
         <meta name="author" content="光城">
@@ -28,7 +28,7 @@
 
     
       
-        <title>C++ макросы и условная компиляция | C++那些事</title>
+        <title>Макросы C++: #, ##, do while (0) и #if | C++那些事</title>
       
     
     
@@ -81,9 +81,11 @@
       <link rel="alternate" hreflang="ru" href="https://light-city.github.io/stories_things/ru/cpp-things/macro/">
       <link rel="alternate" hreflang="pt" href="https://light-city.github.io/stories_things/pt/cpp-things/macro/">
       <link rel="alternate" hreflang="hi" href="https://light-city.github.io/stories_things/hi/cpp-things/macro/">
+      <link rel="alternate" type="text/markdown" href="https://light-city.github.io/stories_things/ru/cpp-things/macro/index.md">
+      <link rel="describedby" type="text/plain" href="https://light-city.github.io/stories_things/ru/llms.txt">
       <meta property="og:type" content="article">
-      <meta property="og:title" content="C++ макросы и условная компиляция | C++那些事">
-      <meta property="og:description" content="Разберите макросы C++ на запускаемых примерах: # для преобразования в строку, ## для склейки токенов, продолжение строки и условную компиляцию через #if.">
+      <meta property="og:title" content="Макросы C++: #, ##, do while (0) и #if | C++那些事">
+      <meta property="og:description" content="Посмотрите результат работы препроцессора с ключом -E, разберите два этапа раскрытия макросов и сравните #ifdef и #if при -DFEATURE=0.">
       <meta property="og:url" content="https://light-city.github.io/stories_things/ru/cpp-things/macro/">
       <meta property="og:site_name" content="C++那些事">
       <meta property="og:locale" content="ru_RU">
@@ -99,11 +101,11 @@
       <meta property="og:image:alt" content="C++那些事">
       <meta name="twitter:image:alt" content="C++那些事">
       <meta name="twitter:card" content="summary_large_image">
-      <meta name="twitter:title" content="C++ макросы и условная компиляция | C++那些事">
-      <meta name="twitter:description" content="Разберите макросы C++ на запускаемых примерах: # для преобразования в строку, ## для склейки токенов, продолжение строки и условную компиляцию через #if.">
+      <meta name="twitter:title" content="Макросы C++: #, ##, do while (0) и #if | C++那些事">
+      <meta name="twitter:description" content="Посмотрите результат работы препроцессора с ключом -E, разберите два этапа раскрытия макросов и сравните #ifdef и #if при -DFEATURE=0.">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ макросы и условная компиляция | C++那些事", "description": "Разберите макросы C++ на запускаемых примерах: # для преобразования в строку, ## для склейки токенов, продолжение строки и условную компиляцию через #if.", "inLanguage": "ru", "url": "https://light-city.github.io/stories_things/ru/cpp-things/macro/", "mainEntityOfPage": "https://light-city.github.io/stories_things/ru/cpp-things/macro/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-10-31", "dateModified": "2026-10-31"}</script>
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "Основы и дальше", "item": "https://light-city.github.io/stories_things/ru/cpp-things/const/"}, {"@type": "ListItem", "position": 3, "name": "C++ макросы и условная компиляция | C++那些事", "item": "https://light-city.github.io/stories_things/ru/cpp-things/macro/"}]}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Макросы C++: #, ##, do while (0) и #if | C++那些事", "description": "Посмотрите результат работы препроцессора с ключом -E, разберите два этапа раскрытия макросов и сравните #ifdef и #if при -DFEATURE=0.", "inLanguage": "ru", "url": "https://light-city.github.io/stories_things/ru/cpp-things/macro/", "mainEntityOfPage": "https://light-city.github.io/stories_things/ru/cpp-things/macro/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/ru/#website"}, "datePublished": "2026-10-31", "dateModified": "2026-12-20"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/ru/"}, {"@type": "ListItem", "position": 2, "name": "Основы и дальше", "item": "https://light-city.github.io/stories_things/ru/cpp-things/"}, {"@type": "ListItem", "position": 3, "name": "Макросы C++: #, ##, do while (0) и #if | C++那些事", "item": "https://light-city.github.io/stories_things/ru/cpp-things/macro/"}]}</script>
   </head>
   
   
@@ -137,7 +139,8 @@
   <nav class="md-header__inner md-grid" aria-label="Верхний колонтитул">
     <a href="../../" title="C++那些事" class="md-header__button md-logo" aria-label="C++那些事" data-md-component="logo">
       
-  <img src="../../../assets/images/logo.svg" alt="logo" loading="lazy" decoding="async">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m10.5 15.97.41 2.44c-.26.14-.68.27-1.24.39-.57.13-1.24.2-2.01.2-2.21-.04-3.87-.7-4.98-1.96Q1 15.135 1 12.21c.05-2.31.72-4.08 2-5.32C4.32 5.64 5.96 5 7.94 5c.75 0 1.4.07 1.94.19s.94.25 1.2.4l-.58 2.49-1.06-.34c-.4-.1-.86-.15-1.39-.15-1.16-.01-2.12.36-2.87 1.1-.76.73-1.15 1.85-1.18 3.34 0 1.36.37 2.42 1.08 3.2.71.77 1.71 1.17 2.99 1.18l1.33-.12c.43-.08.79-.19 1.1-.32M11 11h2V9h2v2h2v2h-2v2h-2v-2h-2zm7 0h2V9h2v2h2v2h-2v2h-2v-2h-2z"/></svg>
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -147,11 +150,9 @@
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
-          <span class="md-ellipsis">
-            C++那些事
-          </span>
-          ——
-          <span class="md-ellipsis">
+          <a class="md-ellipsis" href="../../">C++那些事</a>
+          <span class="md-ellipsis lab-link">
+            ·
             <a href="https://light-city.github.io/" target="_blank" rel="noopener">
               光城的实验室
             </a>
@@ -160,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              C++ макросы и условная компиляция | C++那些事
+              Макросы C++: #, ##, do while (0) и #if | C++那些事
             
           </span>
         </div>
@@ -398,7 +399,7 @@
     
     
       <li class="md-tabs__item md-tabs__item--active">
-        <a href="../const/" class="md-tabs__link">
+        <a href="../" class="md-tabs__link">
           
   
     
@@ -418,7 +419,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../stl-source-analysis/array/" class="md-tabs__link">
+        <a href="../../stl-source-analysis/" class="md-tabs__link">
           
   
     
@@ -438,7 +439,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../cpp-idioms/class-initializer-list/" class="md-tabs__link">
+        <a href="../../cpp-idioms/" class="md-tabs__link">
           
   
     
@@ -587,7 +588,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../cpp-courses/modern-cpp-30-geektime/" class="md-tabs__link">
+        <a href="../../resources/" class="md-tabs__link">
           
   
     
@@ -641,7 +642,8 @@
   <label class="md-nav__title" for="__drawer">
     <a href="../../" title="C++那些事" class="md-nav__button md-logo" aria-label="C++那些事" data-md-component="logo">
       
-  <img src="../../../assets/images/logo.svg" alt="logo" loading="lazy" decoding="async">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m10.5 15.97.41 2.44c-.26.14-.68.27-1.24.39-.57.13-1.24.2-2.01.2-2.21-.04-3.87-.7-4.98-1.96Q1 15.135 1 12.21c.05-2.31.72-4.08 2-5.32C4.32 5.64 5.96 5 7.94 5c.75 0 1.4.07 1.94.19s.94.25 1.2.4l-.58 2.49-1.06-.34c-.4-.1-.86-.15-1.39-.15-1.16-.01-2.12.36-2.87 1.1-.76.73-1.15 1.85-1.18 3.34 0 1.36.37 2.42 1.08 3.2.71.77 1.71 1.17 2.99 1.18l1.33-.12c.43-.08.79-.19 1.1-.32M11 11h2V9h2v2h2v2h-2v2h-2v-2h-2zm7 0h2V9h2v2h2v2h-2v2h-2v-2h-2z"/></svg>
 
     </a>
     C++那些事
@@ -757,6 +759,10 @@
     
       
         
+          
+        
+      
+        
       
         
       
@@ -824,8 +830,10 @@
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
         
           
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
-            
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
   
   <span class="md-ellipsis">
     Основы и дальше
@@ -833,8 +841,14 @@
   </span>
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
           <label class="md-nav__title" for="__nav_5">
@@ -842,6 +856,8 @@
             Основы и дальше
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
             
               
                 
@@ -1008,28 +1024,19 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      Об авторе:
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#1" class="md-nav__link">
     <span class="md-ellipsis">
-      1.Специальные символы в макросах
+      Как увидеть раскрытие с помощью -E
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="1.Специальные символы в макросах">
+    <nav class="md-nav" aria-label="Как увидеть раскрытие с помощью -E">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#11" class="md-nav__link">
     <span class="md-ellipsis">
-      1.1 Оператор строкования（#）
+      Преобразование в строку с помощью #
     </span>
   </a>
   
@@ -1038,7 +1045,7 @@
           <li class="md-nav__item">
   <a href="#12" class="md-nav__link">
     <span class="md-ellipsis">
-      1.2 Оператор соединения символов（##）
+      Склейка токенов с помощью ##
     </span>
   </a>
   
@@ -1047,7 +1054,7 @@
           <li class="md-nav__item">
   <a href="#13" class="md-nav__link">
     <span class="md-ellipsis">
-      1.3 Оператор продолжения строки（\）
+      Перенос директивы
     </span>
   </a>
   
@@ -1061,17 +1068,17 @@
         <li class="md-nav__item">
   <a href="#2-dowhile0" class="md-nav__link">
     <span class="md-ellipsis">
-      2.Использование do{...}while(0)
+      Зачем нужна обёртка do { … } while (0)?
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="2.Использование do{...}while(0)">
+    <nav class="md-nav" aria-label="Зачем нужна обёртка do { … } while (0)?">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#21" class="md-nav__link">
     <span class="md-ellipsis">
-      2.1 Избежание искажения смысла
+      Почему фигурных скобок недостаточно?
     </span>
   </a>
   
@@ -1080,7 +1087,7 @@
           <li class="md-nav__item">
   <a href="#22-goto" class="md-nav__link">
     <span class="md-ellipsis">
-      2.2Избежание управления потоком с помощью goto
+      Управление потоком и освобождение ресурсов
     </span>
   </a>
   
@@ -1089,7 +1096,7 @@
           <li class="md-nav__item">
   <a href="#23" class="md-nav__link">
     <span class="md-ellipsis">
-      2.3 Избежание предупреждений, вызванных макросами
+      Если отключить журналирование
     </span>
   </a>
   
@@ -1098,7 +1105,7 @@
           <li class="md-nav__item">
   <a href="#24" class="md-nav__link">
     <span class="md-ellipsis">
-      2.4 Определение единого блока функции для сложных операций
+      Повторное вычисление и область видимости
     </span>
   </a>
   
@@ -1106,6 +1113,33 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#flags" class="md-nav__link">
+    <span class="md-ellipsis">
+      #if и #ifdef при нулевом значении
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      Ссылки и исходный код
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      Об авторе
+    </span>
+  </a>
   
 </li>
       
@@ -1577,10 +1611,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_25" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_26" >
         
           
-          <label class="md-nav__link" for="__nav_5_25" id="__nav_5_25_label" tabindex="">
+          <label class="md-nav__link" for="__nav_5_26" id="__nav_5_26_label" tabindex="">
             
   
   <span class="md-ellipsis">
@@ -1592,8 +1626,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_25_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_25">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_26_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_26">
             <span class="md-nav__icon md-icon"></span>
             Глубже в механику языка
           </label>
@@ -1954,6 +1988,10 @@
     
       
         
+          
+        
+      
+        
       
         
       
@@ -2006,8 +2044,10 @@
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
-            
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../stl-source-analysis/" class="md-nav__link ">
+              
   
   <span class="md-ellipsis">
     Анализ исходного кода
@@ -2015,8 +2055,14 @@
   </span>
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_6">
@@ -2024,6 +2070,8 @@
             Анализ исходного кода
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
             
               
                 
@@ -2460,6 +2508,10 @@
     
       
         
+          
+        
+      
+        
       
         
       
@@ -2504,8 +2556,10 @@
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
         
           
-          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
-            
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../cpp-idioms/" class="md-nav__link ">
+              
   
   <span class="md-ellipsis">
     Идиомы
@@ -2513,8 +2567,14 @@
   </span>
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_7">
@@ -2522,6 +2582,8 @@
             Идиомы
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
             
               
                 
@@ -3832,12 +3894,6 @@
       
         
       
-        
-      
-        
-      
-        
-      
     
     
       
@@ -4262,6 +4318,71 @@
   
   
   
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_19" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../cpp-memory-debug/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Отладка памяти
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9_19" id="__nav_9_19_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_19_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_19">
+            <span class="md-nav__icon md-icon"></span>
+            Отладка памяти
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../../cpp-memory-debug/address-sanitizer-asan/" class="md-nav__link">
         
@@ -4339,6 +4460,14 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -5409,6 +5538,10 @@
     
       
         
+          
+        
+      
+        
       
         
       
@@ -5431,8 +5564,10 @@
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14" >
         
           
-          <label class="md-nav__link" for="__nav_14" id="__nav_14_label" tabindex="0">
-            
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../resources/" class="md-nav__link ">
+              
   
   <span class="md-ellipsis">
     Учебные материалы
@@ -5440,8 +5575,14 @@
   </span>
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_14" id="__nav_14_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_14">
@@ -5449,6 +5590,8 @@
             Учебные материалы
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
             
               
                 
@@ -5593,28 +5736,19 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      Об авторе:
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#1" class="md-nav__link">
     <span class="md-ellipsis">
-      1.Специальные символы в макросах
+      Как увидеть раскрытие с помощью -E
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="1.Специальные символы в макросах">
+    <nav class="md-nav" aria-label="Как увидеть раскрытие с помощью -E">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#11" class="md-nav__link">
     <span class="md-ellipsis">
-      1.1 Оператор строкования（#）
+      Преобразование в строку с помощью #
     </span>
   </a>
   
@@ -5623,7 +5757,7 @@
           <li class="md-nav__item">
   <a href="#12" class="md-nav__link">
     <span class="md-ellipsis">
-      1.2 Оператор соединения символов（##）
+      Склейка токенов с помощью ##
     </span>
   </a>
   
@@ -5632,7 +5766,7 @@
           <li class="md-nav__item">
   <a href="#13" class="md-nav__link">
     <span class="md-ellipsis">
-      1.3 Оператор продолжения строки（\）
+      Перенос директивы
     </span>
   </a>
   
@@ -5646,17 +5780,17 @@
         <li class="md-nav__item">
   <a href="#2-dowhile0" class="md-nav__link">
     <span class="md-ellipsis">
-      2.Использование do{...}while(0)
+      Зачем нужна обёртка do { … } while (0)?
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="2.Использование do{...}while(0)">
+    <nav class="md-nav" aria-label="Зачем нужна обёртка do { … } while (0)?">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#21" class="md-nav__link">
     <span class="md-ellipsis">
-      2.1 Избежание искажения смысла
+      Почему фигурных скобок недостаточно?
     </span>
   </a>
   
@@ -5665,7 +5799,7 @@
           <li class="md-nav__item">
   <a href="#22-goto" class="md-nav__link">
     <span class="md-ellipsis">
-      2.2Избежание управления потоком с помощью goto
+      Управление потоком и освобождение ресурсов
     </span>
   </a>
   
@@ -5674,7 +5808,7 @@
           <li class="md-nav__item">
   <a href="#23" class="md-nav__link">
     <span class="md-ellipsis">
-      2.3 Избежание предупреждений, вызванных макросами
+      Если отключить журналирование
     </span>
   </a>
   
@@ -5683,7 +5817,7 @@
           <li class="md-nav__item">
   <a href="#24" class="md-nav__link">
     <span class="md-ellipsis">
-      2.4 Определение единого блока функции для сложных операций
+      Повторное вычисление и область видимости
     </span>
   </a>
   
@@ -5691,6 +5825,33 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#flags" class="md-nav__link">
+    <span class="md-ellipsis">
+      #if и #ifdef при нулевом значении
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      Ссылки и исходный код
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      Об авторе
+    </span>
+  </a>
   
 </li>
       
@@ -5723,185 +5884,155 @@
   
 
 
-<blockquote>
-<p>💡 <strong>Кратко</strong>：Разберите макросы C++ на запускаемых примерах: # для преобразования в строку, ## для склейки токенов, продолжение строки и условную компиляцию через #if.</p>
-<p><strong>Последнее обновление：2026-10-31</strong></p>
-</blockquote>
-<h1 id="c">C++ макросы и условная компиляция<a class="headerlink" href="#c" title="Permanent link">&para;</a></h1>
-<h2 id="_1">Об авторе:<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
-<p>Личный официальный аккаунт:</p>
-<p><img alt="C++ макросы и условная компиляция | C++那些事" src="https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg"  loading="lazy" decoding="async"/></p>
-<h2 id="1">1.Специальные символы в макросах<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
-<p>Они бывают нескольких видов: <code>#</code>, <code>##</code>, <code>\</code></p>
-<h3 id="11">1.1 Оператор строкования（#）<a class="headerlink" href="#11" title="Permanent link">&para;</a></h3>
-<p><strong>Если перед параметром в макросе использовать один #, препроцессор преобразует этот параметр в массив символов</strong>; иначе говоря: <strong># означает «строкование»; # в определении макроса преобразует параметр, следующий за ним, в строку</strong>.</p>
-<p><strong>Обратите внимание: его можно применять только в определениях макросов с передаваемыми параметрами, и он должен стоять перед именем параметра в теле макроса.</strong></p>
-<p>Например:</p>
-<div class="language-c++ highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="cp">#define exp(s) printf("test s is:%s\n",s)</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="cp">#define exp1(s) printf("test s is:%s\n",#s)</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="cp">#define exp2(s) #s </span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="n">exp</span><span class="p">(</span><span class="s">"hello"</span><span class="p">);</span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="n">exp1</span><span class="p">(</span><span class="n">hello</span><span class="p">);</span>
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">    </span><span class="n">string</span><span class="w"> </span><span class="n">str</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">exp2</span><span class="p">(</span><span class="w">   </span><span class="n">bac</span><span class="w"> </span><span class="p">);</span>
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">    </span><span class="n">cout</span><span class="o">&lt;&lt;</span><span class="n">str</span><span class="o">&lt;&lt;</span><span class="s">" "</span><span class="o">&lt;&lt;</span><span class="n">str</span><span class="p">.</span><span class="n">size</span><span class="p">()</span><span class="o">&lt;&lt;</span><span class="n">endl</span><span class="p">;</span>
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">    </span><span class="cm">/**</span>
-</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="cm">     * 忽略传入参数名前面和后面的空格。</span>
-</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="cm">     */</span>
-</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">    </span><span class="n">string</span><span class="w"> </span><span class="n">str1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">exp2</span><span class="p">(</span><span class="w"> </span><span class="n">asda</span><span class="w">  </span><span class="n">bac</span><span class="w"> </span><span class="p">);</span>
-</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">    </span><span class="cm">/**</span>
-</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="cm">     * 当传入参数名间存在空格时，编译器将会自动连接各个子字符串，</span>
-</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="cm">     * 用每个子字符串之间以一个空格连接，忽略剩余空格。</span>
-</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="cm">     */</span>
-</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="w">    </span><span class="n">cout</span><span class="o">&lt;&lt;</span><span class="n">str1</span><span class="o">&lt;&lt;</span><span class="s">" "</span><span class="o">&lt;&lt;</span><span class="n">str1</span><span class="p">.</span><span class="n">size</span><span class="p">()</span><span class="o">&lt;&lt;</span><span class="n">endl</span><span class="p">;</span>
-</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="p">}</span>
+<h1 id="c">Макросы и условная компиляция в C++<a class="headerlink" href="#c" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">Основы и дальше</a><time datetime="2026-12-20">Последнее обновление 2026-12-20</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
+<p>Даже если <code>VERSION</code> определён как <code>7</code>, вызов <code>RAW_STR(VERSION)</code> даёт <code>"VERSION"</code>. На этом шаге аргумент рядом с <code>#</code> или <code>##</code> сохраняет исходные токены. Чтобы сначала раскрыть его значение, добавьте внешний макрос.</p>
+<table>
+<thead>
+<tr>
+<th>Синтаксис</th>
+<th>Действие</th>
+<th>Пример</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>#x</code></td>
+<td>Превращает токены в строковый литерал</td>
+<td><code>RAW_STR(VERSION)</code> → <code>"VERSION"</code></td>
+</tr>
+<tr>
+<td><code>a ## b</code></td>
+<td>Склеивает два токена в один</td>
+<td><code>CAT(api_, VERSION)</code> → <code>api_7</code></td>
+</tr>
+<tr>
+<td><code>\</code></td>
+<td>Продолжает директиву на следующей строке</td>
+<td><code>do { … } while (0)</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="1">Как увидеть раскрытие с помощью <code>-E</code><a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
+<p>Сохраните код в <code>expand.cpp</code>. Первая команда запускает только препроцессор GCC или Clang. Ключ <code>-P</code> убирает маркеры строк. Вторая команда проверяет, что объявлены две разные переменные.</p>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="cp">#define VERSION 7</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="cp">#define RAW_STR(x) #x</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="cp">#define STR(x) RAW_STR(x)</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="cp">#define RAW_CAT(a, b) a ## b</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="cp">#define CAT(a, b) RAW_CAT(a, b)</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">raw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RAW_STR</span><span class="p">(</span><span class="n">VERSION</span><span class="p">);</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">STR</span><span class="p">(</span><span class="n">VERSION</span><span class="p">);</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">spaces</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RAW_STR</span><span class="p">(</span><span class="w">  </span><span class="n">a</span><span class="w">   </span><span class="o">+</span><span class="w">    </span><span class="n">b</span><span class="w">  </span><span class="p">);</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="kt">int</span><span class="w"> </span><span class="nf">RAW_CAT</span><span class="p">(</span><span class="n">api_</span><span class="p">,</span><span class="w"> </span><span class="n">VERSION</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="kt">int</span><span class="w"> </span><span class="nf">CAT</span><span class="p">(</span><span class="n">api_</span><span class="p">,</span><span class="w"> </span><span class="n">VERSION</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">api_VERSION</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">api_7</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="p">}</span>
 </span></code></pre></div>
-<p>Приведённый код демонстрирует базовое использование и правила обработки пробелов; правила обработки пробелов таковы:</p>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>c++<span class="w"> </span>-std<span class="o">=</span>c++17<span class="w"> </span>-E<span class="w"> </span>-P<span class="w"> </span>expand.cpp
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>c++<span class="w"> </span>-std<span class="o">=</span>c++17<span class="w"> </span>expand.cpp<span class="w"> </span>-o<span class="w"> </span>expand<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./expand
+</span></code></pre></div>
+<p>После обработки первые пять объявлений выглядят так. Программа ничего не печатает и завершается с кодом 0.</p>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">raw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"VERSION"</span><span class="p">;</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"7"</span><span class="p">;</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">spaces</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"a + b"</span><span class="p">;</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="kt">int</span><span class="w"> </span><span class="n">api_VERSION</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="kt">int</span><span class="w"> </span><span class="n">api_7</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+</span></code></pre></div>
+<h3 id="11">Преобразование в строку с помощью <code>#</code><a class="headerlink" href="#11" title="Permanent link">&para;</a></h3>
+<p><code>RAW_STR</code> сохраняет написание аргумента. В <code>STR(VERSION)</code> внешний макрос раскрывает <code>VERSION</code> в <code>7</code>, затем обрабатывается <code>RAW_STR(7)</code>. Пробелы по краям исчезают, а между токенами остаётся по одному пробелу. Пробелы внутри строкового литерала сохраняются.</p>
+<h3 id="12">Склейка токенов с помощью <code>##</code><a class="headerlink" href="#12" title="Permanent link">&para;</a></h3>
+<p><code>RAW_CAT(api_, VERSION)</code> даёт <code>api_VERSION</code>. Вариант с <code>CAT</code> сначала даёт <code>RAW_CAT(api_, 7)</code>, затем <code>api_7</code>. Полученное имя может объявлять новую переменную или обозначать макрос, который раскроется при повторном просмотре. Результат должен быть одним допустимым токеном препроцессора. Склеить <code>x</code> и <code>+</code> не получится.</p>
+<h3 id="13">Перенос директивы<a class="headerlink" href="#13" title="Permanent link">&para;</a></h3>
+<p>Поставьте <code>\</code> непосредственно перед переводом строки. Препроцессор удалит оба символа до разбора директивы. Оставьте пробел там, где требуется разделить токены.</p>
+<h2 id="2-dowhile0">Зачем нужна обёртка <code>do { … } while (0)</code>?<a class="headerlink" href="#2-dowhile0" title="Permanent link">&para;</a></h2>
+<p>Вызов <code>TRACE(++count);</code> должен работать как один оператор между <code>if</code> и <code>else</code>. Сохраните пример в <code>trace.cpp</code> и выполните <code>c++ -std=c++17 trace.cpp -o trace &amp;&amp; ./trace</code>.</p>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cstdio&gt;</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="cp">#define TRACE(x) do {                   \</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="cp">    std::printf("%s = ", #x);           \</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="cp">    std::printf("%d\n", (x));           \</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="cp">} while (0)</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span>
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">count</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="w">        </span><span class="n">TRACE</span><span class="p">(</span><span class="o">++</span><span class="n">count</span><span class="p">);</span>
+</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="w">    </span><span class="k">else</span>
+</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">puts</span><span class="p">(</span><span class="s">"empty"</span><span class="p">);</span>
+</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">count</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</span><span id="__span-3-15"><a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="p">}</span>
+</span></code></pre></div>
+<p>Вывод — <code>++count = 5</code>. Первое вхождение становится строкой, и только второй вызов <code>printf</code> увеличивает счётчик. Формату <code>%d</code> соответствует аргумент типа <code>int</code>.</p>
+<h3 id="21">Почему фигурных скобок недостаточно?<a class="headerlink" href="#21" title="Permanent link">&para;</a></h3>
+<p>Если раскрыть два отдельных оператора, второй окажется вне <code>if</code>. Если обернуть их в скобки, точка с запятой после вызова создаст пустой оператор перед <code>else</code>. Цикл выполняется один раз и завершается этой точкой с запятой. В определении её не ставят.</p>
+<h3 id="22-goto">Управление потоком и освобождение ресурсов<a class="headerlink" href="#22-goto" title="Permanent link">&para;</a></h3>
+<p><code>break</code> завершит цикл макроса, а <code>continue</code> перейдёт к его ложному условию. Управлять внешним циклом так нельзя. Для освобождения ресурсов используйте <a href="../../cpp-idioms/raii/">RAII</a>.</p>
+<h3 id="23">Если отключить журналирование<a class="headerlink" href="#23" title="Permanent link">&para;</a></h3>
+<p>При <code>#define TRACE(x) do {} while (0)</code> аргумент не вычисляется и <code>count</code> остаётся равным 4. Если увеличение необходимо, вынесите <code>++count;</code> за пределы макроса.</p>
+<h3 id="24">Повторное вычисление и область видимости<a class="headerlink" href="#24" title="Permanent link">&para;</a></h3>
+<p>Скобки в <code>#define SQUARE(x) ((x) * (x))</code> исправляют приоритет операций, но аргумент <code>i++</code> приводит к неупорядоченным изменениям. Для вычислений лучше подходит <a href="../inline/">inline-функция</a>. Локальная переменная в блоке всё ещё может скрыть имя из аргумента.</p>
+<h2 id="flags"><code>#if</code> и <code>#ifdef</code> при нулевом значении<a class="headerlink" href="#flags" title="Permanent link">&para;</a></h2>
+<p>Сохраните код в <code>flag.cpp</code> и попробуйте три варианта: без определения, с 0 и с 1. <code>#ifdef</code> проверяет наличие определения, а второе условие учитывает и значение.</p>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cstdio&gt;</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="cp">#ifdef FEATURE</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">puts</span><span class="p">(</span><span class="s">"defined"</span><span class="p">);</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="cp">#endif</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="cp">#if defined(FEATURE) &amp;&amp; FEATURE</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">puts</span><span class="p">(</span><span class="s">"enabled"</span><span class="p">);</span>
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="cp">#endif</span>
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="p">}</span>
+</span></code></pre></div>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>c++<span class="w"> </span>-std<span class="o">=</span>c++17<span class="w"> </span>flag.cpp<span class="w"> </span>-o<span class="w"> </span>flag<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./flag
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>c++<span class="w"> </span>-std<span class="o">=</span>c++17<span class="w"> </span>-DFEATURE<span class="o">=</span><span class="m">0</span><span class="w"> </span>flag.cpp<span class="w"> </span>-o<span class="w"> </span>flag<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./flag
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>c++<span class="w"> </span>-std<span class="o">=</span>c++17<span class="w"> </span>-DFEATURE<span class="o">=</span><span class="m">1</span><span class="w"> </span>flag.cpp<span class="w"> </span>-o<span class="w"> </span>flag<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./flag
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Ключ</th>
+<th><code>#ifdef FEATURE</code></th>
+<th><code>#if defined(FEATURE) &amp;&amp; FEATURE</code></th>
+<th>Строки вывода</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Без ключа</td>
+<td>✗</td>
+<td>✗</td>
+<td>Нет вывода</td>
+</tr>
+<tr>
+<td><code>-DFEATURE=0</code></td>
+<td>✓</td>
+<td>✗</td>
+<td><code>defined</code></td>
+</tr>
+<tr>
+<td><code>-DFEATURE=1</code></td>
+<td>✓</td>
+<td>✓</td>
+<td><code>defined</code> → <code>enabled</code></td>
+</tr>
+</tbody>
+</table>
+<p>Используйте числовые флаги. При пустом определении <code>#define FEATURE</code> во втором условии не хватает операнда. См. также <a href="../../cpp-tools/gcc-flags-guide/">ключи GCC</a> и <a href="../assert/">assert и NDEBUG</a>.</p>
+<h2 id="references">Ссылки и исходный код<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Пробелы перед именем переданного параметра и после него игнорируются.</li>
+<li><a href="https://gcc.gnu.org/onlinedocs/cpp/Stringizing.html">GCC · Stringizing</a> · <a href="https://gcc.gnu.org/onlinedocs/cpp/Concatenation.html">Concatenation</a> · <a href="https://gcc.gnu.org/onlinedocs/cpp/Swallowing-the-Semicolon.html">Swallowing the Semicolon</a></li>
+<li>CPlusPlusThings · <a href="https://github.com/Light-City/CPlusPlusThings/blob/master/basic_content/macro/sig_examp.cpp">sig_examp.cpp</a> · <a href="https://github.com/Light-City/CPlusPlusThings/blob/master/basic_content/macro/do_while.cpp">do_while.cpp</a></li>
+<li><a href="https://www.cnblogs.com/lizhenghn/p/3674430.html">do … while (0) · cnblogs</a></li>
 </ul>
-<div class="language-c++ highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">string</span><span class="w"> </span><span class="n">str</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">exp2</span><span class="p">(</span><span class="w">   </span><span class="n">bac</span><span class="w"> </span><span class="p">);</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">cout</span><span class="o">&lt;&lt;</span><span class="n">str</span><span class="o">&lt;&lt;</span><span class="s">" "</span><span class="o">&lt;&lt;</span><span class="n">str</span><span class="p">.</span><span class="n">size</span><span class="p">()</span><span class="o">&lt;&lt;</span><span class="n">endl</span><span class="p">;</span>
-</span></code></pre></div>
-<p>Вывод:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>bac 3
-</span></code></pre></div>
-<ul>
-<li>Если между частями переданного имени параметра есть пробелы, компилятор автоматически соединит подстроки, разделяя их одним пробелом и игнорируя остальные пробелы.</li>
-</ul>
-<div class="language-c++ highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">string</span><span class="w"> </span><span class="n">str1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">exp2</span><span class="p">(</span><span class="w"> </span><span class="n">asda</span><span class="w">  </span><span class="n">bac</span><span class="w"> </span><span class="p">);</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">cout</span><span class="o">&lt;&lt;</span><span class="n">str1</span><span class="o">&lt;&lt;</span><span class="s">" "</span><span class="o">&lt;&lt;</span><span class="n">str1</span><span class="p">.</span><span class="n">size</span><span class="p">()</span><span class="o">&lt;&lt;</span><span class="n">endl</span><span class="p">;</span>
-</span></code></pre></div>
-<p>Вывод:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>asda bac 8
-</span></code></pre></div>
-<h3 id="12">1.2 Оператор соединения символов（##）<a class="headerlink" href="#12" title="Permanent link">&para;</a></h3>
-<p><strong>«##» — это способ соединения через разделение: он сначала разделяет, а затем выполняет принудительное соединение. Он превращает несколько формальных параметров макроса в одно имя фактического параметра.</strong></p>
-<p>Замечания:</p>
-<p><strong>（1）При соединении формальных параметров через ## пробелы до и после ## необязательны.</strong></p>
-<p><strong>（2）Полученное после соединения имя фактического параметра должно быть реально существующим именем параметра либо известным компилятору определением макроса.</strong></p>
-<p><strong>（3）Если параметр после ## сам является макросом, ## помешает его раскрытию.</strong></p>
-<p>Пример:</p>
-<div class="language-c++ highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="cp">#define expA(s) printf("前缀加上后的字符串为:%s\n",gc_##s)  </span><span class="c1">//gc_s必须存在</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="c1">// 注意事项2</span>
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="cp">#define expB(s) printf("前缀加上后的字符串为:%s\n",gc_  ##  s)  </span><span class="c1">//gc_s必须存在</span>
-</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="c1">// 注意事项1</span>
-</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="cp">#define gc_hello1 "I am gc_hello1"</span>
-</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">    </span><span class="c1">// 注意事项1</span>
-</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">gc_hello</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"I am gc_hello"</span><span class="p">;</span>
-</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="w">    </span><span class="n">expA</span><span class="p">(</span><span class="n">hello</span><span class="p">);</span>
-</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="w">    </span><span class="n">expB</span><span class="p">(</span><span class="n">hello1</span><span class="p">);</span>
-</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="p">}</span>
-</span></code></pre></div>
-<h3 id="13">1.3 Оператор продолжения строки（\）<a class="headerlink" href="#13" title="Permanent link">&para;</a></h3>
-<p><strong>Когда определяемый макрос невозможно уместить в одну строку, можно использовать «\», чтобы продолжить определение макроса на следующей строке.</strong></p>
-<p><strong>Обратите внимание: оставляйте пробел перед .</strong></p>
-<div class="language-c++ highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="cp">#define MAX(a,b) ((a)&gt;(b) ? (a) \</span>
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="cp">   :(b))  </span>
-</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">max_val</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MAX</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">6</span><span class="p">);</span>
-</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">    </span><span class="n">cout</span><span class="o">&lt;&lt;</span><span class="n">max_val</span><span class="o">&lt;&lt;</span><span class="n">endl</span><span class="p">;</span>
-</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="p">}</span>
-</span></code></pre></div>
-<p>Приведённый код см. в: <a href="https://github.com/Light-City/CPlusPlusThings/tree/master/basic_content/macro/sig_examp.cpp">sig_examp.cpp</a></p>
-<h2 id="2-dowhile0">2.Использование do{...}while(0)<a class="headerlink" href="#2-dowhile0" title="Permanent link">&para;</a></h2>
-<h3 id="21">2.1 Избежание искажения смысла<a class="headerlink" href="#21" title="Permanent link">&para;</a></h3>
-<p>Например:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>#define fun() f1();f2();
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>if(a&gt;0)
-</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>    fun()
-</span></code></pre></div>
-<p>После раскрытия этот макрос превращается в:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>if(a&gt;0)
-</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    f1();
-</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>    f2();
-</span></code></pre></div>
-<p>Задумывалось, что при a&gt;0 выполняются f1 и f2, а на самом деле f2 выполняется каждый раз — вот и ошибка.</p>
-<p>Чтобы решить такую проблему, при написании кода обычно можно использовать блок <code>{}</code>.</p>
-<p>Например:</p>
-<div class="language-c++ highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="cp">#define fun() {f1();f2();}</span>
-</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="k">if</span><span class="p">(</span><span class="n">a</span><span class="o">&gt;</span><span class="mi">0</span><span class="p">)</span>
-</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">    </span><span class="n">fun</span><span class="p">();</span>
-</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="c1">// 宏展开</span>
-</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="k">if</span><span class="p">(</span><span class="n">a</span><span class="o">&gt;</span><span class="mi">0</span><span class="p">)</span>
-</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="p">{</span>
-</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="w">    </span><span class="n">f1</span><span class="p">();</span>
-</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="w">    </span><span class="n">f2</span><span class="p">();</span>
-</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="p">};</span>
-</span></code></pre></div>
-<p>Но при раскрытии такого макроса появляется лишняя точка с запятой, что не совсем правильно синтаксически. (Хотя компиляция и выполнение проходят без проблем, в норме точки с запятой нет.)</p>
-<h3 id="22-goto">2.2Избежание управления потоком с помощью goto<a class="headerlink" href="#22-goto" title="Permanent link">&para;</a></h3>
-<p>В некоторых функциях нам может понадобиться выполнить очистку перед оператором return — например, освободить память, выделенную через malloc в начале функции; goto всегда был простым способом сделать это:</p>
-<div class="language-c++ highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kt">int</span><span class="w"> </span><span class="nf">f</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="o">*</span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">malloc</span><span class="p">(</span><span class="k">sizeof</span><span class="p">(</span><span class="kt">int</span><span class="p">));</span>
-</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">    </span><span class="o">*</span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span><span class="w"> </span>
-</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">    </span><span class="n">cout</span><span class="o">&lt;&lt;*</span><span class="n">p</span><span class="o">&lt;&lt;</span><span class="n">endl</span><span class="p">;</span>
-</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="cp">#ifndef DEBUG</span>
-</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">error</span><span class="o">=</span><span class="mi">1</span><span class="p">;</span>
-</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="cp">#endif</span>
-</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="w">    </span><span class="k">if</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
-</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="w">        </span><span class="k">goto</span><span class="w"> </span><span class="n">END</span><span class="p">;</span>
-</span><span id="__span-10-10"><a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a><span class="w">    </span><span class="c1">// dosomething</span>
-</span><span id="__span-10-11"><a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a><span class="nl">END</span><span class="p">:</span>
-</span><span id="__span-10-12"><a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a><span class="w">    </span><span class="n">cout</span><span class="o">&lt;&lt;</span><span class="s">"free"</span><span class="o">&lt;&lt;</span><span class="n">endl</span><span class="p">;</span>
-</span><span id="__span-10-13"><a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a><span class="w">    </span><span class="n">free</span><span class="p">(</span><span class="n">p</span><span class="p">);</span>
-</span><span id="__span-10-14"><a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-</span><span id="__span-10-15"><a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a><span class="p">}</span>
-</span></code></pre></div>
-<p>Но поскольку goto не соответствует структурности программной инженерии и может сделать код труднопонимаемым, многие не рекомендуют его использовать. В этом случае для тех же целей можно применить do{...}while(0):</p>
-<div class="language-c++ highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kt">int</span><span class="w"> </span><span class="nf">ff</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="o">*</span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">malloc</span><span class="p">(</span><span class="k">sizeof</span><span class="p">(</span><span class="kt">int</span><span class="p">));</span>
-</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">    </span><span class="o">*</span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span><span class="w"> </span>
-</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="w">    </span><span class="n">cout</span><span class="o">&lt;&lt;*</span><span class="n">p</span><span class="o">&lt;&lt;</span><span class="n">endl</span><span class="p">;</span>
-</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="w">    </span><span class="k">do</span><span class="p">{</span><span class="w"> </span>
-</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="cp">#ifndef DEBUG</span>
-</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">error</span><span class="o">=</span><span class="mi">1</span><span class="p">;</span>
-</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="cp">#endif</span>
-</span><span id="__span-11-9"><a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a><span class="w">        </span><span class="k">if</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
-</span><span id="__span-11-10"><a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a><span class="w">            </span><span class="k">break</span><span class="p">;</span>
-</span><span id="__span-11-11"><a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a><span class="w">        </span><span class="c1">//dosomething</span>
-</span><span id="__span-11-12"><a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a><span class="w">    </span><span class="p">}</span><span class="k">while</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
-</span><span id="__span-11-13"><a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a><span class="w">    </span><span class="n">cout</span><span class="o">&lt;&lt;</span><span class="s">"free"</span><span class="o">&lt;&lt;</span><span class="n">endl</span><span class="p">;</span>
-</span><span id="__span-11-14"><a id="__codelineno-11-14" name="__codelineno-11-14" href="#__codelineno-11-14"></a><span class="w">    </span><span class="n">free</span><span class="p">(</span><span class="n">p</span><span class="p">);</span>
-</span><span id="__span-11-15"><a id="__codelineno-11-15" name="__codelineno-11-15" href="#__codelineno-11-15"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-</span><span id="__span-11-16"><a id="__codelineno-11-16" name="__codelineno-11-16" href="#__codelineno-11-16"></a><span class="p">}</span>
-</span></code></pre></div>
-<p>Здесь основная часть функции обёрнута в do{...}while(0), break используется вместо goto, а последующая очистка выполняется после while; так мы достигаем того же эффекта, а читаемость и сопровождаемость кода намного лучше, чем у варианта с goto.</p>
-<h3 id="23">2.3 Избежание предупреждений, вызванных макросами<a class="headerlink" href="#23" title="Permanent link">&para;</a></h3>
-<p>Из-за ограничений разных архитектур в ядре часто используются пустые макросы. При компиляции такие пустые макросы выдают warning; чтобы избежать таких предупреждений, можно определять пустые макросы через do{...}while(0):</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>#define EMPTYMICRO do{}while(0)
-</span></code></pre></div>
-<h3 id="24">2.4 <strong>Определение единого блока функции для сложных операций</strong><a class="headerlink" href="#24" title="Permanent link">&para;</a></h3>
-<p>Если у вас есть сложная функция со множеством переменных и вы не хотите добавлять новую функцию, можно использовать do{...}while(0) и писать свой код внутри него: там можно определять переменные, не беспокоясь, что их имена совпадут с переменными до или после функции.
-Подразумевается случай, когда одна переменная используется в нескольких местах (причём смысл в каждом месте разный); мы можем сузить область видимости в каждом do-while, например:</p>
-<div class="language-c++ highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kt">int</span><span class="w"> </span><span class="nf">fc</span><span class="p">()</span>
-</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="p">{</span>
-</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">k1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
-</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="w">    </span><span class="n">cout</span><span class="o">&lt;&lt;</span><span class="n">k1</span><span class="o">&lt;&lt;</span><span class="n">endl</span><span class="p">;</span>
-</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="w">    </span><span class="k">do</span><span class="p">{</span>
-</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">k1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">100</span><span class="p">;</span>
-</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="w">        </span><span class="n">cout</span><span class="o">&lt;&lt;</span><span class="n">k1</span><span class="o">&lt;&lt;</span><span class="n">endl</span><span class="p">;</span>
-</span><span id="__span-13-8"><a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a><span class="w">    </span><span class="p">}</span><span class="k">while</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
-</span><span id="__span-13-9"><a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a><span class="w">    </span><span class="n">cout</span><span class="o">&lt;&lt;</span><span class="n">k1</span><span class="o">&lt;&lt;</span><span class="n">endl</span><span class="p">;</span>
-</span><span id="__span-13-10"><a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a><span class="p">}</span>
-</span></code></pre></div>
-<p>Приведённый код см. в: <a href="https://github.com/Light-City/CPlusPlusThings/tree/master/basic_content/macro/do_while.cpp">do_while.cpp</a></p>
-<p>Учебная статья: <a href="https://www.cnblogs.com/lizhenghn/p/3674430.html">https://www.cnblogs.com/lizhenghn/p/3674430.html</a></p>
+<h2 id="_1">Об авторе<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p><img width="258" height="258" alt="WeChat · Light City" src="../../../assets/images/wechat.jpg"  loading="lazy" decoding="async"/></p>
 <h2 id="_2">Похожие темы<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <ul>
-<li><a href="../abstract/">C++ чисто виртуальные функции и абстрактные классы | C++那些事</a></li>
-<li><a href="../assert/">C++ утверждения assert | C++那些事</a></li>
-<li><a href="../bit/">C++ битовые поля | C++那些事</a></li>
-<li><a href="../c-polymorphism/">Реализация полиморфизма C++ на языке C | C++那些事</a></li>
-<li><a href="../const/">C++ const подробно: константы, указатель на const и const-указатель | C++那些事</a></li>
-<li><a href="../cpp-const-family/">C++ всё семейство const | C++那些事</a></li>
-<li><a href="../cpp-dereference-operator/">C++ оператор разыменования * | C++那些事</a></li>
-<li><a href="../cpp-iv-initialization/">C++ инициализация и присваивание | C++那些事</a></li>
-<li><a href="../cpp-multiple-return-values/">C++ возврат нескольких значений | C++那些事</a></li>
-<li><a href="../cpp-mutable-keyword/">C++ ключевое слово mutable | C++那些事</a></li>
+<li><a href="../cpp-const-family/">C++ всё семейство const</a></li>
+<li><a href="../const/">C++ const подробно: константы, указатель на const и const-указатель</a></li>
 </ul>
 
 
@@ -5944,27 +6075,29 @@
 
     // Set palette on initial load
     var palette = __md_get("__palette")
-    if (palette && typeof palette.color === "object") {
+    if (palette && palette.color && typeof palette.color === "object") {
       var theme = palette.color.scheme === "slate"
         ? "transparent_dark"
         : "light"
 
       // Instruct Giscus to set theme
-      giscus.setAttribute("data-theme", theme) 
+      if (giscus) giscus.setAttribute("data-theme", theme)
     }
 
-    // Register event handlers after documented loaded
+    // A site with a single palette has no switcher.
     document.addEventListener("DOMContentLoaded", function() {
       var ref = document.querySelector("[data-md-component=palette]")
+      if (!ref) return
       ref.addEventListener("change", function() {
         var palette = __md_get("__palette")
-        if (palette && typeof palette.color === "object") {
+        if (palette && palette.color && typeof palette.color === "object") {
           var theme = palette.color.scheme === "slate"
             ? "transparent_dark"
             : "light"
 
           // Instruct Giscus to change theme
           var frame = document.querySelector(".giscus-frame")
+          if (!frame || !frame.contentWindow) return
           frame.contentWindow.postMessage(
             { giscus: { setConfig: { theme } } },
             "https://giscus.app"
@@ -5992,22 +6125,6 @@
     </div>
   </aside>
   
-  <script>
-    document.addEventListener("DOMContentLoaded", function () {
-      var root = document.querySelector(".md-content__inner.md-typeset");
-      if (!root) return;
-      var h1 = root.querySelector("h1");
-      if (!h1 || h1.dataset.brandLogo) return;
-      var img = document.createElement("img");
-      img.src = "../../../assets/images/logo.png";
-      img.alt = "C++那些事 | Stories About C Plus Plus";
-      img.className = "article-title-logo";
-      img.loading = "lazy";
-      img.decoding = "async";
-      h1.insertAdjacentElement("afterend", img);
-      h1.dataset.brandLogo = "1";
-    });
-  </script>
   
   <script>
     (function () {
@@ -6180,11 +6297,13 @@
     </div>
     
     
-    <script id="__config" type="application/json">{"base": "../../..", "features": ["announce.dismiss", "content.code.annotate", "content.code.copy", "content.code.select", "content.tooltips", "navigation.footer", "navigation.indexes", "navigation.sections", "navigation.tabs", "navigation.top", "navigation.tracking", "search.highlight", "search.share", "search.suggest", "toc.follow"], "search": "../../../assets/javascripts/workers/search.f8cc74c7.min.js", "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}}</script>
+    <script id="__config" type="application/json">{"base": "../..", "features": ["announce.dismiss", "content.code.annotate", "content.code.copy", "content.code.select", "content.tooltips", "navigation.footer", "navigation.indexes", "navigation.sections", "navigation.tabs", "navigation.top", "navigation.tracking", "search.highlight", "search.share", "search.suggest", "toc.follow"], "search": "../../../assets/javascripts/workers/search.f8cc74c7.min.js", "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}}</script>
     
     
   
       <script src="../../../assets/javascripts/bundle.c8b220af.min.js"></script>
+      
+        <script src="../../../assets/javascripts/ai-referrals.js"></script>
       
     
 

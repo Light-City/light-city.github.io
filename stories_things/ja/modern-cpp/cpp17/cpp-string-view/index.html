@@ -81,6 +81,8 @@
       <link rel="alternate" hreflang="ru" href="https://light-city.github.io/stories_things/ru/modern-cpp/cpp17/cpp-string-view/">
       <link rel="alternate" hreflang="pt" href="https://light-city.github.io/stories_things/pt/modern-cpp/cpp17/cpp-string-view/">
       <link rel="alternate" hreflang="hi" href="https://light-city.github.io/stories_things/hi/modern-cpp/cpp17/cpp-string-view/">
+      <link rel="alternate" type="text/markdown" href="https://light-city.github.io/stories_things/ja/modern-cpp/cpp17/cpp-string-view/index.md">
+      <link rel="describedby" type="text/plain" href="https://light-city.github.io/stories_things/ja/llms.txt">
       <meta property="og:type" content="article">
       <meta property="og:title" content="C++17 std::string_view | C++那些事">
       <meta property="og:description" content="string_viewはC++17以降で登場しました。実体はleveldbにおけるsliceであり、その目的はメモリコピーの解消と効率的なsubstrにあります。">
@@ -102,8 +104,8 @@
       <meta name="twitter:title" content="C++17 std::string_view | C++那些事">
       <meta name="twitter:description" content="string_viewはC++17以降で登場しました。実体はleveldbにおけるsliceであり、その目的はメモリコピーの解消と効率的なsubstrにあります。">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++17 std::string_view | C++那些事", "description": "string_viewはC++17以降で登場しました。実体はleveldbにおけるsliceであり、その目的はメモリコピーの解消と効率的なsubstrにあります。", "inLanguage": "ja", "url": "https://light-city.github.io/stories_things/ja/modern-cpp/cpp17/cpp-string-view/", "mainEntityOfPage": "https://light-city.github.io/stories_things/ja/modern-cpp/cpp17/cpp-string-view/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-10-12", "dateModified": "2026-10-12"}</script>
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "C++17", "item": "https://light-city.github.io/stories_things/ja/modern-cpp/cpp17/"}, {"@type": "ListItem", "position": 3, "name": "モダン C++", "item": "https://light-city.github.io/stories_things/ja/modern-cpp/cpp11/"}, {"@type": "ListItem", "position": 4, "name": "C++17 std::string_view | C++那些事", "item": "https://light-city.github.io/stories_things/ja/modern-cpp/cpp17/cpp-string-view/"}]}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++17 std::string_view | C++那些事", "description": "string_viewはC++17以降で登場しました。実体はleveldbにおけるsliceであり、その目的はメモリコピーの解消と効率的なsubstrにあります。", "inLanguage": "ja", "url": "https://light-city.github.io/stories_things/ja/modern-cpp/cpp17/cpp-string-view/", "mainEntityOfPage": "https://light-city.github.io/stories_things/ja/modern-cpp/cpp17/cpp-string-view/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/ja/#website"}, "datePublished": "2026-10-12", "dateModified": "2026-10-12"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/ja/"}, {"@type": "ListItem", "position": 2, "name": "C++17", "item": "https://light-city.github.io/stories_things/ja/modern-cpp/cpp17/"}, {"@type": "ListItem", "position": 3, "name": "C++17 std::string_view | C++那些事", "item": "https://light-city.github.io/stories_things/ja/modern-cpp/cpp17/cpp-string-view/"}]}</script>
   </head>
   
   
@@ -137,7 +139,8 @@
   <nav class="md-header__inner md-grid" aria-label="ヘッダー">
     <a href="../../../" title="C++那些事" class="md-header__button md-logo" aria-label="C++那些事" data-md-component="logo">
       
-  <img src="../../../../assets/images/logo.svg" alt="logo" loading="lazy" decoding="async">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m10.5 15.97.41 2.44c-.26.14-.68.27-1.24.39-.57.13-1.24.2-2.01.2-2.21-.04-3.87-.7-4.98-1.96Q1 15.135 1 12.21c.05-2.31.72-4.08 2-5.32C4.32 5.64 5.96 5 7.94 5c.75 0 1.4.07 1.94.19s.94.25 1.2.4l-.58 2.49-1.06-.34c-.4-.1-.86-.15-1.39-.15-1.16-.01-2.12.36-2.87 1.1-.76.73-1.15 1.85-1.18 3.34 0 1.36.37 2.42 1.08 3.2.71.77 1.71 1.17 2.99 1.18l1.33-.12c.43-.08.79-.19 1.1-.32M11 11h2V9h2v2h2v2h-2v2h-2v-2h-2zm7 0h2V9h2v2h2v2h-2v2h-2v-2h-2z"/></svg>
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -147,11 +150,9 @@
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
-          <span class="md-ellipsis">
-            C++那些事
-          </span>
-          ——
-          <span class="md-ellipsis">
+          <a class="md-ellipsis" href="../../../">C++那些事</a>
+          <span class="md-ellipsis lab-link">
+            ·
             <a href="https://light-city.github.io/" target="_blank" rel="noopener">
               光城的实验室
             </a>
@@ -396,7 +397,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../../cpp-things/const/" class="md-tabs__link">
+        <a href="../../../cpp-things/" class="md-tabs__link">
           
   
     
@@ -416,7 +417,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../../stl-source-analysis/array/" class="md-tabs__link">
+        <a href="../../../stl-source-analysis/" class="md-tabs__link">
           
   
     
@@ -436,7 +437,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../../cpp-idioms/class-initializer-list/" class="md-tabs__link">
+        <a href="../../../cpp-idioms/" class="md-tabs__link">
           
   
     
@@ -589,7 +590,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../../cpp-courses/modern-cpp-30-geektime/" class="md-tabs__link">
+        <a href="../../../resources/" class="md-tabs__link">
           
   
     
@@ -643,7 +644,8 @@
   <label class="md-nav__title" for="__drawer">
     <a href="../../../" title="C++那些事" class="md-nav__button md-logo" aria-label="C++那些事" data-md-component="logo">
       
-  <img src="../../../../assets/images/logo.svg" alt="logo" loading="lazy" decoding="async">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m10.5 15.97.41 2.44c-.26.14-.68.27-1.24.39-.57.13-1.24.2-2.01.2-2.21-.04-3.87-.7-4.98-1.96Q1 15.135 1 12.21c.05-2.31.72-4.08 2-5.32C4.32 5.64 5.96 5 7.94 5c.75 0 1.4.07 1.94.19s.94.25 1.2.4l-.58 2.49-1.06-.34c-.4-.1-.86-.15-1.39-.15-1.16-.01-2.12.36-2.87 1.1-.76.73-1.15 1.85-1.18 3.34 0 1.36.37 2.42 1.08 3.2.71.77 1.71 1.17 2.99 1.18l1.33-.12c.43-.08.79-.19 1.1-.32M11 11h2V9h2v2h2v2h-2v2h-2v-2h-2zm7 0h2V9h2v2h2v2h-2v2h-2v-2h-2z"/></svg>
 
     </a>
     C++那些事
@@ -757,6 +759,10 @@
     
       
         
+          
+        
+      
+        
       
         
       
@@ -821,8 +827,10 @@
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
         
           
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
-            
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../cpp-things/" class="md-nav__link ">
+              
   
   <span class="md-ellipsis">
     基礎から応用へ
@@ -830,8 +838,14 @@
   </span>
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_5">
@@ -839,6 +853,8 @@
             基礎から応用へ
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
             
               
                 
@@ -1419,10 +1435,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_25" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_26" >
         
           
-          <label class="md-nav__link" for="__nav_5_25" id="__nav_5_25_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_5_26" id="__nav_5_26_label" tabindex="0">
             
   
   <span class="md-ellipsis">
@@ -1434,8 +1450,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_25_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_25">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_26_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_26">
             <span class="md-nav__icon md-icon"></span>
             言語機構の深掘り
           </label>
@@ -1796,6 +1812,10 @@
     
       
         
+          
+        
+      
+        
       
         
       
@@ -1848,8 +1868,10 @@
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
-            
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../stl-source-analysis/" class="md-nav__link ">
+              
   
   <span class="md-ellipsis">
     ソースコード解析
@@ -1857,8 +1879,14 @@
   </span>
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_6">
@@ -1866,6 +1894,8 @@
             ソースコード解析
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
             
               
                 
@@ -2302,6 +2332,10 @@
     
       
         
+          
+        
+      
+        
       
         
       
@@ -2346,8 +2380,10 @@
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
         
           
-          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
-            
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../cpp-idioms/" class="md-nav__link ">
+              
   
   <span class="md-ellipsis">
     慣用法
@@ -2355,8 +2391,14 @@
   </span>
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_7">
@@ -2364,6 +2406,8 @@
             慣用法
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
             
               
                 
@@ -3797,12 +3841,6 @@
       
         
       
-        
-      
-        
-      
-        
-      
     
     
       
@@ -4227,6 +4265,71 @@
   
   
   
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_19" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../cpp-memory-debug/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    メモリデバッグ
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9_19" id="__nav_9_19_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_19_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_19">
+            <span class="md-nav__icon md-icon"></span>
+            メモリデバッグ
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../../../cpp-memory-debug/address-sanitizer-asan/" class="md-nav__link">
         
@@ -4304,6 +4407,14 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -5374,6 +5485,10 @@
     
       
         
+          
+        
+      
+        
       
         
       
@@ -5396,8 +5511,10 @@
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14" >
         
           
-          <label class="md-nav__link" for="__nav_14" id="__nav_14_label" tabindex="0">
-            
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../resources/" class="md-nav__link ">
+              
   
   <span class="md-ellipsis">
     学習リソース
@@ -5405,8 +5522,14 @@
   </span>
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_14" id="__nav_14_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_14">
@@ -5414,6 +5537,8 @@
             学習リソース
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
             
               
                 
@@ -5643,11 +5768,7 @@
   
 
 
-<blockquote>
-<p>💡 <strong>要約</strong>：string_viewはC++17以降で登場しました。実体はleveldbにおけるsliceであり、その目的はメモリコピーの解消と効率的なsubstrにあります。</p>
-<p><strong>最終更新：2026-10-12</strong></p>
-</blockquote>
-<h1 id="c17-stdstring_view">C++17 std::string_view<a class="headerlink" href="#c17-stdstring_view" title="Permanent link">&para;</a></h1>
+<h1 id="c17-stdstring_view">C++17 std::string_view<a class="headerlink" href="#c17-stdstring_view" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">C++17</a><time datetime="2026-10-12">最終更新 2026-10-12</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
 <h2 id="0">0.問題<a class="headerlink" href="#0" title="Permanent link">&para;</a></h2>
 <p>string_viewはC++17以降で登場したもので、実体はleveldbにおけるsliceです。その目的は、メモリコピーの解消と効率的なsubstrにあります。</p>
 <p>しかし、同時にポインタと参照の問題も持ち込まれました。string_viewは指す内容の所有権を持たないため、Rustと比べると、いわば借用にすぎません。内容を所有するオブジェクトが先に解放されると、ダングリング参照の問題が発生します。Rustのようにコンパイル時に変数のライフタイムを解析し、借用したリソースが使用中に解放されないことを保証しますが、C++にはそのような検査がないため、人手で保証する必要があります。</p>
@@ -5720,15 +5841,10 @@
 </div>
 <h2 id="_1">関連トピック<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <ul>
-<li><a href="../cpp-nodiscard/">C++17 [[nodiscard]] 属性 | C++那些事</a></li>
-<li><a href="../cpp17-pmr/">C++17 PMR メモリリソース | C++那些事</a></li>
-<li><a href="../cpp17-top-17-features/">C++17 17の高度な機能 | C++那些事</a></li>
-<li><a href="../ctad-class-template-argument-deduction/">C++17 クラステンプレートのテンプレート引数推論 CTAD | C++那些事</a></li>
-<li><a href="../optional-ref/">C++17 optional_ref | C++那些事</a></li>
-<li><a href="../std-variant/">C++17 std::variant | C++那些事</a></li>
-<li><a href="../structured-bindings/">C++17 構造化束縛 | C++那些事</a></li>
-<li><a href="../template-auto-deduction/">C++17 テンプレート auto 推論 | C++那些事</a></li>
-<li><a href="../variable-templates/">C++17 変数テンプレート | C++那些事</a></li>
+<li><a href="../cpp17-top-17-features/">C++17 17の高度な機能</a></li>
+<li><a href="../structured-bindings/">C++17 構造化束縛</a></li>
+<li><a href="../variable-templates/">C++17 変数テンプレート</a></li>
+<li><a href="../cpp-nodiscard/">C++17 &#91;&#91;nodiscard&#93;&#93; 属性</a></li>
 </ul>
 
 
@@ -5771,27 +5887,29 @@
 
     // Set palette on initial load
     var palette = __md_get("__palette")
-    if (palette && typeof palette.color === "object") {
+    if (palette && palette.color && typeof palette.color === "object") {
       var theme = palette.color.scheme === "slate"
         ? "transparent_dark"
         : "light"
 
       // Instruct Giscus to set theme
-      giscus.setAttribute("data-theme", theme) 
+      if (giscus) giscus.setAttribute("data-theme", theme)
     }
 
-    // Register event handlers after documented loaded
+    // A site with a single palette has no switcher.
     document.addEventListener("DOMContentLoaded", function() {
       var ref = document.querySelector("[data-md-component=palette]")
+      if (!ref) return
       ref.addEventListener("change", function() {
         var palette = __md_get("__palette")
-        if (palette && typeof palette.color === "object") {
+        if (palette && palette.color && typeof palette.color === "object") {
           var theme = palette.color.scheme === "slate"
             ? "transparent_dark"
             : "light"
 
           // Instruct Giscus to change theme
           var frame = document.querySelector(".giscus-frame")
+          if (!frame || !frame.contentWindow) return
           frame.contentWindow.postMessage(
             { giscus: { setConfig: { theme } } },
             "https://giscus.app"
@@ -5819,22 +5937,6 @@
     </div>
   </aside>
   
-  <script>
-    document.addEventListener("DOMContentLoaded", function () {
-      var root = document.querySelector(".md-content__inner.md-typeset");
-      if (!root) return;
-      var h1 = root.querySelector("h1");
-      if (!h1 || h1.dataset.brandLogo) return;
-      var img = document.createElement("img");
-      img.src = "../../../../assets/images/logo.png";
-      img.alt = "C++那些事 | Stories About C Plus Plus";
-      img.className = "article-title-logo";
-      img.loading = "lazy";
-      img.decoding = "async";
-      h1.insertAdjacentElement("afterend", img);
-      h1.dataset.brandLogo = "1";
-    });
-  </script>
   
   <script>
     (function () {
@@ -6007,11 +6109,13 @@
     </div>
     
     
-    <script id="__config" type="application/json">{"base": "../../../..", "features": ["announce.dismiss", "content.code.annotate", "content.code.copy", "content.code.select", "content.tooltips", "navigation.footer", "navigation.indexes", "navigation.sections", "navigation.tabs", "navigation.top", "navigation.tracking", "search.highlight", "search.share", "search.suggest", "toc.follow"], "search": "../../../../assets/javascripts/workers/search.f8cc74c7.min.js", "translations": {"clipboard.copied": "\u30b3\u30d4\u30fc\u3057\u307e\u3057\u305f", "clipboard.copy": "\u30af\u30ea\u30c3\u30d7\u30dc\u30fc\u30c9\u3078\u30b3\u30d4\u30fc", "search.result.more.one": "\u3053\u306e\u30da\u30fc\u30b8\u5185\u306b\u3082\u30461\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.more.other": "\u3053\u306e\u30da\u30fc\u30b8\u5185\u306b\u3042\u3068#\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.none": "\u4f55\u3082\u898b\u3064\u304b\u308a\u307e\u305b\u3093\u3067\u3057\u305f", "search.result.one": "1\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.other": "#\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.placeholder": "\u691c\u7d22\u30ad\u30fc\u30ef\u30fc\u30c9\u3092\u5165\u529b\u3057\u3066\u304f\u3060\u3055\u3044", "search.result.term.missing": "\u691c\u7d22\u306b\u542b\u307e\u308c\u306a\u3044", "select.version": "\u30d0\u30fc\u30b8\u30e7\u30f3\u5207\u308a\u66ff\u3048"}}</script>
+    <script id="__config" type="application/json">{"base": "../../..", "features": ["announce.dismiss", "content.code.annotate", "content.code.copy", "content.code.select", "content.tooltips", "navigation.footer", "navigation.indexes", "navigation.sections", "navigation.tabs", "navigation.top", "navigation.tracking", "search.highlight", "search.share", "search.suggest", "toc.follow"], "search": "../../../../assets/javascripts/workers/search.f8cc74c7.min.js", "translations": {"clipboard.copied": "\u30b3\u30d4\u30fc\u3057\u307e\u3057\u305f", "clipboard.copy": "\u30af\u30ea\u30c3\u30d7\u30dc\u30fc\u30c9\u3078\u30b3\u30d4\u30fc", "search.result.more.one": "\u3053\u306e\u30da\u30fc\u30b8\u5185\u306b\u3082\u30461\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.more.other": "\u3053\u306e\u30da\u30fc\u30b8\u5185\u306b\u3042\u3068#\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.none": "\u4f55\u3082\u898b\u3064\u304b\u308a\u307e\u305b\u3093\u3067\u3057\u305f", "search.result.one": "1\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.other": "#\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.placeholder": "\u691c\u7d22\u30ad\u30fc\u30ef\u30fc\u30c9\u3092\u5165\u529b\u3057\u3066\u304f\u3060\u3055\u3044", "search.result.term.missing": "\u691c\u7d22\u306b\u542b\u307e\u308c\u306a\u3044", "select.version": "\u30d0\u30fc\u30b8\u30e7\u30f3\u5207\u308a\u66ff\u3048"}}</script>
     
     
   
       <script src="../../../../assets/javascripts/bundle.c8b220af.min.js"></script>
+      
+        <script src="../../../../assets/javascripts/ai-referrals.js"></script>
       
     
 

@@ -1,16 +1,65 @@
-/* Brand banner below article H1 (injected by main.html) */
-.article-title-logo {
-  display: block;
-  max-width: min(420px, 92%);
-  width: 100%;
-  height: auto;
-  margin: 0.75rem auto 1.75rem;
-  border-radius: 8px;
+/* Reserve the top of an article for its title, context and first example. */
+.md-content__inner.md-typeset > h1 {
+  margin-block: 0.25rem 0.45rem;
+  color: var(--md-default-fg-color);
+  font-size: clamp(1.36rem, 3vw, 1.84rem);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  font-weight: 650;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 
-.md-content__inner > h1:first-child {
-  text-align: center;
-  margin-bottom: 0.35rem;
+.md-typeset .article-context {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.9rem;
+  padding-bottom: 0.6rem;
+  margin-block: 0.4rem 0.9rem;
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+  color: var(--md-default-fg-color--light);
+  font-size: 0.69rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.md-typeset .article-context a {
+  font-weight: 600;
+}
+
+.md-typeset .article-context a:hover,
+.md-typeset .article-context a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.md-typeset :is(p, li) {
+  overflow-wrap: anywhere;
+  line-height: 1.72;
+}
+
+.md-typeset :is(h2, h3) {
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+.md-typeset img[src$="/wechat.jpg"] {
+  width: min(100%, 13rem);
+  height: auto;
+}
+
+.md-header__topic .lab-link {
+  margin-inline-start: 0.45rem;
+}
+
+@media screen and (max-width: 38em) {
+  .md-header__topic .lab-link { display: none; }
+  .md-content__inner.md-typeset { padding-top: 0; }
+  .md-typeset table:not([class]) :is(th, td) {
+    padding: 0.52rem 0.6rem;
+    min-width: 4rem;
+  }
+  .md-typeset .article-context { font-size: 0.72rem; }
 }
 
 /* 嵌套无序列表缩进 */
@@ -61,6 +110,12 @@
     padding: 0.18rem 0.55rem;
     gap: 4px;
   }
+}
+
+@media screen and (max-width: 22em) {
+  .md-header__title { margin-inline: 0.2rem; }
+  .md-lang__btn { padding-inline: 0.32rem; gap: 0.12rem; }
+  .md-lang__btn > svg:first-child { display: none; }
 }
 
 /* ── Article-only ad containers (anti-CLS, light & dark safe) ── */

@@ -7,7 +7,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="通过可运行示例理解 C++ 宏的 # 字符串化、## 标记拼接、反斜杠续行和 #if 条件编译，并避开常见的宏展开陷阱。">
+        <meta name="description" content="用 GCC 或 Clang 的 -E 查看宏展开结果，弄懂 # 字符串化、## 标记拼接为什么需要两层宏，以及 -DFEATURE=0 时 #if 与 #ifdef 的区别。">
       
       
         <meta name="author" content="光城">
@@ -28,7 +28,7 @@
 
     
       
-        <title>C++ 宏与条件编译 | C++那些事</title>
+        <title>C++ 宏定义详解：#、##、do while (0) 和条件编译 | C++那些事</title>
       
     
     
@@ -81,9 +81,11 @@
       <link rel="alternate" hreflang="ru" href="https://light-city.github.io/stories_things/ru/cpp-things/macro/">
       <link rel="alternate" hreflang="pt" href="https://light-city.github.io/stories_things/pt/cpp-things/macro/">
       <link rel="alternate" hreflang="hi" href="https://light-city.github.io/stories_things/hi/cpp-things/macro/">
+      <link rel="alternate" type="text/markdown" href="https://light-city.github.io/stories_things/zh/cpp-things/macro/index.md">
+      <link rel="describedby" type="text/plain" href="https://light-city.github.io/stories_things/zh/llms.txt">
       <meta property="og:type" content="article">
-      <meta property="og:title" content="C++ 宏与条件编译 | C++那些事">
-      <meta property="og:description" content="通过可运行示例理解 C++ 宏的 # 字符串化、## 标记拼接、反斜杠续行和 #if 条件编译，并避开常见的宏展开陷阱。">
+      <meta property="og:title" content="C++ 宏定义详解：#、##、do while (0) 和条件编译 | C++那些事">
+      <meta property="og:description" content="用 GCC 或 Clang 的 -E 查看宏展开结果，弄懂 # 字符串化、## 标记拼接为什么需要两层宏，以及 -DFEATURE=0 时 #if 与 #ifdef 的区别。">
       <meta property="og:url" content="https://light-city.github.io/stories_things/zh/cpp-things/macro/">
       <meta property="og:site_name" content="C++那些事">
       <meta property="og:locale" content="zh_CN">
@@ -100,11 +102,11 @@
       <meta name="twitter:image:alt" content="C++那些事">
       <link rel="alternate" type="application/rss+xml" title="C++那些事" href="https://light-city.github.io/stories_things/feed.xml">
       <meta name="twitter:card" content="summary_large_image">
-      <meta name="twitter:title" content="C++ 宏与条件编译 | C++那些事">
-      <meta name="twitter:description" content="通过可运行示例理解 C++ 宏的 # 字符串化、## 标记拼接、反斜杠续行和 #if 条件编译，并避开常见的宏展开陷阱。">
+      <meta name="twitter:title" content="C++ 宏定义详解：#、##、do while (0) 和条件编译 | C++那些事">
+      <meta name="twitter:description" content="用 GCC 或 Clang 的 -E 查看宏展开结果，弄懂 # 字符串化、## 标记拼接为什么需要两层宏，以及 -DFEATURE=0 时 #if 与 #ifdef 的区别。">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ 宏与条件编译 | C++那些事", "description": "通过可运行示例理解 C++ 宏的 # 字符串化、## 标记拼接、反斜杠续行和 #if 条件编译，并避开常见的宏展开陷阱。", "inLanguage": "zh", "url": "https://light-city.github.io/stories_things/zh/cpp-things/macro/", "mainEntityOfPage": "https://light-city.github.io/stories_things/zh/cpp-things/macro/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-10-31", "dateModified": "2026-10-13"}</script>
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "基础进阶", "item": "https://light-city.github.io/stories_things/zh/cpp-things/const/"}, {"@type": "ListItem", "position": 3, "name": "C++ 宏与条件编译 | C++那些事", "item": "https://light-city.github.io/stories_things/zh/cpp-things/macro/"}]}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ 宏定义详解：#、##、do while (0) 和条件编译 | C++那些事", "description": "用 GCC 或 Clang 的 -E 查看宏展开结果，弄懂 # 字符串化、## 标记拼接为什么需要两层宏，以及 -DFEATURE=0 时 #if 与 #ifdef 的区别。", "inLanguage": "zh", "url": "https://light-city.github.io/stories_things/zh/cpp-things/macro/", "mainEntityOfPage": "https://light-city.github.io/stories_things/zh/cpp-things/macro/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/zh/#website"}, "datePublished": "2026-10-13", "dateModified": "2026-12-20"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/zh/"}, {"@type": "ListItem", "position": 2, "name": "基础进阶", "item": "https://light-city.github.io/stories_things/zh/cpp-things/"}, {"@type": "ListItem", "position": 3, "name": "C++ 宏定义详解：#、##、do while (0) 和条件编译 | C++那些事", "item": "https://light-city.github.io/stories_things/zh/cpp-things/macro/"}]}</script>
   </head>
   
   
@@ -138,7 +140,8 @@
   <nav class="md-header__inner md-grid" aria-label="页眉">
     <a href="../../" title="C++那些事" class="md-header__button md-logo" aria-label="C++那些事" data-md-component="logo">
       
-  <img src="../../../assets/images/logo.svg" alt="logo" loading="lazy" decoding="async">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m10.5 15.97.41 2.44c-.26.14-.68.27-1.24.39-.57.13-1.24.2-2.01.2-2.21-.04-3.87-.7-4.98-1.96Q1 15.135 1 12.21c.05-2.31.72-4.08 2-5.32C4.32 5.64 5.96 5 7.94 5c.75 0 1.4.07 1.94.19s.94.25 1.2.4l-.58 2.49-1.06-.34c-.4-.1-.86-.15-1.39-.15-1.16-.01-2.12.36-2.87 1.1-.76.73-1.15 1.85-1.18 3.34 0 1.36.37 2.42 1.08 3.2.71.77 1.71 1.17 2.99 1.18l1.33-.12c.43-.08.79-.19 1.1-.32M11 11h2V9h2v2h2v2h-2v2h-2v-2h-2zm7 0h2V9h2v2h2v2h-2v2h-2v-2h-2z"/></svg>
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -148,11 +151,9 @@
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
-          <span class="md-ellipsis">
-            C++那些事
-          </span>
-          ——
-          <span class="md-ellipsis">
+          <a class="md-ellipsis" href="../../">C++那些事</a>
+          <span class="md-ellipsis lab-link">
+            ·
             <a href="https://light-city.github.io/" target="_blank" rel="noopener">
               光城的实验室
             </a>
@@ -161,7 +162,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              C++ 宏与条件编译 | C++那些事
+              C++ 宏定义详解：#、##、do while (0) 和条件编译 | C++那些事
             
           </span>
         </div>
@@ -399,7 +400,7 @@
     
     
       <li class="md-tabs__item md-tabs__item--active">
-        <a href="../const/" class="md-tabs__link">
+        <a href="../" class="md-tabs__link">
           
   
     
@@ -419,7 +420,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../stl-source-analysis/array/" class="md-tabs__link">
+        <a href="../../stl-source-analysis/" class="md-tabs__link">
           
   
     
@@ -439,7 +440,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../cpp-idioms/class-initializer-list/" class="md-tabs__link">
+        <a href="../../cpp-idioms/" class="md-tabs__link">
           
   
     
@@ -588,7 +589,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../cpp-courses/modern-cpp-30-geektime/" class="md-tabs__link">
+        <a href="../../resources/" class="md-tabs__link">
           
   
     
@@ -642,7 +643,8 @@
   <label class="md-nav__title" for="__drawer">
     <a href="../../" title="C++那些事" class="md-nav__button md-logo" aria-label="C++那些事" data-md-component="logo">
       
-  <img src="../../../assets/images/logo.svg" alt="logo" loading="lazy" decoding="async">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m10.5 15.97.41 2.44c-.26.14-.68.27-1.24.39-.57.13-1.24.2-2.01.2-2.21-.04-3.87-.7-4.98-1.96Q1 15.135 1 12.21c.05-2.31.72-4.08 2-5.32C4.32 5.64 5.96 5 7.94 5c.75 0 1.4.07 1.94.19s.94.25 1.2.4l-.58 2.49-1.06-.34c-.4-.1-.86-.15-1.39-.15-1.16-.01-2.12.36-2.87 1.1-.76.73-1.15 1.85-1.18 3.34 0 1.36.37 2.42 1.08 3.2.71.77 1.71 1.17 2.99 1.18l1.33-.12c.43-.08.79-.19 1.1-.32M11 11h2V9h2v2h2v2h-2v2h-2v-2h-2zm7 0h2V9h2v2h2v2h-2v2h-2v-2h-2z"/></svg>
 
     </a>
     C++那些事
@@ -758,6 +760,10 @@
     
       
         
+          
+        
+      
+        
       
         
       
@@ -825,8 +831,10 @@
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
         
           
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
-            
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
   
   <span class="md-ellipsis">
     基础进阶
@@ -834,8 +842,14 @@
   </span>
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
           <label class="md-nav__title" for="__nav_5">
@@ -843,6 +857,8 @@
             基础进阶
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
             
               
                 
@@ -1011,17 +1027,17 @@
         <li class="md-nav__item">
   <a href="#1" class="md-nav__link">
     <span class="md-ellipsis">
-      1.宏中包含特殊符号
+      用 -E 直接查看宏展开
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="1.宏中包含特殊符号">
+    <nav class="md-nav" aria-label="用 -E 直接查看宏展开">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#11" class="md-nav__link">
     <span class="md-ellipsis">
-      1.1 字符串化操作符（#）
+      # 字符串化，什么时候需要两层宏？
     </span>
   </a>
   
@@ -1030,7 +1046,7 @@
           <li class="md-nav__item">
   <a href="#12" class="md-nav__link">
     <span class="md-ellipsis">
-      1.2 符号连接操作符（##）
+      ## 标记拼接，变量必须提前定义吗？
     </span>
   </a>
   
@@ -1039,7 +1055,7 @@
           <li class="md-nav__item">
   <a href="#13" class="md-nav__link">
     <span class="md-ellipsis">
-      1.3 续行操作符（\）
+      反斜杠续行
     </span>
   </a>
   
@@ -1053,17 +1069,17 @@
         <li class="md-nav__item">
   <a href="#2dowhile0" class="md-nav__link">
     <span class="md-ellipsis">
-      2.do{...}while(0)的使用
+      多语句宏为什么要用 do { … } while (0)？
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="2.do{...}while(0)的使用">
+    <nav class="md-nav" aria-label="多语句宏为什么要用 do { … } while (0)？">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#21" class="md-nav__link">
     <span class="md-ellipsis">
-      2.1 避免语义曲解
+      只加一对大括号会怎样？
     </span>
   </a>
   
@@ -1072,7 +1088,7 @@
           <li class="md-nav__item">
   <a href="#22goto" class="md-nav__link">
     <span class="md-ellipsis">
-      2.2避免使用goto控制流
+      控制流与清理
     </span>
   </a>
   
@@ -1081,7 +1097,7 @@
           <li class="md-nav__item">
   <a href="#23" class="md-nav__link">
     <span class="md-ellipsis">
-      2.3 避免由宏引起的警告
+      关闭日志后，递增还会发生吗？
     </span>
   </a>
   
@@ -1090,7 +1106,7 @@
           <li class="md-nav__item">
   <a href="#24" class="md-nav__link">
     <span class="md-ellipsis">
-      2.4 定义单一的函数块来完成复杂的操作
+      重复求值与变量遮蔽
     </span>
   </a>
   
@@ -1102,9 +1118,27 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#flags" class="md-nav__link">
+    <span class="md-ellipsis">
+      宏定义为 0 时，#if 和 #ifdef 有什么区别？
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      参考资料与仓库示例
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
-      关于作者：
+      关于作者
     </span>
   </a>
   
@@ -1578,10 +1612,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_25" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_26" >
         
           
-          <label class="md-nav__link" for="__nav_5_25" id="__nav_5_25_label" tabindex="">
+          <label class="md-nav__link" for="__nav_5_26" id="__nav_5_26_label" tabindex="">
             
   
   <span class="md-ellipsis">
@@ -1593,8 +1627,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_25_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_25">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_26_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_26">
             <span class="md-nav__icon md-icon"></span>
             语言机制深入
           </label>
@@ -1955,6 +1989,10 @@
     
       
         
+          
+        
+      
+        
       
         
       
@@ -2007,8 +2045,10 @@
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
-            
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../stl-source-analysis/" class="md-nav__link ">
+              
   
   <span class="md-ellipsis">
     源码剖析
@@ -2016,8 +2056,14 @@
   </span>
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_6">
@@ -2025,6 +2071,8 @@
             源码剖析
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
             
               
                 
@@ -2461,6 +2509,10 @@
     
       
         
+          
+        
+      
+        
       
         
       
@@ -2505,8 +2557,10 @@
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
         
           
-          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
-            
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../cpp-idioms/" class="md-nav__link ">
+              
   
   <span class="md-ellipsis">
     惯用法
@@ -2514,8 +2568,14 @@
   </span>
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_7">
@@ -2523,6 +2583,8 @@
             惯用法
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
             
               
                 
@@ -3833,12 +3895,6 @@
       
         
       
-        
-      
-        
-      
-        
-      
     
     
       
@@ -4263,6 +4319,71 @@
   
   
   
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_19" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../cpp-memory-debug/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    内存调试
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9_19" id="__nav_9_19_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_19_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_19">
+            <span class="md-nav__icon md-icon"></span>
+            内存调试
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../../cpp-memory-debug/address-sanitizer-asan/" class="md-nav__link">
         
@@ -4340,6 +4461,14 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -5410,6 +5539,10 @@
     
       
         
+          
+        
+      
+        
       
         
       
@@ -5432,8 +5565,10 @@
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14" >
         
           
-          <label class="md-nav__link" for="__nav_14" id="__nav_14_label" tabindex="0">
-            
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../resources/" class="md-nav__link ">
+              
   
   <span class="md-ellipsis">
     学习资源
@@ -5441,8 +5576,14 @@
   </span>
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_14" id="__nav_14_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_14">
@@ -5450,6 +5591,8 @@
             学习资源
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
             
               
                 
@@ -5596,17 +5739,17 @@
         <li class="md-nav__item">
   <a href="#1" class="md-nav__link">
     <span class="md-ellipsis">
-      1.宏中包含特殊符号
+      用 -E 直接查看宏展开
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="1.宏中包含特殊符号">
+    <nav class="md-nav" aria-label="用 -E 直接查看宏展开">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#11" class="md-nav__link">
     <span class="md-ellipsis">
-      1.1 字符串化操作符（#）
+      # 字符串化，什么时候需要两层宏？
     </span>
   </a>
   
@@ -5615,7 +5758,7 @@
           <li class="md-nav__item">
   <a href="#12" class="md-nav__link">
     <span class="md-ellipsis">
-      1.2 符号连接操作符（##）
+      ## 标记拼接，变量必须提前定义吗？
     </span>
   </a>
   
@@ -5624,7 +5767,7 @@
           <li class="md-nav__item">
   <a href="#13" class="md-nav__link">
     <span class="md-ellipsis">
-      1.3 续行操作符（\）
+      反斜杠续行
     </span>
   </a>
   
@@ -5638,17 +5781,17 @@
         <li class="md-nav__item">
   <a href="#2dowhile0" class="md-nav__link">
     <span class="md-ellipsis">
-      2.do{...}while(0)的使用
+      多语句宏为什么要用 do { … } while (0)？
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="2.do{...}while(0)的使用">
+    <nav class="md-nav" aria-label="多语句宏为什么要用 do { … } while (0)？">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#21" class="md-nav__link">
     <span class="md-ellipsis">
-      2.1 避免语义曲解
+      只加一对大括号会怎样？
     </span>
   </a>
   
@@ -5657,7 +5800,7 @@
           <li class="md-nav__item">
   <a href="#22goto" class="md-nav__link">
     <span class="md-ellipsis">
-      2.2避免使用goto控制流
+      控制流与清理
     </span>
   </a>
   
@@ -5666,7 +5809,7 @@
           <li class="md-nav__item">
   <a href="#23" class="md-nav__link">
     <span class="md-ellipsis">
-      2.3 避免由宏引起的警告
+      关闭日志后，递增还会发生吗？
     </span>
   </a>
   
@@ -5675,7 +5818,7 @@
           <li class="md-nav__item">
   <a href="#24" class="md-nav__link">
     <span class="md-ellipsis">
-      2.4 定义单一的函数块来完成复杂的操作
+      重复求值与变量遮蔽
     </span>
   </a>
   
@@ -5687,9 +5830,27 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#flags" class="md-nav__link">
+    <span class="md-ellipsis">
+      宏定义为 0 时，#if 和 #ifdef 有什么区别？
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      参考资料与仓库示例
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
-      关于作者：
+      关于作者
     </span>
   </a>
   
@@ -5724,228 +5885,155 @@
   
 
 
-<blockquote>
-<p>💡 <strong>一分钟速览</strong>：通过可运行示例理解 C++ 宏的 # 字符串化、## 标记拼接、反斜杠续行和 #if 条件编译，并避开常见的宏展开陷阱。</p>
-<p><strong>最后更新：2026-10-13</strong></p>
-</blockquote>
-<h1 id="c">C++ 宏与条件编译<a class="headerlink" href="#c" title="Permanent link">&para;</a></h1>
-<p>宏在编译器检查 C++ 类型之前由预处理器展开。普通计算优先用 <code>constexpr</code> 变量或函数；确实需要条件编译或生成标记时再使用宏。下面三种写法的作用不同：</p>
+<h1 id="c">C++ 宏定义与条件编译<a class="headerlink" href="#c" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">基础进阶</a><time datetime="2026-12-20">最后更新 2026-12-20</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
+<p>明明定义了 <code>VERSION</code> 为 <code>7</code>，为什么 <code>RAW_STR(VERSION)</code> 得到的却是 <code>"VERSION"</code>？参数紧挨着 <code>#</code> 或 <code>##</code> 时，这一步保留参数原有的标记。想先得到数值，再转成字符串或拼出变量名，可以在外面再包一层宏。</p>
 <table>
 <thead>
 <tr>
 <th>写法</th>
 <th>作用</th>
-<th>示例结果</th>
+<th>示例</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>#x</code></td>
-<td>将参数变成字符串字面量</td>
-<td><code>STR(hello)</code> 得到 <code>"hello"</code></td>
+<td>把参数的标记序列转为字符串字面量</td>
+<td><code>RAW_STR(VERSION)</code> → <code>"VERSION"</code></td>
 </tr>
 <tr>
-<td><code>a##b</code></td>
-<td>把两个标记拼成一个标记</td>
-<td><code>CAT(my, Value)</code> 得到 <code>myValue</code></td>
+<td><code>a ## b</code></td>
+<td>把两个标记拼成一个</td>
+<td><code>CAT(api_, VERSION)</code> → <code>api_7</code></td>
 </tr>
 <tr>
-<td>行末 <code>\</code></td>
-<td>将预处理指令延续到下一行</td>
-<td>多行宏仍是一条指令</td>
+<td><code>\</code></td>
+<td>将一条指令续写到下一行</td>
+<td><code>do { … } while (0)</code></td>
 </tr>
 </tbody>
 </table>
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string_view&gt;</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="cp">#define STR(x) #x</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="cp">#define CAT(a, b) a##b</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="cp">#define ENABLE_EXAMPLE 1</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span><span class="k">static_assert</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">string_view</span><span class="p">{</span><span class="n">STR</span><span class="p">(</span><span class="n">hello</span><span class="p">)}</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"hello"</span><span class="p">);</span>
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">CAT</span><span class="p">(</span><span class="n">my</span><span class="p">,</span><span class="w"> </span><span class="n">Value</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span><span class="p">;</span>
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="cp">#if ENABLE_EXAMPLE</span>
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">myValue</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">7</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
-</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="cp">#else</span>
-</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
-</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="cp">#endif</span>
-</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="p">}</span>
+<h2 id="1">用 <code>-E</code> 直接查看宏展开<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
+<p>把代码保存为 <code>expand.cpp</code>。第一条命令让 GCC 或 Clang 在预处理后停止，<code>-P</code> 去掉行号标记。第二条命令编译并运行，验证两种写法确实声明了两个不同的变量。</p>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="cp">#define VERSION 7</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="cp">#define RAW_STR(x) #x</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="cp">#define STR(x) RAW_STR(x)</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="cp">#define RAW_CAT(a, b) a ## b</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="cp">#define CAT(a, b) RAW_CAT(a, b)</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">raw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RAW_STR</span><span class="p">(</span><span class="n">VERSION</span><span class="p">);</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">STR</span><span class="p">(</span><span class="n">VERSION</span><span class="p">);</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">spaces</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RAW_STR</span><span class="p">(</span><span class="w">  </span><span class="n">a</span><span class="w">   </span><span class="o">+</span><span class="w">    </span><span class="n">b</span><span class="w">  </span><span class="p">);</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="kt">int</span><span class="w"> </span><span class="nf">RAW_CAT</span><span class="p">(</span><span class="n">api_</span><span class="p">,</span><span class="w"> </span><span class="n">VERSION</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="kt">int</span><span class="w"> </span><span class="nf">CAT</span><span class="p">(</span><span class="n">api_</span><span class="p">,</span><span class="w"> </span><span class="n">VERSION</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">api_VERSION</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">api_7</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="p">}</span>
 </span></code></pre></div>
-<p>用 <code>c++ -std=c++17 macro_example.cpp</code> 编译。嵌套宏参数遇到 <code>#</code> 和 <code>##</code> 时有特殊展开规则；请测试实际展开结果，不要把宏当成普通函数调用。</p>
-<h2 id="1">1.宏中包含特殊符号<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
-<p>分为几种：<code>#</code>，<code>##</code>，<code>\</code></p>
-<h3 id="11">1.1 字符串化操作符（#）<a class="headerlink" href="#11" title="Permanent link">&para;</a></h3>
-<p><strong>在一个宏中的参数前面使用一个#,预处理器会把这个参数转换为一个字符数组</strong>，换言之就是：<strong>#是“字符串化”的意思，出现在宏定义中的#是把跟在后面的参数转换成一个字符串</strong>。</p>
-<p><strong>注意：其只能用于有传入参数的宏定义中，且必须置于宏定义体中的参数名前。</strong></p>
-<p>例如：</p>
-<div class="language-c++ highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="cp">#define exp(s) printf("test s is:%s\n",s)</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="cp">#define exp1(s) printf("test s is:%s\n",#s)</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="cp">#define exp2(s) #s </span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">    </span><span class="n">exp</span><span class="p">(</span><span class="s">"hello"</span><span class="p">);</span>
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">    </span><span class="n">exp1</span><span class="p">(</span><span class="n">hello</span><span class="p">);</span>
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>
-</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">    </span><span class="n">string</span><span class="w"> </span><span class="n">str</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">exp2</span><span class="p">(</span><span class="w">   </span><span class="n">bac</span><span class="w"> </span><span class="p">);</span>
-</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">    </span><span class="n">cout</span><span class="o">&lt;&lt;</span><span class="n">str</span><span class="o">&lt;&lt;</span><span class="s">" "</span><span class="o">&lt;&lt;</span><span class="n">str</span><span class="p">.</span><span class="n">size</span><span class="p">()</span><span class="o">&lt;&lt;</span><span class="n">endl</span><span class="p">;</span>
-</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">    </span><span class="cm">/**</span>
-</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="cm">     * 忽略传入参数名前面和后面的空格。</span>
-</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="cm">     */</span>
-</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="w">    </span><span class="n">string</span><span class="w"> </span><span class="n">str1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">exp2</span><span class="p">(</span><span class="w"> </span><span class="n">asda</span><span class="w">  </span><span class="n">bac</span><span class="w"> </span><span class="p">);</span>
-</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="w">    </span><span class="cm">/**</span>
-</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="cm">     * 当传入参数名间存在空格时，编译器将会自动连接各个子字符串，</span>
-</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="cm">     * 用每个子字符串之间以一个空格连接，忽略剩余空格。</span>
-</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="cm">     */</span>
-</span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="w">    </span><span class="n">cout</span><span class="o">&lt;&lt;</span><span class="n">str1</span><span class="o">&lt;&lt;</span><span class="s">" "</span><span class="o">&lt;&lt;</span><span class="n">str1</span><span class="p">.</span><span class="n">size</span><span class="p">()</span><span class="o">&lt;&lt;</span><span class="n">endl</span><span class="p">;</span>
-</span><span id="__span-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-</span><span id="__span-1-20"><a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a><span class="p">}</span>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>c++<span class="w"> </span>-std<span class="o">=</span>c++17<span class="w"> </span>-E<span class="w"> </span>-P<span class="w"> </span>expand.cpp
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>c++<span class="w"> </span>-std<span class="o">=</span>c++17<span class="w"> </span>expand.cpp<span class="w"> </span>-o<span class="w"> </span>expand<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./expand
 </span></code></pre></div>
-<p>上述代码给出了基本的使用与空格处理规则，空格处理规则如下：</p>
+<p>预处理结果的前五条声明如下。程序运行后没有输出，退出码为 0。</p>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">raw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"VERSION"</span><span class="p">;</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"7"</span><span class="p">;</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">spaces</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"a + b"</span><span class="p">;</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="kt">int</span><span class="w"> </span><span class="n">api_VERSION</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="kt">int</span><span class="w"> </span><span class="n">api_7</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+</span></code></pre></div>
+<h3 id="11"><code>#</code> 字符串化，什么时候需要两层宏？<a class="headerlink" href="#11" title="Permanent link">&para;</a></h3>
+<p><code>RAW_STR(VERSION)</code> 直接把收到的拼写放进引号。<code>STR(VERSION)</code> 则先在外层把 <code>VERSION</code> 展开成 <code>7</code>，再调用 <code>RAW_STR(7)</code>。字符串化会去掉参数两端的空白，把标记之间连续的空白折叠成一个空格。字符串字面量内部的空格会保留。</p>
+<h3 id="12"><code>##</code> 标记拼接，变量必须提前定义吗？<a class="headerlink" href="#12" title="Permanent link">&para;</a></h3>
+<p><code>RAW_CAT(api_, VERSION)</code> 得到 <code>api_VERSION</code>。多包一层的 <code>CAT</code> 先得到 <code>RAW_CAT(api_, 7)</code>，再拼成 <code>api_7</code>。上例就用拼接结果声明了两个新变量。若拼出的名字本身是宏，重新扫描时还可以继续展开。拼接结果必须是单个合法的预处理标记，例如 <code>x</code> 和 <code>+</code> 就无法拼成一个标记。</p>
+<h3 id="13">反斜杠续行<a class="headerlink" href="#13" title="Permanent link">&para;</a></h3>
+<p>需要续行时把 <code>\</code> 放在行尾。为兼容不同编译器，让它紧挨换行符。预处理器会先删除这对字符，再解析指令。只有需要隔开标记的位置才要保留空白。</p>
+<h2 id="2dowhile0">多语句宏为什么要用 <code>do { … } while (0)</code>？<a class="headerlink" href="#2dowhile0" title="Permanent link">&para;</a></h2>
+<p>调用方希望 <code>TRACE(++count);</code> 像一条普通语句，放在 <code>if</code> 和 <code>else</code> 之间也成立。保存为 <code>trace.cpp</code>，运行 <code>c++ -std=c++17 trace.cpp -o trace &amp;&amp; ./trace</code>。</p>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cstdio&gt;</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="cp">#define TRACE(x) do {                   \</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="cp">    std::printf("%s = ", #x);           \</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="cp">    std::printf("%d\n", (x));           \</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="cp">} while (0)</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span>
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">count</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="w">        </span><span class="n">TRACE</span><span class="p">(</span><span class="o">++</span><span class="n">count</span><span class="p">);</span>
+</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="w">    </span><span class="k">else</span>
+</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">puts</span><span class="p">(</span><span class="s">"empty"</span><span class="p">);</span>
+</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">count</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</span><span id="__span-3-15"><a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="p">}</span>
+</span></code></pre></div>
+<p>输出为 <code>++count = 5</code>。第一个参数只做字符串化，只有第二次 <code>printf</code> 的实参执行了递增。示例使用 <code>int</code>，与 <code>%d</code> 匹配。</p>
+<h3 id="21">只加一对大括号会怎样？<a class="headerlink" href="#21" title="Permanent link">&para;</a></h3>
+<p>直接展开两条语句，只有第一条受 <code>if</code> 控制。加上大括号后，调用处的分号又会在 <code>else</code> 前插入一条空语句。<code>do</code> 循环执行一次，调用处的分号正好补全循环语法。宏定义末尾不要再带分号。</p>
+<h3 id="22goto">控制流与清理<a class="headerlink" href="#22goto" title="Permanent link">&para;</a></h3>
+<p>宏里的 <code>break</code> 退出的是这个临时循环，<code>continue</code> 则跳到恒假的循环条件。两者都无法直接控制调用处的外层循环。资源清理可以交给 <a href="../../cpp-idioms/raii/">RAII 对象</a>。</p>
+<h3 id="23">关闭日志后，递增还会发生吗？<a class="headerlink" href="#23" title="Permanent link">&para;</a></h3>
+<p>如果把日志改为 <code>#define TRACE(x) do {} while (0)</code>，宏不会求值 <code>x</code>，同样的调用会让 <code>count</code> 停在 4。业务依赖这次递增时，请把 <code>++count;</code> 移到日志之外。</p>
+<h3 id="24">重复求值与变量遮蔽<a class="headerlink" href="#24" title="Permanent link">&para;</a></h3>
+<p><code>#define SQUARE(x) ((x) * (x))</code> 用括号保证了优先级，参数仍会出现两次。传入 <code>i++</code> 会造成未定序的多次修改。普通算术运算优先写成<a href="../inline/">内联函数</a>。大括号能限制局部变量的作用域，宏内部的同名变量仍可能遮蔽传入的名字。</p>
+<h2 id="flags">宏定义为 0 时，<code>#if</code> 和 <code>#ifdef</code> 有什么区别？<a class="headerlink" href="#flags" title="Permanent link">&para;</a></h2>
+<p>把程序保存为 <code>flag.cpp</code>，分别测试未定义、定义为 0、定义为 1。<code>#ifdef</code> 只检查名字是否存在，第二个条件还会检查它的值。</p>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cstdio&gt;</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="cp">#ifdef FEATURE</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">puts</span><span class="p">(</span><span class="s">"defined"</span><span class="p">);</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="cp">#endif</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="cp">#if defined(FEATURE) &amp;&amp; FEATURE</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">puts</span><span class="p">(</span><span class="s">"enabled"</span><span class="p">);</span>
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="cp">#endif</span>
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="p">}</span>
+</span></code></pre></div>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>c++<span class="w"> </span>-std<span class="o">=</span>c++17<span class="w"> </span>flag.cpp<span class="w"> </span>-o<span class="w"> </span>flag<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./flag
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>c++<span class="w"> </span>-std<span class="o">=</span>c++17<span class="w"> </span>-DFEATURE<span class="o">=</span><span class="m">0</span><span class="w"> </span>flag.cpp<span class="w"> </span>-o<span class="w"> </span>flag<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./flag
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>c++<span class="w"> </span>-std<span class="o">=</span>c++17<span class="w"> </span>-DFEATURE<span class="o">=</span><span class="m">1</span><span class="w"> </span>flag.cpp<span class="w"> </span>-o<span class="w"> </span>flag<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./flag
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>编译选项</th>
+<th><code>#ifdef FEATURE</code></th>
+<th><code>#if defined(FEATURE) &amp;&amp; FEATURE</code></th>
+<th>逐行输出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>不传参数</td>
+<td>✗</td>
+<td>✗</td>
+<td>无输出</td>
+</tr>
+<tr>
+<td><code>-DFEATURE=0</code></td>
+<td>✓</td>
+<td>✗</td>
+<td><code>defined</code></td>
+</tr>
+<tr>
+<td><code>-DFEATURE=1</code></td>
+<td>✓</td>
+<td>✓</td>
+<td><code>defined</code> → <code>enabled</code></td>
+</tr>
+</tbody>
+</table>
+<p>这类开关应约定为数值。只写 <code>#define FEATURE</code> 会让第二个条件缺少操作数。更多构建选项见 <a href="../../cpp-tools/gcc-flags-guide/">GCC 编译参数</a>，另一个只检查宏是否存在的例子见 <a href="../assert/">assert 与 NDEBUG</a>。</p>
+<h2 id="references">参考资料与仓库示例<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
 <ul>
-<li>忽略传入参数名前面和后面的空格。</li>
+<li><a href="https://gcc.gnu.org/onlinedocs/cpp/Stringizing.html">GCC · Stringizing</a> · <a href="https://gcc.gnu.org/onlinedocs/cpp/Concatenation.html">Concatenation</a> · <a href="https://gcc.gnu.org/onlinedocs/cpp/Swallowing-the-Semicolon.html">Swallowing the Semicolon</a></li>
+<li>CPlusPlusThings · <a href="https://github.com/Light-City/CPlusPlusThings/blob/master/basic_content/macro/sig_examp.cpp">sig_examp.cpp</a> · <a href="https://github.com/Light-City/CPlusPlusThings/blob/master/basic_content/macro/do_while.cpp">do_while.cpp</a></li>
+<li><a href="https://www.cnblogs.com/lizhenghn/p/3674430.html">do … while (0) · cnblogs</a></li>
 </ul>
-<div class="language-c++ highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">string</span><span class="w"> </span><span class="n">str</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">exp2</span><span class="p">(</span><span class="w">   </span><span class="n">bac</span><span class="w"> </span><span class="p">);</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">cout</span><span class="o">&lt;&lt;</span><span class="n">str</span><span class="o">&lt;&lt;</span><span class="s">" "</span><span class="o">&lt;&lt;</span><span class="n">str</span><span class="p">.</span><span class="n">size</span><span class="p">()</span><span class="o">&lt;&lt;</span><span class="n">endl</span><span class="p">;</span>
-</span></code></pre></div>
-<p>输出：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>bac 3
-</span></code></pre></div>
-<ul>
-<li>当传入参数名间存在空格时，编译器将会自动连接各个子字符串，用每个子字符串之间以一个空格连接，忽略剩余空格。</li>
-</ul>
-<div class="language-c++ highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">string</span><span class="w"> </span><span class="n">str1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">exp2</span><span class="p">(</span><span class="w"> </span><span class="n">asda</span><span class="w">  </span><span class="n">bac</span><span class="w"> </span><span class="p">);</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">cout</span><span class="o">&lt;&lt;</span><span class="n">str1</span><span class="o">&lt;&lt;</span><span class="s">" "</span><span class="o">&lt;&lt;</span><span class="n">str1</span><span class="p">.</span><span class="n">size</span><span class="p">()</span><span class="o">&lt;&lt;</span><span class="n">endl</span><span class="p">;</span>
-</span></code></pre></div>
-<p>输出：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>asda bac 8
-</span></code></pre></div>
-<h3 id="12">1.2 符号连接操作符（##）<a class="headerlink" href="#12" title="Permanent link">&para;</a></h3>
-<p><strong>“##”是一种分隔连接方式，它的作用是先分隔，然后进行强制连接。将宏定义的多个形参转换成一个实际参数名。</strong></p>
-<p>注意事项：</p>
-<p><strong>（1）当用##连接形参时，##前后的空格可有可无。</strong></p>
-<p><strong>（2）连接后的实际参数名，必须为实际存在的参数名或是编译器已知的宏定义。</strong></p>
-<p><strong>（3）如果##后的参数本身也是一个宏的话，##会阻止这个宏的展开。</strong></p>
-<p>示例：</p>
-<div class="language-c++ highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="cp">#define expA(s) printf("前缀加上后的字符串为:%s\n",gc_##s)  </span><span class="c1">//gc_s必须存在</span>
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="c1">// 注意事项2</span>
-</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="cp">#define expB(s) printf("前缀加上后的字符串为:%s\n",gc_  ##  s)  </span><span class="c1">//gc_s必须存在</span>
-</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="c1">// 注意事项1</span>
-</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="cp">#define gc_hello1 "I am gc_hello1"</span>
-</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="w">    </span><span class="c1">// 注意事项1</span>
-</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">gc_hello</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"I am gc_hello"</span><span class="p">;</span>
-</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="w">    </span><span class="n">expA</span><span class="p">(</span><span class="n">hello</span><span class="p">);</span>
-</span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="w">    </span><span class="n">expB</span><span class="p">(</span><span class="n">hello1</span><span class="p">);</span>
-</span><span id="__span-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="p">}</span>
-</span></code></pre></div>
-<h3 id="13">1.3 续行操作符（\）<a class="headerlink" href="#13" title="Permanent link">&para;</a></h3>
-<p><strong>当定义的宏不能用一行表达完整时，可以用”\”表示下一行继续此宏的定义。</strong></p>
-<p><strong>注意  前留空格。</strong></p>
-<div class="language-c++ highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="cp">#define MAX(a,b) ((a)&gt;(b) ? (a) \</span>
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="cp">   :(b))  </span>
-</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">max_val</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MAX</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">6</span><span class="p">);</span>
-</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="w">    </span><span class="n">cout</span><span class="o">&lt;&lt;</span><span class="n">max_val</span><span class="o">&lt;&lt;</span><span class="n">endl</span><span class="p">;</span>
-</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="p">}</span>
-</span></code></pre></div>
-<p>上述代码见：<a href="https://github.com/Light-City/CPlusPlusThings/tree/master/basic_content/macro/sig_examp.cpp">sig_examp.cpp</a></p>
-<h2 id="2dowhile0">2.do{...}while(0)的使用<a class="headerlink" href="#2dowhile0" title="Permanent link">&para;</a></h2>
-<h3 id="21">2.1 避免语义曲解<a class="headerlink" href="#21" title="Permanent link">&para;</a></h3>
-<p>例如：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>#define fun() f1();f2();
-</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>if(a&gt;0)
-</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>    fun()
-</span></code></pre></div>
-<p>这个宏被展开后就是：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>if(a&gt;0)
-</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>    f1();
-</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>    f2();
-</span></code></pre></div>
-<p>本意是a&gt;0执行f1 f2，而实际是f2每次都会执行，所以就错误了。</p>
-<p>为了解决这种问题，在写代码的时候，通常可以采用<code>{}</code>块。</p>
-<p>如：</p>
-<div class="language-c++ highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="cp">#define fun() {f1();f2();}</span>
-</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="k">if</span><span class="p">(</span><span class="n">a</span><span class="o">&gt;</span><span class="mi">0</span><span class="p">)</span>
-</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">    </span><span class="n">fun</span><span class="p">();</span>
-</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="c1">// 宏展开</span>
-</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="k">if</span><span class="p">(</span><span class="n">a</span><span class="o">&gt;</span><span class="mi">0</span><span class="p">)</span>
-</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="p">{</span>
-</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="w">    </span><span class="n">f1</span><span class="p">();</span>
-</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="w">    </span><span class="n">f2</span><span class="p">();</span>
-</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="p">};</span>
-</span></code></pre></div>
-<p>但是会发现上述宏展开后多了一个分号，实际语法不太对。(虽然编译运行没问题，正常没分号)。</p>
-<h3 id="22goto">2.2避免使用goto控制流<a class="headerlink" href="#22goto" title="Permanent link">&para;</a></h3>
-<p>在一些函数中，我们可能需要在return语句之前做一些清理工作，比如释放在函数开始处由malloc申请的内存空间，使用goto总是一种简单的方法：</p>
-<div class="language-c++ highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kt">int</span><span class="w"> </span><span class="nf">f</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="o">*</span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">malloc</span><span class="p">(</span><span class="k">sizeof</span><span class="p">(</span><span class="kt">int</span><span class="p">));</span>
-</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">    </span><span class="o">*</span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span><span class="w"> </span>
-</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="w">    </span><span class="n">cout</span><span class="o">&lt;&lt;*</span><span class="n">p</span><span class="o">&lt;&lt;</span><span class="n">endl</span><span class="p">;</span>
-</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="cp">#ifndef DEBUG</span>
-</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">error</span><span class="o">=</span><span class="mi">1</span><span class="p">;</span>
-</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="cp">#endif</span>
-</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="w">    </span><span class="k">if</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
-</span><span id="__span-11-9"><a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a><span class="w">        </span><span class="k">goto</span><span class="w"> </span><span class="n">END</span><span class="p">;</span>
-</span><span id="__span-11-10"><a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a><span class="w">    </span><span class="c1">// dosomething</span>
-</span><span id="__span-11-11"><a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a><span class="nl">END</span><span class="p">:</span>
-</span><span id="__span-11-12"><a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a><span class="w">    </span><span class="n">cout</span><span class="o">&lt;&lt;</span><span class="s">"free"</span><span class="o">&lt;&lt;</span><span class="n">endl</span><span class="p">;</span>
-</span><span id="__span-11-13"><a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a><span class="w">    </span><span class="n">free</span><span class="p">(</span><span class="n">p</span><span class="p">);</span>
-</span><span id="__span-11-14"><a id="__codelineno-11-14" name="__codelineno-11-14" href="#__codelineno-11-14"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-</span><span id="__span-11-15"><a id="__codelineno-11-15" name="__codelineno-11-15" href="#__codelineno-11-15"></a><span class="p">}</span>
-</span></code></pre></div>
-<p>但由于goto不符合软件工程的结构化，而且有可能使得代码难懂，所以很多人都不倡导使用，这个时候我们可以使用do{...}while(0)来做同样的事情：</p>
-<div class="language-c++ highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kt">int</span><span class="w"> </span><span class="nf">ff</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="o">*</span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">malloc</span><span class="p">(</span><span class="k">sizeof</span><span class="p">(</span><span class="kt">int</span><span class="p">));</span>
-</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="w">    </span><span class="o">*</span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span><span class="w"> </span>
-</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="w">    </span><span class="n">cout</span><span class="o">&lt;&lt;*</span><span class="n">p</span><span class="o">&lt;&lt;</span><span class="n">endl</span><span class="p">;</span>
-</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="w">    </span><span class="k">do</span><span class="p">{</span><span class="w"> </span>
-</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="cp">#ifndef DEBUG</span>
-</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">error</span><span class="o">=</span><span class="mi">1</span><span class="p">;</span>
-</span><span id="__span-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a><span class="cp">#endif</span>
-</span><span id="__span-12-9"><a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a><span class="w">        </span><span class="k">if</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
-</span><span id="__span-12-10"><a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a><span class="w">            </span><span class="k">break</span><span class="p">;</span>
-</span><span id="__span-12-11"><a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a><span class="w">        </span><span class="c1">//dosomething</span>
-</span><span id="__span-12-12"><a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a><span class="w">    </span><span class="p">}</span><span class="k">while</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
-</span><span id="__span-12-13"><a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a><span class="w">    </span><span class="n">cout</span><span class="o">&lt;&lt;</span><span class="s">"free"</span><span class="o">&lt;&lt;</span><span class="n">endl</span><span class="p">;</span>
-</span><span id="__span-12-14"><a id="__codelineno-12-14" name="__codelineno-12-14" href="#__codelineno-12-14"></a><span class="w">    </span><span class="n">free</span><span class="p">(</span><span class="n">p</span><span class="p">);</span>
-</span><span id="__span-12-15"><a id="__codelineno-12-15" name="__codelineno-12-15" href="#__codelineno-12-15"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-</span><span id="__span-12-16"><a id="__codelineno-12-16" name="__codelineno-12-16" href="#__codelineno-12-16"></a><span class="p">}</span>
-</span></code></pre></div>
-<p>这里将函数主体部分使用do{...}while(0)包含起来，使用break来代替goto，后续的清理工作在while之后，现在既能达到同样的效果，而且代码的可读性、可维护性都要比上面的goto代码好的多了。</p>
-<h3 id="23">2.3 避免由宏引起的警告<a class="headerlink" href="#23" title="Permanent link">&para;</a></h3>
-<p>内核中由于不同架构的限制，很多时候会用到空宏，。在编译的时候，这些空宏会给出warning，为了避免这样的warning，我们可以使用do{...}while(0)来定义空宏：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>#define EMPTYMICRO do{}while(0)
-</span></code></pre></div>
-<h3 id="24">2.4 <strong>定义单一的函数块来完成复杂的操作</strong><a class="headerlink" href="#24" title="Permanent link">&para;</a></h3>
-<p>如果你有一个复杂的函数，变量很多，而且你不想要增加新的函数，可以使用do{...}while(0)，将你的代码写在里面，里面可以定义变量而不用考虑变量名会同函数之前或者之后的重复。
-这种情况应该是指一个变量多处使用（但每处的意义还不同），我们可以在每个do-while中缩小作用域，比如：</p>
-<div class="language-c++ highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kt">int</span><span class="w"> </span><span class="nf">fc</span><span class="p">()</span>
-</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="p">{</span>
-</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">k1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
-</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="w">    </span><span class="n">cout</span><span class="o">&lt;&lt;</span><span class="n">k1</span><span class="o">&lt;&lt;</span><span class="n">endl</span><span class="p">;</span>
-</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="w">    </span><span class="k">do</span><span class="p">{</span>
-</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">k1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">100</span><span class="p">;</span>
-</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="w">        </span><span class="n">cout</span><span class="o">&lt;&lt;</span><span class="n">k1</span><span class="o">&lt;&lt;</span><span class="n">endl</span><span class="p">;</span>
-</span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a><span class="w">    </span><span class="p">}</span><span class="k">while</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
-</span><span id="__span-14-9"><a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a><span class="w">    </span><span class="n">cout</span><span class="o">&lt;&lt;</span><span class="n">k1</span><span class="o">&lt;&lt;</span><span class="n">endl</span><span class="p">;</span>
-</span><span id="__span-14-10"><a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a><span class="p">}</span>
-</span></code></pre></div>
-<p>上述代码见：<a href="https://github.com/Light-City/CPlusPlusThings/tree/master/basic_content/macro/do_while.cpp">do_while.cpp</a></p>
-<p>学习文章：<a href="https://www.cnblogs.com/lizhenghn/p/3674430.html">https://www.cnblogs.com/lizhenghn/p/3674430.html</a></p>
-<h2 id="_1">关于作者：<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
-<p>个人公众号：</p>
-<p><img alt="C++ 宏与条件编译 | C++那些事" src="https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg"  loading="lazy" decoding="async"/></p>
+<h2 id="_1">关于作者<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p><img width="258" height="258" alt="WeChat · Light City" src="../../../assets/images/wechat.jpg"  loading="lazy" decoding="async"/></p>
 <h2 id="_2">相关主题<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <ul>
-<li><a href="../abstract/">C++ 纯虚函数与抽象类 | C++那些事</a></li>
-<li><a href="../assert/">C++ assert 断言 | C++那些事</a></li>
-<li><a href="../bit/">C++ 位域 | C++那些事</a></li>
-<li><a href="../c-polymorphism/">C 语言如何实现 C++ 多态：手写虚函数表（vtable）与内存布局剖析 | C++那些事</a></li>
-<li><a href="../const/">C++ const 详解：常量、常量指针与指针常量的区别 | C++那些事</a></li>
-<li><a href="../cpp-const-family/">C++ const 全家桶 | C++那些事</a></li>
-<li><a href="../cpp-dereference-operator/">C++ 解引用运算符 * | C++那些事</a></li>
-<li><a href="../cpp-iv-initialization/">C++ 初始化与赋值 | C++那些事</a></li>
-<li><a href="../cpp-multiple-return-values/">C++ 多返回值写法 | C++那些事</a></li>
-<li><a href="../cpp-mutable-keyword/">C++ mutable 关键字 | C++那些事</a></li>
+<li><a href="../cpp-const-family/">C++ const 全家桶</a></li>
+<li><a href="../const/">C++ const 详解：常量、常量指针与指针常量的区别</a></li>
 </ul>
 
 
@@ -5988,27 +6076,29 @@
 
     // Set palette on initial load
     var palette = __md_get("__palette")
-    if (palette && typeof palette.color === "object") {
+    if (palette && palette.color && typeof palette.color === "object") {
       var theme = palette.color.scheme === "slate"
         ? "transparent_dark"
         : "light"
 
       // Instruct Giscus to set theme
-      giscus.setAttribute("data-theme", theme) 
+      if (giscus) giscus.setAttribute("data-theme", theme)
     }
 
-    // Register event handlers after documented loaded
+    // A site with a single palette has no switcher.
     document.addEventListener("DOMContentLoaded", function() {
       var ref = document.querySelector("[data-md-component=palette]")
+      if (!ref) return
       ref.addEventListener("change", function() {
         var palette = __md_get("__palette")
-        if (palette && typeof palette.color === "object") {
+        if (palette && palette.color && typeof palette.color === "object") {
           var theme = palette.color.scheme === "slate"
             ? "transparent_dark"
             : "light"
 
           // Instruct Giscus to change theme
           var frame = document.querySelector(".giscus-frame")
+          if (!frame || !frame.contentWindow) return
           frame.contentWindow.postMessage(
             { giscus: { setConfig: { theme } } },
             "https://giscus.app"
@@ -6036,22 +6126,6 @@
     </div>
   </aside>
   
-  <script>
-    document.addEventListener("DOMContentLoaded", function () {
-      var root = document.querySelector(".md-content__inner.md-typeset");
-      if (!root) return;
-      var h1 = root.querySelector("h1");
-      if (!h1 || h1.dataset.brandLogo) return;
-      var img = document.createElement("img");
-      img.src = "../../../assets/images/logo.png";
-      img.alt = "C++那些事 | Stories About C Plus Plus";
-      img.className = "article-title-logo";
-      img.loading = "lazy";
-      img.decoding = "async";
-      h1.insertAdjacentElement("afterend", img);
-      h1.dataset.brandLogo = "1";
-    });
-  </script>
   
   <script>
     (function () {
@@ -6224,11 +6298,13 @@
     </div>
     
     
-    <script id="__config" type="application/json">{"base": "../../..", "features": ["announce.dismiss", "content.code.annotate", "content.code.copy", "content.code.select", "content.tooltips", "navigation.footer", "navigation.indexes", "navigation.sections", "navigation.tabs", "navigation.top", "navigation.tracking", "search.highlight", "search.share", "search.suggest", "toc.follow"], "search": "../../../assets/javascripts/workers/search.f8cc74c7.min.js", "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}}</script>
+    <script id="__config" type="application/json">{"base": "../..", "features": ["announce.dismiss", "content.code.annotate", "content.code.copy", "content.code.select", "content.tooltips", "navigation.footer", "navigation.indexes", "navigation.sections", "navigation.tabs", "navigation.top", "navigation.tracking", "search.highlight", "search.share", "search.suggest", "toc.follow"], "search": "../../../assets/javascripts/workers/search.f8cc74c7.min.js", "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}}</script>
     
     
   
       <script src="../../../assets/javascripts/bundle.c8b220af.min.js"></script>
+      
+        <script src="../../../assets/javascripts/ai-referrals.js"></script>
       
     
 

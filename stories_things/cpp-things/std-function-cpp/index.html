@@ -81,6 +81,8 @@
       <link rel="alternate" hreflang="ru" href="https://light-city.github.io/stories_things/ru/cpp-things/std-function-cpp/">
       <link rel="alternate" hreflang="pt" href="https://light-city.github.io/stories_things/pt/cpp-things/std-function-cpp/">
       <link rel="alternate" hreflang="hi" href="https://light-city.github.io/stories_things/hi/cpp-things/std-function-cpp/">
+      <link rel="alternate" type="text/markdown" href="https://light-city.github.io/stories_things/cpp-things/std-function-cpp/index.md">
+      <link rel="describedby" type="text/plain" href="https://light-city.github.io/stories_things/llms.txt">
       <meta property="og:type" content="article">
       <meta property="og:title" content="C++ std::function in Depth | C++那些事">
       <meta property="og:description" content="How std::function works inside (type erasure, small buffer optimization) with usage examples, plus when C++23 std::move_only_function replaces std::function for move-only callables.">
@@ -102,8 +104,8 @@
       <meta name="twitter:title" content="C++ std::function in Depth | C++那些事">
       <meta name="twitter:description" content="How std::function works inside (type erasure, small buffer optimization) with usage examples, plus when C++23 std::move_only_function replaces std::function for move-only callables.">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ std::function in Depth | C++那些事", "description": "How std::function works inside (type erasure, small buffer optimization) with usage examples, plus when C++23 std::move_only_function replaces std::function for move-only callables.", "inLanguage": "en", "url": "https://light-city.github.io/stories_things/cpp-things/std-function-cpp/", "mainEntityOfPage": "https://light-city.github.io/stories_things/cpp-things/std-function-cpp/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "name": "光城", "alternateName": "Light City", "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "name": "C++那些事"}, "datePublished": "2026-12-16", "dateModified": "2026-10-13"}</script>
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "Deeper Language Mechanics", "item": "https://light-city.github.io/stories_things/cpp-things/cpp-mutable-keyword/"}, {"@type": "ListItem", "position": 3, "name": "Fundamentals & Beyond", "item": "https://light-city.github.io/stories_things/cpp-things/const/"}, {"@type": "ListItem", "position": 4, "name": "C++ std::function in Depth | C++那些事", "item": "https://light-city.github.io/stories_things/cpp-things/std-function-cpp/"}]}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ std::function in Depth | C++那些事", "description": "How std::function works inside (type erasure, small buffer optimization) with usage examples, plus when C++23 std::move_only_function replaces std::function for move-only callables.", "inLanguage": "en", "url": "https://light-city.github.io/stories_things/cpp-things/std-function-cpp/", "mainEntityOfPage": "https://light-city.github.io/stories_things/cpp-things/std-function-cpp/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/#website"}, "datePublished": "2026-10-13", "dateModified": "2026-12-16"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "Fundamentals & Beyond", "item": "https://light-city.github.io/stories_things/cpp-things/"}, {"@type": "ListItem", "position": 3, "name": "C++ std::function in Depth | C++那些事", "item": "https://light-city.github.io/stories_things/cpp-things/std-function-cpp/"}]}</script>
       <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "What is the difference between std::function and std::move_only_function?&amp;para;", "acceptedAnswer": {"@type": "Answer", "text": "std::function requires copyable callables and copies them on assignment; std::move_only_function (C++23) accepts move-only callables and only moves. Behavior and call syntax are otherwise the same."}}, {"@type": "Question", "name": "Why can't std::function hold a lambda capturing unique_ptr?&amp;para;", "acceptedAnswer": {"@type": "Answer", "text": "Because std::function must be able to copy the stored callable, and the closure's copy constructor is deleted once it captures a move-only type like unique_ptr. Use std::move_only_function or a template parameter instead."}}, {"@type": "Question", "name": "Is std::move_only_function faster than std::function?&amp;para;", "acceptedAnswer": {"@type": "Answer", "text": "It can skip copy overhead and some bookkeeping, but both go through type erasure and an indirect call. If the call site knows the type, take the callable as a template parameter — that is the truly fast path."}}]}</script>
   </head>
   
@@ -138,7 +140,8 @@
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../.." title="C++那些事" class="md-header__button md-logo" aria-label="C++那些事" data-md-component="logo">
       
-  <img src="../../assets/images/logo.svg" alt="logo" loading="lazy" decoding="async">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m10.5 15.97.41 2.44c-.26.14-.68.27-1.24.39-.57.13-1.24.2-2.01.2-2.21-.04-3.87-.7-4.98-1.96Q1 15.135 1 12.21c.05-2.31.72-4.08 2-5.32C4.32 5.64 5.96 5 7.94 5c.75 0 1.4.07 1.94.19s.94.25 1.2.4l-.58 2.49-1.06-.34c-.4-.1-.86-.15-1.39-.15-1.16-.01-2.12.36-2.87 1.1-.76.73-1.15 1.85-1.18 3.34 0 1.36.37 2.42 1.08 3.2.71.77 1.71 1.17 2.99 1.18l1.33-.12c.43-.08.79-.19 1.1-.32M11 11h2V9h2v2h2v2h-2v2h-2v-2h-2zm7 0h2V9h2v2h2v2h-2v2h-2v-2h-2z"/></svg>
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -148,11 +151,9 @@
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
-          <span class="md-ellipsis">
-            C++那些事
-          </span>
-          ——
-          <span class="md-ellipsis">
+          <a class="md-ellipsis" href="../..">C++那些事</a>
+          <span class="md-ellipsis lab-link">
+            ·
             <a href="https://light-city.github.io/" target="_blank" rel="noopener">
               光城的实验室
             </a>
@@ -399,7 +400,7 @@
     
     
       <li class="md-tabs__item md-tabs__item--active">
-        <a href="../const/" class="md-tabs__link">
+        <a href="../" class="md-tabs__link">
           
   
     
@@ -419,7 +420,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../stl-source-analysis/array/" class="md-tabs__link">
+        <a href="../../stl-source-analysis/" class="md-tabs__link">
           
   
     
@@ -439,7 +440,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../cpp-idioms/class-initializer-list/" class="md-tabs__link">
+        <a href="../../cpp-idioms/" class="md-tabs__link">
           
   
     
@@ -588,7 +589,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../cpp-courses/modern-cpp-30-geektime/" class="md-tabs__link">
+        <a href="../../resources/" class="md-tabs__link">
           
   
     
@@ -642,7 +643,8 @@
   <label class="md-nav__title" for="__drawer">
     <a href="../.." title="C++那些事" class="md-nav__button md-logo" aria-label="C++那些事" data-md-component="logo">
       
-  <img src="../../assets/images/logo.svg" alt="logo" loading="lazy" decoding="async">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m10.5 15.97.41 2.44c-.26.14-.68.27-1.24.39-.57.13-1.24.2-2.01.2-2.21-.04-3.87-.7-4.98-1.96Q1 15.135 1 12.21c.05-2.31.72-4.08 2-5.32C4.32 5.64 5.96 5 7.94 5c.75 0 1.4.07 1.94.19s.94.25 1.2.4l-.58 2.49-1.06-.34c-.4-.1-.86-.15-1.39-.15-1.16-.01-2.12.36-2.87 1.1-.76.73-1.15 1.85-1.18 3.34 0 1.36.37 2.42 1.08 3.2.71.77 1.71 1.17 2.99 1.18l1.33-.12c.43-.08.79-.19 1.1-.32M11 11h2V9h2v2h2v2h-2v2h-2v-2h-2zm7 0h2V9h2v2h2v2h-2v2h-2v-2h-2z"/></svg>
 
     </a>
     C++那些事
@@ -758,6 +760,10 @@
     
       
         
+          
+        
+      
+        
       
         
       
@@ -825,8 +831,10 @@
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
         
           
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
-            
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
   
   <span class="md-ellipsis">
     Fundamentals & Beyond
@@ -834,8 +842,14 @@
   </span>
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
           <label class="md-nav__title" for="__nav_5">
@@ -843,6 +857,8 @@
             Fundamentals & Beyond
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
             
               
                 
@@ -1428,10 +1444,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_25" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_26" checked>
         
           
-          <label class="md-nav__link" for="__nav_5_25" id="__nav_5_25_label" tabindex="">
+          <label class="md-nav__link" for="__nav_5_26" id="__nav_5_26_label" tabindex="">
             
   
   <span class="md-ellipsis">
@@ -1443,8 +1459,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_25_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_5_25">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_26_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5_26">
             <span class="md-nav__icon md-icon"></span>
             Deeper Language Mechanics
           </label>
@@ -1933,6 +1949,10 @@
     
       
         
+          
+        
+      
+        
       
         
       
@@ -1985,8 +2005,10 @@
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
-            
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../stl-source-analysis/" class="md-nav__link ">
+              
   
   <span class="md-ellipsis">
     Source-Code Analysis
@@ -1994,8 +2016,14 @@
   </span>
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_6">
@@ -2003,6 +2031,8 @@
             Source-Code Analysis
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
             
               
                 
@@ -2439,6 +2469,10 @@
     
       
         
+          
+        
+      
+        
       
         
       
@@ -2483,8 +2517,10 @@
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
         
           
-          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
-            
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../cpp-idioms/" class="md-nav__link ">
+              
   
   <span class="md-ellipsis">
     Idioms
@@ -2492,8 +2528,14 @@
   </span>
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_7">
@@ -2501,6 +2543,8 @@
             Idioms
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
             
               
                 
@@ -3811,12 +3855,6 @@
       
         
       
-        
-      
-        
-      
-        
-      
     
     
       
@@ -4241,6 +4279,71 @@
   
   
   
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_19" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../cpp-memory-debug/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Memory debugging
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9_19" id="__nav_9_19_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_19_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_19">
+            <span class="md-nav__icon md-icon"></span>
+            Memory debugging
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../../cpp-memory-debug/address-sanitizer-asan/" class="md-nav__link">
         
@@ -4318,6 +4421,14 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -5388,6 +5499,10 @@
     
       
         
+          
+        
+      
+        
       
         
       
@@ -5410,8 +5525,10 @@
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14" >
         
           
-          <label class="md-nav__link" for="__nav_14" id="__nav_14_label" tabindex="0">
-            
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../resources/" class="md-nav__link ">
+              
   
   <span class="md-ellipsis">
     Learning Resources
@@ -5419,8 +5536,14 @@
   </span>
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_14" id="__nav_14_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_14">
@@ -5428,6 +5551,8 @@
             Learning Resources
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
             
               
                 
@@ -5678,11 +5803,7 @@
   
 
 
-<blockquote>
-<p>💡 <strong>TL;DR</strong>：How std::function works inside (type erasure, small buffer optimization) with usage examples, plus when C++23 std::move_only_function replaces std::function for move-only callables.</p>
-<p><strong>Last updated：2026-10-13</strong></p>
-</blockquote>
-<h1 id="c-stdfunction-in-depth">C++ std::function in Depth<a class="headerlink" href="#c-stdfunction-in-depth" title="Permanent link">&para;</a></h1>
+<h1 id="c-stdfunction-in-depth">C++ std::function in Depth<a class="headerlink" href="#c-stdfunction-in-depth" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">Fundamentals &amp; Beyond</a><time datetime="2026-12-16">Last updated 2026-12-16</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
 <p>While writing C++ code recently I used <code>is_function</code>, and took the opportunity to look at how it is implemented in the standard library, which raised some questions. We all learned about the three dots <code>...</code>, but do you know what six dots <code>......</code> mean?</p>
 <p>Likewise, given a piece of code like this:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>template&lt;typename... Args&gt;
@@ -5757,16 +5878,10 @@
 <p>It can skip copy overhead and some bookkeeping, but both go through type erasure and an indirect call. If the call site knows the type, take the callable as a template parameter — that is the truly fast path.</p>
 <h2 id="related-topics">Related Topics<a class="headerlink" href="#related-topics" title="Permanent link">&para;</a></h2>
 <ul>
-<li><a href="../abstract/">C++ Pure Virtual Functions and Abstract Classes | C++那些事</a></li>
-<li><a href="../assert/">C++ assert | C++那些事</a></li>
-<li><a href="../bit/">C++ Bit Fields | C++那些事</a></li>
-<li><a href="../c-polymorphism/">Implementing C++ Polymorphism in Pure C (vtable &amp; Struct Embedding) | Stories About C++</a></li>
-<li><a href="../const/">C++ const Explained: Constants, const Pointer vs Pointer to const | C++那些事</a></li>
-<li><a href="../cpp-const-family/">The Complete C++ const Family | C++那些事</a></li>
-<li><a href="../cpp-dereference-operator/">C++ Dereference Operator * | C++那些事</a></li>
-<li><a href="../cpp-iv-initialization/">C++ Initialization and Assignment | C++那些事</a></li>
-<li><a href="../cpp-multiple-return-values/">Ways to Return Multiple Values in C++ | C++那些事</a></li>
-<li><a href="../cpp-mutable-keyword/">C++ mutable Keyword | C++那些事</a></li>
+<li><a href="../std-ref-wrapper/">C++ ref and reference_wrapper</a></li>
+<li><a href="../smart-pointer-as-parameter/">C++ Smart Pointers as Function Parameters</a></li>
+<li><a href="../cpp-string-abi-compatibility/">C++ string ABI Compatibility</a></li>
+<li><a href="../member-initializer-list-notes/">C++ Member Initializer List Pitfalls</a></li>
 </ul>
 
 
@@ -5809,27 +5924,29 @@
 
     // Set palette on initial load
     var palette = __md_get("__palette")
-    if (palette && typeof palette.color === "object") {
+    if (palette && palette.color && typeof palette.color === "object") {
       var theme = palette.color.scheme === "slate"
         ? "transparent_dark"
         : "light"
 
       // Instruct Giscus to set theme
-      giscus.setAttribute("data-theme", theme) 
+      if (giscus) giscus.setAttribute("data-theme", theme)
     }
 
-    // Register event handlers after documented loaded
+    // A site with a single palette has no switcher.
     document.addEventListener("DOMContentLoaded", function() {
       var ref = document.querySelector("[data-md-component=palette]")
+      if (!ref) return
       ref.addEventListener("change", function() {
         var palette = __md_get("__palette")
-        if (palette && typeof palette.color === "object") {
+        if (palette && palette.color && typeof palette.color === "object") {
           var theme = palette.color.scheme === "slate"
             ? "transparent_dark"
             : "light"
 
           // Instruct Giscus to change theme
           var frame = document.querySelector(".giscus-frame")
+          if (!frame || !frame.contentWindow) return
           frame.contentWindow.postMessage(
             { giscus: { setConfig: { theme } } },
             "https://giscus.app"
@@ -5857,22 +5974,6 @@
     </div>
   </aside>
   
-  <script>
-    document.addEventListener("DOMContentLoaded", function () {
-      var root = document.querySelector(".md-content__inner.md-typeset");
-      if (!root) return;
-      var h1 = root.querySelector("h1");
-      if (!h1 || h1.dataset.brandLogo) return;
-      var img = document.createElement("img");
-      img.src = "../../assets/images/logo.png";
-      img.alt = "C++那些事 | Stories About C Plus Plus";
-      img.className = "article-title-logo";
-      img.loading = "lazy";
-      img.decoding = "async";
-      h1.insertAdjacentElement("afterend", img);
-      h1.dataset.brandLogo = "1";
-    });
-  </script>
   
   <script>
     (function () {
@@ -6050,6 +6151,8 @@
     
   
       <script src="../../assets/javascripts/bundle.c8b220af.min.js"></script>
+      
+        <script src="../../assets/javascripts/ai-referrals.js"></script>
       
     
 
