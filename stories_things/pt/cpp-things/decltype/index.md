@@ -1,6 +1,6 @@
 # Dedução de tipos com decltype em C++
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/pt/cpp-things/decltype/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/pt/cpp-things/decltype/) · 2026-12-23
 
 ## 1.Uso básico
 

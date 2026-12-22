@@ -1,6 +1,6 @@
 # C++ 依赖注入（Dependency Injection）实战指南
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-idioms/dependency-injection-cpp/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-idioms/dependency-injection-cpp/) · 2026-12-23
 
 依赖注入（DI）的核心目标只有一个：**让业务逻辑不再硬编码创建外部基础设施（如网络客户端、数据库、时钟），从而支持零网络/零磁盘的确定性单元测试与灵活替换**。
 

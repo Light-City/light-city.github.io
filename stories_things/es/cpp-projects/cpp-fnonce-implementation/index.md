@@ -1,6 +1,6 @@
 # Implementando C++ FnOnce a mano
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-projects/cpp-fnonce-implementation/) · 2026-10-12
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-projects/cpp-fnonce-implementation/) · 2026-12-23
 
 ## 《C++那些事》Versiones en C++ de Fn, FnOnce y FnMut escritas a mano
 
@@ -127,7 +127,6 @@ int main() {
 
 Después de ejecutarlo, conviene compararlo con `std::function`: meter una captura de `unique_ptr` en un `std::function` ni siquiera compila (exige CopyConstructible), y justo por eso existe esta implementación.
 
-El código completo ya está en la comunidad de pago (星球); consíguelo allí si te interesa. Para terminar, dos preguntas para reflexionar:
 
 (1) ¿Por qué `FnOnce::operator()` necesita el calificador `&&` y qué pasaría sin él?
 

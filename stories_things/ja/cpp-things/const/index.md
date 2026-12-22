@@ -1,6 +1,6 @@
 # C++ const 詳解：定数と 2 種類の const ポインタ
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-things/const/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-things/const/) · 2026-12-23
 
 ## 1.constの意味
 

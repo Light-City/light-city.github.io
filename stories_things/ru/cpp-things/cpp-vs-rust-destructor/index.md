@@ -1,6 +1,6 @@
 # Сравнение деструкторов C++ и Rust
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/cpp-vs-rust-destructor/) · 2026-10-12
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/cpp-vs-rust-destructor/) · 2026-12-23
 
 В Rust mem::forget используется для предотвращения разрушения объекта, пропуская очистку, чтобы освобождение ресурсов было передано другим механизмам.
 
@@ -13,7 +13,6 @@ mem::forget(file);
 
 А как предотвратить разрушение в C++? То есть как пропустить вызов деструктора?
 
-**В этом разделе приводятся три способа; полные примеры кода также размещены в 知识星球.**
 
 ## 1. `placement new`
 

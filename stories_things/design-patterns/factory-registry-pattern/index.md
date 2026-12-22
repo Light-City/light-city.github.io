@@ -1,6 +1,6 @@
 # Self-Registering Factory Pattern in Modern C++
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/design-patterns/factory-registry-pattern/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/design-patterns/factory-registry-pattern/) · 2026-12-23
 
 In storage engines (compression codecs), RPC frameworks, and ML runtimes (`REGISTER_KERNEL`), centralized `switch-case` factories violate the Open-Closed Principle. A **self-registering factory** returns `std::unique_ptr<Base>` from a creator map populated automatically by translation units.
 

@@ -1,6 +1,6 @@
 # C++ decltype 型推論
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-things/decltype/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-things/decltype/) · 2026-12-23
 
 ## 1.基本的な使い方
 

@@ -1,12 +1,11 @@
 # C++17 क्लास टेम्प्लेट आर्ग्युमेंट डिडक्शन CTAD
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/modern-cpp/cpp17/ctad-class-template-argument-deduction/) · 2026-10-12
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/modern-cpp/cpp17/ctad-class-template-argument-deduction/) · 2026-12-23
 
 ## **आरंभ**
 
 C++ टेम्प्लेट मेटाप्रोग्रामिंग हमेशा से C++ डेवलपर्स की एक जानी-मानी क्षमता रही है, चाहे नए सीखने वाले हों या उन्नत डेवलपर, सभी इसकी मदद से प्रकार पैरामीटर वाला सामान्य कोड लिख सकते हैं। C++17 में पेश हुई क्लास टेम्प्लेट आर्ग्युमेंट डिडक्शन (CTAD) के साथ, क्लास टेम्प्लेट से निपटना और भी सहज और लचीला हो गया है।
 
-इस सेक्शन का सारा कोड भी 星球 में अपडेट किया जाएगा।
 
 C++17 द्वारा पेश CTAD इस तरह के फ़ायदे देता है:
 

@@ -1,6 +1,6 @@
 # Namespaces em C++
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/pt/cpp-things/namespace/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/pt/cpp-things/namespace/) · 2026-12-23
 
 - Operador de escopo global (::name): usado antes de nomes de tipos (classes, membros de classe, funções membro, variáveis, etc.) para indicar que o escopo é o namespace global
 - Operador de escopo de classe (class::name): usado para indicar que o escopo do tipo especificado corresponde a uma classe concreta

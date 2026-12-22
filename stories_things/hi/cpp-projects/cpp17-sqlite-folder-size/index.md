@@ -1,6 +1,6 @@
 # C++17 और SQLite से directory का size निकालना
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/cpp-projects/cpp17-sqlite-folder-size/) · 2026-10-12
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/cpp-projects/cpp17-sqlite-folder-size/) · 2026-12-23
 
 ## Project practical: C++17 और SQLite से folder के size की गणना और storage
 
@@ -15,7 +15,6 @@
 2. **गणना के परिणाम SQLite database में save करना**, ताकि आगे query और analysis सरल हो।
 3. **मज़बूत extensibility**: आप project में आसानी से बदलाव करके multithreading समर्थन जोड़ सकते हैं, performance optimize कर सकते हैं, या परिणामों को किसी और database में store कर सकते हैं।
 
-**नोट: आराम पसंद करने वालों के लिए, पूरा code 星球 पर अपडेट किया जा चुका है।**
 
 ### Project implementation चरण
 

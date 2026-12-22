@@ -1,55 +1,37 @@
-# C++ assert
+# C++ `assert` & `static_assert` Guide
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-things/assert/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-things/assert/) · 2026-12-23
 
-## 1. A First assert Example
+C++ provides two zero-overhead assertion tools: the `<cassert>` runtime macro **`assert(expr)`** (active in Debug builds) and the compile-time keyword **`static_assert(expr)`** (C++11, message optional since C++17).
 
-assert **is a macro, not a function**.
+---
 
-The assert macro's prototype is defined in <assert.h> (C) and <cassert> (C++). Its effect is: if its condition returns an error, program execution is terminated.
+## 1. The #1 Production Bug: Side Effects Inside `assert()`
 
-assert can be disabled by defining `NDEBUG`, **but this must be done at the beginning of the source code, before include <assert.h>.**
+CMake `Release` builds pass `-DNDEBUG`, turning `assert(expr)` into `((void)0)`. Any function call or mutation inside `assert` **disappears completely in production**:
 
-```c
-void assert(int expression);
+```cpp
+// BUG: send_packet() is NEVER called in Release (-DNDEBUG) builds!
+assert(send_packet(sock, buf) == 0);
+
+// SAFE: execute first, then assert on the result
+[[maybe_unused]] const int rc = send_packet(sock, buf);
+assert(rc == 0 && "send_packet failed");
 ```
 
-> Code example: [assert.c](https://github.com/Light-City/CPlusPlusThings/tree/master/basic_content/assert/assert.c)
-```c
-#include <stdio.h> 
-#include <assert.h> 
+---
 
-int main() 
-{ 
-    int x = 7; 
+## 2. Prefer `static_assert` Whenever Evaluable at Compile Time
 
-    /*  Some big code in between and let's say x  
-    is accidentally changed to 9  */
-    x = 9; 
+```cpp
+static_assert(sizeof(void*) == 8, "64-bit target required");
 
-    // Programmer assumes x to be 7 in rest of the code 
-    assert(x==7); 
-
-    /* Rest of the code */
-
-    return 0; 
-} 
-```
-Output:
-```c
-assert: assert.c:13: main: Assertion 'x==7' failed.
-```
-As you can see, the output reveals the source file, the line number, and the location of the error!
-
-## 2. Assertions vs. Normal Error Handling
-
-+ Assertions are mainly used to check for situations that are logically impossible.
-
-> For example, they can be used to check the state the code expects before it starts running, or to check the state after running completes. Unlike normal error handling, assertions are usually disabled at run time.
-
-+ To ignore assertions, add the following at the beginning of the code:
-```c++
-#define NDEBUG          // 加上这行，则 assert 不可用
+template <typename T>
+void raw_copy(const T& v) {
+    static_assert(std::is_trivially_copyable_v<T>);
+}
 ```
 
-> Code example: [ignore_assert.c](https://github.com/Light-City/CPlusPlusThings/tree/master/basic_content/assert/ignore_assert.c)
+Use `assert` / `static_assert` for **internal programmer invariants**, and exceptions / error codes (`std::expected` / `std::optional`) for **recoverable external runtime failures**.
+
+> Source: [`basic_content/assert/assert.c`](https://github.com/Light-City/CPlusPlusThings/blob/master/basic_content/assert/assert.c) · Related: [C++ Macros](https://light-city.github.io/stories_things/cpp-things/macro/index.md) · [C++20 Concepts](https://light-city.github.io/stories_things/modern-cpp/cpp20/cpp20-concepts/index.md)

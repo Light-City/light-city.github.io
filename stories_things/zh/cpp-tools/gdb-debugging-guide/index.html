@@ -7,7 +7,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="当使用GNU Debugger（GDB）调试C代码时，你会发现它是UNIX系统上最受欢迎的调试器，用于调试C和C++程序。">
+        <meta name="description" content="C++ 工程师必备的 GDB 调试实战指南：编译符号选项（-g3 -O0/-Og）、条件断点、硬件观察点（watchpoint）抓内存篡改、Core Dump 线上崩溃还原、多线程死锁排查（thread apply all bt）与 STL 容器美化打印。">
       
       
         <meta name="author" content="光城">
@@ -28,7 +28,7 @@
 
     
       
-        <title>GDB 调试 C++ 程序 | C++那些事</title>
+        <title>GDB 调试 C++ 程序实战指南：断点、Watchpoint、Core Dump 与多线程排查 | C++那些事</title>
       
     
     
@@ -84,8 +84,8 @@
       <link rel="alternate" type="text/markdown" href="https://light-city.github.io/stories_things/zh/cpp-tools/gdb-debugging-guide/index.md">
       <link rel="describedby" type="text/plain" href="https://light-city.github.io/stories_things/zh/llms.txt">
       <meta property="og:type" content="article">
-      <meta property="og:title" content="GDB 调试 C++ 程序 | C++那些事">
-      <meta property="og:description" content="当使用GNU Debugger（GDB）调试C代码时，你会发现它是UNIX系统上最受欢迎的调试器，用于调试C和C++程序。">
+      <meta property="og:title" content="GDB 调试 C++ 程序实战指南：断点、Watchpoint、Core Dump 与多线程排查 | C++那些事">
+      <meta property="og:description" content="C++ 工程师必备的 GDB 调试实战指南：编译符号选项（-g3 -O0/-Og）、条件断点、硬件观察点（watchpoint）抓内存篡改、Core Dump 线上崩溃还原、多线程死锁排查（thread apply all bt）与 STL 容器美化打印。">
       <meta property="og:url" content="https://light-city.github.io/stories_things/zh/cpp-tools/gdb-debugging-guide/">
       <meta property="og:site_name" content="C++那些事">
       <meta property="og:locale" content="zh_CN">
@@ -102,11 +102,12 @@
       <meta name="twitter:image:alt" content="C++那些事">
       <link rel="alternate" type="application/rss+xml" title="C++那些事" href="https://light-city.github.io/stories_things/feed.xml">
       <meta name="twitter:card" content="summary_large_image">
-      <meta name="twitter:title" content="GDB 调试 C++ 程序 | C++那些事">
-      <meta name="twitter:description" content="当使用GNU Debugger（GDB）调试C代码时，你会发现它是UNIX系统上最受欢迎的调试器，用于调试C和C++程序。">
+      <meta name="twitter:title" content="GDB 调试 C++ 程序实战指南：断点、Watchpoint、Core Dump 与多线程排查 | C++那些事">
+      <meta name="twitter:description" content="C++ 工程师必备的 GDB 调试实战指南：编译符号选项（-g3 -O0/-Og）、条件断点、硬件观察点（watchpoint）抓内存篡改、Core Dump 线上崩溃还原、多线程死锁排查（thread apply all bt）与 STL 容器美化打印。">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "GDB 调试 C++ 程序 | C++那些事", "description": "当使用GNU Debugger（GDB）调试C代码时，你会发现它是UNIX系统上最受欢迎的调试器，用于调试C和C++程序。", "inLanguage": "zh", "url": "https://light-city.github.io/stories_things/zh/cpp-tools/gdb-debugging-guide/", "mainEntityOfPage": "https://light-city.github.io/stories_things/zh/cpp-tools/gdb-debugging-guide/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/zh/#website"}, "datePublished": "2026-10-13", "dateModified": "2026-10-13"}</script>
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/zh/"}, {"@type": "ListItem", "position": 2, "name": "工具篇", "item": "https://light-city.github.io/stories_things/zh/cpp-tools/"}, {"@type": "ListItem", "position": 3, "name": "GDB 调试 C++ 程序 | C++那些事", "item": "https://light-city.github.io/stories_things/zh/cpp-tools/gdb-debugging-guide/"}]}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "GDB 调试 C++ 程序实战指南：断点、Watchpoint、Core Dump 与多线程排查 | C++那些事", "description": "C++ 工程师必备的 GDB 调试实战指南：编译符号选项（-g3 -O0/-Og）、条件断点、硬件观察点（watchpoint）抓内存篡改、Core Dump 线上崩溃还原、多线程死锁排查（thread apply all bt）与 STL 容器美化打印。", "inLanguage": "zh", "url": "https://light-city.github.io/stories_things/zh/cpp-tools/gdb-debugging-guide/", "mainEntityOfPage": "https://light-city.github.io/stories_things/zh/cpp-tools/gdb-debugging-guide/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/zh/#website"}, "datePublished": "2026-10-13", "dateModified": "2026-12-23"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/zh/"}, {"@type": "ListItem", "position": 2, "name": "工具篇", "item": "https://light-city.github.io/stories_things/zh/cpp-tools/"}, {"@type": "ListItem", "position": 3, "name": "GDB 调试 C++ 程序实战指南：断点、Watchpoint、Core Dump 与多线程排查 | C++那些事", "item": "https://light-city.github.io/stories_things/zh/cpp-tools/gdb-debugging-guide/"}]}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "GDB 调试 C++ 程序实战指南：断点、Watchpoint、Core Dump 与多线程排查 | C++那些事", "inLanguage": "zh", "step": [{"@type": "HowToStep", "name": "1. 编译期准备：给调试器留下足够符号信息"}, {"@type": "HowToStep", "name": "2. 高频核心命令速查表"}, {"@type": "HowToStep", "name": "3. 三大杀手级实战排错套路"}]}</script>
   </head>
   
   
@@ -162,7 +163,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              GDB 调试 C++ 程序 | C++那些事
+              GDB 调试 C++ 程序实战指南：断点、Watchpoint、Core Dump 与多线程排查 | C++那些事
             
           </span>
         </div>
@@ -4065,6 +4066,66 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. 编译期准备：给调试器留下足够符号信息
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. 高频核心命令速查表
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. 三大杀手级实战排错套路
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. 三大杀手级实战排错套路">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#watchpoint" class="md-nav__link">
+    <span class="md-ellipsis">
+      套路一：硬件观察点（Watchpoint）精准抓出“谁偷偷改坏了我的内存？”
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#core-dump" class="md-nav__link">
+    <span class="md-ellipsis">
+      套路二：事后验尸 —— 分析线上段错误 Core Dump
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#thread-apply-all-bt" class="md-nav__link">
+    <span class="md-ellipsis">
+      套路三：一秒定格多线程死锁（thread apply all bt）
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       相关主题
@@ -5272,6 +5333,8 @@
       
         
       
+        
+      
     
     
       
@@ -5482,6 +5545,28 @@
   
   <span class="md-ellipsis">
     C++ False Sharing 与缓存行
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cpp-concurrency/cpp-memory-order-guide/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    C++ memory_order 六种内存序
     
   </span>
   
@@ -5773,6 +5858,66 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. 编译期准备：给调试器留下足够符号信息
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. 高频核心命令速查表
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. 三大杀手级实战排错套路
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. 三大杀手级实战排错套路">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#watchpoint" class="md-nav__link">
+    <span class="md-ellipsis">
+      套路一：硬件观察点（Watchpoint）精准抓出“谁偷偷改坏了我的内存？”
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#core-dump" class="md-nav__link">
+    <span class="md-ellipsis">
+      套路二：事后验尸 —— 分析线上段错误 Core Dump
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#thread-apply-all-bt" class="md-nav__link">
+    <span class="md-ellipsis">
+      套路三：一秒定格多线程死锁（thread apply all bt）
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       相关主题
@@ -5801,32 +5946,102 @@
   
 
 
-<h1 id="gdb-c">GDB 调试 C++ 程序<a class="headerlink" href="#gdb-c" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">工具篇</a><time datetime="2026-10-13">最后更新 2026-10-13</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
-<p>当使用GNU Debugger（GDB）调试C代码时，你会发现它是UNIX系统上最受欢迎的调试器，用于调试C和C++程序。下面是一个简明易懂的使用GDB调试C代码的解释：</p>
-<p>首先，在命令行中切换到包含代码的当前文件夹，并运行以下命令：</p>
-<p>gcc -g -Wall code.c -o output</p>
-<p>其中，<code>-g</code>选项对于使用GDB工具是必要的。<code>-Wall</code>选项用于显示警告信息。这将创建一个名为"output"的可执行文件。</p>
-<p>然后，运行以下命令打开GDB对话框并从output文件中获取符号信息（或简单地说，设置整个环境以调试code.c）：</p>
-<p>gdb output</p>
-<p>使用以下命令可以帮助你进行调试：</p>
-<ul>
-<li><code>list</code>：列出源代码。</li>
-<li><code>b x</code>：在x处设置断点。x可以是模块的名称或行号。例如，x可以是main等函数名称。</li>
-<li><code>r</code>：执行程序（直到断点），并提供结果。即，在断点处运行代码并生成结果。[如果有参数，则为r 参数1 参数2 参数3 ...]</li>
-<li><code>info breakpoints x</code>：给出断点x的详细信息。</li>
-<li><code>info breakpoints</code>：给出所有断点的详细信息。</li>
-<li><code>delete x</code>：删除断点x。</li>
-<li><code>disable x</code>和<code>enable x</code>：禁用和启用断点x。</li>
-<li><code>print p</code>：打印变量p的值。</li>
-<li><code>display p</code>：在每次运行后显示变量p的值（自动化整个过程）。</li>
-<li><code>c</code>：继续执行程序（跳过for循环等迭代）。使用<code>c-iter1</code>跳过第一次迭代，再次输入<code>c</code>跳过第二次迭代，依此类推。</li>
-<li>你还可以使用额外的条件，例如<code>b x if (y &gt; m)</code>，意思是如果y的值大于m，则在第x行处设置断点。</li>
-<li>GDB还可以在多个文件中设置断点。例如，如果program.c中调用了function.c中的一个函数，你可以使用<code>b function.c:x</code>在function.c的第x行设置断点。</li>
-<li><code>bt</code>：用于回溯代码执行的路径。<code>bt</code>会给出一个索引列表，显示代码经过的进程。例如：#0 进程0的描述，#1 进程1的描述，依此类推。其中，0是最近的进程。</li>
-<li>输入<code>f x</code>将跳转到进程x（<code>f 0</code>将跳转到进程0），并给出对应函数执行时的变量值。</li>
-<li><code>s</code>：用于进入函数并获取更多详细信息。</li>
-<li><code>next</code>：用于逐行执行代码。</li>
-</ul>
+<h1 id="gdb-c">GDB 调试 C++ 程序实战指南<a class="headerlink" href="#gdb-c" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">工具篇</a><time datetime="2026-12-23">最后更新 2026-12-23</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
+<p>在 Linux 服务端与底层系统开发中，GNU Debugger（<strong>GDB</strong>）依然是不可替代的终极排错工具——尤其在排查**无图形界面服务器崩溃（Core Dump）**、**内存被神秘篡改（Watchpoint）**和**多线程死锁挂起**时，熟练掌握十几条高频命令就能在几分钟内直达根因。</p>
+<hr />
+<h2 id="1">1. 编译期准备：给调试器留下足够符号信息<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
+<p>如果编译时未携带 DWARF 调试符号，GDB 只能看到裸汇编地址而看不到源码行号与局部变量：</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># 本地开发调试：保留完整宏定义（-g3）与帧指针，关闭优化避免变量被 &lt;optimized out&gt;</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>g++<span class="w"> </span>-std<span class="o">=</span>c++17<span class="w"> </span>-g3<span class="w"> </span>-O0<span class="w"> </span>-fno-omit-frame-pointer<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>main.cpp<span class="w"> </span>-o<span class="w"> </span>app
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c1"># 生产/预发构建推荐：开启优化的同时保留调试符号（甚至可剥离成独立 .debug 文件）</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>g++<span class="w"> </span>-std<span class="o">=</span>c++17<span class="w"> </span>-g<span class="w"> </span>-O2<span class="w"> </span>-fno-omit-frame-pointer<span class="w"> </span>main.cpp<span class="w"> </span>-o<span class="w"> </span>app_prod
+</span></code></pre></div>
+<p>启动常用姿势：
+- 直接启动带参数程序：<code>gdb --args ./app --port 8080 --threads 4</code>
+- 启用源码分屏 TUI 视图：<code>gdb -tui ./app</code>（或在 GDB 内按 <code>Ctrl+X</code> 再按 <code>A</code> 随时切换）
+- 附着到正在运行的线上卡死进程：<code>gdb -p &lt;PID&gt;</code></p>
+<hr />
+<h2 id="2">2. 高频核心命令速查表<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">调试动作</th>
+<th style="text-align: left;">GDB 命令（简写）</th>
+<th style="text-align: left;">实战技巧说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>打断点</strong></td>
+<td style="text-align: left;"><code>b server.cpp:128</code> / <code>b MyClass::run</code></td>
+<td style="text-align: left;">支持 <code>文件名:行号</code> 或完整 C++ 命名空间/类成员函数名</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>条件断点</strong></td>
+<td style="text-align: left;"><code>b 128 if req_id == 10086</code></td>
+<td style="text-align: left;">循环上万次只在特定请求触发，大幅节省单步时间</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>异常断点</strong></td>
+<td style="text-align: left;"><code>catch throw</code> / <code>catch throw std::out_of_range</code></td>
+<td style="text-align: left;"><strong>C++ 神技</strong>：在异常抛出的第一现场立刻停住（而非等栈展开后丢失现场！）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>运行 / 继续</strong></td>
+<td style="text-align: left;"><code>r</code> (<code>run</code>) / <code>c</code> (<code>continue</code>)</td>
+<td style="text-align: left;"><code>r</code> 重新启动；<code>c</code> 继续跑到下一个断点</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>单步执行</strong></td>
+<td style="text-align: left;"><code>n</code> (<code>next</code>) / <code>s</code> (<code>step</code>) / <code>finish</code></td>
+<td style="text-align: left;"><code>n</code> 步过函数；<code>s</code> 步入函数内部；<code>finish</code> 直接跑完当前函数并打印返回值</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>查看调用栈</strong></td>
+<td style="text-align: left;"><code>bt</code> / <code>bt full</code> / <code>f 2</code></td>
+<td style="text-align: left;"><code>bt full</code> 同时打印每层栈帧（Stack Frame）的所有局部变量；<code>f 2</code> 切换到第 2 层栈帧</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>打印与监控</strong></td>
+<td style="text-align: left;"><code>p vec</code> / <code>p *this</code> / <code>ptype obj</code></td>
+<td style="text-align: left;">GCC 自带 Python STL Pretty-Printer，直接优雅展开 <code>std::vector</code>、<code>std::map</code> 内容</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3">3. 三大杀手级实战排错套路<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
+<h3 id="watchpoint">套路一：硬件观察点（Watchpoint）精准抓出“谁偷偷改坏了我的内存？”<a class="headerlink" href="#watchpoint" title="Permanent link">&para;</a></h3>
+<p>当某个成员变量或堆地址的值莫名其妙变成乱码，但代码里有几十处指针操作时，打普通断点犹如大海捞针。用 <strong>硬件观察点 <code>watch</code></strong> 可以让 CPU 在该内存地址被写入的瞬间自动断住：</p>
+<p><div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>(gdb) p &amp;session-&gt;state
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>$1 = (SessionState *) 0x7fff5fbff8c0
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>(gdb) watch *(int*)0x7fff5fbff8c0     # 直接监控物理内存地址，不受局部变量作用域限制！
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>Hardware watchpoint 2: *(int*)0x7fff5fbff8c0
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>(gdb) c
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a># 一旦任何线程改写这 4 个字节，GDB 立刻停下并同时打印 Old value、New value 与罪魁祸首行号！
+</span></code></pre></div>
+<em>(配套扩展：<code>rwatch</code> 在被读取时断住；<code>awatch</code> 在被读或写时均断住。)</em></p>
+<h3 id="core-dump">套路二：事后验尸 —— 分析线上段错误 <code>Core Dump</code><a class="headerlink" href="#core-dump" title="Permanent link">&para;</a></h3>
+<p>程序在线上崩溃退出后，无需复现，直接加载可执行文件与生成的 <code>core</code> 转储文件：</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># 确保系统放开 core 文件大小限制</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nb">ulimit</span><span class="w"> </span>-c<span class="w"> </span>unlimited
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="c1"># 加载崩溃现场</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>gdb<span class="w"> </span>./app_prod<span class="w"> </span>./core.12345
+</span></code></pre></div>
+<p>进入 GDB 后只需三板斧：
+1. <code>bt full</code>：一眼看清崩溃在哪个线程、哪一行源码、当时的入参是什么；
+2. <code>f &lt;frame_num&gt;</code> + <code>info locals</code>：切到业务层栈帧检查空指针或越界下标；
+3. <code>disassemble /m</code>：当开启了 <code>-O2</code> 导致行号轻微漂移时，对照源码与寄存器（<code>info registers</code>）确认具体是哪个指针为 <code>0x0</code>。</p>
+<h3 id="thread-apply-all-bt">套路三：一秒定格多线程死锁（<code>thread apply all bt</code>）<a class="headerlink" href="#thread-apply-all-bt" title="Permanent link">&para;</a></h3>
+<p>当线上 C++ 服务 CPU 跌到 <code>0%</code> 但请求全部卡死（典型死锁）时：</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># 甚至无需进入交互界面，一条批处理命令导出所有线程调用栈后立刻脱离进程！</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>gdb<span class="w"> </span>-batch<span class="w"> </span>-ex<span class="w"> </span><span class="s2">"thread apply all bt"</span><span class="w"> </span>-p<span class="w"> </span>&lt;PID&gt;<span class="w"> </span>&gt;<span class="w"> </span>deadlock_stacks.txt
+</span></code></pre></div>
+<p>打开 <code>deadlock_stacks.txt</code> 搜索 <code>__lll_lock_wait</code> 或 <code>pthread_mutex_lock</code>，观察哪两个线程各自持有一把锁又在等待对方的锁，30 秒即可定位死锁环路。</p>
+<blockquote>
+<p>相关阅读：<a href="../../cpp-concurrency/gdb-multi-thread-debug/">GDB 多线程 All-Stop / Non-Stop 调试</a> · <a href="../gdb-python-enhancement/">GDB Python 扩展增强</a> · <a href="../lldb-debugging/">LLDB 调试 C++ 程序</a> · <a href="../../cpp-memory-debug/sanitizers-asan-tsan-ubsan/">ASan / TSan / UBSan 生产排错</a></p>
+</blockquote>
 <h2 id="_1">相关主题<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../gcc-flags-guide/">GCC 编译选项详解</a></li>

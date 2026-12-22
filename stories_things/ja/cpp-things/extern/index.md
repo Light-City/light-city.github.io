@@ -1,6 +1,6 @@
 # C++ extern リンケージ指定
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-things/extern/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-things/extern/) · 2026-12-23
 
 ## 1.C++とCのコンパイルの違い
 

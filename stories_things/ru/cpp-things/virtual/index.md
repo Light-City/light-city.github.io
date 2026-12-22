@@ -1,6 +1,6 @@
 # Виртуальные функции в C++
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/virtual/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/virtual/) · 2026-12-23
 
 ## 1. Виртуальные функции и полиморфизм времени выполнения
 

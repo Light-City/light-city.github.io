@@ -1,6 +1,6 @@
 # C++ टेम्पलेट disambiguator
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/cpp-things/cpp-template-disambiguator/) · 2026-10-12
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/cpp-things/cpp-template-disambiguator/) · 2026-12-23
 
 ## 1.बैकग्राउंड
 
@@ -53,5 +53,3 @@ auto foo_is_a_template() {
 ```
 
 इस तरह कॉल सही ढंग से टेम्पलेट, foo<34> के रूप में पार्स होगा।
-
-इस सेक्शन का पूरा कोड Knowledge Planet पर जारी किया जाएगा, रुचि हो तो जुड़ सकते हैं, धन्यवाद!

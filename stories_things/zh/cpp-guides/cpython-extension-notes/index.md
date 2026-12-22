@@ -1,8 +1,6 @@
 # CPython 扩展开发笔记
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-guides/cpython-extension-notes/) · 2026-10-13
-
-本篇文章将会围绕最近给Apache提的一个feature为背景，展开讲讲CPython遇到的问题，以及尝试自己从0写一个库出来，代码也已经放星球了，感兴趣的同学可以去下载学习。
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-guides/cpython-extension-notes/) · 2026-12-23
 
 ## 0.背景
 

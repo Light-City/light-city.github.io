@@ -7,7 +7,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Understand dependent member template calls in C++: why compilers parse `&lt;` as less-than on dependent types and when `.template`, `-&gt;template`, and `::template` are required.">
+        <meta name="description" content="Why C++ dependent template calls require .template, -&gt;template, and ::template: two-phase name lookup, why &#x27;&lt;&#x27; is parsed as less-than without disambiguation, and combining typename with template.">
       
       
         <meta name="author" content="光城">
@@ -28,7 +28,7 @@
 
     
       
-        <title>Why C++ Needs the .template and ->template Disambiguator in Dependent Names | C++那些事</title>
+        <title>C++ .template & typename Disambiguators Explained | Stories About C++</title>
       
     
     
@@ -84,8 +84,8 @@
       <link rel="alternate" type="text/markdown" href="https://light-city.github.io/stories_things/cpp-things/cpp-template-disambiguator/index.md">
       <link rel="describedby" type="text/plain" href="https://light-city.github.io/stories_things/llms.txt">
       <meta property="og:type" content="article">
-      <meta property="og:title" content="Why C++ Needs the .template and -&gt;template Disambiguator in Dependent Names | C++那些事">
-      <meta property="og:description" content="Understand dependent member template calls in C++: why compilers parse `&lt;` as less-than on dependent types and when `.template`, `-&gt;template`, and `::template` are required.">
+      <meta property="og:title" content="C++ .template &amp; typename Disambiguators Explained | Stories About C++">
+      <meta property="og:description" content="Why C++ dependent template calls require .template, -&gt;template, and ::template: two-phase name lookup, why &#x27;&lt;&#x27; is parsed as less-than without disambiguation, and combining typename with template.">
       <meta property="og:url" content="https://light-city.github.io/stories_things/cpp-things/cpp-template-disambiguator/">
       <meta property="og:site_name" content="C++那些事">
       <meta property="og:locale" content="en_US">
@@ -101,11 +101,11 @@
       <meta property="og:image:alt" content="C++那些事">
       <meta name="twitter:image:alt" content="C++那些事">
       <meta name="twitter:card" content="summary_large_image">
-      <meta name="twitter:title" content="Why C++ Needs the .template and -&gt;template Disambiguator in Dependent Names | C++那些事">
-      <meta name="twitter:description" content="Understand dependent member template calls in C++: why compilers parse `&lt;` as less-than on dependent types and when `.template`, `-&gt;template`, and `::template` are required.">
+      <meta name="twitter:title" content="C++ .template &amp; typename Disambiguators Explained | Stories About C++">
+      <meta name="twitter:description" content="Why C++ dependent template calls require .template, -&gt;template, and ::template: two-phase name lookup, why &#x27;&lt;&#x27; is parsed as less-than without disambiguation, and combining typename with template.">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Why C++ Needs the .template and ->template Disambiguator in Dependent Names | C++那些事", "description": "Understand dependent member template calls in C++: why compilers parse `<` as less-than on dependent types and when `.template`, `->template`, and `::template` are required.", "inLanguage": "en", "url": "https://light-city.github.io/stories_things/cpp-things/cpp-template-disambiguator/", "mainEntityOfPage": "https://light-city.github.io/stories_things/cpp-things/cpp-template-disambiguator/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/#website"}, "datePublished": "2026-10-13", "dateModified": "2026-12-16"}</script>
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "Fundamentals & Beyond", "item": "https://light-city.github.io/stories_things/cpp-things/"}, {"@type": "ListItem", "position": 3, "name": "Why C++ Needs the .template and ->template Disambiguator in Dependent Names | C++那些事", "item": "https://light-city.github.io/stories_things/cpp-things/cpp-template-disambiguator/"}]}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ .template & typename Disambiguators Explained | Stories About C++", "description": "Why C++ dependent template calls require .template, ->template, and ::template: two-phase name lookup, why '<' is parsed as less-than without disambiguation, and combining typename with template.", "inLanguage": "en", "url": "https://light-city.github.io/stories_things/cpp-things/cpp-template-disambiguator/", "mainEntityOfPage": "https://light-city.github.io/stories_things/cpp-things/cpp-template-disambiguator/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/#website"}, "datePublished": "2026-10-13", "dateModified": "2026-12-23"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "Fundamentals & Beyond", "item": "https://light-city.github.io/stories_things/cpp-things/"}, {"@type": "ListItem", "position": 3, "name": "C++ .template & typename Disambiguators Explained | Stories About C++", "item": "https://light-city.github.io/stories_things/cpp-things/cpp-template-disambiguator/"}]}</script>
   </head>
   
   
@@ -123,7 +123,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#c-template-disambiguation" class="md-skip">
+        <a href="#c-template-typename-disambiguators-explained" class="md-skip">
           Skip to content
         </a>
       
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Why C++ Needs the .template and -&gt;template Disambiguator in Dependent Names | C++那些事
+              C++ .template &amp; typename Disambiguators Explained | Stories About C++
             
           </span>
         </div>
@@ -1782,18 +1782,18 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-background" class="md-nav__link">
+  <a href="#1-why-the-compiler-needs-template" class="md-nav__link">
     <span class="md-ellipsis">
-      1. Background
+      1. Why the Compiler Needs .template
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-template-disambiguator" class="md-nav__link">
+  <a href="#2-all-four-dependent-disambiguation-forms" class="md-nav__link">
     <span class="md-ellipsis">
-      2. template disambiguator
+      2. All Four Dependent Disambiguation Forms
     </span>
   </a>
   
@@ -5291,6 +5291,8 @@
       
         
       
+        
+      
     
     
       
@@ -5501,6 +5503,28 @@
   
   <span class="md-ellipsis">
     False Sharing & Cache Lines
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cpp-concurrency/cpp-memory-order-guide/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Atomic Memory Ordering (memory_order)
     
   </span>
   
@@ -5792,18 +5816,18 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-background" class="md-nav__link">
+  <a href="#1-why-the-compiler-needs-template" class="md-nav__link">
     <span class="md-ellipsis">
-      1. Background
+      1. Why the Compiler Needs .template
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-template-disambiguator" class="md-nav__link">
+  <a href="#2-all-four-dependent-disambiguation-forms" class="md-nav__link">
     <span class="md-ellipsis">
-      2. template disambiguator
+      2. All Four Dependent Disambiguation Forms
     </span>
   </a>
   
@@ -5838,43 +5862,35 @@
   
 
 
-<h1 id="c-template-disambiguation">C++ Template Disambiguation<a class="headerlink" href="#c-template-disambiguation" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">Fundamentals &amp; Beyond</a><time datetime="2026-12-16">Last updated 2026-12-16</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
-<h2 id="1-background">1. Background<a class="headerlink" href="#1-background" title="Permanent link">&para;</a></h2>
-<p>I recently came across this piece of code:</p>
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">chunk_left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">first_sort_key</span><span class="p">.</span><span class="k">template</span><span class="w"> </span><span class="n">GetChunk</span><span class="o">&lt;</span><span class="n">ArrayType</span><span class="o">&gt;</span><span class="p">(</span><span class="n">left</span><span class="p">);</span>
+<h1 id="c-template-typename-disambiguators-explained">C++ <code>.template</code> &amp; <code>typename</code> Disambiguators Explained<a class="headerlink" href="#c-template-typename-disambiguators-explained" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">Fundamentals &amp; Beyond</a><time datetime="2026-12-23">Last updated 2026-12-23</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
+<p>Ever wondered why generic C++ code (such as Apache Arrow or Eigen) writes <code>.template</code> right after a dot?</p>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">auto</span><span class="w"> </span><span class="n">chunk_left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">first_sort_key</span><span class="p">.</span><span class="k">template</span><span class="w"> </span><span class="n">GetChunk</span><span class="o">&lt;</span><span class="n">ArrayType</span><span class="o">&gt;</span><span class="p">(</span><span class="n">left</span><span class="p">);</span>
 </span></code></pre></div>
-<p>What does the <code>.template</code> here mean?</p>
-<p>This section starts from a real example and explores that meaning.</p>
-<h2 id="2-template-disambiguator">2. template disambiguator<a class="headerlink" href="#2-template-disambiguator" title="Permanent link">&para;</a></h2>
-<p>In C++, when using dependent names of templates, a template disambiguator is sometimes needed to help the compiler distinguish these names. "Dependent names" are types or values that depend on template parameters, and the compiler cannot determine their exact meaning before the template is instantiated. This can cause the compiler to produce ambiguity when parsing these names.</p>
-<p>The template disambiguator uses the keyword "template" to tell the compiler explicitly that a particular name is a template. The compiler can then parse the name correctly, without ambiguity.</p>
-<p>The keyword template can only be used with the operators :: (scope resolution), -&gt; (member access through a pointer), and . (member access). The following are all valid examples:</p>
-<ul>
-<li>T::template foo<X>();</li>
-<li>s.template foo<X>();</li>
-<li>this-&gt;template foo<X>();</li>
-<li>typename T::template iterator<int>::value_type v;</li>
-</ul>
-<p>Official reference:</p>
+<hr />
+<h2 id="1-why-the-compiler-needs-template">1. Why the Compiler Needs <code>.template</code><a class="headerlink" href="#1-why-the-compiler-needs-template" title="Permanent link">&para;</a></h2>
+<p>During phase-one parsing of a template (before <code>T</code> is substituted), the compiler knows nothing about members of a dependent type <code>T</code>. By rule, C++ assumes:
+1. <code>T::Sub</code> is a <strong>value</strong>, not a type — unless prefixed with <strong><code>typename</code></strong>.
+2. <code>obj.GetChunk</code> is a <strong>non-template value</strong>, so <code>&lt;</code> is parsed as the <strong>less-than operator</strong> <code>((obj.GetChunk) &lt; ArrayType) &gt; (left)</code> — unless prefixed with <strong><code>.template</code></strong>!</p>
+<hr />
+<h2 id="2-all-four-dependent-disambiguation-forms">2. All Four Dependent Disambiguation Forms<a class="headerlink" href="#2-all-four-dependent-disambiguation-forms" title="Permanent link">&para;</a></h2>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Block</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">Elem</span><span class="o">&gt;</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">Elem</span><span class="w"> </span><span class="n">demo</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Block</span><span class="o">&amp;</span><span class="w"> </span><span class="n">blk</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Block</span><span class="o">*</span><span class="w"> </span><span class="n">ptr</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="n">Elem</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Block</span><span class="o">::</span><span class="k">template</span><span class="w"> </span><span class="n">magic</span><span class="o">&lt;</span><span class="n">Elem</span><span class="o">&gt;</span><span class="p">();</span><span class="w">      </span><span class="c1">// 1. ::template</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span><span class="n">Elem</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">blk</span><span class="p">.</span><span class="k">template</span><span class="w"> </span><span class="n">read_as</span><span class="o">&lt;</span><span class="n">Elem</span><span class="o">&gt;</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span><span class="w">      </span><span class="c1">// 2. .template</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">    </span><span class="n">Elem</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ptr</span><span class="o">-&gt;</span><span class="k">template</span><span class="w"> </span><span class="n">read_as</span><span class="o">&lt;</span><span class="n">Elem</span><span class="o">&gt;</span><span class="p">(</span><span class="mi">3</span><span class="p">);</span><span class="w">     </span><span class="c1">// 3. -&gt;template (also this-&gt;template)</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">    </span><span class="c1">// 4. Both typename (dependent type) and ::template (dependent class template)</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">    </span><span class="k">typename</span><span class="w"> </span><span class="nc">Block</span><span class="o">::</span><span class="k">template</span><span class="w"> </span><span class="n">Rebind</span><span class="o">&lt;</span><span class="n">Elem</span><span class="o">&gt;::</span><span class="n">Ptr</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">nullptr</span><span class="p">;</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">    </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">p</span><span class="p">;</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">c</span><span class="p">;</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="p">}</span>
+</span></code></pre></div>
+<p><strong>Rule of thumb</strong>:
+- Missing type interpretation (<code>T::iterator</code>) → prepend <strong><code>typename</code></strong>.
+- Missing <code>&lt;...&gt;</code> template argument interpretation (<code>x.foo&lt;T&gt;()</code>) → insert <strong><code>template</code></strong> immediately after <code>.</code>, <code>-&gt;</code>, or <code>::</code>.</p>
 <blockquote>
-<p><a href="https://en.cppreference.com/w/cpp/language/dependent_name">https://en.cppreference.com/w/cpp/language/dependent_name</a></p>
+<p>Related: <a href="../../stl-source-analysis/typename/">STL <code>typename</code> Deep Dive</a> · <a href="../../stl-source-analysis/traits/">STL <code>traits</code> Techniques</a></p>
 </blockquote>
-<p>Given the code below, what do we get if we leave out .template?</p>
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">auto</span><span class="w"> </span><span class="n">foo_is_not_a_template</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span><span class="c1">// ((T::foo) &lt; 34) &gt; (::val())</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">T</span><span class="o">::</span><span class="n">foo</span><span class="o">&lt;</span><span class="mi">34</span><span class="o">&gt;::</span><span class="n">val</span><span class="p">();</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="p">}</span>
-</span></code></pre></div>
-<p>It gets parsed as: ((T::foo) &lt; 34) &gt; (::val())</p>
-<p>The corresponding .template example is:</p>
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">auto</span><span class="w"> </span><span class="n">foo_is_a_template</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">T</span><span class="o">::</span><span class="k">template</span><span class="w"> </span><span class="n">foo</span><span class="o">&lt;</span><span class="mi">34</span><span class="o">&gt;::</span><span class="n">val</span><span class="p">();</span>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="p">}</span>
-</span></code></pre></div>
-<p>The call is then correctly parsed as a template, foo&lt;34&gt;.</p>
-<p>The complete code for this section will be published in the Knowledge Planet; join if you are interested. Thank you!</p>
 <h2 id="related-topics">Related Topics<a class="headerlink" href="#related-topics" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../cpp-restrict-optimization/">C++ restrict and Compiler Optimization</a></li>

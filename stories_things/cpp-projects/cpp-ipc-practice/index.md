@@ -1,6 +1,6 @@
 # C++ Inter-Process Communication in Practice
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-projects/cpp-ipc-practice/) · 2026-10-13
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-projects/cpp-ipc-practice/) · 2026-12-23
 
 Inter-process communication is a very important topic, especially since many large projects bear its traces — for example, PostgreSQL uses pipes for inter-process communication during copy. In this section, based on this theme, we will use C++ to build a demo of two processes communicating through a pipe. This section combines the content of the previous few sections to give a fairly complete practical example:
 
@@ -8,7 +8,6 @@ Inter-process communication is a very important topic, especially since many lar
 - condition_variable
 - thread
 
-Note: the complete code for this section will be put in the Knowledge Planet community.
 
 First, a very simple use of pipes:
 

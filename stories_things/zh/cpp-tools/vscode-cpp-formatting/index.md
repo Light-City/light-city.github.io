@@ -1,60 +1,94 @@
-# VS Code 格式化 C++ 代码
+# VS Code + `clang-format` 格式化 C++ 代码实战指南
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-tools/vscode-cpp-formatting/) · 2026-10-13
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-tools/vscode-cpp-formatting/) · 2026-12-23
 
-## 《C++那些事》之Step by Step格式化代码风格
+在多人协作的 C++ 工程中，人工争论大括号换行、指针星号靠左还是靠右、`#include` 排序纯属浪费精力。现代 C++ 团队的标准做法是：**仓库根目录放一份 `.clang-format` + VS Code 保存自动格式化 + GitHub Actions CI 强校验**。
 
-## 0.导语
+---
 
-本节从0开始讲解如何格式化自己的代码风格，所讲内容实用vscode插件。
+## 1. 安装 `clang-format`
 
-## 1.依赖
+```bash
+# macOS (Homebrew)
+brew install clang-format
 
-本次使用的是clang-format插件，具体安装比较简单：
+# Ubuntu / Debian
+sudo apt update && sudo apt install -y clang-format
 
-mac系统：
-
-```cpp
-brew install clang-format  #Mac OS
-```
-
-如果是ubuntu：
-
-```
-apt install clang-format
-```
-
-Windows版本的，可以在这里下载：
-
-> https://llvm.org/builds/
-
-安装好之后，进行验证：
-
-```cpp
+# 验证版本（推荐 LLVM 15+）
 clang-format --version
 ```
 
-**如果不想使用vscode的，可以直接clang-format裸命令使用也是可以的！**
+*(Windows 用户可直接通过 `winget install LLVM.LLVM` 或 Visual Studio Installer 勾选 Clang 工具集获得。)*
 
-随后在vscode里面下载好以下两个插件：
+---
 
-- c/c++
-- clang-format
+## 2. 生成并定制项目级 `.clang-format`
 
-这两个在插件市场里面下载即可。
+在项目根目录导出主流预设（支持 `Google`、`LLVM`、`Chromium`、`Mozilla`、`WebKit`），再按团队习惯微调：
 
-安装完之后，需要做一些配置，见后文。
-
-## 2.配置
-
-vscode设置里面可以搜索Clang_format_style，默认是file，这里可以不用改，当然你也可以设置为其他的，这里我给大家看一下这里的默认值为file，它表示读取当前文件夹或父目录里面的`.clang-format`文件进行格式化。
-
-所以我们只需要生成这个文件即可，进入代码目录运行：
-
-```cpp
-clang-format -style=google -dump-config > .clang-format
+```bash
+clang-format -style=Google -dump-config > .clang-format
 ```
 
-此时便会生成这个文件，这里采用google风格，你可以对这个文件自行修改。
+一份兼顾现代 C++17/20 可读性的精简生产级 `.clang-format` 模板（与 `CPlusPlusThings` 仓库同款）：
 
-对照下图设置vscode里面的clang-format插件格式，最后在文件里面alt+shift+f便可以格式化文件了，为了不必每次都按这个快捷键，当文件保存之后就格式化，大家可以勾选format on save。
+```yaml
+BasedOnStyle: Google
+Standard: c++20
+ColumnLimit: 100
+IndentWidth: 2
+AccessModifierOffset: -1
+PointerAlignment: Left          # int* p 而非 int *p
+DerivePointerAlignment: false
+SortIncludes: CaseSensitive     # 自动按字典序整理 #include
+AllowShortFunctionsOnASingleLine: Inline
+```
+
+如果你想在某段精心排版的矩阵或宏表格上**临时禁止自动格式化**，只需加一行注释开关：
+
+```cpp
+// clang-format off
+constexpr float kIdentity[16] = {
+    1, 0, 0, 0,
+    0, 1, 0, 0,
+    0, 0, 1, 0,
+    0, 0, 0, 1,
+};
+// clang-format on
+```
+
+---
+
+## 3. 配置 VS Code 保存自动格式化（推荐 `clangd` 或官方扩展）
+
+现代 VS Code C++ 开发最推荐安装 **`llvm-vs-code-extensions.vscode-clangd`**（自带高性能 `clang-format` 引擎与精准代码跳转），并在项目的 `.vscode/settings.json` 中写入：
+
+```json
+{
+  "[cpp]": {
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd"
+  },
+  "C_Cpp.clang_format_style": "file",
+  "C_Cpp.clang_format_fallbackStyle": "Google"
+}
+```
+
+- `"file"` 表示自动向上逐层查找仓库里的 `.clang-format` 文件，确保团队所有人无论全局设置如何，格式化结果 **100% 字节级一致**。
+
+---
+
+## 4. 命令行批量格式化与 GitHub Actions CI 门禁
+
+```bash
+# 本地一键格式化 src/ 和 include/ 下所有源文件
+find src include -type f \( -name '*.cpp' -o -name '*.hpp' -o -name '*.h' \) \
+  -exec clang-format -i {} +
+
+# CI 门禁只读检查（--dry-run --Werror：一旦发现有人未格式化即返回非 0 阻断合并！）
+find src include -type f \( -name '*.cpp' -o -name '*.hpp' -o -name '*.h' \) \
+  -exec clang-format --dry-run --Werror {} +
+```
+
+> 相关阅读：[CMake 入门与实战](https://light-city.github.io/stories_things/zh/cpp-tools/cmake-essentials/index.md) · [GCC 编译警告与优化选项详解](https://light-city.github.io/stories_things/zh/cpp-tools/gcc-flags-guide/index.md)

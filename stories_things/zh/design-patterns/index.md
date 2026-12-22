@@ -1,6 +1,6 @@
 # 现代 C++ 设计模式实战专题指南
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/design-patterns/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/design-patterns/) · 2026-12-23
 
 传统设计模式书籍（GoF）诞生于 C++98 之前，大量依赖裸指针、深层虚继承与手动 `new/delete`。在现代 C++（C++17/20/23）中，借助 `std::unique_ptr`、`std::weak_ptr`、`std::function`、`std::variant` 与编译期模板策略（Policy），我们可以用**更少的代码、零内存泄漏、甚至零虚表开销**落地经典设计模式。
 

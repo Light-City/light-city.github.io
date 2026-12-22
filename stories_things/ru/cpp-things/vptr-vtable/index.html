@@ -104,7 +104,7 @@
       <meta name="twitter:title" content="vtable и vptr в C++: как работает виртуальный вызов | C++那些事">
       <meta name="twitter:description" content="Для реализации виртуальных функций C++ использует особую форму позднего связывания, называемую виртуальной таблицей. Эта виртуальная таблица — таблица поиска, служащая для разрешения вызовов функций в динамическом/позднем режиме связывания. Виртуальная таблица иногда носит и другие названия: «vtable», «таблица виртуальных функций», «таблица виртуальных методов» или «таблица диспетчеризации».">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "vtable и vptr в C++: как работает виртуальный вызов | C++那些事", "description": "Для реализации виртуальных функций C++ использует особую форму позднего связывания, называемую виртуальной таблицей. Эта виртуальная таблица — таблица поиска, служащая для разрешения вызовов функций в динамическом/позднем режиме связывания. Виртуальная таблица иногда носит и другие названия: «vtable», «таблица виртуальных функций», «таблица виртуальных методов» или «таблица диспетчеризации».", "inLanguage": "ru", "url": "https://light-city.github.io/stories_things/ru/cpp-things/vptr-vtable/", "mainEntityOfPage": "https://light-city.github.io/stories_things/ru/cpp-things/vptr-vtable/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/ru/#website"}, "datePublished": "2026-10-15", "dateModified": "2026-12-22"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "vtable и vptr в C++: как работает виртуальный вызов | C++那些事", "description": "Для реализации виртуальных функций C++ использует особую форму позднего связывания, называемую виртуальной таблицей. Эта виртуальная таблица — таблица поиска, служащая для разрешения вызовов функций в динамическом/позднем режиме связывания. Виртуальная таблица иногда носит и другие названия: «vtable», «таблица виртуальных функций», «таблица виртуальных методов» или «таблица диспетчеризации».", "inLanguage": "ru", "url": "https://light-city.github.io/stories_things/ru/cpp-things/vptr-vtable/", "mainEntityOfPage": "https://light-city.github.io/stories_things/ru/cpp-things/vptr-vtable/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/ru/#website"}, "datePublished": "2026-10-15", "dateModified": "2026-12-23"}</script>
       <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/ru/"}, {"@type": "ListItem", "position": 2, "name": "Основы и дальше", "item": "https://light-city.github.io/stories_things/ru/cpp-things/"}, {"@type": "ListItem", "position": 3, "name": "vtable и vptr в C++: как работает виртуальный вызов | C++那些事", "item": "https://light-city.github.io/stories_things/ru/cpp-things/vptr-vtable/"}]}</script>
       <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "ru", "mainEntity": [{"@type": "Question", "name": "Когда создаётся vtable?&amp;para;", "acceptedAnswer": {"@type": "Answer", "text": "На этапе компиляции, по одной на класс с виртуальными функциями. Объект хранит один vptr на таблицу своего класса; вызов в рантайме — это поиск через этот указатель."}}, {"@type": "Question", "name": "Есть ли vtable у всех классов?&amp;para;", "acceptedAnswer": {"@type": "Answer", "text": "Нет, только у объявляющих (или наследующих) виртуальные функции; «чистые» классы данных не несут ни vptr, ни накладных расходов."}}, {"@type": "Question", "name": "Насколько виртуальный вызов медленнее?&amp;para;", "acceptedAnswer": {"@type": "Answer", "text": "Добавляется одна косвенность через vptr; с современным предсказанием ветвлений разницей обычно можно пренебречь."}}]}</script>
   </head>
@@ -5332,6 +5332,8 @@
       
         
       
+        
+      
     
     
       
@@ -5542,6 +5544,28 @@
   
   <span class="md-ellipsis">
     False sharing и кэш-линии
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cpp-concurrency/cpp-memory-order-guide/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Atomic Memory Ordering (memory_order)
     
   </span>
   
@@ -5921,7 +5945,7 @@
   
 
 
-<h1 id="vtable-vptr-c">vtable и vptr в C++<a class="headerlink" href="#vtable-vptr-c" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">Основы и дальше</a><time datetime="2026-12-22">Последнее обновление 2026-12-22</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
+<h1 id="vtable-vptr-c">vtable и vptr в C++<a class="headerlink" href="#vtable-vptr-c" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">Основы и дальше</a><time datetime="2026-12-23">Последнее обновление 2026-12-23</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
 <h2 id="1">1.Базовая теория<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
 <p>Для реализации виртуальных функций C++ использует особую форму позднего связывания, называемую виртуальной таблицей. Эта виртуальная таблица — таблица поиска, служащая для разрешения вызовов функций в динамическом/позднем режиме связывания. Виртуальная таблица иногда носит и другие названия: «vtable», «таблица виртуальных функций», «таблица виртуальных методов» или «таблица диспетчеризации».</p>
 <p>На самом деле виртуальная таблица очень проста, хотя описать её словами несколько сложнее. Во-первых, <strong>каждый класс, использующий виртуальные функции (или порождённый от класса, использующего виртуальные функции), имеет собственную виртуальную таблицу</strong>. Эта таблица — просто статический массив, который компилятор создаёт во время компиляции. Виртуальная таблица содержит по одному пункту на каждую виртуальную функцию, которую может вызвать объект класса. Каждый пункт этой таблицы — просто указатель на функцию, указывающий на доступную классу производную функцию.</p>

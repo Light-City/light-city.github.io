@@ -105,7 +105,7 @@
       <meta name="twitter:title" content="C++ SIMD 向量化 | C++那些事">
       <meta name="twitter:description" content="最近在看相关向量化的内容，看起来有点头大，借此机会，学习一下高性能SIMD编程。">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ SIMD 向量化 | C++那些事", "description": "最近在看相关向量化的内容，看起来有点头大，借此机会，学习一下高性能SIMD编程。", "inLanguage": "zh", "url": "https://light-city.github.io/stories_things/zh/cpp-concurrency/cpp-simd/", "mainEntityOfPage": "https://light-city.github.io/stories_things/zh/cpp-concurrency/cpp-simd/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/zh/#website"}, "datePublished": "2026-10-13", "dateModified": "2026-10-13"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ SIMD 向量化 | C++那些事", "description": "最近在看相关向量化的内容，看起来有点头大，借此机会，学习一下高性能SIMD编程。", "inLanguage": "zh", "url": "https://light-city.github.io/stories_things/zh/cpp-concurrency/cpp-simd/", "mainEntityOfPage": "https://light-city.github.io/stories_things/zh/cpp-concurrency/cpp-simd/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/zh/#website"}, "datePublished": "2026-10-13", "dateModified": "2026-12-23"}</script>
       <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/zh/"}, {"@type": "ListItem", "position": 2, "name": "并发编程", "item": "https://light-city.github.io/stories_things/zh/cpp-concurrency/"}, {"@type": "ListItem", "position": 3, "name": "C++ SIMD 向量化 | C++那些事", "item": "https://light-city.github.io/stories_things/zh/cpp-concurrency/cpp-simd/"}]}</script>
   </head>
   
@@ -5216,6 +5216,8 @@
       
         
       
+        
+      
     
     
       
@@ -5429,6 +5431,28 @@
   
   <span class="md-ellipsis">
     C++ False Sharing 与缓存行
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cpp-memory-order-guide/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    C++ memory_order 六种内存序
     
   </span>
   
@@ -5912,7 +5936,7 @@
   
 
 
-<h1 id="c-simd">C++ SIMD 向量化<a class="headerlink" href="#c-simd" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">并发编程</a><time datetime="2026-10-13">最后更新 2026-10-13</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
+<h1 id="c-simd">C++ SIMD 向量化<a class="headerlink" href="#c-simd" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">并发编程</a><time datetime="2026-12-23">最后更新 2026-12-23</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
 <p>最近在看相关向量化的内容，看起来有点头大，借此机会，学习一下高性能SIMD编程。</p>
 <p>SIMD全称single-instruction multiple-data,单指令多数据。</p>
 <p>在传统的计算机架构中，CPU一次只能处理一个数据元素。但是，许多任务涉及对大量数据执行相同的操作，例如对数组中的所有元素进行加法、乘法或逻辑操作等。SIMD编程通过向CPU提供专门的指令集，使得CPU能够同时对多个数据元素执行相同的操作。</p>
@@ -6090,13 +6114,12 @@
 </span></code></pre></div>
 <p>等等，还有其他的例子，可以发现通过使用simd，我们可以实现一些非常有趣的算法，加速对数组，批量数据的处理。</p>
 <p>后面会继续学习simd，一起加油吧~</p>
-<p>注：本节的完整示例已在星球更新，谢谢~</p>
 <h2 id="_1">相关主题<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../cpp17-parallel-stl/">C++17 并行 STL</a></li>
 <li><a href="../libev-event-loop/">libev 事件循环原理</a></li>
-<li><a href="../false-sharing-cache-line/">C++ 伪共享（False Sharing）与缓存行详解：原理、多线程性能劣化复现与 alignas 对齐方案</a></li>
-<li><a href="../helgrind-concurrency-check/">Helgrind 并发错误检测</a></li>
+<li><a href="../cpp-memory-order-guide/">C++ std::memory_order 六种内存序深度详解：从 CPU 乱序到无锁 Acquire-Release 实战</a></li>
+<li><a href="../false-sharing-cache-line/">C++ 伪共享（False Sharing）与缓存行详解：MESI 协议、基准复现与 alignas(64) 优化</a></li>
 </ul>
 
 

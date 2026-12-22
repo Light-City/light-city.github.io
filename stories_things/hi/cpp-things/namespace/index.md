@@ -1,6 +1,6 @@
 # C++ namespace
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/cpp-things/namespace/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/cpp-things/namespace/) · 2026-12-23
 
 - ग्लोबल स्कोप ऑपरेटर (::name): किसी टाइप के नाम (क्लास, क्लास मेंबर, मेंबर फ़ंक्शन, वेरिएबल आदि) के आगे लगाया जाता है, यह बताने के लिए कि स्कोप ग्लोबल namespace है
 - क्लास स्कोप ऑपरेटर (class::name): यह बताने के लिए उपयोग होता है कि निर्दिष्ट टाइप का स्कोप किसी खास क्लास तक सीमित है

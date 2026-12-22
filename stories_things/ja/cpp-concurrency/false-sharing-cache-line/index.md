@@ -1,6 +1,6 @@
 # C++ False Sharing とキャッシュライン
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-concurrency/false-sharing-cache-line/) · 2026-10-12
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-concurrency/false-sharing-cache-line/) · 2026-12-23
 
 最近あるコードを見かけました。手動でアラインメントを行っていたので、アラインメントしない場合にはどのような影響があるのか調べてみました。
 
@@ -50,5 +50,3 @@ noSharing/real_time           1.16 ms        0.071 ms          578
 ```
 
 noSharingが非常に良い結果を出していることがわかります！キャッシュヒット率が大幅に向上しています。もちろん、ここでperfを使って分析するとさらに良いでしょう。L1 cache missを見ることができます。
-
-以上の解答は知識星球で更新済みです。ぜひ一緒に議論して、コメント欄で交流しましょう。よろしくお願いします〜

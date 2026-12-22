@@ -1,6 +1,6 @@
 # C++17 and SQLite Folder Size Statistics
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-projects/cpp17-sqlite-folder-size/) · 2026-10-13
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-projects/cpp17-sqlite-folder-size/) · 2026-12-23
 
 ## Project Practice: Folder Size Calculation and Storage with C++17 and SQLite
 
@@ -15,7 +15,6 @@ We will implement the following features:
 2. **Save the calculation results to an SQLite database** for easy subsequent querying and analysis.
 3. **Highly extensible**: you can easily modify the project to add multi-threading support, optimize performance, or store the results in another database.
 
-**Note: lazy version — the complete code has been updated to the Knowledge Planet community.**
 
 ### Project Implementation Steps
 

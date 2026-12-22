@@ -1,6 +1,6 @@
 # C++ Bit Fields
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-things/bit/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-things/bit/) · 2026-12-23
 
 ## What Is a Bit Field?
 

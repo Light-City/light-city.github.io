@@ -1,6 +1,6 @@
 # C++ プロセス間通信実践
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-projects/cpp-ipc-practice/) · 2026-10-12
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-projects/cpp-ipc-practice/) · 2026-12-23
 
 プロセス間通信は非常に重要なテーマです。特に大規模なプロジェクトにはその姿が見られます。例えば PostgreSQL はパイプを使って copy のプロセス間通信を実現しています。今回の節もこのテーマをもとに、C++ でプロセス間がパイプで通信する demo を構築していきます。この節では、これまでの数節で説明した内容を組み合わせて、比較的完成度の高い実践例を示します：
 
@@ -8,7 +8,6 @@
 - condition_variable
 - thread
 
-注：この節の完全なコードは星球に掲載されます。
 
 まず、非常にシンプルなパイプの使い方として：
 

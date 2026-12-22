@@ -1,6 +1,6 @@
 # C++ SIMD vectorization
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/cpp-concurrency/cpp-simd/) · 2026-10-12
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/cpp-concurrency/cpp-simd/) · 2026-12-23
 
 हाल में vectorization से जुड़ी सामग्री देख रहा था, देखते ही सिर दुखने लगता है, इस अवसर पर high-performance SIMD programming सीखते हैं।
 
@@ -170,5 +170,3 @@ rf_512 rotateGeneral(float* arr, int s) {
 वगैरह, इसके अलावा अन्य उदाहरण भी हैं, देखा जा सकता है कि simd का उपयोग करके हम कुछ बहुत दिलचस्प algorithms implement कर सकते हैं, arrays और bulk data की processing को तेज़ कर सकते हैं।
 
 आगे simd सीखना जारी रखेंगे, साथ मिलकर मेहनत करते हैं~
-
-नोट: इस section के पूरे उदाहरण 星球 पर अपडेट किए जा चुके हैं, धन्यवाद~

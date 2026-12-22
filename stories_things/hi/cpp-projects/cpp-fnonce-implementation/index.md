@@ -1,6 +1,6 @@
 # खुद C++ FnOnce लिखना
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/cpp-projects/cpp-fnonce-implementation/) · 2026-10-12
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/cpp-projects/cpp-fnonce-implementation/) · 2026-12-23
 
 ## 《C++那些事》C++ संस्करणों Fn, FnOnce, FnMut को खुद लिखना
 
@@ -127,7 +127,6 @@ int main() {
 
 चलाने के बाद `std::function` से तुलना कर लें: `unique_ptr` capture को `std::function` में डालना compile ही नहीं होता (CopyConstructible चाहिए)—— और यही इस implementation के अस्तित्व का कारण है।
 
-पूरा कोड तारांगन (星球, पेड समुदाय) में डाल दिया गया है, रुचि हो तो वहाँ से ले लें। अंत में दो प्रश्न:
 
 (1) `FnOnce::operator()` पर `&&` qualifier क्यों ज़रूरी है, न हो तो क्या होगा?
 

@@ -1,6 +1,6 @@
 # Helgrind concurrency error detection
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/cpp-concurrency/helgrind-concurrency-check/) · 2026-10-12
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/cpp-concurrency/helgrind-concurrency-check/) · 2026-12-23
 
 ## C++那些事 का helgrind से concurrency programming detection
 
@@ -13,7 +13,6 @@
 
 उत्तर है हाँ, हम valgrind के helgrind tool से इन दोनों समस्याओं का पता लगा सकते हैं, इस लेख की व्याख्या को और सरल बनाने के लिए कुछ उदाहरण दिए गए हैं।
 
-**नोट: पूरे उदाहरण और उनके सुधारे गए रूप 星球 पर अपडेट किए जा चुके हैं।**
 
 ## Deadlock
 

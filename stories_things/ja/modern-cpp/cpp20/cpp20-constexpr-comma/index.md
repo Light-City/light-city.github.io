@@ -1,12 +1,11 @@
 # C++20 constexpr とカンマ式
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/modern-cpp/cpp20/cpp20-constexpr-comma/) · 2026-10-12
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/modern-cpp/cpp20/cpp20-constexpr-comma/) · 2026-12-23
 
 ### C++那些事による constexpr と comma expr
 
 C++20 は複数の新機能を導入し、コンパイル時の能力とコードの安全性をさらに強化しました。本記事では、2つの重要な変更、すなわち **constexpr 関数における例外処理**と**添字演算子におけるカンマ演算子の非推奨化**について深く掘り下げます。
 
-**注：お手軽版として、本節のコード例と関連ドキュメントは星球（ナレッジプラネット）に更新してあります。興味があればぜひご参加ください。**
 
 #### 1. constexpr 関数での try-catch 例外処理サポートの変更
 

@@ -104,7 +104,7 @@
       <meta name="twitter:title" content="C++ спецификация компоновки extern | C++那些事">
       <meta name="twitter:description" content="В C++ часто можно встретить в заголовочных файлах функции, модифицированные extern &quot;C&quot; — зачем это нужно? Это нужно, чтобы код C++ линковался с функциями, определёнными в модулях на языке C.">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ спецификация компоновки extern | C++那些事", "description": "В C++ часто можно встретить в заголовочных файлах функции, модифицированные extern \"C\" — зачем это нужно? Это нужно, чтобы код C++ линковался с функциями, определёнными в модулях на языке C.", "inLanguage": "ru", "url": "https://light-city.github.io/stories_things/ru/cpp-things/extern/", "mainEntityOfPage": "https://light-city.github.io/stories_things/ru/cpp-things/extern/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/ru/#website"}, "datePublished": "2026-12-22", "dateModified": "2026-12-22"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ спецификация компоновки extern | C++那些事", "description": "В C++ часто можно встретить в заголовочных файлах функции, модифицированные extern \"C\" — зачем это нужно? Это нужно, чтобы код C++ линковался с функциями, определёнными в модулях на языке C.", "inLanguage": "ru", "url": "https://light-city.github.io/stories_things/ru/cpp-things/extern/", "mainEntityOfPage": "https://light-city.github.io/stories_things/ru/cpp-things/extern/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/ru/#website"}, "datePublished": "2026-12-23", "dateModified": "2026-12-23"}</script>
       <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/ru/"}, {"@type": "ListItem", "position": 2, "name": "Основы и дальше", "item": "https://light-city.github.io/stories_things/ru/cpp-things/"}, {"@type": "ListItem", "position": 3, "name": "C++ спецификация компоновки extern | C++那些事", "item": "https://light-city.github.io/stories_things/ru/cpp-things/extern/"}]}</script>
   </head>
   
@@ -5298,6 +5298,8 @@
       
         
       
+        
+      
     
     
       
@@ -5508,6 +5510,28 @@
   
   <span class="md-ellipsis">
     False sharing и кэш-линии
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cpp-concurrency/cpp-memory-order-guide/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Atomic Memory Ordering (memory_order)
     
   </span>
   
@@ -5854,7 +5878,7 @@
   
 
 
-<h1 id="c-extern">C++ спецификация компоновки extern<a class="headerlink" href="#c-extern" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">Основы и дальше</a><time datetime="2026-12-22">Последнее обновление 2026-12-22</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
+<h1 id="c-extern">C++ спецификация компоновки extern<a class="headerlink" href="#c-extern" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">Основы и дальше</a><time datetime="2026-12-23">Последнее обновление 2026-12-23</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
 <h2 id="1-c-c">1.Различия компиляции C++ и C<a class="headerlink" href="#1-c-c" title="Permanent link">&para;</a></h2>
 <p>В C++ часто можно встретить в заголовочных файлах функции, модифицированные extern "C" — зачем это нужно? Это нужно, чтобы код C++ линковался с функциями, определёнными в модулях на языке C.</p>
 <p>Хотя C++ совместим с C, символы, генерируемые при компиляции функций в файлах C++, отличаются от генерируемых в C. Поскольку C++ поддерживает перегрузку функций, символы, создаваемые компилятором C++, содержат информацию о типах параметров функции, а в C — нет.</p>

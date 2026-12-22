@@ -1,6 +1,6 @@
 # C++ FnOnce を手書きする
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-projects/cpp-fnonce-implementation/) · 2026-10-12
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-projects/cpp-fnonce-implementation/) · 2026-12-23
 
 ## 《C++那些事》C++ 版 Fn・FnOnce・FnMut を手書きする
 
@@ -127,7 +127,6 @@ int main() {
 
 実行したら、ついでに `std::function` と比べてみてください：`unique_ptr` をキャプチャして `std::function` に詰めるのはコンパイルすら通りません（CopyConstructible が要求される）。これこそが、この実装が存在する意味です。
 
-完全なコードはすでに星球（コミュニティ）に置いてあります。興味があればそこから入手してください。最後に 2 つの思考問題を残します：
 
 （1）なぜ `FnOnce::operator()` には `&&` 修飾が必要なのか、なければどうなるか？
 

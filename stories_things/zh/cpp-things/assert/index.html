@@ -7,7 +7,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="assert 宏的原型定义在 &lt;assert.h&gt;（C）、&lt;cassert&gt;（C++）中。其作用是如果它的条件返回错误，则终止程序执行。">
+        <meta name="description" content="系统讲解 C++ 运行期断言 assert 与编译期静态断言 static_assert（C++11/17）：NDEBUG 关闭机制、断言内部含副作用表达式的严重线上事故陷阱，以及断言与异常/错误码的工程边界。">
       
       
         <meta name="author" content="光城">
@@ -28,7 +28,7 @@
 
     
       
-        <title>C++ assert 断言 | C++那些事</title>
+        <title>C++ assert 与 static_assert 断言详解：NDEBUG 副作用陷阱与契约设计 | C++那些事</title>
       
     
     
@@ -84,8 +84,8 @@
       <link rel="alternate" type="text/markdown" href="https://light-city.github.io/stories_things/zh/cpp-things/assert/index.md">
       <link rel="describedby" type="text/plain" href="https://light-city.github.io/stories_things/zh/llms.txt">
       <meta property="og:type" content="article">
-      <meta property="og:title" content="C++ assert 断言 | C++那些事">
-      <meta property="og:description" content="assert 宏的原型定义在 &lt;assert.h&gt;（C）、&lt;cassert&gt;（C++）中。其作用是如果它的条件返回错误，则终止程序执行。">
+      <meta property="og:title" content="C++ assert 与 static_assert 断言详解：NDEBUG 副作用陷阱与契约设计 | C++那些事">
+      <meta property="og:description" content="系统讲解 C++ 运行期断言 assert 与编译期静态断言 static_assert（C++11/17）：NDEBUG 关闭机制、断言内部含副作用表达式的严重线上事故陷阱，以及断言与异常/错误码的工程边界。">
       <meta property="og:url" content="https://light-city.github.io/stories_things/zh/cpp-things/assert/">
       <meta property="og:site_name" content="C++那些事">
       <meta property="og:locale" content="zh_CN">
@@ -102,11 +102,12 @@
       <meta name="twitter:image:alt" content="C++那些事">
       <link rel="alternate" type="application/rss+xml" title="C++那些事" href="https://light-city.github.io/stories_things/feed.xml">
       <meta name="twitter:card" content="summary_large_image">
-      <meta name="twitter:title" content="C++ assert 断言 | C++那些事">
-      <meta name="twitter:description" content="assert 宏的原型定义在 &lt;assert.h&gt;（C）、&lt;cassert&gt;（C++）中。其作用是如果它的条件返回错误，则终止程序执行。">
+      <meta name="twitter:title" content="C++ assert 与 static_assert 断言详解：NDEBUG 副作用陷阱与契约设计 | C++那些事">
+      <meta name="twitter:description" content="系统讲解 C++ 运行期断言 assert 与编译期静态断言 static_assert（C++11/17）：NDEBUG 关闭机制、断言内部含副作用表达式的严重线上事故陷阱，以及断言与异常/错误码的工程边界。">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ assert 断言 | C++那些事", "description": "assert 宏的原型定义在 <assert.h>（C）、<cassert>（C++）中。其作用是如果它的条件返回错误，则终止程序执行。", "inLanguage": "zh", "url": "https://light-city.github.io/stories_things/zh/cpp-things/assert/", "mainEntityOfPage": "https://light-city.github.io/stories_things/zh/cpp-things/assert/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/zh/#website"}, "datePublished": "2026-10-13", "dateModified": "2026-12-22"}</script>
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/zh/"}, {"@type": "ListItem", "position": 2, "name": "基础进阶", "item": "https://light-city.github.io/stories_things/zh/cpp-things/"}, {"@type": "ListItem", "position": 3, "name": "C++ assert 断言 | C++那些事", "item": "https://light-city.github.io/stories_things/zh/cpp-things/assert/"}]}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ assert 与 static_assert 断言详解：NDEBUG 副作用陷阱与契约设计 | C++那些事", "description": "系统讲解 C++ 运行期断言 assert 与编译期静态断言 static_assert（C++11/17）：NDEBUG 关闭机制、断言内部含副作用表达式的严重线上事故陷阱，以及断言与异常/错误码的工程边界。", "inLanguage": "zh", "url": "https://light-city.github.io/stories_things/zh/cpp-things/assert/", "mainEntityOfPage": "https://light-city.github.io/stories_things/zh/cpp-things/assert/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/zh/#website"}, "datePublished": "2026-10-13", "dateModified": "2026-12-23"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/zh/"}, {"@type": "ListItem", "position": 2, "name": "基础进阶", "item": "https://light-city.github.io/stories_things/zh/cpp-things/"}, {"@type": "ListItem", "position": 3, "name": "C++ assert 与 static_assert 断言详解：NDEBUG 副作用陷阱与契约设计 | C++那些事", "item": "https://light-city.github.io/stories_things/zh/cpp-things/assert/"}]}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "C++ assert 与 static_assert 断言详解：NDEBUG 副作用陷阱与契约设计 | C++那些事", "inLanguage": "zh", "step": [{"@type": "HowToStep", "name": "1. 运行期"}, {"@type": "HowToStep", "name": "2."}, {"@type": "HowToStep", "name": "3. 编译期守门员："}]}</script>
   </head>
   
   
@@ -124,7 +125,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#c-assert" class="md-skip">
+        <a href="#c-assert-static_assert" class="md-skip">
           跳转至
         </a>
       
@@ -162,7 +163,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              C++ assert 断言 | C++那些事
+              C++ assert 与 static_assert 断言详解：NDEBUG 副作用陷阱与契约设计 | C++那些事
             
           </span>
         </div>
@@ -1199,18 +1200,42 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1" class="md-nav__link">
+  <a href="#1-assert-vs-static_assert-vs" class="md-nav__link">
     <span class="md-ellipsis">
-      1.第一个断言案例
+      1. 运行期 assert vs 编译期 static_assert vs 异常
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#2" class="md-nav__link">
+  <a href="#2-assert" class="md-nav__link">
     <span class="md-ellipsis">
-      2.断言与正常错误处理
+      2. assert 的工作原理与头号线上事故陷阱
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. assert 的工作原理与头号线上事故陷阱">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#assert" class="md-nav__link">
+    <span class="md-ellipsis">
+      致命陷阱：千万不要在 assert() 里写任何带副作用的代码！
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-static_assertc11-c17" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. 编译期守门员：static_assert（C++11 / C++17）
     </span>
   </a>
   
@@ -5290,6 +5315,8 @@
       
         
       
+        
+      
     
     
       
@@ -5500,6 +5527,28 @@
   
   <span class="md-ellipsis">
     C++ False Sharing 与缓存行
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cpp-concurrency/cpp-memory-order-guide/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    C++ memory_order 六种内存序
     
   </span>
   
@@ -5791,18 +5840,42 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1" class="md-nav__link">
+  <a href="#1-assert-vs-static_assert-vs" class="md-nav__link">
     <span class="md-ellipsis">
-      1.第一个断言案例
+      1. 运行期 assert vs 编译期 static_assert vs 异常
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#2" class="md-nav__link">
+  <a href="#2-assert" class="md-nav__link">
     <span class="md-ellipsis">
-      2.断言与正常错误处理
+      2. assert 的工作原理与头号线上事故陷阱
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. assert 的工作原理与头号线上事故陷阱">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#assert" class="md-nav__link">
+    <span class="md-ellipsis">
+      致命陷阱：千万不要在 assert() 里写任何带副作用的代码！
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-static_assertc11-c17" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. 编译期守门员：static_assert（C++11 / C++17）
     </span>
   </a>
   
@@ -5837,57 +5910,89 @@
   
 
 
-<h1 id="c-assert">C++ assert 断言<a class="headerlink" href="#c-assert" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">基础进阶</a><time datetime="2026-12-22">最后更新 2026-12-22</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
-<h2 id="1">1.第一个断言案例<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
-<p>断言，<strong>是宏，而非函数</strong>。</p>
-<p>assert 宏的原型定义在 <assert.h>（C）、<cassert>（C++）中。其作用是如果它的条件返回错误，则终止程序执行。</p>
-<p>可以通过定义 <code>NDEBUG</code> 来关闭 assert，<strong>但是需要在源代码的开头，include <assert.h> 之前。</strong></p>
-<div class="language-c highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kt">void</span><span class="w"> </span><span class="nf">assert</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">expression</span><span class="p">);</span>
+<h1 id="c-assert-static_assert">C++ <code>assert</code> 与 <code>static_assert</code> 断言完全指南<a class="headerlink" href="#c-assert-static_assert" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">基础进阶</a><time datetime="2026-12-23">最后更新 2026-12-23</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
+<p>C++ 提供两套互补的契约断言机制：定义在 <code>&lt;cassert&gt;</code> 中的运行期宏 <strong><code>assert(expr)</code></strong>，以及无需头文件的编译期关键字 <strong><code>static_assert(expr)</code></strong>（C++11 引入，C++17 起可省略提示字符串）。</p>
+<hr />
+<h2 id="1-assert-vs-static_assert-vs">1. 运行期 <code>assert</code> vs 编译期 <code>static_assert</code> vs 异常<a class="headerlink" href="#1-assert-vs-static_assert-vs" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">机制</th>
+<th style="text-align: center;">检查时机</th>
+<th style="text-align: center;">Release (<code>-DNDEBUG</code>) 是否保留</th>
+<th style="text-align: left;">适用目标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong><code>static_assert</code></strong></td>
+<td style="text-align: center;"><strong>编译期</strong></td>
+<td style="text-align: center;">始终生效（零运行期开销）</td>
+<td style="text-align: left;">类型大小/对齐契约、模板类型约束、平台位数假设</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>assert(expr)</code></strong></td>
+<td style="text-align: center;">运行期（仅 Debug）</td>
+<td style="text-align: center;"><strong>被彻底移除！</strong></td>
+<td style="text-align: left;">捕获**绝不该发生的内部代码逻辑 Bug**（前置/后置不变量）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>异常 / 错误码</strong></td>
+<td style="text-align: center;">运行期</td>
+<td style="text-align: center;"><strong>始终保留</strong></td>
+<td style="text-align: left;">处理**预期可能发生的外部错误**（用户输入非法、网络超时、文件不存在）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2-assert">2. <code>assert</code> 的工作原理与头号线上事故陷阱<a class="headerlink" href="#2-assert" title="Permanent link">&para;</a></h2>
+<p><code>assert</code> <strong>是预处理器宏，不是函数</strong>。它的简化展开逻辑等价于：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="cp">#ifdef NDEBUG</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="cp">#define assert(expr) ((void)0)</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="cp">#else</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="cp">#define assert(expr) ((expr) ? (void)0 : __assert_fail(#expr, __FILE__, __LINE__, __func__))</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="cp">#endif</span>
 </span></code></pre></div>
-<blockquote>
-<p>代码样例：<a href="https://github.com/Light-City/CPlusPlusThings/tree/master/basic_content/assert/assert.c">assert.c</a>
-<div class="language-c highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span><span class="w"> </span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;assert.h&gt;</span><span class="w"> </span>
+<ul>
+<li>CMake 的 <code>Release</code> / <code>RelWithDebInfo</code> 构建类型会自动传入 <code>-DNDEBUG</code>，使所有 <code>assert(...)</code> 在预处理阶段直接蒸发为零指令。</li>
+</ul>
+<h3 id="assert">致命陷阱：千万不要在 <code>assert()</code> 里写任何带副作用的代码！<a class="headerlink" href="#assert" title="Permanent link">&para;</a></h3>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1">// 灾难代码：Debug 模式下测试一切正常；一发到线上 Release (-DNDEBUG)，send_packet() 根本不会被调用！！</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">assert</span><span class="p">(</span><span class="n">send_packet</span><span class="p">(</span><span class="n">sock</span><span class="p">,</span><span class="w"> </span><span class="n">buf</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="p">{</span><span class="w"> </span>
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span><span class="p">;</span><span class="w"> </span>
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>
-</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">    </span><span class="cm">/*  Some big code in between and let's say x  </span>
-</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="cm">    is accidentally changed to 9  */</span>
-</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">    </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">9</span><span class="p">;</span><span class="w"> </span>
-</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>
-</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="w">    </span><span class="c1">// Programmer assumes x to be 7 in rest of the code </span>
-</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="w">    </span><span class="n">assert</span><span class="p">(</span><span class="n">x</span><span class="o">==</span><span class="mi">7</span><span class="p">);</span><span class="w"> </span>
-</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>
-</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="w">    </span><span class="cm">/* Rest of the code */</span>
-</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>
-</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span>
-</span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="p">}</span><span class="w"> </span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="c1">// 正确写法：先把副作用结果存入变量，再对结果做 assert（用 [[maybe_unused]] 消除 Release 未使用变量警告）</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="p">[[</span><span class="na">maybe_unused</span><span class="p">]]</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">rc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">send_packet</span><span class="p">(</span><span class="n">sock</span><span class="p">,</span><span class="w"> </span><span class="n">buf</span><span class="p">);</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="n">assert</span><span class="p">(</span><span class="n">rc</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="s">"send_packet invariant violated"</span><span class="p">);</span>
 </span></code></pre></div>
-输出：
-<div class="language-c highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nl">assert</span><span class="p">:</span><span class="w"> </span><span class="n">assert</span><span class="p">.</span><span class="n">c</span><span class="o">:</span><span class="mi">13</span><span class="o">:</span><span class="w"> </span><span class="n">main</span><span class="o">:</span><span class="w"> </span><span class="n">Assertion</span><span class="w"> </span><span class="err">'</span><span class="n">x</span><span class="o">==</span><span class="mi">7</span><span class="err">'</span><span class="w"> </span><span class="n">failed</span><span class="p">.</span>
+<blockquote>
+<p>小技巧：如上所示，利用字符串字面量为真值的特性写 <code>assert(ptr != nullptr &amp;&amp; "Session pointer must be initialized")</code>，触发断言失败时能把可读提示直接连同文件名和行号一起打印到 <code>stderr</code>！</p>
+</blockquote>
+<hr />
+<h2 id="3-static_assertc11-c17">3. 编译期守门员：<code>static_assert</code>（C++11 / C++17）<a class="headerlink" href="#3-static_assertc11-c17" title="Permanent link">&para;</a></h2>
+<p>凡是能在编译期确定的类型大小、缓存行对齐或模板参数约束，一律优先用 <code>static_assert</code> 把 Bug 拦在上线前：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;type_traits&gt;</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="k">struct</span><span class="w"> </span><span class="nc">alignas</span><span class="p">(</span><span class="mi">64</span><span class="p">)</span><span class="w"> </span><span class="n">CacheAlignedSlot</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">id</span><span class="p">;</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">score</span><span class="p">;</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="p">};</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="c1">// C++17 起可省略第二个字符串参数</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="k">static_assert</span><span class="p">(</span><span class="k">sizeof</span><span class="p">(</span><span class="n">CacheAlignedSlot</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">64</span><span class="p">);</span>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="k">static_assert</span><span class="p">(</span><span class="k">alignof</span><span class="p">(</span><span class="n">CacheAlignedSlot</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">64</span><span class="p">);</span>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="kt">void</span><span class="w"> </span><span class="n">fast_serialize</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">T</span><span class="o">&amp;</span><span class="w"> </span><span class="n">obj</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="w">    </span><span class="k">static_assert</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">is_trivially_copyable_v</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">,</span>
+</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="w">                  </span><span class="s">"fast_serialize requires a trivially copyable type"</span><span class="p">);</span>
+</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="w">    </span><span class="c1">// ...</span>
+</span><span id="__span-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="p">}</span>
 </span></code></pre></div>
-可以看到输出会把源码文件，行号错误位置，提示出来！</p>
-</blockquote>
-<h2 id="2">2.断言与正常错误处理<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
-<ul>
-<li>断言主要用于检查逻辑上不可能的情况。</li>
-</ul>
 <blockquote>
-<p>例如，它们可用于检查代码在开始运行之前所期望的状态，或者在运行完成后检查状态。与正常的错误处理不同，断言通常在运行时被禁用。</p>
-</blockquote>
-<ul>
-<li>忽略断言，在代码开头加上：
-<div class="language-c++ highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="cp">#define NDEBUG          </span><span class="c1">// 加上这行，则 assert 不可用</span>
-</span></code></pre></div></li>
-</ul>
-<blockquote>
-<p>样例代码：<a href="https://github.com/Light-City/CPlusPlusThings/tree/master/basic_content/assert/ignore_assert.c">ignore_assert.c</a></p>
+<p>配套源码：<a href="https://github.com/Light-City/CPlusPlusThings/blob/master/basic_content/assert/assert.c"><code>basic_content/assert/assert.c</code></a> · <a href="https://github.com/Light-City/CPlusPlusThings/blob/master/basic_content/assert/ignore_assert.c"><code>ignore_assert.c</code></a> · 相关阅读：<a href="../macro/">C++ 宏与条件编译</a> · <a href="../../modern-cpp/cpp20/cpp20-concepts/">C++20 Concepts 概念</a></p>
 </blockquote>
 <h2 id="_1">相关主题<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <ul>
-<li><a href="../macro/">C++ 宏定义详解：#、##、do while (0) 和条件编译</a></li>
 <li><a href="../inline/">C++ inline 内联函数详解：编译期展开原理、ODR 规则、类内隐式内联与虚函数内联边界</a></li>
 <li><a href="../cpp-const-family/">C++ const 全家桶</a></li>
 <li><a href="../const/">C++ const 详解：常量、常量指针与指针常量的区别</a></li>

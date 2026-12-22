@@ -104,7 +104,7 @@
       <meta name="twitter:title" content="C++ Avoiding the Default Constructor | C++那些事">
       <meta name="twitter:description" content="In C++, when some containers are resized via the resize() method, the default constructor gets called, which may not be the behavior we want. This article shows how to use a custom allocator to control that process and avoid invoking default construction.">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ Avoiding the Default Constructor | C++那些事", "description": "In C++, when some containers are resized via the resize() method, the default constructor gets called, which may not be the behavior we want. This article shows how to use a custom allocator to control that process and avoid invoking default construction.", "inLanguage": "en", "url": "https://light-city.github.io/stories_things/cpp-idioms/avoid-default-constructor/", "mainEntityOfPage": "https://light-city.github.io/stories_things/cpp-idioms/avoid-default-constructor/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/#website"}, "datePublished": "2026-10-13", "dateModified": "2026-10-13"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ Avoiding the Default Constructor | C++那些事", "description": "In C++, when some containers are resized via the resize() method, the default constructor gets called, which may not be the behavior we want. This article shows how to use a custom allocator to control that process and avoid invoking default construction.", "inLanguage": "en", "url": "https://light-city.github.io/stories_things/cpp-idioms/avoid-default-constructor/", "mainEntityOfPage": "https://light-city.github.io/stories_things/cpp-idioms/avoid-default-constructor/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/#website"}, "datePublished": "2026-10-13", "dateModified": "2026-12-23"}</script>
       <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "Idioms", "item": "https://light-city.github.io/stories_things/cpp-idioms/"}, {"@type": "ListItem", "position": 3, "name": "C++ Avoiding the Default Constructor | C++那些事", "item": "https://light-city.github.io/stories_things/cpp-idioms/avoid-default-constructor/"}]}</script>
   </head>
   
@@ -5295,6 +5295,8 @@
       
         
       
+        
+      
     
     
       
@@ -5505,6 +5507,28 @@
   
   <span class="md-ellipsis">
     False Sharing & Cache Lines
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cpp-concurrency/cpp-memory-order-guide/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Atomic Memory Ordering (memory_order)
     
   </span>
   
@@ -5851,7 +5875,7 @@
   
 
 
-<h1 id="c-avoiding-the-default-constructor">C++ Avoiding the Default Constructor<a class="headerlink" href="#c-avoiding-the-default-constructor" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">Idioms</a><time datetime="2026-10-13">Last updated 2026-10-13</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
+<h1 id="c-avoiding-the-default-constructor">C++ Avoiding the Default Constructor<a class="headerlink" href="#c-avoiding-the-default-constructor" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">Idioms</a><time datetime="2026-12-23">Last updated 2026-12-23</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
 <p>In C++, when some containers are resized via the <code>resize()</code> method, the default constructor gets called, which may not be the behavior we want. This article shows how to use a custom allocator to control that process and avoid invoking default construction.</p>
 <p>Example 1:</p>
 <div class="language-cpp highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1">// [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]</span>
@@ -5872,7 +5896,6 @@
 <p><strong>Third: what happens if the vector's element type has no default constructor?</strong></p>
 <p><strong>Fourth: what are the limitations of resize?</strong></p>
 <p>So in this section let's study this powerful feature and see how to make resize avoid calling the default constructor.</p>
-<p>Note: space is limited — all the code for the lazy version of this section is updated in the Knowledge Planet.</p>
 <h2 id="1-a-look-inside-resize">1. A Look Inside resize<a class="headerlink" href="#1-a-look-inside-resize" title="Permanent link">&para;</a></h2>
 <p>To keep this article smooth, I use the example below: forbid Foo's construction, then call resize on a vector of it.</p>
 <div class="language-cpp highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Foo</span><span class="w"> </span><span class="p">{</span>

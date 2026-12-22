@@ -1,6 +1,6 @@
 # friend en C++: funciones y clases amigas
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-things/friend/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-things/friend/) · 2026-12-23
 
 ## 0. Resumen
 

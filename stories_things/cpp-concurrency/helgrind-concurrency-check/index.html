@@ -104,7 +104,7 @@
       <meta name="twitter:title" content="Helgrind Concurrency Error Detection | C++那些事">
       <meta name="twitter:description" content="Usually, when we write multi-threaded programs, we easily run into two problems:">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Helgrind Concurrency Error Detection | C++那些事", "description": "Usually, when we write multi-threaded programs, we easily run into two problems:", "inLanguage": "en", "url": "https://light-city.github.io/stories_things/cpp-concurrency/helgrind-concurrency-check/", "mainEntityOfPage": "https://light-city.github.io/stories_things/cpp-concurrency/helgrind-concurrency-check/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/#website"}, "datePublished": "2026-10-13", "dateModified": "2026-10-13"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Helgrind Concurrency Error Detection | C++那些事", "description": "Usually, when we write multi-threaded programs, we easily run into two problems:", "inLanguage": "en", "url": "https://light-city.github.io/stories_things/cpp-concurrency/helgrind-concurrency-check/", "mainEntityOfPage": "https://light-city.github.io/stories_things/cpp-concurrency/helgrind-concurrency-check/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/#website"}, "datePublished": "2026-10-13", "dateModified": "2026-12-23"}</script>
       <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "Concurrency", "item": "https://light-city.github.io/stories_things/cpp-concurrency/"}, {"@type": "ListItem", "position": 3, "name": "Helgrind Concurrency Error Detection | C++那些事", "item": "https://light-city.github.io/stories_things/cpp-concurrency/helgrind-concurrency-check/"}]}</script>
   </head>
   
@@ -5215,6 +5215,8 @@
       
         
       
+        
+      
     
     
       
@@ -5505,6 +5507,28 @@
   
   <span class="md-ellipsis">
     False Sharing & Cache Lines
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cpp-memory-order-guide/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Atomic Memory Ordering (memory_order)
     
   </span>
   
@@ -5851,7 +5875,7 @@
   
 
 
-<h1 id="helgrind-concurrency-error-detection">Helgrind Concurrency Error Detection<a class="headerlink" href="#helgrind-concurrency-error-detection" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">Concurrency</a><time datetime="2026-10-13">Last updated 2026-10-13</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
+<h1 id="helgrind-concurrency-error-detection">Helgrind Concurrency Error Detection<a class="headerlink" href="#helgrind-concurrency-error-detection" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">Concurrency</a><time datetime="2026-12-23">Last updated 2026-12-23</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
 <h2 id="helgrind-concurrency-checking-from-c">helgrind concurrency checking from C++那些事<a class="headerlink" href="#helgrind-concurrency-checking-from-c" title="Permanent link">&para;</a></h2>
 <p>Usually, when we write multi-threaded programs, we easily run into two problems:</p>
 <ul>
@@ -5860,7 +5884,6 @@
 </ul>
 <p>So is there a tool that can detect these two scenarios?</p>
 <p>The answer is yes: we can use valgrind's helgrind tool to detect these two problems. To make this article flow more smoothly, a few examples are introduced.</p>
-<p><strong>Note: the complete examples and the fixed examples have been published in the Knowledge Planet.</strong></p>
 <h2 id="deadlock">Deadlock<a class="headerlink" href="#deadlock" title="Permanent link">&para;</a></h2>
 <p>Suppose two threads each hold the other's lock; we can simulate a deadlock like this:</p>
 <div class="language-cpp highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kt">void</span><span class="w"> </span><span class="nf">thread_func1</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
@@ -5906,7 +5929,8 @@
 <ul>
 <li><a href="../cpp-deadlock-debugging/">C++ Deadlock Troubleshooting</a></li>
 <li><a href="../gdb-multi-thread-debug/">GDB Multi-Threaded All-Stop Debugging</a></li>
-<li><a href="../false-sharing-cache-line/">C++ False Sharing &amp; Cache Lines Explained: Benchmark Reproduction and alignas(64) Fix</a></li>
+<li><a href="../false-sharing-cache-line/">C++ False Sharing &amp; CPU Cache Lines: MESI, Benchmarks &amp; alignas(64)</a></li>
+<li><a href="../cpp-memory-order-guide/">C++ std::memory_order Explained: Relaxed, Acquire-Release &amp; Seq_Cst</a></li>
 </ul>
 
 

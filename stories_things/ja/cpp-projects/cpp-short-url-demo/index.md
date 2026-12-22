@@ -1,6 +1,6 @@
 # C++ 短縮URLサービス Demo
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-projects/cpp-short-url-demo/) · 2026-10-12
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-projects/cpp-short-url-demo/) · 2026-12-23
 
 本物の短縮URLは比較的複雑で、例えばハッシュアルゴリズムや採番システムなどが必要になります。
 
@@ -66,5 +66,3 @@ string shortenedLink = shortener.shortenLink(originalLink, 8);
 ```
 https://www.google.com.hk/searchtXuOlOSt
 ```
-
-とても簡単でしょう。この節のテストと完全なコードは星球で更新済みです。ぜひ参加して一緒に学び、成長していきましょう〜

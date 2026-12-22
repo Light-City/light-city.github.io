@@ -1,6 +1,6 @@
 # C++17 y SQLite para medir el tamaño de directorios
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-projects/cpp17-sqlite-folder-size/) · 2026-10-12
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-projects/cpp17-sqlite-folder-size/) · 2026-12-23
 
 ## Proyecto práctico: cálculo y almacenamiento del tamaño de carpetas con C++17 y SQLite
 
@@ -15,7 +15,6 @@ Implementaremos las siguientes funciones:
 2. **Guardar el resultado del cálculo en una base de datos SQLite**, para facilitar consultas y análisis posteriores.
 3. **Muy escalable**: puedes modificar el proyecto con facilidad, añadir soporte multihilo, optimizar el rendimiento o almacenar los resultados en otra base de datos.
 
-**Nota: para perezosos, el código completo ya está publicado en la comunidad 星球.**
 
 ### Pasos de implementación del proyecto
 

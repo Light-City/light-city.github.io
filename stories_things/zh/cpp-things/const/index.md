@@ -1,6 +1,6 @@
 # C++ const 详解：常量、常量指针与指针常量的区别
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/const/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/const/) · 2026-12-23
 
 ## 1.const含义
 

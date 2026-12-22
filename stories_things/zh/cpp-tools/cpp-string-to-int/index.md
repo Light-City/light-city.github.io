@@ -1,6 +1,6 @@
 # C++ `string` 转 `int` 五种方法全面对比
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-tools/cpp-string-to-int/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-tools/cpp-string-to-int/) · 2026-12-23
 
 将字符串解析为整数是高频基础操作，但许多老代码仍在使用的 `atoi` 在遇到非法输入或溢出时无法安全报错。现代 C++ 已经提供了性能与安全性兼备的零开销方案——**C++17 `std::from_chars`**。
 

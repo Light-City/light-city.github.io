@@ -1,6 +1,6 @@
 # C++17 と SQLite でディレクトリサイズを集計
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-projects/cpp17-sqlite-folder-size/) · 2026-10-12
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-projects/cpp17-sqlite-folder-size/) · 2026-12-23
 
 ## プロジェクト実践：C++17 と SQLite によるフォルダサイズの計算と保存
 
@@ -15,7 +15,6 @@
 2. **計算結果を SQLite データベースに保存**し、後続の照会・分析を容易にします。
 3. **拡張性が高い**：プロジェクトを簡単に改造して、マルチスレッド対応や性能最適化、結果の他データベースへの保存などを追加できます。
 
-**注：楽をしたい方向けに、完全なコードは星球で更新済みです。**
 
 ### プロジェクトの実装ステップ
 

@@ -1,12 +1,11 @@
 # C++20 三方比較演算子 <=>
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/modern-cpp/cpp20/spaceship-operator/) · 2026-10-12
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/modern-cpp/cpp20/spaceship-operator/) · 2026-12-23
 
 ## 3種類の順序
 
 三方比較演算子`<=>`はスペースシップ演算子とも呼ばれ、戻り値には3種類の順序があります。ここでは gcc のソースコードの観点から深く掘り下げます。
 
-注：お手軽版として、本節のサンプルは星球（ナレッジプラネット）に更新してあります。
 
 使い方：`<=>`
 

@@ -1,6 +1,6 @@
 # C++ устранение неоднозначности в шаблонах
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/cpp-template-disambiguator/) · 2026-10-12
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/cpp-template-disambiguator/) · 2026-12-23
 
 ## 1.Предыстория
 
@@ -53,5 +53,3 @@ auto foo_is_a_template() {
 ```
 
 Тогда вызов будет корректно разобран как шаблон foo<34>.
-
-Полный код этого раздела будет опубликован в 知识星球; если интересно, присоединяйтесь. Спасибо!

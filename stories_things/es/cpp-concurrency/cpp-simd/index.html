@@ -104,7 +104,7 @@
       <meta name="twitter:title" content="Vectorización SIMD en C++ | C++那些事">
       <meta name="twitter:description" content="Últimamente estoy viendo contenido relacionado con la vectorización y resulta un poco abrumador; aprovecho la ocasión para aprender programación SIMD de alto rendimiento.">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Vectorización SIMD en C++ | C++那些事", "description": "Últimamente estoy viendo contenido relacionado con la vectorización y resulta un poco abrumador; aprovecho la ocasión para aprender programación SIMD de alto rendimiento.", "inLanguage": "es", "url": "https://light-city.github.io/stories_things/es/cpp-concurrency/cpp-simd/", "mainEntityOfPage": "https://light-city.github.io/stories_things/es/cpp-concurrency/cpp-simd/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/es/#website"}, "datePublished": "2026-10-12", "dateModified": "2026-10-12"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Vectorización SIMD en C++ | C++那些事", "description": "Últimamente estoy viendo contenido relacionado con la vectorización y resulta un poco abrumador; aprovecho la ocasión para aprender programación SIMD de alto rendimiento.", "inLanguage": "es", "url": "https://light-city.github.io/stories_things/es/cpp-concurrency/cpp-simd/", "mainEntityOfPage": "https://light-city.github.io/stories_things/es/cpp-concurrency/cpp-simd/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/es/#website"}, "datePublished": "2026-12-23", "dateModified": "2026-12-23"}</script>
       <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/es/"}, {"@type": "ListItem", "position": 2, "name": "Concurrencia", "item": "https://light-city.github.io/stories_things/es/cpp-concurrency/"}, {"@type": "ListItem", "position": 3, "name": "Vectorización SIMD en C++ | C++那些事", "item": "https://light-city.github.io/stories_things/es/cpp-concurrency/cpp-simd/"}]}</script>
   </head>
   
@@ -5215,6 +5215,8 @@
       
         
       
+        
+      
     
     
       
@@ -5428,6 +5430,28 @@
   
   <span class="md-ellipsis">
     False sharing y líneas de caché
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cpp-memory-order-guide/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Atomic Memory Ordering (memory_order)
     
   </span>
   
@@ -5911,7 +5935,7 @@
   
 
 
-<h1 id="vectorizacion-simd-en-c">Vectorización SIMD en C++<a class="headerlink" href="#vectorizacion-simd-en-c" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">Concurrencia</a><time datetime="2026-10-12">Última actualización 2026-10-12</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
+<h1 id="vectorizacion-simd-en-c">Vectorización SIMD en C++<a class="headerlink" href="#vectorizacion-simd-en-c" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">Concurrencia</a><time datetime="2026-12-23">Última actualización 2026-12-23</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
 <p>Últimamente estoy viendo contenido relacionado con la vectorización y resulta un poco abrumador; aprovecho la ocasión para aprender programación SIMD de alto rendimiento.</p>
 <p>SIMD es el acrónimo de single-instruction multiple-data: una sola instrucción, múltiples datos.</p>
 <p>En la arquitectura tradicional de los ordenadores, la CPU solo puede procesar un elemento de datos cada vez. Sin embargo, muchas tareas implican ejecutar la misma operación sobre gran cantidad de datos, como sumar, multiplicar o aplicar operaciones lógicas a todos los elementos de un array. La programación SIMD dota a la CPU de juegos de instrucciones especializados que le permiten ejecutar la misma operación sobre varios elementos de datos a la vez.</p>
@@ -6089,7 +6113,6 @@
 </span></code></pre></div>
 <p>Etcétera; hay más ejemplos. Se puede comprobar que, usando simd, podemos implementar algoritmos muy interesantes y acelerar el procesamiento de arrays y de datos por lotes.</p>
 <p>Seguiré aprendiendo simd más adelante; ¡esforcémonos juntos~</p>
-<p>Nota: el ejemplo completo de esta sección ya está publicado en la comunidad 星球, gracias~</p>
 <h2 id="temas-relacionados">Temas relacionados<a class="headerlink" href="#temas-relacionados" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../cpp17-parallel-stl/">STL paralelo de C++17</a></li>

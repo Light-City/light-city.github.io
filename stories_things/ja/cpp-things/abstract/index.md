@@ -1,6 +1,6 @@
 # C++ 純粋仮想関数と抽象クラス
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-things/abstract/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-things/abstract/) · 2026-12-23
 
 ## 1.純粋仮想関数と抽象クラス
 

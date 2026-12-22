@@ -1,6 +1,6 @@
 # Реализация полиморфизма C++ на языке C
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/c-polymorphism/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/c-polymorphism/) · 2026-12-23
 
 ## 1.Пример реализации на C++
 

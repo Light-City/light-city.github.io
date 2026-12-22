@@ -1,6 +1,6 @@
 # C++ const परिवार
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/cpp-things/cpp-const-family/) · 2026-12-16
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/cpp-things/cpp-const-family/) · 2026-12-23
 
 रूपरेखा
 
@@ -10,7 +10,6 @@
   - consteval
   - constinit
 
-**नोट: इस लेख के सभी कोड उदाहरण Knowledge Planet पर दिए गए हैं।**
 
 ## 1.const
 

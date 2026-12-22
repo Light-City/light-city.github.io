@@ -1,6 +1,6 @@
 # C++ Polymorphism: Virtual Functions, CRTP, and variant
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-benchmarks/polymorphism-crtp-variant-virtual/) · 2026-10-13
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-benchmarks/polymorphism-crtp-variant-virtual/) · 2026-12-23
 
 ## C++ Polymorphism Performance Test: CRTP vs std::variant vs virtual
 
@@ -24,7 +24,6 @@ Compilers used:
 - gcc 13.2
 - clang17.0
 
-The complete test code is in the **Knowledge Planet**; the key code is pasted here
 
 ```cpp
 class Shape {

@@ -1,6 +1,6 @@
 # Dependency Injection in Modern C++
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-idioms/dependency-injection-cpp/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-idioms/dependency-injection-cpp/) · 2026-12-23
 
 Dependency Injection (DI) decouples business logic from concrete I/O, network clients, and clocks so components can be deterministically unit-tested. C++ uniquely offers both **runtime polymorphic DI** and **zero-overhead compile-time DI**.
 

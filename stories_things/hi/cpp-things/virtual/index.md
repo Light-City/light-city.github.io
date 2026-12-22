@@ -1,6 +1,6 @@
 # C++ वर्चुअल फ़ंक्शन
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/cpp-things/virtual/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/cpp-things/virtual/) · 2026-12-23
 
 ## 1. वर्चुअल फ़ंक्शन और रनटाइम पॉलीमॉर्फ़िज्म
 

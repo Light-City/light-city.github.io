@@ -1,6 +1,6 @@
 # C++ vtable and vptr Explained: How Virtual Dispatch Works
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-things/vptr-vtable/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-things/vptr-vtable/) · 2026-12-23
 
 ## 1. Basic Theory
 

@@ -104,7 +104,7 @@
       <meta name="twitter:title" content="C++ 複数戻り値の書き方 | C++那些事">
       <meta name="twitter:description" content="C++で関数が複数の値を返す方法のすべて：pair、tuple、構造体、tie、コールバック、出力引数、そしてC++23のstd::expectedが例外なしで「値またはエラー」を表現する方法。">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ 複数戻り値の書き方 | C++那些事", "description": "C++で関数が複数の値を返す方法のすべて：pair、tuple、構造体、tie、コールバック、出力引数、そしてC++23のstd::expectedが例外なしで「値またはエラー」を表現する方法。", "inLanguage": "ja", "url": "https://light-city.github.io/stories_things/ja/cpp-things/cpp-multiple-return-values/", "mainEntityOfPage": "https://light-city.github.io/stories_things/ja/cpp-things/cpp-multiple-return-values/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/ja/#website"}, "datePublished": "2026-12-16", "dateModified": "2026-12-16"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ 複数戻り値の書き方 | C++那些事", "description": "C++で関数が複数の値を返す方法のすべて：pair、tuple、構造体、tie、コールバック、出力引数、そしてC++23のstd::expectedが例外なしで「値またはエラー」を表現する方法。", "inLanguage": "ja", "url": "https://light-city.github.io/stories_things/ja/cpp-things/cpp-multiple-return-values/", "mainEntityOfPage": "https://light-city.github.io/stories_things/ja/cpp-things/cpp-multiple-return-values/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/ja/#website"}, "datePublished": "2026-12-16", "dateModified": "2026-12-23"}</script>
       <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/ja/"}, {"@type": "ListItem", "position": 2, "name": "基礎から応用へ", "item": "https://light-city.github.io/stories_things/ja/cpp-things/"}, {"@type": "ListItem", "position": 3, "name": "C++ 複数戻り値の書き方 | C++那些事", "item": "https://light-city.github.io/stories_things/ja/cpp-things/cpp-multiple-return-values/"}]}</script>
       <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "ja", "mainEntity": [{"@type": "Question", "name": "std::expected と std::optional と std::variant、どれを使う？&amp;para;", "acceptedAnswer": {"@type": "Answer", "text": "「値がない」のに理由が要らないなら optional。両方の選択肢が対等な正当な値なら variant。2番目のスロットが呼び出し側に明示的に扱ってほしいエラーなら expected。"}}, {"@type": "Question", "name": "std::expected はメモリを確保しますか？&amp;para;", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。optional や variant と同様に、値またはエラーを自身のストレージにインラインで保持します。ヒープ割り当てはなく、sizeof は T・E・アライメントで決まります。"}}, {"@type": "Question", "name": "std::expected ではなく例外を使うべき場面は？&amp;para;", "acceptedAnswer": {"@type": "Answer", "text": "本当に例外的な状況——構造の失敗、多数の層をまたぐエラー——でスタック巻き戻しが報われるなら例外のまま。パースやバリデーションなど、呼び出し地点の近くで回復できる想定内の失敗には expected を。"}}]}</script>
   </head>
@@ -5379,6 +5379,8 @@
       
         
       
+        
+      
     
     
       
@@ -5589,6 +5591,28 @@
   
   <span class="md-ellipsis">
     False Sharing とキャッシュライン
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cpp-concurrency/cpp-memory-order-guide/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Atomic Memory Ordering (memory_order)
     
   </span>
   
@@ -6013,7 +6037,7 @@
   
 
 
-<h1 id="c">C++ 複数戻り値の書き方<a class="headerlink" href="#c" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">基礎から応用へ</a><time datetime="2026-12-16">最終更新 2026-12-16</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
+<h1 id="c">C++ 複数戻り値の書き方<a class="headerlink" href="#c" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">基礎から応用へ</a><time datetime="2026-12-23">最終更新 2026-12-23</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
 <p>今日もまた定番の面接問題をひとつ出しましょう：関数が複数の結果を返すにはどうすればよいか？何通りの方法が思いつきますか？</p>
 <p>実はこの問題が問う知識ポイントは非常に多く、次のようなものが関係します：</p>
 <ul>
@@ -6028,7 +6052,6 @@
 <li>など</li>
 </ul>
 <p>本記事ではさまざまな方法でこの問題に答えていきます。まずこの問題を言い換えましょう。<code>a / b</code>を使って模します（以下では被除数が0の場合は考えません）。商と余りを返します。簡単に言えば、1つの関数が商と余りを返す方法は何通りあるか？ということです。</p>
-<p>さっそく本題に入ります。注：本節のすべてのコードは星球に先行掲載しています。興味があれば下のQRコードからどうぞ。</p>
 <h2 id="1">1. ポインタと参照<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
 <p>インターフェースを変更し、2つの変数を追加して、ポインタと参照を使います。</p>
 <div class="language-cpp highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kt">void</span><span class="w"> </span><span class="nf">divideWithReferences</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">dividend</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">divisor</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="o">&amp;</span><span class="w"> </span><span class="n">quotient</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="o">&amp;</span><span class="w"> </span><span class="n">remainder</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>

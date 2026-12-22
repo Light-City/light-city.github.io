@@ -7,7 +7,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="auto chunkleft = firstsortkey.template GetChunk&lt;ArrayType&gt;left;">
+        <meta name="description" content="彻底讲透 C++ 模板两阶段名称查找中的 .template、-&gt;template、::template 模板消歧符与 typename 依赖类型消歧规则：为什么不写 .template 会被编译器当成小于号比较，以及 C++20 放宽 typename 的最新变化。">
       
       
         <meta name="author" content="光城">
@@ -28,7 +28,7 @@
 
     
       
-        <title>C++ 模板消歧 | C++那些事</title>
+        <title>C++ .template 与 typename 模板消歧详解：为什么调用成员模板要加 .template？ | C++那些事</title>
       
     
     
@@ -84,8 +84,8 @@
       <link rel="alternate" type="text/markdown" href="https://light-city.github.io/stories_things/zh/cpp-things/cpp-template-disambiguator/index.md">
       <link rel="describedby" type="text/plain" href="https://light-city.github.io/stories_things/zh/llms.txt">
       <meta property="og:type" content="article">
-      <meta property="og:title" content="C++ 模板消歧 | C++那些事">
-      <meta property="og:description" content="auto chunkleft = firstsortkey.template GetChunk&lt;ArrayType&gt;left;">
+      <meta property="og:title" content="C++ .template 与 typename 模板消歧详解：为什么调用成员模板要加 .template？ | C++那些事">
+      <meta property="og:description" content="彻底讲透 C++ 模板两阶段名称查找中的 .template、-&gt;template、::template 模板消歧符与 typename 依赖类型消歧规则：为什么不写 .template 会被编译器当成小于号比较，以及 C++20 放宽 typename 的最新变化。">
       <meta property="og:url" content="https://light-city.github.io/stories_things/zh/cpp-things/cpp-template-disambiguator/">
       <meta property="og:site_name" content="C++那些事">
       <meta property="og:locale" content="zh_CN">
@@ -102,11 +102,11 @@
       <meta name="twitter:image:alt" content="C++那些事">
       <link rel="alternate" type="application/rss+xml" title="C++那些事" href="https://light-city.github.io/stories_things/feed.xml">
       <meta name="twitter:card" content="summary_large_image">
-      <meta name="twitter:title" content="C++ 模板消歧 | C++那些事">
-      <meta name="twitter:description" content="auto chunkleft = firstsortkey.template GetChunk&lt;ArrayType&gt;left;">
+      <meta name="twitter:title" content="C++ .template 与 typename 模板消歧详解：为什么调用成员模板要加 .template？ | C++那些事">
+      <meta name="twitter:description" content="彻底讲透 C++ 模板两阶段名称查找中的 .template、-&gt;template、::template 模板消歧符与 typename 依赖类型消歧规则：为什么不写 .template 会被编译器当成小于号比较，以及 C++20 放宽 typename 的最新变化。">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ 模板消歧 | C++那些事", "description": "auto chunkleft = firstsortkey.template GetChunk<ArrayType>left;", "inLanguage": "zh", "url": "https://light-city.github.io/stories_things/zh/cpp-things/cpp-template-disambiguator/", "mainEntityOfPage": "https://light-city.github.io/stories_things/zh/cpp-things/cpp-template-disambiguator/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/zh/#website"}, "datePublished": "2026-10-13", "dateModified": "2026-10-13"}</script>
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/zh/"}, {"@type": "ListItem", "position": 2, "name": "基础进阶", "item": "https://light-city.github.io/stories_things/zh/cpp-things/"}, {"@type": "ListItem", "position": 3, "name": "C++ 模板消歧 | C++那些事", "item": "https://light-city.github.io/stories_things/zh/cpp-things/cpp-template-disambiguator/"}]}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ .template 与 typename 模板消歧详解：为什么调用成员模板要加 .template？ | C++那些事", "description": "彻底讲透 C++ 模板两阶段名称查找中的 .template、->template、::template 模板消歧符与 typename 依赖类型消歧规则：为什么不写 .template 会被编译器当成小于号比较，以及 C++20 放宽 typename 的最新变化。", "inLanguage": "zh", "url": "https://light-city.github.io/stories_things/zh/cpp-things/cpp-template-disambiguator/", "mainEntityOfPage": "https://light-city.github.io/stories_things/zh/cpp-things/cpp-template-disambiguator/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/zh/#website"}, "datePublished": "2026-10-13", "dateModified": "2026-12-23"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/zh/"}, {"@type": "ListItem", "position": 2, "name": "基础进阶", "item": "https://light-city.github.io/stories_things/zh/cpp-things/"}, {"@type": "ListItem", "position": 3, "name": "C++ .template 与 typename 模板消歧详解：为什么调用成员模板要加 .template？ | C++那些事", "item": "https://light-city.github.io/stories_things/zh/cpp-things/cpp-template-disambiguator/"}]}</script>
   </head>
   
   
@@ -124,7 +124,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#c" class="md-skip">
+        <a href="#c-template-typename" class="md-skip">
           跳转至
         </a>
       
@@ -162,7 +162,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              C++ 模板消歧 | C++那些事
+              C++ .template 与 typename 模板消歧详解：为什么调用成员模板要加 .template？ | C++那些事
             
           </span>
         </div>
@@ -1783,18 +1783,36 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1" class="md-nav__link">
+  <a href="#1-c" class="md-nav__link">
     <span class="md-ellipsis">
-      1.背景
+      1. 罪魁祸首：C++ 两阶段名称查找与 &lt; 的语法二义性
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#2template-disambiguator" class="md-nav__link">
+  <a href="#2-typename" class="md-nav__link">
     <span class="md-ellipsis">
-      2.template disambiguator
+      2. 完整可编译对比示例（覆盖 .、-&gt;、:: 与 typename 组合）
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-template" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. 什么时候**不能**加 .template？
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-typename-vs-template" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. typename vs .template 一秒区分口诀
     </span>
   </a>
   
@@ -5292,6 +5310,8 @@
       
         
       
+        
+      
     
     
       
@@ -5502,6 +5522,28 @@
   
   <span class="md-ellipsis">
     C++ False Sharing 与缓存行
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cpp-concurrency/cpp-memory-order-guide/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    C++ memory_order 六种内存序
     
   </span>
   
@@ -5793,18 +5835,36 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1" class="md-nav__link">
+  <a href="#1-c" class="md-nav__link">
     <span class="md-ellipsis">
-      1.背景
+      1. 罪魁祸首：C++ 两阶段名称查找与 &lt; 的语法二义性
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#2template-disambiguator" class="md-nav__link">
+  <a href="#2-typename" class="md-nav__link">
     <span class="md-ellipsis">
-      2.template disambiguator
+      2. 完整可编译对比示例（覆盖 .、-&gt;、:: 与 typename 组合）
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-template" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. 什么时候**不能**加 .template？
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-typename-vs-template" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. typename vs .template 一秒区分口诀
     </span>
   </a>
   
@@ -5839,43 +5899,91 @@
   
 
 
-<h1 id="c">C++ 模板消歧<a class="headerlink" href="#c" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">基础进阶</a><time datetime="2026-10-13">最后更新 2026-10-13</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
-<h2 id="1">1.背景<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
-<p>最近看到一段代码：</p>
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">chunk_left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">first_sort_key</span><span class="p">.</span><span class="k">template</span><span class="w"> </span><span class="n">GetChunk</span><span class="o">&lt;</span><span class="n">ArrayType</span><span class="o">&gt;</span><span class="p">(</span><span class="n">left</span><span class="p">);</span>
+<h1 id="c-template-typename">C++ <code>.template</code> 与 <code>typename</code> 模板消歧详解<a class="headerlink" href="#c-template-typename" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">基础进阶</a><time datetime="2026-12-23">最后更新 2026-12-23</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
+<p>在阅读 Apache Arrow、Eigen 或标准库模板源码时，经常能看到一行看似“语法诡异”的调用：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">auto</span><span class="w"> </span><span class="n">chunk_left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">first_sort_key</span><span class="p">.</span><span class="k">template</span><span class="w"> </span><span class="n">GetChunk</span><span class="o">&lt;</span><span class="n">ArrayType</span><span class="o">&gt;</span><span class="p">(</span><span class="n">left</span><span class="p">);</span>
 </span></code></pre></div>
-<p>请问，这里的<code>.template</code>代表什么意义？</p>
-<p>本节将从实际例子出发，探讨这个意义。</p>
-<h2 id="2template-disambiguator">2.template disambiguator<a class="headerlink" href="#2template-disambiguator" title="Permanent link">&para;</a></h2>
-<p>在C++中，当使用模板的依赖名称（dependent names）时，有时需要使用模板消除符（template disambiguator）来帮助编译器区分这些名称。所谓"dependent names"是指依赖于模板参数的类型或值，编译器不能在实例化模板之前确定它们的具体含义。这可能会导致编译器在解析这些名称时产生二义性。</p>
-<p>模板消除符(template disambiguator)使用关键字"template"来明确告诉编译器一个特定的名称是一个模板。这样编译器就可以正确地解析该名称，而不会产生二义性。</p>
-<p>关键字template只能在操作符::(作用域解析)、-&gt;(通过指针访问成员)和.(成员访问)，以下都是有效的示例</p>
+<p>为什么在 <code>.</code> 后面、成员函数名 <code>GetChunk</code> 前面，必须多写一个 <strong><code>template</code></strong> 关键字？如果删掉它，编译器为什么会报出一串匪夷所思的 <code>expected primary-expression before '&gt;' token</code> 错误？</p>
+<hr />
+<h2 id="1-c">1. 罪魁祸首：C++ 两阶段名称查找与 <code>&lt;</code> 的语法二义性<a class="headerlink" href="#1-c" title="Permanent link">&para;</a></h2>
+<p>在模板定义阶段（第一阶段解析，尚未代入具体类型 <code>T</code> 时），如果某个对象的类型**依赖于模板参数 <code>T</code><strong>（即**依赖名称 Dependent Name</strong>），编译器对 <code>T</code> 内部有什么成员一无所知。</p>
+<p>根据 C++ 标准铁律，编译器对未知依赖成员**默认做两个保守假设**：
+1. 遇到 <code>T::Sub</code>：<strong>默认假设 <code>Sub</code> 是一个静态变量/值，而不是类型</strong>（除非你在前面加 <code>typename</code>！）；
+2. 遇到 <code>obj.GetChunk&lt;ArrayType&gt;(left)</code>：<strong>默认假设 <code>GetChunk</code> 是一个普通成员变量，于是把后面的 <code>&lt;</code> 当作“小于号运算符”来解析</strong>！</p>
+<p>看看编译器眼里的灾难现场：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Key</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">ArrayType</span><span class="o">&gt;</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">auto</span><span class="w"> </span><span class="n">bad_call</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Key</span><span class="o">&amp;</span><span class="w"> </span><span class="n">first_sort_key</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">left</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="c1">// 编译器尚未实例化 Key，默认把 GetChunk 当作变量，解析成：</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span><span class="c1">// ((first_sort_key.GetChunk) &lt; ArrayType) &gt; (left)  —— 直接语法崩溃！</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">    </span><span class="c1">// return first_sort_key.GetChunk&lt;ArrayType&gt;(left); // 编译错误！</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">    </span><span class="c1">// 加上 .template 显式消歧：告诉编译器 GetChunk 是一个成员函数模板，后面的 &lt; 是模板左尖括号！</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">first_sort_key</span><span class="p">.</span><span class="k">template</span><span class="w"> </span><span class="n">GetChunk</span><span class="o">&lt;</span><span class="n">ArrayType</span><span class="o">&gt;</span><span class="p">(</span><span class="n">left</span><span class="p">);</span><span class="w"> </span><span class="c1">// 编译通过！</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="p">}</span>
+</span></code></pre></div>
+<hr />
+<h2 id="2-typename">2. 完整可编译对比示例（覆盖 <code>.</code>、<code>-&gt;</code>、<code>::</code> 与 <code>typename</code> 组合）<a class="headerlink" href="#2-typename" title="Permanent link">&para;</a></h2>
+<p><code>template</code> 消歧符只能出现在 <strong><code>::</code></strong>、<strong><code>.</code></strong> 或 <strong><code>-&gt;</code></strong> 紧后方：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cassert&gt;</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cstddef&gt;</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="k">struct</span><span class="w"> </span><span class="nc">BufferBlock</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">    </span><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">Rebind</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">        </span><span class="k">using</span><span class="w"> </span><span class="n">Ptr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">T</span><span class="o">*</span><span class="p">;</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">    </span><span class="p">};</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="w">    </span><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="n">magic</span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">T</span><span class="p">{</span><span class="mi">42</span><span class="p">};</span>
+</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>
+</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="w">    </span><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="w">    </span><span class="n">T</span><span class="w"> </span><span class="n">read_as</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">scale</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">(</span><span class="n">scale</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">10</span><span class="p">);</span>
+</span><span id="__span-2-18"><a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-2-19"><a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="p">};</span>
+</span><span id="__span-2-20"><a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>
+</span><span id="__span-2-21"><a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Block</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">Elem</span><span class="o">&gt;</span>
+</span><span id="__span-2-22"><a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a><span class="n">Elem</span><span class="w"> </span><span class="n">run_dependent_calls</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Block</span><span class="o">&amp;</span><span class="w"> </span><span class="n">blk</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Block</span><span class="o">*</span><span class="w"> </span><span class="n">blk_ptr</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-2-23"><a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a><span class="w">    </span><span class="c1">// 1. 依赖作用域下的静态成员函数模板 -&gt; ::template</span>
+</span><span id="__span-2-24"><a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a><span class="w">    </span><span class="k">constexpr</span><span class="w"> </span><span class="n">Elem</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Block</span><span class="o">::</span><span class="k">template</span><span class="w"> </span><span class="n">magic</span><span class="o">&lt;</span><span class="n">Elem</span><span class="o">&gt;</span><span class="p">();</span>
+</span><span id="__span-2-25"><a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a>
+</span><span id="__span-2-26"><a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a><span class="w">    </span><span class="c1">// 2. 依赖对象实例调用成员函数模板 -&gt; .template</span>
+</span><span id="__span-2-27"><a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a><span class="w">    </span><span class="n">Elem</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">blk</span><span class="p">.</span><span class="k">template</span><span class="w"> </span><span class="n">read_as</span><span class="o">&lt;</span><span class="n">Elem</span><span class="o">&gt;</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span>
+</span><span id="__span-2-28"><a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a>
+</span><span id="__span-2-29"><a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a><span class="w">    </span><span class="c1">// 3. 依赖指针（包括模板派生类里的 this-&gt;）调用成员函数模板 -&gt; -&gt;template</span>
+</span><span id="__span-2-30"><a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a><span class="w">    </span><span class="n">Elem</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">blk_ptr</span><span class="o">-&gt;</span><span class="k">template</span><span class="w"> </span><span class="n">read_as</span><span class="o">&lt;</span><span class="n">Elem</span><span class="o">&gt;</span><span class="p">(</span><span class="mi">3</span><span class="p">);</span>
+</span><span id="__span-2-31"><a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a>
+</span><span id="__span-2-32"><a id="__codelineno-2-32" name="__codelineno-2-32" href="#__codelineno-2-32"></a><span class="w">    </span><span class="c1">// 4. 终极组合：既是嵌套成员类模板（::template），取出的 ::Ptr 又是依赖类型（头部加 typename）！</span>
+</span><span id="__span-2-33"><a id="__codelineno-2-33" name="__codelineno-2-33" href="#__codelineno-2-33"></a><span class="w">    </span><span class="k">typename</span><span class="w"> </span><span class="nc">Block</span><span class="o">::</span><span class="k">template</span><span class="w"> </span><span class="n">Rebind</span><span class="o">&lt;</span><span class="n">Elem</span><span class="o">&gt;::</span><span class="n">Ptr</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">nullptr</span><span class="p">;</span>
+</span><span id="__span-2-34"><a id="__codelineno-2-34" name="__codelineno-2-34" href="#__codelineno-2-34"></a><span class="w">    </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">p</span><span class="p">;</span>
+</span><span id="__span-2-35"><a id="__codelineno-2-35" name="__codelineno-2-35" href="#__codelineno-2-35"></a>
+</span><span id="__span-2-36"><a id="__codelineno-2-36" name="__codelineno-2-36" href="#__codelineno-2-36"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">c</span><span class="p">;</span>
+</span><span id="__span-2-37"><a id="__codelineno-2-37" name="__codelineno-2-37" href="#__codelineno-2-37"></a><span class="p">}</span>
+</span><span id="__span-2-38"><a id="__codelineno-2-38" name="__codelineno-2-38" href="#__codelineno-2-38"></a>
+</span><span id="__span-2-39"><a id="__codelineno-2-39" name="__codelineno-2-39" href="#__codelineno-2-39"></a><span class="kt">int</span><span class="w"> </span><span class="n">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-2-40"><a id="__codelineno-2-40" name="__codelineno-2-40" href="#__codelineno-2-40"></a><span class="w">    </span><span class="n">BufferBlock</span><span class="w"> </span><span class="n">blk</span><span class="p">;</span>
+</span><span id="__span-2-41"><a id="__codelineno-2-41" name="__codelineno-2-41" href="#__codelineno-2-41"></a><span class="w">    </span><span class="n">assert</span><span class="p">((</span><span class="n">run_dependent_calls</span><span class="o">&lt;</span><span class="n">BufferBlock</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="o">&gt;</span><span class="p">(</span><span class="n">blk</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">blk</span><span class="p">))</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">42</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">20</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">30</span><span class="p">);</span>
+</span><span id="__span-2-42"><a id="__codelineno-2-42" name="__codelineno-2-42" href="#__codelineno-2-42"></a><span class="p">}</span>
+</span></code></pre></div>
+<hr />
+<h2 id="3-template">3. 什么时候**不能**加 <code>.template</code>？<a class="headerlink" href="#3-template" title="Permanent link">&para;</a></h2>
+<p>只有在 <code>.</code> / <code>-&gt;</code> / <code>::</code> **左侧本身依赖于模板参数**时，才需要（且才允许）写 <code>.template</code>。如果对象已经是确定无疑的具体类型：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">BufferBlock</span><span class="w"> </span><span class="n">concrete</span><span class="p">;</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="c1">// concrete 类型完全已知，编译器直接查表就知道 read_as 是模板，无需加 .template</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">concrete</span><span class="p">.</span><span class="n">read_as</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="p">(</span><span class="mi">5</span><span class="p">);</span>
+</span></code></pre></div>
+<p><em>(注：在非依赖类型上多写 <code>.template</code> 在早期 C++ 标准中甚至是非法的，C++23 起才放宽了部分上下文限制，因此牢记**“只有左侧依赖模板参数时才加”**最稳妥。)</em></p>
+<hr />
+<h2 id="4-typename-vs-template">4. <code>typename</code> vs <code>.template</code> 一秒区分口诀<a class="headerlink" href="#4-typename-vs-template" title="Permanent link">&para;</a></h2>
 <ul>
-<li>T::template foo<X>();</li>
-<li>s.template foo<X>();</li>
-<li>this-&gt;template foo<X>();</li>
-<li>typename T::template iterator<int>::value_type v;</li>
+<li>当编译器把**依赖类型**误当成变量时（例如 <code>T::value_type x;</code> 报错）👉 在最前面加 <strong><code>typename</code></strong>（<code>typename T::value_type x;</code>；注：C++20 P0634 已在 <code>using</code>、函数返回值、成员声明等纯类型上下文自动推导免写 <code>typename</code>）。</li>
+<li>当编译器把**依赖成员模板的 <code>&lt;</code>** 误当成小于号时（例如 <code>obj.foo&lt;int&gt;()</code> 报错）👉 在 <code>.</code> / <code>-&gt;</code> / <code>::</code> 紧后面加 <strong><code>template</code></strong>（<code>obj.template foo&lt;int&gt;()</code>）。</li>
 </ul>
-<p>官方资料：</p>
 <blockquote>
-<p><a href="https://en.cppreference.com/w/cpp/language/dependent_name">https://en.cppreference.com/w/cpp/language/dependent_name</a></p>
+<p>相关阅读：<a href="../../stl-source-analysis/typename/">STL <code>typename</code> 源码剖析</a> · <a href="../../stl-source-analysis/traits/">STL <code>traits</code> 类型萃取技法</a></p>
 </blockquote>
-<p>假设有下面这个代码，我们如果不加.template会得到什么？</p>
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">auto</span><span class="w"> </span><span class="n">foo_is_not_a_template</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span><span class="c1">// ((T::foo) &lt; 34) &gt; (::val())</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">T</span><span class="o">::</span><span class="n">foo</span><span class="o">&lt;</span><span class="mi">34</span><span class="o">&gt;::</span><span class="n">val</span><span class="p">();</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="p">}</span>
-</span></code></pre></div>
-<p>上述会被解析为：((T::foo) &lt; 34) &gt; (::val())</p>
-<p>对应的.template例子为：</p>
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">auto</span><span class="w"> </span><span class="n">foo_is_a_template</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">T</span><span class="o">::</span><span class="k">template</span><span class="w"> </span><span class="n">foo</span><span class="o">&lt;</span><span class="mi">34</span><span class="o">&gt;::</span><span class="n">val</span><span class="p">();</span>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="p">}</span>
-</span></code></pre></div>
-<p>这样便调用会正确解析为模版，foo&lt;34&gt;。</p>
-<p>本节完整代码将会在星球公布，感兴趣加入即可，谢谢！</p>
 <h2 id="_1">相关主题<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../cpp-restrict-optimization/">C++ restrict 与编译优化</a></li>

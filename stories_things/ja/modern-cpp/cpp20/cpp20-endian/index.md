@@ -1,6 +1,6 @@
 # C++20 バイトオーダー endian
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/modern-cpp/cpp20/cpp20-endian/) · 2026-10-12
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/modern-cpp/cpp20/cpp20-endian/) · 2026-12-23
 
 面接ではバイトオーダーは非常に重要なポイントで、次のようなことが問われます：
 
@@ -19,7 +19,6 @@
 
 本節では、C++20 でのエンディアンの使い方と基礎知識を解説します。
 
-**注：お手軽版として、4通りのエンディアン判別のソースコードは星球（ナレッジプラネット）に置いてあります。興味があれば入手してください。**
 
 ## 1.バイトオーダーの基礎
 

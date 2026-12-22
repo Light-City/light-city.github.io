@@ -1,10 +1,9 @@
 # C++20 コルーチン HTTP サーバ
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-projects/modern-cpp-http-server/) · 2026-10-12
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-projects/modern-cpp-http-server/) · 2026-12-23
 
 ## モダン C++ HTTP サーバ
 
-最近、星球の仲間からネットワーク関連のプロジェクトはないかとよく聞かれるので、モダン C++ ＋ CMake 管理による完全なプロジェクトを書きました。
 
 このプロジェクトには次のような特徴があります：
 
@@ -31,6 +30,3 @@
   - `fcntl` でソケットを非ブロッキングモードに設定し、`accept` や `read/write` 操作がサーバのメインスレッドをブロックしないようにします。これは高並行のシナリオでは特に重要で、サーバの並行処理能力を大幅に向上させます。
 
 プロジェクトの実行結果：
-
-
-学習方法：詳細なドキュメント＋コードが用意されており、単体で購入する場合は下の WeChat へ、または星球にご参加ください。

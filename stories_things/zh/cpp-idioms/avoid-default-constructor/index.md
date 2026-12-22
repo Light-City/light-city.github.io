@@ -1,6 +1,6 @@
 # C++ 避免默认构造函数
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-idioms/avoid-default-constructor/) · 2026-10-13
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-idioms/avoid-default-constructor/) · 2026-12-23
 
 在 C++ 中，有一些容器通过 `resize()` 方法调整大小时，默认构造函数会被调用，这可能并不是我们想要的行为。本文将介绍如何使用自定义分配器来控制这一过程，避免默认构造的调用。
 
@@ -38,7 +38,6 @@ vec.resize(10);
 
 那么本节就来研究一下这个强大的功能，如何让resize避免调用默认构造。
 
-注：篇幅有限，懒人版本节所有代码更新于星球。
 
 ## 1.resize剖析
 

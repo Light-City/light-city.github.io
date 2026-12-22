@@ -95,7 +95,7 @@
       <meta name="twitter:title" content="C++ 线程安全观察者模式实战：用 std::weak_ptr 根治悬空回调与死锁 | C++那些事">
       <meta name="twitter:description" content="详解现代 C++ 线程安全观察者模式（Observer Pattern）：如何利用 std::weak_ptr 自动感知观察者销毁根治悬空指针 Use-After-Free，以及通过锁内拷贝快照、锁外触发回调彻底消除重入死锁。">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ 线程安全观察者模式实战：用 std::weak_ptr 根治悬空回调与死锁 | C++那些事", "description": "详解现代 C++ 线程安全观察者模式（Observer Pattern）：如何利用 std::weak_ptr 自动感知观察者销毁根治悬空指针 Use-After-Free，以及通过锁内拷贝快照、锁外触发回调彻底消除重入死锁。", "inLanguage": "zh", "url": "https://light-city.github.io/stories_things/zh/design-patterns/observer-pattern-weak-ptr/", "mainEntityOfPage": "https://light-city.github.io/stories_things/zh/design-patterns/observer-pattern-weak-ptr/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/zh/#website"}, "datePublished": "2026-12-22", "dateModified": "2026-12-22"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ 线程安全观察者模式实战：用 std::weak_ptr 根治悬空回调与死锁 | C++那些事", "description": "详解现代 C++ 线程安全观察者模式（Observer Pattern）：如何利用 std::weak_ptr 自动感知观察者销毁根治悬空指针 Use-After-Free，以及通过锁内拷贝快照、锁外触发回调彻底消除重入死锁。", "inLanguage": "zh", "url": "https://light-city.github.io/stories_things/zh/design-patterns/observer-pattern-weak-ptr/", "mainEntityOfPage": "https://light-city.github.io/stories_things/zh/design-patterns/observer-pattern-weak-ptr/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/zh/#website"}, "datePublished": "2026-12-23", "dateModified": "2026-12-23"}</script>
       <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/zh/"}, {"@type": "ListItem", "position": 2, "name": "设计模式", "item": "https://light-city.github.io/stories_things/zh/design-patterns/"}, {"@type": "ListItem", "position": 3, "name": "C++ 线程安全观察者模式实战：用 std::weak_ptr 根治悬空回调与死锁 | C++那些事", "item": "https://light-city.github.io/stories_things/zh/design-patterns/observer-pattern-weak-ptr/"}]}</script>
       <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "C++ 线程安全观察者模式实战：用 std::weak_ptr 根治悬空回调与死锁 | C++那些事", "inLanguage": "zh", "step": [{"@type": "HowToStep", "name": "1. 生产级线程安全"}, {"@type": "HowToStep", "name": "2. 为什么这套设计能同时解决三大并发难题？"}, {"@type": "HowToStep", "name": "3. 使用注意事项"}]}</script>
   </head>
@@ -5287,6 +5287,8 @@
       
         
       
+        
+      
     
     
       
@@ -5497,6 +5499,28 @@
   
   <span class="md-ellipsis">
     C++ False Sharing 与缓存行
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cpp-concurrency/cpp-memory-order-guide/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    C++ memory_order 六种内存序
     
   </span>
   
@@ -5843,7 +5867,7 @@
   
 
 
-<h1 id="c-stdweak_ptr">C++ 线程安全观察者模式：用 <code>std::weak_ptr</code> 根治悬空回调与死锁<a class="headerlink" href="#c-stdweak_ptr" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">设计模式</a><time datetime="2026-12-22">最后更新 2026-12-22</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
+<h1 id="c-stdweak_ptr">C++ 线程安全观察者模式：用 <code>std::weak_ptr</code> 根治悬空回调与死锁<a class="headerlink" href="#c-stdweak_ptr" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">设计模式</a><time datetime="2026-12-23">最后更新 2026-12-23</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
 <p>教科书上用 <code>std::vector&lt;Observer*&gt;</code> 裸指针实现的观察者模式，一旦放进真实多线程 C++ 服务里立刻会撞上**两大致命崩溃**：</p>
 <ol>
 <li><strong>悬空指针（Use-After-Free）</strong>：某个观察者已经析构（或正在另一个线程析构），但忘了调用 <code>unsubscribe()</code>，被观察者遍历列表一调虚函数直接段错误！</li>

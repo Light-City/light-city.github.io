@@ -644,7 +644,7 @@ sizeof(string) равен размеру union; этот union занимает 
 
 # Полиморфизм в C++: виртуальные функции, CRTP и variant
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-benchmarks/polymorphism-crtp-variant-virtual/) · 2026-10-12
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-benchmarks/polymorphism-crtp-variant-virtual/) · 2026-12-23
 
 ## Тест производительности полиморфизма в C++: CRTP vs std::variant vs virtual
 
@@ -668,7 +668,6 @@ sizeof(string) равен размеру union; этот union занимает 
 - gcc 13.2
 - clang17.0
 
-Полный тестовый код размещён в **сообществе (知识星球)**, здесь приведу ключевой код
 
 ```cpp
 class Shape {
@@ -5819,7 +5818,7 @@ valgrind -v --tool=massif --time-unit=B --detailed-freq=1 --massif-out-file=./ma
 
 # Пишем C++ FnOnce вручную
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-projects/cpp-fnonce-implementation/) · 2026-10-12
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-projects/cpp-fnonce-implementation/) · 2026-12-23
 
 ## 《C++那些事》Самописные C++-версии Fn, FnOnce и FnMut
 
@@ -5946,7 +5945,6 @@ int main() {
 
 После прогона полезно сравнить со `std::function`: поместить захват `unique_ptr` в `std::function` просто не скомпилируется (требуется CopyConstructible) — в этом и состоит смысл существования данной реализации.
 
-Полный код уже выложен в платном сообществе (星球); при желании получите его там. Напоследок два вопроса на подумать:
 
 (1) зачем `FnOnce::operator()` нужен квалификатор `&&` и что будет без него?
 
@@ -7012,7 +7010,7 @@ void popAndCal(const std::string& token) {
 
 # C++ чисто виртуальные функции и абстрактные классы
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/abstract/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/abstract/) · 2026-12-23
 
 ## 1.Чисто виртуальные функции и абстрактные классы
 
@@ -7151,7 +7149,7 @@ public:
 
 # C++ утверждения assert
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/assert/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/assert/) · 2026-12-23
 
 ## 1.Первый пример с утверждением
 
@@ -7209,7 +7207,7 @@ assert: assert.c:13: main: Assertion 'x==7' failed.
 
 # C++ битовые поля
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/bit/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/bit/) · 2026-12-23
 
 ## Что такое Bit field?
 
@@ -7389,7 +7387,7 @@ u.ui_box = 0;
 
 # Реализация полиморфизма C++ на языке C
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/c-polymorphism/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/c-polymorphism/) · 2026-12-23
 
 ## 1.Пример реализации на C++
 
@@ -7429,7 +7427,7 @@ u.ui_box = 0;
 
 # C++ const: константы и два вида const-указателей
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/const/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/const/) · 2026-12-23
 
 ## 1. Смысл const
 
@@ -7860,7 +7858,7 @@ const int* p — указатель на константу: значение м
 
 # C++ всё семейство const
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/cpp-const-family/) · 2026-12-16
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/cpp-const-family/) · 2026-12-23
 
 План
 
@@ -7870,7 +7868,6 @@ const int* p — указатель на константу: значение м
   - consteval
   - constinit
 
-**Примечание: все примеры кода из этой статьи размещены в 知识星球 (Zhishi Xingqiu).**
 
 ## 1.const
 
@@ -8188,7 +8185,7 @@ If *expression* evaluates to a null pointer value, no destructors are called, an
 
 # C++ возврат нескольких значений
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/cpp-multiple-return-values/) · 2026-12-16
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/cpp-multiple-return-values/) · 2026-12-23
 
 Сегодня зададим ещё один довольно классический вопрос с собеседования: как функция может вернуть несколько результатов? Сколько способов вы можете предложить?
 
@@ -8206,7 +8203,6 @@ If *expression* evaluates to a null pointer value, no destructors are called, an
 
 В этой статье мы ответим на этот вопрос разными способами. Сначала преобразуем задачу: будем использовать `a / b` для моделирования (ниже не рассматривается случай деления на ноль) и возвращать частное и остаток. Проще говоря: сколькими способами функция может вернуть частное и остаток?
 
-Переходим к основному тексту. Примечание: весь код этого раздела впервые опубликован в 知识星球; если интересно, отсканируйте QR-код ниже.
 
 ## 1. Указатели и ссылки
 
@@ -8684,7 +8680,7 @@ ABI — очень большая ловушка, в которую можно �
 
 # C++ устранение неоднозначности в шаблонах
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/cpp-template-disambiguator/) · 2026-10-12
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/cpp-template-disambiguator/) · 2026-12-23
 
 ## 1.Предыстория
 
@@ -8738,13 +8734,11 @@ auto foo_is_a_template() {
 
 Тогда вызов будет корректно разобран как шаблон foo<34>.
 
-Полный код этого раздела будет опубликован в 知识星球; если интересно, присоединяйтесь. Спасибо!
-
 ---
 
 # Сравнение деструкторов C++ и Rust
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/cpp-vs-rust-destructor/) · 2026-10-12
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/cpp-vs-rust-destructor/) · 2026-12-23
 
 В Rust mem::forget используется для предотвращения разрушения объекта, пропуская очистку, чтобы освобождение ресурсов было передано другим механизмам.
 
@@ -8757,7 +8751,6 @@ mem::forget(file);
 
 А как предотвратить разрушение в C++? То есть как пропустить вызов деструктора?
 
-**В этом разделе приводятся три способа; полные примеры кода также размещены в 知识星球.**
 
 ## 1. `placement new`
 
@@ -8805,7 +8798,7 @@ Wrapper<Foo> f;
 
 # C++ выведение типов с decltype
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/decltype/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/decltype/) · 2026-12-23
 
 ## 1.Основное использование
 
@@ -8943,7 +8936,7 @@ decltype(i++) var14 = i;//int i++返回右值
 
 # C++ перечисления enum
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/enum/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/enum/) · 2026-12-23
 
 ## Традиционное поведение
 
@@ -9144,7 +9137,7 @@ C++26 — грядущий стандарт, рефлексия уже в чер
 
 # C++ явные преобразования explicit
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/explicit/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/explicit/) · 2026-12-23
 
 - Когда explicit модифицирует конструктор, это предотвращает неявные преобразования и копирующую инициализацию
 - Когда explicit модифицирует функцию преобразования, это предотвращает неявные преобразования, за исключением контекстных преобразований
@@ -9159,7 +9152,7 @@ C++26 — грядущий стандарт, рефлексия уже в чер
 
 # C++ спецификация компоновки extern
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/extern/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/extern/) · 2026-12-23
 
 ## 1.Различия компиляции C++ и C
 
@@ -9370,7 +9363,7 @@ extern int add();
 
 # C++ дружественность friend
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/friend/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/friend/) · 2026-12-23
 
 ## 0.Обзор
 
@@ -9484,7 +9477,7 @@ int main()
 
 # C++ inline-функции
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/inline/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/inline/) · 2026-12-23
 
 ## 1.Встраивание внутри класса
 
@@ -9846,7 +9839,7 @@ int main() {
 
 # C++ пространства имён
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/namespace/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/namespace/) · 2026-12-23
 
 - Оператор глобальной области видимости (::name): используется перед именами типов (классы, члены класса, членские функции, переменные и т. д.) и означает, что область видимости — глобальное пространство имён
 - Оператор области видимости класса (class::name): показывает, что область видимости указанного типа ограничена конкретным классом
@@ -9858,7 +9851,7 @@ int main() {
 
 # Указатель и ссылка в C++
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/pointer-vs-reference/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/pointer-vs-reference/) · 2026-12-23
 
 ## 1.Ссылки и указатели
 
@@ -10343,7 +10336,7 @@ class Human {
 
 # C++ static: статические переменные и члены
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/static/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/static/) · 2026-12-23
 
 При использовании с разными сущностями ключевое слово static имеет разный смысл. Мы можем использовать ключевое слово static:
 
@@ -10770,7 +10763,7 @@ std::function требует копируемых вызываемых объе�
 
 # C++ ref и reference_wrapper
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/std-ref-wrapper/) · 2026-10-12
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/std-ref-wrapper/) · 2026-12-23
 
 ## Глубокое понимание std::cref, std::ref и std::reference_wrapper в C++
 
@@ -10882,7 +10875,6 @@ int main() {
 
 ## 4.Unwrap Demo
 
-Здесь приведён конкретный фрагмент кода; полный код см. в материалах 知识星球.
 
 ```cpp
 std::optional<std::reference_wrapper<const TransportStatusDetail>> Unwrap(const Status& status) {
@@ -10913,13 +10905,11 @@ int main() {
 }
 ```
 
-Приглашаю вместе обсуждать C++那些事; больше проектов и материалов — добро пожаловать в 知识星球.
-
 ---
 
 # struct и class в C++
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/struct-vs-class/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/struct-vs-class/) · 2026-12-23
 
 О struct в C и C++: см. [struct那些事](https://light-city.github.io/stories_things/ru/cpp-things/struct/index.md)
 
@@ -11111,7 +11101,7 @@ int fibonacci_tail(int n) {
 
 # C++ указатель this
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/this/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/this/) · 2026-12-23
 
 ## 1.Указатель this
 
@@ -11199,7 +11189,7 @@ int main(){
 
 # C++ объединения union
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/union/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/union/) · 2026-12-23
 
 Объединение (union) — это особый класс, экономящий память; union может иметь несколько членов данных, но в любой момент времени значение может иметь только один из них. Когда одному из членов присваивается значение, остальные переходят в неопределённое состояние. Объединение имеет следующие особенности:
 
@@ -11216,7 +11206,7 @@ int main(){
 
 # C++ объявления using и псевдонимы
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/using/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/using/) · 2026-12-23
 
 ## Основное использование
 
@@ -11384,7 +11374,7 @@ void reserve(size_type _n) {
 
 # Виртуальные функции в C++
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/virtual/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/virtual/) · 2026-12-23
 
 ## 1. Виртуальные функции и полиморфизм времени выполнения
 
@@ -11485,7 +11475,7 @@ RTTI (Run-Time Type Identification, информация о типах во вр
 
 # C++ ключевое слово volatile
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/volatile/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/volatile/) · 2026-12-23
 
 ## 1.volatile
 
@@ -11607,7 +11597,7 @@ return a * a;
 
 # vtable и vptr в C++
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/vptr-vtable/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/vptr-vtable/) · 2026-12-23
 
 ## 1.Базовая теория
 
@@ -12458,7 +12448,7 @@ jupyter-notebook
 
 # Преобразование C++ string в int
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-tools/cpp-string-to-int/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-tools/cpp-string-to-int/) · 2026-12-23
 
 Сначала предложим решения:
 
@@ -15494,11 +15484,10 @@ opt = b;  // 问题：这句是什么意思？
 
 # std::variant в C++17
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/modern-cpp/cpp17/std-variant/) · 2026-10-12
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/modern-cpp/cpp17/std-variant/) · 2026-12-23
 
 Недавно придумал несколько интересных вопросов и решил сделать небольшое резюме — на сколько из них вы сможете ответить?
 
-Примечание: полные ответы будут раскрыты в сообществе (知识星球).
 
 **Вопрос 1: сколько конструкторов типов вызовет конструктор std::variant — 1, 2 или n?**
 
@@ -15555,7 +15544,7 @@ std::variant<X, Y> a1;
 
 # Структурированные привязки в C++17
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/modern-cpp/cpp17/structured-bindings/) · 2026-10-12
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/modern-cpp/cpp17/structured-bindings/) · 2026-12-23
 
 Прежде чем говорить о структурированных привязках, вот несколько интервью-вопросов — проверьте, сможете ли вы на них ответить?
 
@@ -15565,7 +15554,6 @@ std::variant<X, Y> a1;
 
 Вряд ли многие смогут ответить на эти вопросы, и ни вопросов, ни ответов в интернете нет. Отталкиваясь от них, мы придём к теме этой статьи: как поддержать структурированные привязки для собственных типов и какие здесь есть подводные камни?
 
-**Примечание: для ленивых — ответы и код уже выложены в сообществе (知识星球).**
 
 Чтобы изложение было более плавным, начнём с примера.
 
@@ -17773,13 +17761,12 @@ class unique_ptr {
 
 # Оператор трёхстороннего сравнения <=> в C++20
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/modern-cpp/cpp20/spaceship-operator/) · 2026-10-12
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/modern-cpp/cpp20/spaceship-operator/) · 2026-12-23
 
 ## Три вида упорядоченности
 
 Оператор трёхстороннего сравнения `<=>` называют также «оператором космического корабля»; его возвращаемое значение имеет три вида упорядоченности — ниже подробно разберём это с точки зрения исходников gcc.
 
-Примечание: для ленивых — примеры этого раздела уже выложены в сообществе (知识星球).
 
 Использование: `<=>`
 

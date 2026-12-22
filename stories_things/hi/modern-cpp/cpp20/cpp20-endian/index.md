@@ -1,6 +1,6 @@
 # C++20 byte order endian
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/modern-cpp/cpp20/cpp20-endian/) · 2026-10-12
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/modern-cpp/cpp20/cpp20-endian/) · 2026-12-23
 
 इंटरव्यू में byte order प्रायः बहुत महत्वपूर्ण विषय होता है, जिसमें पूछा जाता है:
 
@@ -19,7 +19,6 @@
 
 तो इस सेक्शन में C++20 के big-endian/little-endian उपयोग और मूल ज्ञान पर चर्चा करते हैं।
 
-**नोट: आलसी लोगों के लिए, big-endian/little-endian पहचानने के 4 तरीकों का सोर्स कोड 星球 पर रखा गया है, रुचि हो तो प्राप्त कर लें।**
 
 ## 1. Byte order की बुनियाद
 

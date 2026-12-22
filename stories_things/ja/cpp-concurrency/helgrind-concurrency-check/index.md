@@ -1,6 +1,6 @@
 # Helgrind 並行エラー検出
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-concurrency/helgrind-concurrency-check/) · 2026-10-12
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-concurrency/helgrind-concurrency-check/) · 2026-12-23
 
 ## C++那些事のhelgrind並行プログラミング検出
 
@@ -13,7 +13,6 @@
 
 答えはあります。valgrindのhelgrindツールを使ってこの2つの問題を検出できます。本記事の解説をよりスムーズに進めるため、いくつかの例を用意しました。
 
-**注：完全なサンプルおよび修正済みサンプルは知識星球で更新済みです。**
 
 ## デッドロック
 

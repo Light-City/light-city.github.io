@@ -1,6 +1,6 @@
 # GDB Python 扩展调试
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-tools/gdb-python-enhancement/) · 2026-10-13
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-tools/gdb-python-enhancement/) · 2026-12-23
 
 ## 0.导语
 
@@ -57,7 +57,6 @@ scssCopy code
 
 ## 2.实战：如何编写？
 
-核心点在于我们如何编写这些脚本？通过这个脚本来方便打印出自己代码，下面是实战环节，关于本节的相关代码与资料将会更新在星球中，欢迎关注：
 
 
 

@@ -1,12 +1,11 @@
 # C++17 テンプレート auto 推論
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/modern-cpp/cpp17/template-auto-deduction/) · 2026-10-12
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/modern-cpp/cpp17/template-auto-deduction/) · 2026-12-23
 
 ## C++はすべてautoに
 
 C++17は、コードの表現力を高め、テンプレートコードの冗長性を減らすことを目指した多くの機能を導入しました。その中でも顕著な強化の1つが、`auto`キーワードで非型テンプレートパラメータを宣言できるようになったことです。この機能は、明示的な型宣言の必要性をなくすため、場面によっては特に便利です。以下では、私の仕事、すなわちデータベースの中でこの機能をどのように使っているかを紹介します！
 
-実践から学びましょう。本節の完全なソースコードは星球にアップロードされます。興味があれば末尾のQRコードをご覧ください。
 
 ## C++17での`auto`による非型テンプレートパラメータ
 

@@ -104,7 +104,7 @@
       <meta name="twitter:title" content="Helgrind 並行エラー検出 | C++那些事">
       <meta name="twitter:description" content="マルチスレッドプログラムを書いているとき、私たちはよく2つの問題に遭遇します：">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Helgrind 並行エラー検出 | C++那些事", "description": "マルチスレッドプログラムを書いているとき、私たちはよく2つの問題に遭遇します：", "inLanguage": "ja", "url": "https://light-city.github.io/stories_things/ja/cpp-concurrency/helgrind-concurrency-check/", "mainEntityOfPage": "https://light-city.github.io/stories_things/ja/cpp-concurrency/helgrind-concurrency-check/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/ja/#website"}, "datePublished": "2026-10-12", "dateModified": "2026-10-12"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Helgrind 並行エラー検出 | C++那些事", "description": "マルチスレッドプログラムを書いているとき、私たちはよく2つの問題に遭遇します：", "inLanguage": "ja", "url": "https://light-city.github.io/stories_things/ja/cpp-concurrency/helgrind-concurrency-check/", "mainEntityOfPage": "https://light-city.github.io/stories_things/ja/cpp-concurrency/helgrind-concurrency-check/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/ja/#website"}, "datePublished": "2026-12-23", "dateModified": "2026-12-23"}</script>
       <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/ja/"}, {"@type": "ListItem", "position": 2, "name": "並行プログラミング", "item": "https://light-city.github.io/stories_things/ja/cpp-concurrency/"}, {"@type": "ListItem", "position": 3, "name": "Helgrind 並行エラー検出 | C++那些事", "item": "https://light-city.github.io/stories_things/ja/cpp-concurrency/helgrind-concurrency-check/"}]}</script>
   </head>
   
@@ -5215,6 +5215,8 @@
       
         
       
+        
+      
     
     
       
@@ -5505,6 +5507,28 @@
   
   <span class="md-ellipsis">
     False Sharing とキャッシュライン
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cpp-memory-order-guide/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Atomic Memory Ordering (memory_order)
     
   </span>
   
@@ -5851,7 +5875,7 @@
   
 
 
-<h1 id="helgrind">Helgrind 並行エラー検出<a class="headerlink" href="#helgrind" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">並行プログラミング</a><time datetime="2026-10-12">最終更新 2026-10-12</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
+<h1 id="helgrind">Helgrind 並行エラー検出<a class="headerlink" href="#helgrind" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">並行プログラミング</a><time datetime="2026-12-23">最終更新 2026-12-23</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
 <h2 id="chelgrind">C++那些事のhelgrind並行プログラミング検出<a class="headerlink" href="#chelgrind" title="Permanent link">&para;</a></h2>
 <p>マルチスレッドプログラムを書いているとき、私たちはよく2つの問題に遭遇します：</p>
 <ul>
@@ -5860,7 +5884,6 @@
 </ul>
 <p>では、この2つのシナリオを検出できるツールはあるのでしょうか？</p>
 <p>答えはあります。valgrindのhelgrindツールを使ってこの2つの問題を検出できます。本記事の解説をよりスムーズに進めるため、いくつかの例を用意しました。</p>
-<p><strong>注：完全なサンプルおよび修正済みサンプルは知識星球で更新済みです。</strong></p>
 <h2 id="_1">デッドロック<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <p>2つのスレッドが互いに相手のロックを保持していると仮定すると、デッドロックを再現できます。例えば：</p>
 <div class="language-cpp highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kt">void</span><span class="w"> </span><span class="nf">thread_func1</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>

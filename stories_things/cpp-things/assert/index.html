@@ -7,7 +7,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="assert is a macro, not a function.">
+        <meta name="description" content="Complete guide to C++ runtime assert and compile-time static_assert (C++11/17): NDEBUG macro behavior, the classic Release-build side-effect bug, and when to use assertions vs exceptions.">
       
       
         <meta name="author" content="光城">
@@ -28,7 +28,7 @@
 
     
       
-        <title>C++ assert | C++那些事</title>
+        <title>C++ assert & static_assert: NDEBUG Pitfalls & Compile-Time Contracts | Stories About C++</title>
       
     
     
@@ -84,8 +84,8 @@
       <link rel="alternate" type="text/markdown" href="https://light-city.github.io/stories_things/cpp-things/assert/index.md">
       <link rel="describedby" type="text/plain" href="https://light-city.github.io/stories_things/llms.txt">
       <meta property="og:type" content="article">
-      <meta property="og:title" content="C++ assert | C++那些事">
-      <meta property="og:description" content="assert is a macro, not a function.">
+      <meta property="og:title" content="C++ assert &amp; static_assert: NDEBUG Pitfalls &amp; Compile-Time Contracts | Stories About C++">
+      <meta property="og:description" content="Complete guide to C++ runtime assert and compile-time static_assert (C++11/17): NDEBUG macro behavior, the classic Release-build side-effect bug, and when to use assertions vs exceptions.">
       <meta property="og:url" content="https://light-city.github.io/stories_things/cpp-things/assert/">
       <meta property="og:site_name" content="C++那些事">
       <meta property="og:locale" content="en_US">
@@ -101,11 +101,11 @@
       <meta property="og:image:alt" content="C++那些事">
       <meta name="twitter:image:alt" content="C++那些事">
       <meta name="twitter:card" content="summary_large_image">
-      <meta name="twitter:title" content="C++ assert | C++那些事">
-      <meta name="twitter:description" content="assert is a macro, not a function.">
+      <meta name="twitter:title" content="C++ assert &amp; static_assert: NDEBUG Pitfalls &amp; Compile-Time Contracts | Stories About C++">
+      <meta name="twitter:description" content="Complete guide to C++ runtime assert and compile-time static_assert (C++11/17): NDEBUG macro behavior, the classic Release-build side-effect bug, and when to use assertions vs exceptions.">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ assert | C++那些事", "description": "assert is a macro, not a function.", "inLanguage": "en", "url": "https://light-city.github.io/stories_things/cpp-things/assert/", "mainEntityOfPage": "https://light-city.github.io/stories_things/cpp-things/assert/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/#website"}, "datePublished": "2026-10-13", "dateModified": "2026-12-22"}</script>
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "Fundamentals & Beyond", "item": "https://light-city.github.io/stories_things/cpp-things/"}, {"@type": "ListItem", "position": 3, "name": "C++ assert | C++那些事", "item": "https://light-city.github.io/stories_things/cpp-things/assert/"}]}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ assert & static_assert: NDEBUG Pitfalls & Compile-Time Contracts | Stories About C++", "description": "Complete guide to C++ runtime assert and compile-time static_assert (C++11/17): NDEBUG macro behavior, the classic Release-build side-effect bug, and when to use assertions vs exceptions.", "inLanguage": "en", "url": "https://light-city.github.io/stories_things/cpp-things/assert/", "mainEntityOfPage": "https://light-city.github.io/stories_things/cpp-things/assert/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/#website"}, "datePublished": "2026-10-13", "dateModified": "2026-12-23"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "Fundamentals & Beyond", "item": "https://light-city.github.io/stories_things/cpp-things/"}, {"@type": "ListItem", "position": 3, "name": "C++ assert & static_assert: NDEBUG Pitfalls & Compile-Time Contracts | Stories About C++", "item": "https://light-city.github.io/stories_things/cpp-things/assert/"}]}</script>
   </head>
   
   
@@ -123,7 +123,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#c-assert" class="md-skip">
+        <a href="#c-assert-static_assert-guide" class="md-skip">
           Skip to content
         </a>
       
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              C++ assert | C++那些事
+              C++ assert &amp; static_assert: NDEBUG Pitfalls &amp; Compile-Time Contracts | Stories About C++
             
           </span>
         </div>
@@ -1198,18 +1198,18 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-a-first-assert-example" class="md-nav__link">
+  <a href="#1-the-1-production-bug-side-effects-inside-assert" class="md-nav__link">
     <span class="md-ellipsis">
-      1. A First assert Example
+      1. The #1 Production Bug: Side Effects Inside assert()
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-assertions-vs-normal-error-handling" class="md-nav__link">
+  <a href="#2-prefer-static_assert-whenever-evaluable-at-compile-time" class="md-nav__link">
     <span class="md-ellipsis">
-      2. Assertions vs. Normal Error Handling
+      2. Prefer static_assert Whenever Evaluable at Compile Time
     </span>
   </a>
   
@@ -5289,6 +5289,8 @@
       
         
       
+        
+      
     
     
       
@@ -5499,6 +5501,28 @@
   
   <span class="md-ellipsis">
     False Sharing & Cache Lines
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cpp-concurrency/cpp-memory-order-guide/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Atomic Memory Ordering (memory_order)
     
   </span>
   
@@ -5790,18 +5814,18 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-a-first-assert-example" class="md-nav__link">
+  <a href="#1-the-1-production-bug-side-effects-inside-assert" class="md-nav__link">
     <span class="md-ellipsis">
-      1. A First assert Example
+      1. The #1 Production Bug: Side Effects Inside assert()
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-assertions-vs-normal-error-handling" class="md-nav__link">
+  <a href="#2-prefer-static_assert-whenever-evaluable-at-compile-time" class="md-nav__link">
     <span class="md-ellipsis">
-      2. Assertions vs. Normal Error Handling
+      2. Prefer static_assert Whenever Evaluable at Compile Time
     </span>
   </a>
   
@@ -5836,57 +5860,33 @@
   
 
 
-<h1 id="c-assert">C++ assert<a class="headerlink" href="#c-assert" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">Fundamentals &amp; Beyond</a><time datetime="2026-12-22">Last updated 2026-12-22</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
-<h2 id="1-a-first-assert-example">1. A First assert Example<a class="headerlink" href="#1-a-first-assert-example" title="Permanent link">&para;</a></h2>
-<p>assert <strong>is a macro, not a function</strong>.</p>
-<p>The assert macro's prototype is defined in <assert.h> (C) and <cassert> (C++). Its effect is: if its condition returns an error, program execution is terminated.</p>
-<p>assert can be disabled by defining <code>NDEBUG</code>, <strong>but this must be done at the beginning of the source code, before include <assert.h>.</strong></p>
-<div class="language-c highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kt">void</span><span class="w"> </span><span class="nf">assert</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">expression</span><span class="p">);</span>
+<h1 id="c-assert-static_assert-guide">C++ <code>assert</code> &amp; <code>static_assert</code> Guide<a class="headerlink" href="#c-assert-static_assert-guide" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">Fundamentals &amp; Beyond</a><time datetime="2026-12-23">Last updated 2026-12-23</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
+<p>C++ provides two zero-overhead assertion tools: the <code>&lt;cassert&gt;</code> runtime macro <strong><code>assert(expr)</code></strong> (active in Debug builds) and the compile-time keyword <strong><code>static_assert(expr)</code></strong> (C++11, message optional since C++17).</p>
+<hr />
+<h2 id="1-the-1-production-bug-side-effects-inside-assert">1. The #1 Production Bug: Side Effects Inside <code>assert()</code><a class="headerlink" href="#1-the-1-production-bug-side-effects-inside-assert" title="Permanent link">&para;</a></h2>
+<p>CMake <code>Release</code> builds pass <code>-DNDEBUG</code>, turning <code>assert(expr)</code> into <code>((void)0)</code>. Any function call or mutation inside <code>assert</code> <strong>disappears completely in production</strong>:</p>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1">// BUG: send_packet() is NEVER called in Release (-DNDEBUG) builds!</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">assert</span><span class="p">(</span><span class="n">send_packet</span><span class="p">(</span><span class="n">sock</span><span class="p">,</span><span class="w"> </span><span class="n">buf</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c1">// SAFE: execute first, then assert on the result</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="p">[[</span><span class="na">maybe_unused</span><span class="p">]]</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">rc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">send_packet</span><span class="p">(</span><span class="n">sock</span><span class="p">,</span><span class="w"> </span><span class="n">buf</span><span class="p">);</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">assert</span><span class="p">(</span><span class="n">rc</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="s">"send_packet failed"</span><span class="p">);</span>
 </span></code></pre></div>
-<blockquote>
-<p>Code example: <a href="https://github.com/Light-City/CPlusPlusThings/tree/master/basic_content/assert/assert.c">assert.c</a>
-<div class="language-c highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span><span class="w"> </span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;assert.h&gt;</span><span class="w"> </span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="p">{</span><span class="w"> </span>
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span><span class="p">;</span><span class="w"> </span>
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>
-</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">    </span><span class="cm">/*  Some big code in between and let's say x  </span>
-</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="cm">    is accidentally changed to 9  */</span>
-</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">    </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">9</span><span class="p">;</span><span class="w"> </span>
-</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>
-</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="w">    </span><span class="c1">// Programmer assumes x to be 7 in rest of the code </span>
-</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="w">    </span><span class="n">assert</span><span class="p">(</span><span class="n">x</span><span class="o">==</span><span class="mi">7</span><span class="p">);</span><span class="w"> </span>
-</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>
-</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="w">    </span><span class="cm">/* Rest of the code */</span>
-</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>
-</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span>
-</span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="p">}</span><span class="w"> </span>
+<hr />
+<h2 id="2-prefer-static_assert-whenever-evaluable-at-compile-time">2. Prefer <code>static_assert</code> Whenever Evaluable at Compile Time<a class="headerlink" href="#2-prefer-static_assert-whenever-evaluable-at-compile-time" title="Permanent link">&para;</a></h2>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">static_assert</span><span class="p">(</span><span class="k">sizeof</span><span class="p">(</span><span class="kt">void</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="s">"64-bit target required"</span><span class="p">);</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="kt">void</span><span class="w"> </span><span class="n">raw_copy</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">T</span><span class="o">&amp;</span><span class="w"> </span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">    </span><span class="k">static_assert</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">is_trivially_copyable_v</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">);</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="p">}</span>
 </span></code></pre></div>
-Output:
-<div class="language-c highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nl">assert</span><span class="p">:</span><span class="w"> </span><span class="n">assert</span><span class="p">.</span><span class="n">c</span><span class="o">:</span><span class="mi">13</span><span class="o">:</span><span class="w"> </span><span class="n">main</span><span class="o">:</span><span class="w"> </span><span class="n">Assertion</span><span class="w"> </span><span class="err">'</span><span class="n">x</span><span class="o">==</span><span class="mi">7</span><span class="err">'</span><span class="w"> </span><span class="n">failed</span><span class="p">.</span>
-</span></code></pre></div>
-As you can see, the output reveals the source file, the line number, and the location of the error!</p>
-</blockquote>
-<h2 id="2-assertions-vs-normal-error-handling">2. Assertions vs. Normal Error Handling<a class="headerlink" href="#2-assertions-vs-normal-error-handling" title="Permanent link">&para;</a></h2>
-<ul>
-<li>Assertions are mainly used to check for situations that are logically impossible.</li>
-</ul>
+<p>Use <code>assert</code> / <code>static_assert</code> for <strong>internal programmer invariants</strong>, and exceptions / error codes (<code>std::expected</code> / <code>std::optional</code>) for <strong>recoverable external runtime failures</strong>.</p>
 <blockquote>
-<p>For example, they can be used to check the state the code expects before it starts running, or to check the state after running completes. Unlike normal error handling, assertions are usually disabled at run time.</p>
-</blockquote>
-<ul>
-<li>To ignore assertions, add the following at the beginning of the code:
-<div class="language-c++ highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="cp">#define NDEBUG          </span><span class="c1">// 加上这行，则 assert 不可用</span>
-</span></code></pre></div></li>
-</ul>
-<blockquote>
-<p>Code example: <a href="https://github.com/Light-City/CPlusPlusThings/tree/master/basic_content/assert/ignore_assert.c">ignore_assert.c</a></p>
+<p>Source: <a href="https://github.com/Light-City/CPlusPlusThings/blob/master/basic_content/assert/assert.c"><code>basic_content/assert/assert.c</code></a> · Related: <a href="../macro/">C++ Macros</a> · <a href="../../modern-cpp/cpp20/cpp20-concepts/">C++20 Concepts</a></p>
 </blockquote>
 <h2 id="related-topics">Related Topics<a class="headerlink" href="#related-topics" title="Permanent link">&para;</a></h2>
 <ul>
-<li><a href="../macro/">C++ macros explained: #, ##, do while (0) and #if</a></li>
 <li><a href="../inline/">C++ inline Functions Explained: Compiler Inlining, ODR Rules &amp; Virtual Functions</a></li>
 <li><a href="../cpp-const-family/">The Complete C++ const Family</a></li>
 <li><a href="../const/">C++ const Explained: Constants, const Pointer vs Pointer to const</a></li>

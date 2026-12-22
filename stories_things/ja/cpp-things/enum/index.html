@@ -104,7 +104,7 @@
       <meta name="twitter:title" content="C++ enum 列挙型 | C++那些事">
       <meta name="twitter:description" content="C++の列挙型チュートリアル：古典的なenumの落とし穴、C++11のenum class、クラス内enum、そしてC++26リフレクション（std::meta）がマクロやルックアップテーブルなしでenumからstringへの変換をどう解決するか。">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ enum 列挙型 | C++那些事", "description": "C++の列挙型チュートリアル：古典的なenumの落とし穴、C++11のenum class、クラス内enum、そしてC++26リフレクション（std::meta）がマクロやルックアップテーブルなしでenumからstringへの変換をどう解決するか。", "inLanguage": "ja", "url": "https://light-city.github.io/stories_things/ja/cpp-things/enum/", "mainEntityOfPage": "https://light-city.github.io/stories_things/ja/cpp-things/enum/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/ja/#website"}, "datePublished": "2026-12-16", "dateModified": "2026-12-22"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ enum 列挙型 | C++那些事", "description": "C++の列挙型チュートリアル：古典的なenumの落とし穴、C++11のenum class、クラス内enum、そしてC++26リフレクション（std::meta）がマクロやルックアップテーブルなしでenumからstringへの変換をどう解決するか。", "inLanguage": "ja", "url": "https://light-city.github.io/stories_things/ja/cpp-things/enum/", "mainEntityOfPage": "https://light-city.github.io/stories_things/ja/cpp-things/enum/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/ja/#website"}, "datePublished": "2026-12-16", "dateModified": "2026-12-23"}</script>
       <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/ja/"}, {"@type": "ListItem", "position": 2, "name": "基礎から応用へ", "item": "https://light-city.github.io/stories_things/ja/cpp-things/"}, {"@type": "ListItem", "position": 3, "name": "C++ enum 列挙型 | C++那些事", "item": "https://light-city.github.io/stories_things/ja/cpp-things/enum/"}]}</script>
       <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "ja", "mainEntity": [{"@type": "Question", "name": "C++でenumをstringに変換するには？&amp;para;", "acceptedAnswer": {"@type": "Answer", "text": "C++26より前は標準的な方法がなく、ルックアップテーブル、テンプレート特殊化、Xマクロ、magic_enum などのライブラリから選ぶことになります。C++26の静的リフレクションはコンパイル時にメンバーを列挙して名前を直接読み取るため、これらの保守コストを一掃します。"}}, {"@type": "Question", "name": "標準ライブラリにenumからstringへの変換はありますか？&amp;para;", "acceptedAnswer": {"@type": "Answer", "text": "C++26までありません。ストリームと std::to_string は基礎の整数値しか整形しないため、どのプロジェクトも自分用のヘルパーを書くはめになってきました。"}}, {"@type": "Question", "name": "C++26リフレクションはいつから使えますか？&amp;para;", "acceptedAnswer": {"@type": "Answer", "text": "C++26は次期規格で、リフレクションはドラフト入り済み。EDGやClang explorerでは既にサンプルがコンパイルできます。本番コードではコンパイラの対応状況を追いかけ、ルックアップテーブルをフォールバックとして用意してください。"}}]}</script>
   </head>
@@ -5359,6 +5359,8 @@
       
         
       
+        
+      
     
     
       
@@ -5569,6 +5571,28 @@
   
   <span class="md-ellipsis">
     False Sharing とキャッシュライン
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cpp-concurrency/cpp-memory-order-guide/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Atomic Memory Ordering (memory_order)
     
   </span>
   
@@ -5975,7 +5999,7 @@
   
 
 
-<h1 id="c-enum">C++ enum 列挙型<a class="headerlink" href="#c-enum" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">基礎から応用へ</a><time datetime="2026-12-22">最終更新 2026-12-22</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
+<h1 id="c-enum">C++ enum 列挙型<a class="headerlink" href="#c-enum" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">基礎から応用へ</a><time datetime="2026-12-23">最終更新 2026-12-23</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
 <h2 id="_1">伝統的な挙動<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <p>列挙には次のような問題があります：</p>
 <ul>

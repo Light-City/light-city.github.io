@@ -1,6 +1,6 @@
 # C++ 仮想関数
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-things/virtual/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-things/virtual/) · 2026-12-23
 
 ## 1.仮想関数と実行時多態性
 

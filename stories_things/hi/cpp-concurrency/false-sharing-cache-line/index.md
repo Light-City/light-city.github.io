@@ -1,6 +1,6 @@
 # C++ False Sharing और cache line
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/cpp-concurrency/false-sharing-cache-line/) · 2026-10-12
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/cpp-concurrency/false-sharing-cache-line/) · 2026-12-23
 
 हाल में एक code देखा जिसमें alignment manually की गई थी, तो अध्ययन करते हैं कि alignment न करने पर क्या असर पड़ता है?
 
@@ -50,5 +50,3 @@ noSharing/real_time           1.16 ms        0.071 ms          578
 ```
 
 देखा जा सकता है कि noSharing ने बहुत अच्छे परिणाम दिए! Cache hit rate बहुत बढ़ गया, बेशक यहाँ perf से analyze करना और भी बेहतर होगा, L1 cache miss देखे जा सकते हैं।
-
-उपरोक्त उत्तर 知识星球 में अपडेट किए जा चुके हैं, साथ मिलकर चर्चा करने के लिए स्वागत है, comments में बात करें, धन्यवाद~

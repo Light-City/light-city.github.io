@@ -1,6 +1,6 @@
 # C++ vtable と vptr の仕組み
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-things/vptr-vtable/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-things/vptr-vtable/) · 2026-12-23
 
 ## 1.基礎理論
 

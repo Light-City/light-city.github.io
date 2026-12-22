@@ -104,7 +104,7 @@
       <meta name="twitter:title" content="Tipos de enumeração (enum) em C++ | C++那些事">
       <meta name="twitter:description" content="Tutorial de enum em C++: enums clássicos, enum class do C++11, enums dentro de classes e como a reflexão do C++26 (std::meta) finalmente resolve a conversão de enum para string sem macros nem tabelas de busca.">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Tipos de enumeração (enum) em C++ | C++那些事", "description": "Tutorial de enum em C++: enums clássicos, enum class do C++11, enums dentro de classes e como a reflexão do C++26 (std::meta) finalmente resolve a conversão de enum para string sem macros nem tabelas de busca.", "inLanguage": "pt", "url": "https://light-city.github.io/stories_things/pt/cpp-things/enum/", "mainEntityOfPage": "https://light-city.github.io/stories_things/pt/cpp-things/enum/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/pt/#website"}, "datePublished": "2026-12-16", "dateModified": "2026-12-22"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Tipos de enumeração (enum) em C++ | C++那些事", "description": "Tutorial de enum em C++: enums clássicos, enum class do C++11, enums dentro de classes e como a reflexão do C++26 (std::meta) finalmente resolve a conversão de enum para string sem macros nem tabelas de busca.", "inLanguage": "pt", "url": "https://light-city.github.io/stories_things/pt/cpp-things/enum/", "mainEntityOfPage": "https://light-city.github.io/stories_things/pt/cpp-things/enum/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/pt/#website"}, "datePublished": "2026-12-16", "dateModified": "2026-12-23"}</script>
       <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/pt/"}, {"@type": "ListItem", "position": 2, "name": "Fundamentos e além", "item": "https://light-city.github.io/stories_things/pt/cpp-things/"}, {"@type": "ListItem", "position": 3, "name": "Tipos de enumeração (enum) em C++ | C++那些事", "item": "https://light-city.github.io/stories_things/pt/cpp-things/enum/"}]}</script>
       <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "pt", "mainEntity": [{"@type": "Question", "name": "Como converto um enum para string em C++?&amp;para;", "acceptedAnswer": {"@type": "Answer", "text": "Antes do C++26 não existe forma padrão: escolha entre tabela de busca, especialização de templates, X-macros ou uma biblioteca como magic_enum. A reflexão estática do C++26 enumera os membros em compilação e lê o nome diretamente, eliminando a manutenção das quatro."}}, {"@type": "Question", "name": "A biblioteca padrão tem conversão embutida de enum para string?&amp;para;", "acceptedAnswer": {"@type": "Answer", "text": "Só no C++26. Streams e std::to_string formatam apenas o inteiro subjacente, e é por isso que todo projeto acaba escrevendo o próprio helper."}}, {"@type": "Question", "name": "Quando vou poder usar a reflexão do C++26?&amp;para;", "acceptedAnswer": {"@type": "Answer", "text": "O C++26 é o próximo padrão e a reflexão já está no draft; EDG e os explorers do Clang já compilam os exemplos. Para produção, acompanhe o suporte do compilador e mantenha uma tabela de busca como fallback."}}]}</script>
   </head>
@@ -5359,6 +5359,8 @@
       
         
       
+        
+      
     
     
       
@@ -5569,6 +5571,28 @@
   
   <span class="md-ellipsis">
     False sharing e linhas de cache
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cpp-concurrency/cpp-memory-order-guide/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Atomic Memory Ordering (memory_order)
     
   </span>
   
@@ -5975,7 +5999,7 @@
   
 
 
-<h1 id="tipos-de-enumeracao-enum-em-c">Tipos de enumeração (enum) em C++<a class="headerlink" href="#tipos-de-enumeracao-enum-em-c" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">Fundamentos e além</a><time datetime="2026-12-22">Última atualização 2026-12-22</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
+<h1 id="tipos-de-enumeracao-enum-em-c">Tipos de enumeração (enum) em C++<a class="headerlink" href="#tipos-de-enumeracao-enum-em-c" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">Fundamentos e além</a><time datetime="2026-12-23">Última atualização 2026-12-23</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
 <h2 id="comportamento-tradicional">Comportamento tradicional<a class="headerlink" href="#comportamento-tradicional" title="Permanent link">&para;</a></h2>
 <p>As enumerações têm os seguintes problemas:</p>
 <ul>

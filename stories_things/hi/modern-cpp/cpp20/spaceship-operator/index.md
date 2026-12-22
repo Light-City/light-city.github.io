@@ -1,12 +1,11 @@
 # C++20 थ्री-वे comparison ऑपरेटर <=>
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/modern-cpp/cpp20/spaceship-operator/) · 2026-10-12
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/modern-cpp/cpp20/spaceship-operator/) · 2026-12-23
 
 ## तीन प्रकार के ordering
 
 थ्री-वे comparison ऑपरेटर `<=>` को spaceship operator भी कहते हैं, इसके रिटर्न वैल्यू में तीन प्रकार के ordering होते हैं, नीचे gcc सोर्स कोड के नज़रिए गहराई से चर्चा करते हैं।
 
-नोट: आलसी लोगों के लिए, इस सेक्शन के उदाहरण 星球 पर अपडेट किए जा चुके हैं।
 
 उपयोग: `<=>`
 

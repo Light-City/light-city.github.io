@@ -1,6 +1,6 @@
 # Six Ways to Split a String in C++
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-guides/cpp-string-split-methods/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-guides/cpp-string-split-methods/) · 2026-12-23
 
 Different string-splitting techniques in C++ trade off **allocations, multi-character delimiter support, complexity, and thread safety**.
 

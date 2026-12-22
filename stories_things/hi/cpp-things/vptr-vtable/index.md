@@ -1,6 +1,6 @@
 # C++ vtable और vptr
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/cpp-things/vptr-vtable/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/cpp-things/vptr-vtable/) · 2026-12-23
 
 ## 1.बुनियादी सिद्धांत
 

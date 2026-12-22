@@ -1,12 +1,11 @@
 # Оператор трёхстороннего сравнения <=> в C++20
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/modern-cpp/cpp20/spaceship-operator/) · 2026-10-12
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/modern-cpp/cpp20/spaceship-operator/) · 2026-12-23
 
 ## Три вида упорядоченности
 
 Оператор трёхстороннего сравнения `<=>` называют также «оператором космического корабля»; его возвращаемое значение имеет три вида упорядоченности — ниже подробно разберём это с точки зрения исходников gcc.
 
-Примечание: для ленивых — примеры этого раздела уже выложены в сообществе (知识星球).
 
 Использование: `<=>`
 

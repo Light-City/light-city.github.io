@@ -1,12 +1,11 @@
 # C++20 Three-Way Comparison Operator <=>
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/modern-cpp/cpp20/spaceship-operator/) · 2026-10-13
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/modern-cpp/cpp20/spaceship-operator/) · 2026-12-23
 
 ## Three Orderings
 
 The three-way comparison operator `<=>`, also known as the spaceship operator, has three possible ordering return values. Let's dig into it from the gcc source code's point of view.
 
-Note: for the lazy version, the examples for this section have been updated in the Knowledge Planet.
 
 Usage: `<=>`
 

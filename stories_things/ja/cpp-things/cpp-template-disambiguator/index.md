@@ -1,6 +1,6 @@
 # C++ テンプレート曖昧性解消
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-things/cpp-template-disambiguator/) · 2026-10-12
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-things/cpp-template-disambiguator/) · 2026-12-23
 
 ## 1.背景
 
@@ -53,5 +53,3 @@ auto foo_is_a_template() {
 ```
 
 こうすると呼び出しは正しくテンプレート、foo<34>として解析されます。
-
-本節の完全なコードは星球で公開します。興味があればぜひご参加ください。よろしくお願いします！

@@ -1,6 +1,6 @@
 # C++ enum टाइप
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/cpp-things/enum/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/cpp-things/enum/) · 2026-12-23
 
 ## पारंपरिक व्यवहार
 

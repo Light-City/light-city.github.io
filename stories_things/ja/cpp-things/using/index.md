@@ -1,6 +1,6 @@
 # C++ using 宣言とエイリアス
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-things/using/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-things/using/) · 2026-12-23
 
 ## 基本的な使用法
 

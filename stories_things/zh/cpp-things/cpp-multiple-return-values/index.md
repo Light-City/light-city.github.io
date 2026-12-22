@@ -1,6 +1,6 @@
 # C++ 多返回值写法
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/cpp-multiple-return-values/) · 2026-12-16
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/cpp-multiple-return-values/) · 2026-12-23
 
 今天再提出一个比较经典的面试题：函数如何返回多个结果？你能想到几种办法？
 
@@ -18,7 +18,6 @@
 
 本篇文章将会给大家用不同的方法来解答这道题目，首先我们转化一下这个题目，使用`a / b`来模拟(下面不考虑被除数为0的场景)，返回商与余数。简单来说转化为一个函数返回商与余数有多少种办法？
 
-下面进入正文，注：本节的所有代码已首发于星球，感兴趣戳下方二维码即可。
 
 ## 1. 指针与引用
 

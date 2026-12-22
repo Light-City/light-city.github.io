@@ -1,6 +1,6 @@
 # C++ 位域
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/bit/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/bit/) · 2026-12-23
 
 ## Bit field 是什么？
 

@@ -7,7 +7,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Recently members of the Knowledge Planet community kept asking me whether I had any network-related projects, so I wrote a complete project based on modern C++ and managed with CMake.">
+        <meta name="description" content="Building a high-concurrency C++20 coroutine + Linux epoll HTTP server: stackless Task&lt;T&gt; promise_type, non-blocking AsyncReadAwaiter state machines, optimistic await_ready fast paths, and event-loop resumption.">
       
       
         <meta name="author" content="光城">
@@ -28,7 +28,7 @@
 
     
       
-        <title>C++20 Coroutine HTTP Server | C++那些事</title>
+        <title>Building a C++20 Coroutine + epoll HTTP Server | Stories About C++</title>
       
     
     
@@ -84,8 +84,8 @@
       <link rel="alternate" type="text/markdown" href="https://light-city.github.io/stories_things/cpp-projects/modern-cpp-http-server/index.md">
       <link rel="describedby" type="text/plain" href="https://light-city.github.io/stories_things/llms.txt">
       <meta property="og:type" content="article">
-      <meta property="og:title" content="C++20 Coroutine HTTP Server | C++那些事">
-      <meta property="og:description" content="Recently members of the Knowledge Planet community kept asking me whether I had any network-related projects, so I wrote a complete project based on modern C++ and managed with CMake.">
+      <meta property="og:title" content="Building a C++20 Coroutine + epoll HTTP Server | Stories About C++">
+      <meta property="og:description" content="Building a high-concurrency C++20 coroutine + Linux epoll HTTP server: stackless Task&lt;T&gt; promise_type, non-blocking AsyncReadAwaiter state machines, optimistic await_ready fast paths, and event-loop resumption.">
       <meta property="og:url" content="https://light-city.github.io/stories_things/cpp-projects/modern-cpp-http-server/">
       <meta property="og:site_name" content="C++那些事">
       <meta property="og:locale" content="en_US">
@@ -101,11 +101,11 @@
       <meta property="og:image:alt" content="C++那些事">
       <meta name="twitter:image:alt" content="C++那些事">
       <meta name="twitter:card" content="summary_large_image">
-      <meta name="twitter:title" content="C++20 Coroutine HTTP Server | C++那些事">
-      <meta name="twitter:description" content="Recently members of the Knowledge Planet community kept asking me whether I had any network-related projects, so I wrote a complete project based on modern C++ and managed with CMake.">
+      <meta name="twitter:title" content="Building a C++20 Coroutine + epoll HTTP Server | Stories About C++">
+      <meta name="twitter:description" content="Building a high-concurrency C++20 coroutine + Linux epoll HTTP server: stackless Task&lt;T&gt; promise_type, non-blocking AsyncReadAwaiter state machines, optimistic await_ready fast paths, and event-loop resumption.">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++20 Coroutine HTTP Server | C++那些事", "description": "Recently members of the Knowledge Planet community kept asking me whether I had any network-related projects, so I wrote a complete project based on modern C++ and managed with CMake.", "inLanguage": "en", "url": "https://light-city.github.io/stories_things/cpp-projects/modern-cpp-http-server/", "mainEntityOfPage": "https://light-city.github.io/stories_things/cpp-projects/modern-cpp-http-server/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/#website"}, "datePublished": "2026-10-13", "dateModified": "2026-10-13"}</script>
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "Hands-on Projects", "item": "https://light-city.github.io/stories_things/cpp-projects/"}, {"@type": "ListItem", "position": 3, "name": "C++20 Coroutine HTTP Server | C++那些事", "item": "https://light-city.github.io/stories_things/cpp-projects/modern-cpp-http-server/"}]}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Building a C++20 Coroutine + epoll HTTP Server | Stories About C++", "description": "Building a high-concurrency C++20 coroutine + Linux epoll HTTP server: stackless Task<T> promise_type, non-blocking AsyncReadAwaiter state machines, optimistic await_ready fast paths, and event-loop resumption.", "inLanguage": "en", "url": "https://light-city.github.io/stories_things/cpp-projects/modern-cpp-http-server/", "mainEntityOfPage": "https://light-city.github.io/stories_things/cpp-projects/modern-cpp-http-server/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/#website"}, "datePublished": "2026-10-13", "dateModified": "2026-12-23"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "Hands-on Projects", "item": "https://light-city.github.io/stories_things/cpp-projects/"}, {"@type": "ListItem", "position": 3, "name": "Building a C++20 Coroutine + epoll HTTP Server | Stories About C++", "item": "https://light-city.github.io/stories_things/cpp-projects/modern-cpp-http-server/"}]}</script>
   </head>
   
   
@@ -123,7 +123,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#c20-coroutine-http-server" class="md-skip">
+        <a href="#building-a-c20-coroutine-epoll-http-server" class="md-skip">
           Skip to content
         </a>
       
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              C++20 Coroutine HTTP Server | C++那些事
+              Building a C++20 Coroutine + epoll HTTP Server | Stories About C++
             
           </span>
         </div>
@@ -4803,9 +4803,18 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#a-modern-c-http-server" class="md-nav__link">
+  <a href="#1-non-blocking-epoll-awaiter-blueprint" class="md-nav__link">
     <span class="md-ellipsis">
-      A Modern C++ HTTP Server
+      1. Non-Blocking epoll Awaiter Blueprint
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-production-hardening-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Production Hardening Checklist
     </span>
   </a>
   
@@ -5277,6 +5286,8 @@
       
         
       
+        
+      
     
     
       
@@ -5487,6 +5498,28 @@
   
   <span class="md-ellipsis">
     False Sharing & Cache Lines
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cpp-concurrency/cpp-memory-order-guide/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Atomic Memory Ordering (memory_order)
     
   </span>
   
@@ -5778,9 +5811,18 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#a-modern-c-http-server" class="md-nav__link">
+  <a href="#1-non-blocking-epoll-awaiter-blueprint" class="md-nav__link">
     <span class="md-ellipsis">
-      A Modern C++ HTTP Server
+      1. Non-Blocking epoll Awaiter Blueprint
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-production-hardening-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Production Hardening Checklist
     </span>
   </a>
   
@@ -5815,39 +5857,48 @@
   
 
 
-<h1 id="c20-coroutine-http-server">C++20 Coroutine HTTP Server<a class="headerlink" href="#c20-coroutine-http-server" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">Hands-on Projects</a><time datetime="2026-10-13">Last updated 2026-10-13</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
-<h2 id="a-modern-c-http-server">A Modern C++ HTTP Server<a class="headerlink" href="#a-modern-c-http-server" title="Permanent link">&para;</a></h2>
-<p>Recently members of the Knowledge Planet community kept asking me whether I had any network-related projects, so I wrote a complete project based on modern C++ and managed with CMake.</p>
-<p>The project has the following features:</p>
+<h1 id="building-a-c20-coroutine-epoll-http-server">Building a C++20 Coroutine + <code>epoll</code> HTTP Server<a class="headerlink" href="#building-a-c20-coroutine-epoll-http-server" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">Hands-on Projects</a><time datetime="2026-12-23">Last updated 2026-12-23</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
+<p>Combining Linux <strong><code>epoll</code></strong> with <strong>C++20 stackless coroutines (<code>co_await</code>)</strong> gives you the throughput of non-blocking state-machine reactors with the readability of straight-line synchronous code — costing only tens of bytes per connection instead of an 8 MB OS thread stack.</p>
+<hr />
+<h2 id="1-non-blocking-epoll-awaiter-blueprint">1. Non-Blocking <code>epoll</code> Awaiter Blueprint<a class="headerlink" href="#1-non-blocking-epoll-awaiter-blueprint" title="Permanent link">&para;</a></h2>
+<p>Store <code>coroutine_handle&lt;&gt;::address()</code> directly inside <code>epoll_event.data.ptr</code> and attempt an optimistic non-blocking <code>recv()</code> inside <code>await_ready()</code> to skip suspension when bytes are already buffered in the kernel:</p>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">struct</span><span class="w"> </span><span class="nc">AsyncReadAwaiter</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">epfd</span><span class="p">;</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">fd</span><span class="p">;</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">span</span><span class="o">&lt;</span><span class="kt">char</span><span class="o">&gt;</span><span class="w"> </span><span class="n">buf</span><span class="p">;</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="kt">ssize_t</span><span class="w"> </span><span class="n">nread</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">await_ready</span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">        </span><span class="n">nread</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">::</span><span class="n">recv</span><span class="p">(</span><span class="n">fd</span><span class="p">,</span><span class="w"> </span><span class="n">buf</span><span class="p">.</span><span class="n">data</span><span class="p">(),</span><span class="w"> </span><span class="n">buf</span><span class="p">.</span><span class="n">size</span><span class="p">(),</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">nread</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="p">(</span><span class="n">errno</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">EAGAIN</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">errno</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">EWOULDBLOCK</span><span class="p">);</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">await_suspend</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">coroutine_handle</span><span class="o">&lt;&gt;</span><span class="w"> </span><span class="n">h</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">        </span><span class="n">epoll_event</span><span class="w"> </span><span class="n">ev</span><span class="p">{};</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">        </span><span class="n">ev</span><span class="p">.</span><span class="n">events</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">EPOLLIN</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">EPOLLONESHOT</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">EPOLLET</span><span class="p">;</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="w">        </span><span class="n">ev</span><span class="p">.</span><span class="n">data</span><span class="p">.</span><span class="n">ptr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">h</span><span class="p">.</span><span class="n">address</span><span class="p">();</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="w">        </span><span class="n">epoll_ctl</span><span class="p">(</span><span class="n">epfd</span><span class="p">,</span><span class="w"> </span><span class="n">EPOLL_CTL_MOD</span><span class="p">,</span><span class="w"> </span><span class="n">fd</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">ev</span><span class="p">);</span>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="w">    </span><span class="kt">ssize_t</span><span class="w"> </span><span class="nf">await_resume</span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">nread</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="n">nread</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">::</span><span class="n">recv</span><span class="p">(</span><span class="n">fd</span><span class="p">,</span><span class="w"> </span><span class="n">buf</span><span class="p">.</span><span class="n">data</span><span class="p">(),</span><span class="w"> </span><span class="n">buf</span><span class="p">.</span><span class="n">size</span><span class="p">(),</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">nread</span><span class="p">;</span>
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="p">};</span>
+</span></code></pre></div>
+<p>When <code>epoll_wait</code> fires on that socket, the event loop simply reconstructs and resumes the coroutine:</p>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">auto</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">coroutine_handle</span><span class="o">&lt;&gt;::</span><span class="n">from_address</span><span class="p">(</span><span class="n">events</span><span class="p">[</span><span class="n">i</span><span class="p">].</span><span class="n">data</span><span class="p">.</span><span class="n">ptr</span><span class="p">);</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">h</span><span class="p">.</span><span class="n">resume</span><span class="p">();</span>
+</span></code></pre></div>
+<hr />
+<h2 id="2-production-hardening-checklist">2. Production Hardening Checklist<a class="headerlink" href="#2-production-hardening-checklist" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Extensive use of modern C++ features</li>
-<li>C++20 related<ul>
-<li>cortouine</li>
-<li>concept</li>
-<li>std::format</li>
-<li>std::span</li>
+<li>Pass <strong><code>MSG_NOSIGNAL</code></strong> to <code>send()</code> (or ignore <code>SIGPIPE</code>) so broken client connections never terminate the server process.</li>
+<li>Overload <code>promise_type::operator new</code> with a thread-local freelist when compiler HALO cannot elide coroutine frame allocations.</li>
 </ul>
-</li>
-<li>C++17 related<ul>
-<li>if statement initializers</li>
-<li>structured bindings</li>
-<li>optional</li>
-</ul>
-</li>
-<li>Efficient event-driven mechanism</li>
-<li>Uses <code>epoll</code> to implement the event loop and manage large numbers of client connections. <code>epoll</code> is an efficient tool for handling high-concurrency I/O on the Linux platform; it can listen for events on multiple file descriptors simultaneously, effectively reducing system call overhead and improving the concurrency of I/O operations.</li>
-<li>The server listens for connection events via non-blocking <code>epoll_wait</code> in the main event loop, avoiding the performance bottlenecks of traditional blocking I/O.</li>
-<li>Coroutines and asynchronous programming</li>
-<li>Adopts C++20 coroutines to simplify the implementation of asynchronous tasks, providing a way of writing that resembles synchronous code and making the logic clearer. The project uses <code>co_await</code> to asynchronously read and write client data, reducing the overhead of thread context switching.</li>
-<li>Implements the two classes <code>SocketAwaiter</code> and <code>AsyncSocketOperation</code> to encapsulate asynchronous read and write operations on sockets, making it much simpler and more natural to write asynchronous processing code.</li>
-<li>Asynchronous handling of file I/O operations</li>
-<li>The server supports asynchronously reading the contents of HTML files. Asynchronous file reading is implemented with <code>std::async</code> to avoid blocking the main thread, so client requests can be responded to faster.</li>
-<li>When handling requests, the required files are read asynchronously and cached in memory, reducing the impact of I/O operations on performance.</li>
-<li>Non-blocking socket operations</li>
-<li>Uses <code>fcntl</code> to set sockets to non-blocking mode, ensuring that <code>accept</code> and <code>read/write</code> operations do not block the server's main thread. This is especially important in high-concurrency scenarios and can significantly improve the server's concurrent processing capability.</li>
-</ul>
-<p>Project preview:</p>
-<p>How to learn: detailed documentation + code are available; you can purchase it separately via the WeChat below or join the Knowledge Planet community.</p>
+<blockquote>
+<p>Related: <a href="../../modern-cpp/cpp20/cpp-coroutines/">Introduction to C++20 Coroutines</a> · <a href="../../modern-cpp/cpp20/cpp20-span/"><code>std::span</code> Design &amp; Pitfalls</a> · <a href="../../cpp-concurrency/libev-event-loop/">How the <code>libev</code> Event Loop Works</a></p>
+</blockquote>
 <h2 id="related-topics">Related Topics<a class="headerlink" href="#related-topics" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../cpp-short-url-demo/">C++ Short URL Service Demo</a></li>

@@ -1,6 +1,6 @@
 # C++ SIMD ベクトル化
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-concurrency/cpp-simd/) · 2026-10-12
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-concurrency/cpp-simd/) · 2026-12-23
 
 最近、ベクトル化関連の内容を見ていて、少し頭が痛くなったので、この機会に高性能SIMDプログラミングを学んでいきます。
 
@@ -170,5 +170,3 @@ rf_512 rotateGeneral(float* arr, int s) {
 その他にも例はあり、simdを使用することで、非常に興味深いアルゴリズムを実現でき、配列やバッチデータの処理を高速化できることがわかります。
 
 これからもsimdを学び続けていきます。一緒に頑張りましょう〜
-
-注：本節の完全なサンプルは知識星球で更新済みです。よろしくお願いします〜

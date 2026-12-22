@@ -1,6 +1,6 @@
 # C++ ref と reference_wrapper
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-things/std-ref-wrapper/) · 2026-10-12
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-things/std-ref-wrapper/) · 2026-12-23
 
 ## C++における std::cref、std::ref、std::reference_wrapper の深入理解
 
@@ -112,7 +112,6 @@ int main() {
 
 ## 4.Unwrap Demo
 
-ここで具体的なコード断片を示します。完全なコードは知識星球の内容を参照してください。
 
 ```cpp
 std::optional<std::reference_wrapper<const TransportStatusDetail>> Unwrap(const Status& status) {
@@ -142,5 +141,3 @@ int main() {
     return 0;
 }
 ```
-
-C++那些事について一緒に議論しましょう。より多くのプロジェクト／コンテンツについては、知識星球への参加を歓迎します。

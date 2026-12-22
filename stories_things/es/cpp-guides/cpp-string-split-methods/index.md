@@ -1,6 +1,6 @@
 # Seis métodos para dividir cadenas en C++
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-guides/cpp-string-split-methods/) · 2026-10-12
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-guides/cpp-string-split-methods/) · 2026-12-23
 
 Normalmente, al desarrollar, dividimos una cadena larga según un separador para obtener las subcadenas que queremos; todo el mundo dice que dividir cadenas en C++ no es tan cómodo, así que hoy resumimos 5 métodos para dividir cadenas.
 
@@ -12,7 +12,6 @@ Para facilitar la explicación en artículos posteriores, definimos primero un p
 
 - Valor de retorno: un array de cadenas
 
-Nota: versión para perezosos, puedes obtener el código completo en la comunidad 星球.
 
 ## 1. División con find
 

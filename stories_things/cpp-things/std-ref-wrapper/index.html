@@ -104,7 +104,7 @@
       <meta name="twitter:title" content="C++ ref and reference_wrapper | C++那些事">
       <meta name="twitter:description" content="In C++ programming, we sometimes need to pass references around without copying, or to use constant objects where a reference is required. To address these problems, the C++ standard library provides three useful tools: std::cref, std::ref and std::reference_wrapper…">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ ref and reference_wrapper | C++那些事", "description": "In C++ programming, we sometimes need to pass references around without copying, or to use constant objects where a reference is required. To address these problems, the C++ standard library provides three useful tools: std::cref, std::ref and std::reference_wrapper…", "inLanguage": "en", "url": "https://light-city.github.io/stories_things/cpp-things/std-ref-wrapper/", "mainEntityOfPage": "https://light-city.github.io/stories_things/cpp-things/std-ref-wrapper/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/#website"}, "datePublished": "2026-10-13", "dateModified": "2026-10-13"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ ref and reference_wrapper | C++那些事", "description": "In C++ programming, we sometimes need to pass references around without copying, or to use constant objects where a reference is required. To address these problems, the C++ standard library provides three useful tools: std::cref, std::ref and std::reference_wrapper…", "inLanguage": "en", "url": "https://light-city.github.io/stories_things/cpp-things/std-ref-wrapper/", "mainEntityOfPage": "https://light-city.github.io/stories_things/cpp-things/std-ref-wrapper/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/#website"}, "datePublished": "2026-10-13", "dateModified": "2026-12-23"}</script>
       <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "Fundamentals & Beyond", "item": "https://light-city.github.io/stories_things/cpp-things/"}, {"@type": "ListItem", "position": 3, "name": "C++ ref and reference_wrapper | C++那些事", "item": "https://light-city.github.io/stories_things/cpp-things/std-ref-wrapper/"}]}</script>
   </head>
   
@@ -5324,6 +5324,8 @@
       
         
       
+        
+      
     
     
       
@@ -5534,6 +5536,28 @@
   
   <span class="md-ellipsis">
     False Sharing & Cache Lines
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cpp-concurrency/cpp-memory-order-guide/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Atomic Memory Ordering (memory_order)
     
   </span>
   
@@ -5904,7 +5928,7 @@
   
 
 
-<h1 id="c-ref-and-reference_wrapper">C++ ref and reference_wrapper<a class="headerlink" href="#c-ref-and-reference_wrapper" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">Fundamentals &amp; Beyond</a><time datetime="2026-10-13">Last updated 2026-10-13</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
+<h1 id="c-ref-and-reference_wrapper">C++ ref and reference_wrapper<a class="headerlink" href="#c-ref-and-reference_wrapper" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">Fundamentals &amp; Beyond</a><time datetime="2026-12-23">Last updated 2026-12-23</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
 <h2 id="a-deep-dive-into-stdcref-stdref-and-stdreference_wrapper-in-c">A Deep Dive into std::cref, std::ref and std::reference_wrapper in C++<a class="headerlink" href="#a-deep-dive-into-stdcref-stdref-and-stdreference_wrapper-in-c" title="Permanent link">&para;</a></h2>
 <p>In C++ programming, we sometimes need to pass references around without copying, or to use constant objects where a reference is required. To address these problems, the C++ standard library provides three useful tools: <code>std::cref</code>, <code>std::ref</code> and <code>std::reference_wrapper</code>. This article takes a deep look at the purpose of these tools, their differences, and their practical applications.</p>
 <p>Besides, we know that in Rust an Unwrap method is often implemented. How do we do that in C++?</p>
@@ -5987,7 +6011,6 @@
 </span></code></pre></div>
 <p>In this example, <code>std::reference_wrapper</code> lets us wrap references in a container and then access and modify the original objects' values through the <code>get()</code> method.</p>
 <h2 id="4-unwrap-demo">4. Unwrap Demo<a class="headerlink" href="#4-unwrap-demo" title="Permanent link">&para;</a></h2>
-<p>Here is the concrete code snippet; for the complete code see the content on Knowledge Planet (zhishixingqiu).</p>
 <div class="language-cpp highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">reference_wrapper</span><span class="o">&lt;</span><span class="k">const</span><span class="w"> </span><span class="n">TransportStatusDetail</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">Unwrap</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Status</span><span class="o">&amp;</span><span class="w"> </span><span class="n">status</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="n">StatusDetail</span><span class="o">&gt;</span><span class="w"> </span><span class="n">detail</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">status</span><span class="p">.</span><span class="n">detail</span><span class="p">();</span>
 </span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">detail</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">nullopt</span><span class="p">;</span>
@@ -6015,7 +6038,6 @@
 </span><span id="__span-5-25"><a id="__codelineno-5-25" name="__codelineno-5-25" href="#__codelineno-5-25"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 </span><span id="__span-5-26"><a id="__codelineno-5-26" name="__codelineno-5-26" href="#__codelineno-5-26"></a><span class="p">}</span>
 </span></code></pre></div>
-<p>You are welcome to join the discussion of C++那些事. For more projects/content, welcome to join Knowledge Planet.</p>
 <h2 id="related-topics">Related Topics<a class="headerlink" href="#related-topics" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../cpp-string-abi-compatibility/">C++ string ABI Compatibility</a></li>

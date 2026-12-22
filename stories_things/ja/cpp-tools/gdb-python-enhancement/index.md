@@ -1,6 +1,6 @@
 # GDB Python 拡張デバッグ
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-tools/gdb-python-enhancement/) · 2026-10-12
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-tools/gdb-python-enhancement/) · 2026-12-23
 
 ## 0.はじめに
 
@@ -57,7 +57,6 @@ scssCopy code
 
 ## 2.実戦：どう書く？
 
-核心となるのは、これらのスクリプトをどのように書くかという点です。このスクリプトを通じて自分のコードを手軽に出力できるようにします。以下は実戦のセクションで、本節に関連するコードと資料は星球（コミュニティ）で更新されますので、ぜひフォローしてください：
 
 
 

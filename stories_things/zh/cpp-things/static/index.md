@@ -1,6 +1,6 @@
 # C++ static 详解：静态变量、静态成员与静态函数
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/static/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/static/) · 2026-12-23
 
 当与不同类型一起使用时，Static关键字具有不同的含义。我们可以使用static关键字：
 

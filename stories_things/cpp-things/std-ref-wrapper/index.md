@@ -1,6 +1,6 @@
 # C++ ref and reference_wrapper
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-things/std-ref-wrapper/) · 2026-10-13
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-things/std-ref-wrapper/) · 2026-12-23
 
 ## A Deep Dive into std::cref, std::ref and std::reference_wrapper in C++
 
@@ -112,7 +112,6 @@ In this example, `std::reference_wrapper` lets us wrap references in a container
 
 ## 4. Unwrap Demo
 
-Here is the concrete code snippet; for the complete code see the content on Knowledge Planet (zhishixingqiu).
 
 ```cpp
 std::optional<std::reference_wrapper<const TransportStatusDetail>> Unwrap(const Status& status) {
@@ -142,5 +141,3 @@ int main() {
     return 0;
 }
 ```
-
-You are welcome to join the discussion of C++那些事. For more projects/content, welcome to join Knowledge Planet.

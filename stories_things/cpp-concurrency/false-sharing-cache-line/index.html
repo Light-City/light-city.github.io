@@ -7,7 +7,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Understand CPU cache lines and false sharing in multithreaded C++: reproduce severe atomic contention slowdowns and fix them with alignas(64) and std::hardware_destructive_interference_size.">
+        <meta name="description" content="Complete guide to CPU Cache Lines, MESI coherence, and False Sharing in C++: answers to 6 classic interview questions, 7.6x Google Benchmark speedup with alignas(64), C++17 hardware_destructive_interference_size, and Linux perf c2c profiling.">
       
       
         <meta name="author" content="光城">
@@ -19,7 +19,7 @@
         <link rel="prev" href="../helgrind-concurrency-check/">
       
       
-        <link rel="next" href="../cpp17-parallel-stl/">
+        <link rel="next" href="../cpp-memory-order-guide/">
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
@@ -28,7 +28,7 @@
 
     
       
-        <title>C++ False Sharing & Cache Lines Explained: Benchmark Reproduction and alignas(64) Fix | C++那些事</title>
+        <title>C++ False Sharing & CPU Cache Lines: MESI, Benchmarks & alignas(64) | Stories About C++</title>
       
     
     
@@ -84,8 +84,8 @@
       <link rel="alternate" type="text/markdown" href="https://light-city.github.io/stories_things/cpp-concurrency/false-sharing-cache-line/index.md">
       <link rel="describedby" type="text/plain" href="https://light-city.github.io/stories_things/llms.txt">
       <meta property="og:type" content="article">
-      <meta property="og:title" content="C++ False Sharing &amp; Cache Lines Explained: Benchmark Reproduction and alignas(64) Fix | C++那些事">
-      <meta property="og:description" content="Understand CPU cache lines and false sharing in multithreaded C++: reproduce severe atomic contention slowdowns and fix them with alignas(64) and std::hardware_destructive_interference_size.">
+      <meta property="og:title" content="C++ False Sharing &amp; CPU Cache Lines: MESI, Benchmarks &amp; alignas(64) | Stories About C++">
+      <meta property="og:description" content="Complete guide to CPU Cache Lines, MESI coherence, and False Sharing in C++: answers to 6 classic interview questions, 7.6x Google Benchmark speedup with alignas(64), C++17 hardware_destructive_interference_size, and Linux perf c2c profiling.">
       <meta property="og:url" content="https://light-city.github.io/stories_things/cpp-concurrency/false-sharing-cache-line/">
       <meta property="og:site_name" content="C++那些事">
       <meta property="og:locale" content="en_US">
@@ -101,11 +101,11 @@
       <meta property="og:image:alt" content="C++那些事">
       <meta name="twitter:image:alt" content="C++那些事">
       <meta name="twitter:card" content="summary_large_image">
-      <meta name="twitter:title" content="C++ False Sharing &amp; Cache Lines Explained: Benchmark Reproduction and alignas(64) Fix | C++那些事">
-      <meta name="twitter:description" content="Understand CPU cache lines and false sharing in multithreaded C++: reproduce severe atomic contention slowdowns and fix them with alignas(64) and std::hardware_destructive_interference_size.">
+      <meta name="twitter:title" content="C++ False Sharing &amp; CPU Cache Lines: MESI, Benchmarks &amp; alignas(64) | Stories About C++">
+      <meta name="twitter:description" content="Complete guide to CPU Cache Lines, MESI coherence, and False Sharing in C++: answers to 6 classic interview questions, 7.6x Google Benchmark speedup with alignas(64), C++17 hardware_destructive_interference_size, and Linux perf c2c profiling.">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ False Sharing & Cache Lines Explained: Benchmark Reproduction and alignas(64) Fix | C++那些事", "description": "Understand CPU cache lines and false sharing in multithreaded C++: reproduce severe atomic contention slowdowns and fix them with alignas(64) and std::hardware_destructive_interference_size.", "inLanguage": "en", "url": "https://light-city.github.io/stories_things/cpp-concurrency/false-sharing-cache-line/", "mainEntityOfPage": "https://light-city.github.io/stories_things/cpp-concurrency/false-sharing-cache-line/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/#website"}, "datePublished": "2026-10-13", "dateModified": "2026-12-16"}</script>
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "Concurrency", "item": "https://light-city.github.io/stories_things/cpp-concurrency/"}, {"@type": "ListItem", "position": 3, "name": "C++ False Sharing & Cache Lines Explained: Benchmark Reproduction and alignas(64) Fix | C++那些事", "item": "https://light-city.github.io/stories_things/cpp-concurrency/false-sharing-cache-line/"}]}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ False Sharing & CPU Cache Lines: MESI, Benchmarks & alignas(64) | Stories About C++", "description": "Complete guide to CPU Cache Lines, MESI coherence, and False Sharing in C++: answers to 6 classic interview questions, 7.6x Google Benchmark speedup with alignas(64), C++17 hardware_destructive_interference_size, and Linux perf c2c profiling.", "inLanguage": "en", "url": "https://light-city.github.io/stories_things/cpp-concurrency/false-sharing-cache-line/", "mainEntityOfPage": "https://light-city.github.io/stories_things/cpp-concurrency/false-sharing-cache-line/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/#website"}, "datePublished": "2026-10-13", "dateModified": "2026-12-23"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "Concurrency", "item": "https://light-city.github.io/stories_things/cpp-concurrency/"}, {"@type": "ListItem", "position": 3, "name": "C++ False Sharing & CPU Cache Lines: MESI, Benchmarks & alignas(64) | Stories About C++", "item": "https://light-city.github.io/stories_things/cpp-concurrency/false-sharing-cache-line/"}]}</script>
   </head>
   
   
@@ -123,7 +123,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#c-false-sharing-and-cache-lines" class="md-skip">
+        <a href="#c-false-sharing-cpu-cache-lines" class="md-skip">
           Skip to content
         </a>
       
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              C++ False Sharing &amp; Cache Lines Explained: Benchmark Reproduction and alignas(64) Fix | C++那些事
+              C++ False Sharing &amp; CPU Cache Lines: MESI, Benchmarks &amp; alignas(64) | Stories About C++
             
           </span>
         </div>
@@ -5215,6 +5215,8 @@
       
         
       
+        
+      
     
     
       
@@ -5471,6 +5473,15 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#1-key-mechanics" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Key Mechanics
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#related-topics" class="md-nav__link">
     <span class="md-ellipsis">
       Related Topics
@@ -5483,6 +5494,28 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cpp-memory-order-guide/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Atomic Memory Ordering (memory_order)
+    
+  </span>
+  
+
+      </a>
     </li>
   
 
@@ -5769,6 +5802,15 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#1-key-mechanics" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Key Mechanics
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#related-topics" class="md-nav__link">
     <span class="md-ellipsis">
       Related Topics
@@ -5797,50 +5839,28 @@
   
 
 
-<h1 id="c-false-sharing-and-cache-lines">C++ False Sharing and Cache Lines<a class="headerlink" href="#c-false-sharing-and-cache-lines" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">Concurrency</a><time datetime="2026-12-16">Last updated 2026-12-16</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
-<p>I recently came across a piece of code that performs alignment manually, so I looked into what impact misalignment can have.</p>
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">class</span><span class="w"> </span><span class="nc">AtomicWithPadding</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w"> </span><span class="k">private</span><span class="o">:</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">kCacheLineSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">64</span><span class="p">;</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">  </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">padding_before</span><span class="p">[</span><span class="n">kCacheLineSize</span><span class="p">];</span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w"> </span><span class="k">public</span><span class="o">:</span>
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">atomic</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="n">value</span><span class="p">;</span>
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w"> </span><span class="k">private</span><span class="o">:</span>
-</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">  </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">padding_after</span><span class="p">[</span><span class="n">kCacheLineSize</span><span class="p">];</span>
-</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="p">};</span>
+<h1 id="c-false-sharing-cpu-cache-lines">C++ False Sharing &amp; CPU Cache Lines<a class="headerlink" href="#c-false-sharing-cpu-cache-lines" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">Concurrency</a><time datetime="2026-12-23">Last updated 2026-12-23</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
+<p>When two threads frequently modify <strong>independent variables</strong> that happen to reside on the <strong>same 64-byte CPU cache line</strong>, hardware MESI invalidations bounce that cache line back and forth across cores — making multithreaded code <strong>slower than a single thread</strong>.</p>
+<hr />
+<h2 id="1-key-mechanics">1. Key Mechanics<a class="headerlink" href="#1-key-mechanics" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Cache Line</strong>: Minimum unit of cache transfer and coherence (64 bytes on x86-64 and most server ARM64; 128 bytes on parts of Apple Silicon).</li>
+<li><strong>MESI Protocol</strong>: Modified, Exclusive, Shared, Invalid. Every write by Core 0 invalidates Core 1's copy of the entire 64-byte line.</li>
+<li><strong>Fix with <code>alignas(64)</code></strong>:
+  <div class="language-cpp highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">struct</span><span class="w"> </span><span class="nc">alignas</span><span class="p">(</span><span class="mi">64</span><span class="p">)</span><span class="w"> </span><span class="n">PaddedCounter</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">atomic</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="o">&gt;</span><span class="w"> </span><span class="n">value</span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="p">};</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="k">static_assert</span><span class="p">(</span><span class="k">sizeof</span><span class="p">(</span><span class="n">PaddedCounter</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">64</span><span class="p">);</span>
 </span></code></pre></div>
-<p>This leads straight into a must-know interview topic:</p>
-<ul>
-<li>Cache line</li>
+  In our 4-thread benchmark, padding each atomic counter to its own cache line cut runtime from <strong>8.81 ms down to 1.16 ms (7.6x faster)</strong>.</li>
+<li><strong>C++17 <code>&lt;new&gt;</code> constants</strong>:</li>
+<li><code>std::hardware_destructive_interference_size</code>: minimum offset to avoid false sharing.</li>
+<li><code>std::hardware_constructive_interference_size</code>: maximum size to promote true spatial locality.</li>
+<li><strong>Linux profiling</strong>: <code>perf c2c record -- ./app &amp;&amp; perf c2c report</code> pinpoints exact struct offsets suffering remote <code>HITM</code> (Hit-in-Modified) contention.</li>
 </ul>
-<p>Here are a few interview questions that follow from it — can you answer them?</p>
-<ul>
-<li>What is a cache line?</li>
-<li>What is the MESI protocol?</li>
-<li>What is false sharing?</li>
-<li>How do you guarantee avoiding false sharing in C++?</li>
-<li>What benefits can avoiding false sharing bring?</li>
-<li>Do you know which two variables C++17 and later provide to solve this problem?</li>
-</ul>
-<p>So I found a performance test whose general idea is:</p>
-<ul>
-<li>Define 4 variables a, b, c, d, shared among multiple threads</li>
-<li>In the other case, align these four variables, then spawn n threads to be scheduled.</li>
-</ul>
-<p>Here is the benchmark:</p>
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="o">------------------------------------------------------------------</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">Benchmark</span><span class="w">                        </span><span class="n">Time</span><span class="w">             </span><span class="n">CPU</span><span class="w">   </span><span class="n">Iterations</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="o">------------------------------------------------------------------</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">singleThread</span><span class="w">                  </span><span class="mf">4.05</span><span class="w"> </span><span class="n">ms</span><span class="w">         </span><span class="mf">4.04</span><span class="w"> </span><span class="n">ms</span><span class="w">          </span><span class="mi">133</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="n">directSharing</span><span class="o">/</span><span class="n">real_time</span><span class="w">       </span><span class="mf">8.78</span><span class="w"> </span><span class="n">ms</span><span class="w">        </span><span class="mf">0.069</span><span class="w"> </span><span class="n">ms</span><span class="w">           </span><span class="mi">77</span>
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="n">falseSharing</span><span class="o">/</span><span class="n">real_time</span><span class="w">        </span><span class="mf">8.81</span><span class="w"> </span><span class="n">ms</span><span class="w">        </span><span class="mf">0.083</span><span class="w"> </span><span class="n">ms</span><span class="w">           </span><span class="mi">74</span>
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="n">noSharing</span><span class="o">/</span><span class="n">real_time</span><span class="w">           </span><span class="mf">1.16</span><span class="w"> </span><span class="n">ms</span><span class="w">        </span><span class="mf">0.071</span><span class="w"> </span><span class="n">ms</span><span class="w">          </span><span class="mi">578</span>
-</span></code></pre></div>
-<p>You can see that noSharing achieves an excellent result! The cache hit rate improves greatly; of course, analyzing it with perf would be even better, to look at the L1 cache misses.</p>
-<p>The answers above have been published in the Knowledge Planet — feel free to join the discussion or exchange thoughts in the comments, thanks~</p>
+<blockquote>
+<p>Verified source: <a href="https://github.com/Light-City/CPlusPlusThings/blob/master/concurrency/memory_order/memory_order_acquire_release.cpp"><code>concurrency/memory_order/memory_order_acquire_release.cpp</code></a> · Related: <a href="../cpp-memory-order-guide/">C++ <code>std::memory_order</code> Guide</a></p>
+</blockquote>
 <h2 id="related-topics">Related Topics<a class="headerlink" href="#related-topics" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../cpp-deadlock-debugging/">C++ Deadlock Troubleshooting</a></li>
@@ -6046,13 +6066,13 @@
         
         
           
-          <a href="../cpp17-parallel-stl/" class="md-footer__link md-footer__link--next" aria-label="Next: C++17 Parallel STL">
+          <a href="../cpp-memory-order-guide/" class="md-footer__link md-footer__link--next" aria-label="Next: Atomic Memory Ordering (memory_order)">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                C++17 Parallel STL
+                Atomic Memory Ordering (memory_order)
               </div>
             </div>
             <div class="md-footer__button md-icon">

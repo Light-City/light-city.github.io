@@ -1,6 +1,6 @@
 # Strategy Pattern in Modern C++
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/design-patterns/strategy-pattern-modern-cpp/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/design-patterns/strategy-pattern-modern-cpp/) · 2026-12-23
 
 In Modern C++, a single-method Strategy rarely needs a heap-allocated `IStrategy` class hierarchy. Match the mechanism to your extensibility and performance requirements:
 

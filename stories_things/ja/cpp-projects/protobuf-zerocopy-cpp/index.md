@@ -1,6 +1,6 @@
 # Protobuf ZeroCopy シリアライズ
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-projects/protobuf-zerocopy-cpp/) · 2026-10-12
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-projects/protobuf-zerocopy-cpp/) · 2026-12-23
 
 ## 1.ZeroCopyStream
 
@@ -112,7 +112,6 @@ Username: user123
 Password: password
 ```
 
-この節はここまでです。以上の完全なコードは知識星球にあるので、rpc 関連の内容についてぜひ私と一緒に議論しましょう。
 
 ```
 (gdb) p	*dsr

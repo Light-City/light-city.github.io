@@ -1,6 +1,6 @@
 # Detección de errores de concurrencia con Helgrind
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-concurrency/helgrind-concurrency-check/) · 2026-10-12
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-concurrency/helgrind-concurrency-check/) · 2026-12-23
 
 ## C++那些事: detección de programación concurrente con helgrind
 
@@ -13,7 +13,6 @@ Normalmente, al escribir programas multihilo, solemos toparnos fácilmente con d
 
 La respuesta es sí: podemos usar helgrind, de valgrind, para detectar ambos problemas. Para que la explicación de este artículo fluya mejor, se introducen varios ejemplos.
 
-**Nota: los ejemplos completos y sus versiones corregidas ya están publicados en la comunidad 星球.**
 
 ## Interbloqueo
 

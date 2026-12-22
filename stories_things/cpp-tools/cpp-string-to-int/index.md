@@ -1,6 +1,6 @@
 # Converting `string` to `int` in C++
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-tools/cpp-string-to-int/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-tools/cpp-string-to-int/) · 2026-12-23
 
 When parsing integers in C++, legacy `atoi` cannot distinguish `"0"` from invalid input `"abc"` and triggers **Undefined Behavior on overflow**. Modern C++17 provides **`std::from_chars`** — zero-allocation, non-throwing, locale-independent, and 3–5x faster than `std::stoi`.
 

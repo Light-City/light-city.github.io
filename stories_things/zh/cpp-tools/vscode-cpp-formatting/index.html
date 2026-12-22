@@ -7,7 +7,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="本节从0开始讲解如何格式化自己的代码风格，所讲内容实用vscode插件。">
+        <meta name="description" content="现代 C++ 代码格式化完整配置指南：基于 clang-format + clangd 在 VS Code 中实现保存自动格式化（Format on Save）、项目级 .clang-format 规范定制以及 GitHub Actions CI 风格门禁检查。">
       
       
         <meta name="author" content="光城">
@@ -28,7 +28,7 @@
 
     
       
-        <title>VS Code 格式化 C++ 代码 | C++那些事</title>
+        <title>VS Code + clang-format 自动化格式化 C++ 代码与 CI 门禁实战 | C++那些事</title>
       
     
     
@@ -84,8 +84,8 @@
       <link rel="alternate" type="text/markdown" href="https://light-city.github.io/stories_things/zh/cpp-tools/vscode-cpp-formatting/index.md">
       <link rel="describedby" type="text/plain" href="https://light-city.github.io/stories_things/zh/llms.txt">
       <meta property="og:type" content="article">
-      <meta property="og:title" content="VS Code 格式化 C++ 代码 | C++那些事">
-      <meta property="og:description" content="本节从0开始讲解如何格式化自己的代码风格，所讲内容实用vscode插件。">
+      <meta property="og:title" content="VS Code + clang-format 自动化格式化 C++ 代码与 CI 门禁实战 | C++那些事">
+      <meta property="og:description" content="现代 C++ 代码格式化完整配置指南：基于 clang-format + clangd 在 VS Code 中实现保存自动格式化（Format on Save）、项目级 .clang-format 规范定制以及 GitHub Actions CI 风格门禁检查。">
       <meta property="og:url" content="https://light-city.github.io/stories_things/zh/cpp-tools/vscode-cpp-formatting/">
       <meta property="og:site_name" content="C++那些事">
       <meta property="og:locale" content="zh_CN">
@@ -102,11 +102,12 @@
       <meta name="twitter:image:alt" content="C++那些事">
       <link rel="alternate" type="application/rss+xml" title="C++那些事" href="https://light-city.github.io/stories_things/feed.xml">
       <meta name="twitter:card" content="summary_large_image">
-      <meta name="twitter:title" content="VS Code 格式化 C++ 代码 | C++那些事">
-      <meta name="twitter:description" content="本节从0开始讲解如何格式化自己的代码风格，所讲内容实用vscode插件。">
+      <meta name="twitter:title" content="VS Code + clang-format 自动化格式化 C++ 代码与 CI 门禁实战 | C++那些事">
+      <meta name="twitter:description" content="现代 C++ 代码格式化完整配置指南：基于 clang-format + clangd 在 VS Code 中实现保存自动格式化（Format on Save）、项目级 .clang-format 规范定制以及 GitHub Actions CI 风格门禁检查。">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "VS Code 格式化 C++ 代码 | C++那些事", "description": "本节从0开始讲解如何格式化自己的代码风格，所讲内容实用vscode插件。", "inLanguage": "zh", "url": "https://light-city.github.io/stories_things/zh/cpp-tools/vscode-cpp-formatting/", "mainEntityOfPage": "https://light-city.github.io/stories_things/zh/cpp-tools/vscode-cpp-formatting/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/zh/#website"}, "datePublished": "2026-10-13", "dateModified": "2026-10-13"}</script>
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/zh/"}, {"@type": "ListItem", "position": 2, "name": "工具篇", "item": "https://light-city.github.io/stories_things/zh/cpp-tools/"}, {"@type": "ListItem", "position": 3, "name": "VS Code 格式化 C++ 代码 | C++那些事", "item": "https://light-city.github.io/stories_things/zh/cpp-tools/vscode-cpp-formatting/"}]}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "VS Code + clang-format 自动化格式化 C++ 代码与 CI 门禁实战 | C++那些事", "description": "现代 C++ 代码格式化完整配置指南：基于 clang-format + clangd 在 VS Code 中实现保存自动格式化（Format on Save）、项目级 .clang-format 规范定制以及 GitHub Actions CI 风格门禁检查。", "inLanguage": "zh", "url": "https://light-city.github.io/stories_things/zh/cpp-tools/vscode-cpp-formatting/", "mainEntityOfPage": "https://light-city.github.io/stories_things/zh/cpp-tools/vscode-cpp-formatting/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/zh/#website"}, "datePublished": "2026-10-13", "dateModified": "2026-12-23"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/zh/"}, {"@type": "ListItem", "position": 2, "name": "工具篇", "item": "https://light-city.github.io/stories_things/zh/cpp-tools/"}, {"@type": "ListItem", "position": 3, "name": "VS Code + clang-format 自动化格式化 C++ 代码与 CI 门禁实战 | C++那些事", "item": "https://light-city.github.io/stories_things/zh/cpp-tools/vscode-cpp-formatting/"}]}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "VS Code + clang-format 自动化格式化 C++ 代码与 CI 门禁实战 | C++那些事", "inLanguage": "zh", "step": [{"@type": "HowToStep", "name": "1. 安装"}, {"@type": "HowToStep", "name": "2. 生成并定制项目级"}, {"@type": "HowToStep", "name": "3. 配置 VS Code 保存自动格式化（推荐"}, {"@type": "HowToStep", "name": "4. 命令行批量格式化与 GitHub Actions CI 门禁"}]}</script>
   </head>
   
   
@@ -124,7 +125,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#vs-code-c" class="md-skip">
+        <a href="#vs-code-clang-format-c" class="md-skip">
           跳转至
         </a>
       
@@ -162,7 +163,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              VS Code 格式化 C++ 代码 | C++那些事
+              VS Code + clang-format 自动化格式化 C++ 代码与 CI 门禁实战 | C++那些事
             
           </span>
         </div>
@@ -4329,36 +4330,36 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#cstep-by-step" class="md-nav__link">
+  <a href="#1-clang-format" class="md-nav__link">
     <span class="md-ellipsis">
-      《C++那些事》之Step by Step格式化代码风格
+      1. 安装 clang-format
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#0" class="md-nav__link">
+  <a href="#2-clang-format" class="md-nav__link">
     <span class="md-ellipsis">
-      0.导语
+      2. 生成并定制项目级 .clang-format
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#1" class="md-nav__link">
+  <a href="#3-vs-code-clangd" class="md-nav__link">
     <span class="md-ellipsis">
-      1.依赖
+      3. 配置 VS Code 保存自动格式化（推荐 clangd 或官方扩展）
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#2" class="md-nav__link">
+  <a href="#4-github-actions-ci" class="md-nav__link">
     <span class="md-ellipsis">
-      2.配置
+      4. 命令行批量格式化与 GitHub Actions CI 门禁
     </span>
   </a>
   
@@ -5308,6 +5309,8 @@
       
         
       
+        
+      
     
     
       
@@ -5518,6 +5521,28 @@
   
   <span class="md-ellipsis">
     C++ False Sharing 与缓存行
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cpp-concurrency/cpp-memory-order-guide/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    C++ memory_order 六种内存序
     
   </span>
   
@@ -5809,36 +5834,36 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#cstep-by-step" class="md-nav__link">
+  <a href="#1-clang-format" class="md-nav__link">
     <span class="md-ellipsis">
-      《C++那些事》之Step by Step格式化代码风格
+      1. 安装 clang-format
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#0" class="md-nav__link">
+  <a href="#2-clang-format" class="md-nav__link">
     <span class="md-ellipsis">
-      0.导语
+      2. 生成并定制项目级 .clang-format
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#1" class="md-nav__link">
+  <a href="#3-vs-code-clangd" class="md-nav__link">
     <span class="md-ellipsis">
-      1.依赖
+      3. 配置 VS Code 保存自动格式化（推荐 clangd 或官方扩展）
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#2" class="md-nav__link">
+  <a href="#4-github-actions-ci" class="md-nav__link">
     <span class="md-ellipsis">
-      2.配置
+      4. 命令行批量格式化与 GitHub Actions CI 门禁
     </span>
   </a>
   
@@ -5873,46 +5898,80 @@
   
 
 
-<h1 id="vs-code-c">VS Code 格式化 C++ 代码<a class="headerlink" href="#vs-code-c" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">工具篇</a><time datetime="2026-10-13">最后更新 2026-10-13</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
-<h2 id="cstep-by-step">《C++那些事》之Step by Step格式化代码风格<a class="headerlink" href="#cstep-by-step" title="Permanent link">&para;</a></h2>
-<h2 id="0">0.导语<a class="headerlink" href="#0" title="Permanent link">&para;</a></h2>
-<p>本节从0开始讲解如何格式化自己的代码风格，所讲内容实用vscode插件。</p>
-<h2 id="1">1.依赖<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
-<p>本次使用的是clang-format插件，具体安装比较简单：</p>
-<p>mac系统：</p>
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">brew</span><span class="w"> </span><span class="n">install</span><span class="w"> </span><span class="n">clang</span><span class="o">-</span><span class="n">format</span><span class="w">  </span><span class="err">#</span><span class="n">Mac</span><span class="w"> </span><span class="n">OS</span>
+<h1 id="vs-code-clang-format-c">VS Code + <code>clang-format</code> 格式化 C++ 代码实战指南<a class="headerlink" href="#vs-code-clang-format-c" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">工具篇</a><time datetime="2026-12-23">最后更新 2026-12-23</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
+<p>在多人协作的 C++ 工程中，人工争论大括号换行、指针星号靠左还是靠右、<code>#include</code> 排序纯属浪费精力。现代 C++ 团队的标准做法是：<strong>仓库根目录放一份 <code>.clang-format</code> + VS Code 保存自动格式化 + GitHub Actions CI 强校验</strong>。</p>
+<hr />
+<h2 id="1-clang-format">1. 安装 <code>clang-format</code><a class="headerlink" href="#1-clang-format" title="Permanent link">&para;</a></h2>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># macOS (Homebrew)</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>brew<span class="w"> </span>install<span class="w"> </span>clang-format
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c1"># Ubuntu / Debian</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>sudo<span class="w"> </span>apt<span class="w"> </span>update<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>clang-format
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="c1"># 验证版本（推荐 LLVM 15+）</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>clang-format<span class="w"> </span>--version
 </span></code></pre></div>
-<p>如果是ubuntu：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>apt install clang-format
+<p><em>(Windows 用户可直接通过 <code>winget install LLVM.LLVM</code> 或 Visual Studio Installer 勾选 Clang 工具集获得。)</em></p>
+<hr />
+<h2 id="2-clang-format">2. 生成并定制项目级 <code>.clang-format</code><a class="headerlink" href="#2-clang-format" title="Permanent link">&para;</a></h2>
+<p>在项目根目录导出主流预设（支持 <code>Google</code>、<code>LLVM</code>、<code>Chromium</code>、<code>Mozilla</code>、<code>WebKit</code>），再按团队习惯微调：</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>clang-format<span class="w"> </span>-style<span class="o">=</span>Google<span class="w"> </span>-dump-config<span class="w"> </span>&gt;<span class="w"> </span>.clang-format
 </span></code></pre></div>
-<p>Windows版本的，可以在这里下载：</p>
-<blockquote>
-<p><a href="https://llvm.org/builds/">https://llvm.org/builds/</a></p>
-</blockquote>
-<p>安装好之后，进行验证：</p>
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">clang</span><span class="o">-</span><span class="n">format</span><span class="w"> </span><span class="o">--</span><span class="n">version</span>
+<p>一份兼顾现代 C++17/20 可读性的精简生产级 <code>.clang-format</code> 模板（与 <code>CPlusPlusThings</code> 仓库同款）：</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">BasedOnStyle</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Google</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nt">Standard</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">c++20</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="nt">ColumnLimit</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">100</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="nt">IndentWidth</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="nt">AccessModifierOffset</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">-1</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="nt">PointerAlignment</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Left</span><span class="w">          </span><span class="c1"># int* p 而非 int *p</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="nt">DerivePointerAlignment</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="nt">SortIncludes</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CaseSensitive</span><span class="w">     </span><span class="c1"># 自动按字典序整理 #include</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="nt">AllowShortFunctionsOnASingleLine</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Inline</span>
 </span></code></pre></div>
-<p><strong>如果不想使用vscode的，可以直接clang-format裸命令使用也是可以的！</strong></p>
-<p>随后在vscode里面下载好以下两个插件：</p>
+<p>如果你想在某段精心排版的矩阵或宏表格上**临时禁止自动格式化**，只需加一行注释开关：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1">// clang-format off</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="k">constexpr</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">kIdentity</span><span class="p">[</span><span class="mi">16</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">    </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">    </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">    </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="p">};</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="c1">// clang-format on</span>
+</span></code></pre></div>
+<hr />
+<h2 id="3-vs-code-clangd">3. 配置 VS Code 保存自动格式化（推荐 <code>clangd</code> 或官方扩展）<a class="headerlink" href="#3-vs-code-clangd" title="Permanent link">&para;</a></h2>
+<p>现代 VS Code C++ 开发最推荐安装 <strong><code>llvm-vs-code-extensions.vscode-clangd</code></strong>（自带高性能 <code>clang-format</code> 引擎与精准代码跳转），并在项目的 <code>.vscode/settings.json</code> 中写入：</p>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="p">{</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">  </span><span class="nt">"[cpp]"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span><span class="nt">"editor.formatOnSave"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">    </span><span class="nt">"editor.defaultFormatter"</span><span class="p">:</span><span class="w"> </span><span class="s2">"llvm-vs-code-extensions.vscode-clangd"</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">  </span><span class="p">},</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">  </span><span class="nt">"C_Cpp.clang_format_style"</span><span class="p">:</span><span class="w"> </span><span class="s2">"file"</span><span class="p">,</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">  </span><span class="nt">"C_Cpp.clang_format_fallbackStyle"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Google"</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="p">}</span>
+</span></code></pre></div>
 <ul>
-<li>c/c++</li>
-<li>clang-format</li>
+<li><code>"file"</code> 表示自动向上逐层查找仓库里的 <code>.clang-format</code> 文件，确保团队所有人无论全局设置如何，格式化结果 <strong>100% 字节级一致</strong>。</li>
 </ul>
-<p>这两个在插件市场里面下载即可。</p>
-<p>安装完之后，需要做一些配置，见后文。</p>
-<h2 id="2">2.配置<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
-<p>vscode设置里面可以搜索Clang_format_style，默认是file，这里可以不用改，当然你也可以设置为其他的，这里我给大家看一下这里的默认值为file，它表示读取当前文件夹或父目录里面的<code>.clang-format</code>文件进行格式化。</p>
-<p>所以我们只需要生成这个文件即可，进入代码目录运行：</p>
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">clang</span><span class="o">-</span><span class="n">format</span><span class="w"> </span><span class="o">-</span><span class="n">style</span><span class="o">=</span><span class="n">google</span><span class="w"> </span><span class="o">-</span><span class="n">dump</span><span class="o">-</span><span class="n">config</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="p">.</span><span class="n">clang</span><span class="o">-</span><span class="n">format</span>
+<hr />
+<h2 id="4-github-actions-ci">4. 命令行批量格式化与 GitHub Actions CI 门禁<a class="headerlink" href="#4-github-actions-ci" title="Permanent link">&para;</a></h2>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># 本地一键格式化 src/ 和 include/ 下所有源文件</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>find<span class="w"> </span>src<span class="w"> </span>include<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span><span class="se">\(</span><span class="w"> </span>-name<span class="w"> </span><span class="s1">'*.cpp'</span><span class="w"> </span>-o<span class="w"> </span>-name<span class="w"> </span><span class="s1">'*.hpp'</span><span class="w"> </span>-o<span class="w"> </span>-name<span class="w"> </span><span class="s1">'*.h'</span><span class="w"> </span><span class="se">\)</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">  </span>-exec<span class="w"> </span>clang-format<span class="w"> </span>-i<span class="w"> </span><span class="o">{}</span><span class="w"> </span>+
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="c1"># CI 门禁只读检查（--dry-run --Werror：一旦发现有人未格式化即返回非 0 阻断合并！）</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>find<span class="w"> </span>src<span class="w"> </span>include<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span><span class="se">\(</span><span class="w"> </span>-name<span class="w"> </span><span class="s1">'*.cpp'</span><span class="w"> </span>-o<span class="w"> </span>-name<span class="w"> </span><span class="s1">'*.hpp'</span><span class="w"> </span>-o<span class="w"> </span>-name<span class="w"> </span><span class="s1">'*.h'</span><span class="w"> </span><span class="se">\)</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">  </span>-exec<span class="w"> </span>clang-format<span class="w"> </span>--dry-run<span class="w"> </span>--Werror<span class="w"> </span><span class="o">{}</span><span class="w"> </span>+
 </span></code></pre></div>
-<p>此时便会生成这个文件，这里采用google风格，你可以对这个文件自行修改。</p>
-<p>对照下图设置vscode里面的clang-format插件格式，最后在文件里面alt+shift+f便可以格式化文件了，为了不必每次都按这个快捷键，当文件保存之后就格式化，大家可以勾选format on save。</p>
+<blockquote>
+<p>相关阅读：<a href="../cmake-essentials/">CMake 入门与实战</a> · <a href="../gcc-flags-guide/">GCC 编译警告与优化选项详解</a></p>
+</blockquote>
 <h2 id="_1">相关主题<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <ul>
-<li><a href="../gcc-flags-guide/">GCC 编译选项详解</a></li>
 <li><a href="../cpp-string-to-int/">C++ string 转 int 五种方法对比：从 atoi/stoi 到 C++17 std::from_chars</a></li>
 <li><a href="../cpp-insights/">C++ Insights 编译期观察</a></li>
 <li><a href="../cpp-jupyter-notebook/">C++ Jupyter Notebook 交互</a></li>
+<li><a href="../stl-container-output/">C++ STL 容器快捷输出</a></li>
 </ul>
 
 

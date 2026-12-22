@@ -105,7 +105,7 @@
       <meta name="twitter:title" content="CPython 扩展开发笔记 | C++那些事">
       <meta name="twitter:description" content="本篇文章将会围绕最近给Apache提的一个feature为背景，展开讲讲CPython遇到的问题，以及尝试自己从0写一个库出来，代码也已经放星球了，感兴趣的同学可以去下载学习。">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "CPython 扩展开发笔记 | C++那些事", "description": "本篇文章将会围绕最近给Apache提的一个feature为背景，展开讲讲CPython遇到的问题，以及尝试自己从0写一个库出来，代码也已经放星球了，感兴趣的同学可以去下载学习。", "inLanguage": "zh", "url": "https://light-city.github.io/stories_things/zh/cpp-guides/cpython-extension-notes/", "mainEntityOfPage": "https://light-city.github.io/stories_things/zh/cpp-guides/cpython-extension-notes/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/zh/#website"}, "datePublished": "2026-10-13", "dateModified": "2026-10-13"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "CPython 扩展开发笔记 | C++那些事", "description": "本篇文章将会围绕最近给Apache提的一个feature为背景，展开讲讲CPython遇到的问题，以及尝试自己从0写一个库出来，代码也已经放星球了，感兴趣的同学可以去下载学习。", "inLanguage": "zh", "url": "https://light-city.github.io/stories_things/zh/cpp-guides/cpython-extension-notes/", "mainEntityOfPage": "https://light-city.github.io/stories_things/zh/cpp-guides/cpython-extension-notes/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/zh/#website"}, "datePublished": "2026-10-13", "dateModified": "2026-12-23"}</script>
       <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/zh/"}, {"@type": "ListItem", "position": 2, "name": "阅读与技巧", "item": "https://light-city.github.io/stories_things/zh/cpp-guides/"}, {"@type": "ListItem", "position": 3, "name": "CPython 扩展开发笔记 | C++那些事", "item": "https://light-city.github.io/stories_things/zh/cpp-guides/cpython-extension-notes/"}]}</script>
   </head>
   
@@ -5287,6 +5287,8 @@
       
         
       
+        
+      
     
     
       
@@ -5497,6 +5499,28 @@
   
   <span class="md-ellipsis">
     C++ False Sharing 与缓存行
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cpp-concurrency/cpp-memory-order-guide/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    C++ memory_order 六种内存序
     
   </span>
   
@@ -5834,8 +5858,7 @@
   
 
 
-<h1 id="cpython">CPython 扩展开发笔记<a class="headerlink" href="#cpython" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">阅读与技巧</a><time datetime="2026-10-13">最后更新 2026-10-13</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
-<p>本篇文章将会围绕最近给Apache提的一个feature为背景，展开讲讲CPython遇到的问题，以及尝试自己从0写一个库出来，代码也已经放星球了，感兴趣的同学可以去下载学习。</p>
+<h1 id="cpython">CPython 扩展开发笔记<a class="headerlink" href="#cpython" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">阅读与技巧</a><time datetime="2026-12-23">最后更新 2026-12-23</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
 <h2 id="0">0.背景<a class="headerlink" href="#0" title="Permanent link">&para;</a></h2>
 <p>最近在给apache arrow提的一个feature因为C++接口的变动引发其他语言的接口变动，一些测试也跟着需要修复。</p>
 <p>像PyArrow熟悉的人应该一点也不陌生，这次接口变动也需要修改这个库，因为是在一个仓库里的，不然ci过不了。而PyArrow的实现是通过CPython实现的，之前也没特别学习CPython，改出了一堆问题，其中遇到两个问题比较重要，这里记录一下。</p>

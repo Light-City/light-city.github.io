@@ -1,6 +1,6 @@
 # C++ const 全家桶
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/cpp-const-family/) · 2026-12-16
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/cpp-const-family/) · 2026-12-23
 
 大纲
 
@@ -10,7 +10,6 @@
   - consteval
   - constinit
 
-**注：本文所有代码示例已放星球。**
 
 ## 1.const
 

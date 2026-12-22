@@ -1,6 +1,6 @@
 # Funções inline em C++
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/pt/cpp-things/inline/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/pt/cpp-things/inline/) · 2026-12-23
 
 ## 1.Inline dentro da classe
 

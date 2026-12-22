@@ -104,7 +104,7 @@
       <meta name="twitter:title" content="C++ vtable and vptr Explained: How Virtual Dispatch Works | C++那些事">
       <meta name="twitter:description" content="To implement virtual functions, C++ uses a special form of late binding known as the virtual table. The virtual table is a lookup table used to resolve function calls in a dynamic/late-bound fashion. The virtual table goes by other names too, such as &quot;vtable&quot;, &quot;virtual function table&quot;, &quot;virtual method table&quot;, or &quot;dispatch table&quot;.">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ vtable and vptr Explained: How Virtual Dispatch Works | C++那些事", "description": "To implement virtual functions, C++ uses a special form of late binding known as the virtual table. The virtual table is a lookup table used to resolve function calls in a dynamic/late-bound fashion. The virtual table goes by other names too, such as \"vtable\", \"virtual function table\", \"virtual method table\", or \"dispatch table\".", "inLanguage": "en", "url": "https://light-city.github.io/stories_things/cpp-things/vptr-vtable/", "mainEntityOfPage": "https://light-city.github.io/stories_things/cpp-things/vptr-vtable/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/#website"}, "datePublished": "2026-10-13", "dateModified": "2026-12-22"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ vtable and vptr Explained: How Virtual Dispatch Works | C++那些事", "description": "To implement virtual functions, C++ uses a special form of late binding known as the virtual table. The virtual table is a lookup table used to resolve function calls in a dynamic/late-bound fashion. The virtual table goes by other names too, such as \"vtable\", \"virtual function table\", \"virtual method table\", or \"dispatch table\".", "inLanguage": "en", "url": "https://light-city.github.io/stories_things/cpp-things/vptr-vtable/", "mainEntityOfPage": "https://light-city.github.io/stories_things/cpp-things/vptr-vtable/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/#website"}, "datePublished": "2026-10-13", "dateModified": "2026-12-23"}</script>
       <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "Fundamentals & Beyond", "item": "https://light-city.github.io/stories_things/cpp-things/"}, {"@type": "ListItem", "position": 3, "name": "C++ vtable and vptr Explained: How Virtual Dispatch Works | C++那些事", "item": "https://light-city.github.io/stories_things/cpp-things/vptr-vtable/"}]}</script>
       <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "When is the vtable generated?&amp;para;", "acceptedAnswer": {"@type": "Answer", "text": "At compile time, one per class with virtual functions. Each object stores a single vptr to its class's table; dispatch at runtime is a lookup through that pointer."}}, {"@type": "Question", "name": "Do all classes have a vtable?&amp;para;", "acceptedAnswer": {"@type": "Answer", "text": "No. Only classes that declare (or inherit) virtual functions get one; plain data classes carry no vptr and no polymorphism overhead."}}, {"@type": "Question", "name": "Are virtual calls much slower than normal calls?&amp;para;", "acceptedAnswer": {"@type": "Answer", "text": "They add one level of indirection through the vptr; with modern branch prediction the gap is usually negligible. Only ultra-hot paths justify optimizing it away."}}]}</script>
   </head>
@@ -5332,6 +5332,8 @@
       
         
       
+        
+      
     
     
       
@@ -5542,6 +5544,28 @@
   
   <span class="md-ellipsis">
     False Sharing & Cache Lines
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cpp-concurrency/cpp-memory-order-guide/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Atomic Memory Ordering (memory_order)
     
   </span>
   
@@ -5921,7 +5945,7 @@
   
 
 
-<h1 id="c-vtable-and-vptr-explained-how-virtual-dispatch-works">C++ vtable and vptr Explained: How Virtual Dispatch Works<a class="headerlink" href="#c-vtable-and-vptr-explained-how-virtual-dispatch-works" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">Fundamentals &amp; Beyond</a><time datetime="2026-12-22">Last updated 2026-12-22</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
+<h1 id="c-vtable-and-vptr-explained-how-virtual-dispatch-works">C++ vtable and vptr Explained: How Virtual Dispatch Works<a class="headerlink" href="#c-vtable-and-vptr-explained-how-virtual-dispatch-works" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">Fundamentals &amp; Beyond</a><time datetime="2026-12-23">Last updated 2026-12-23</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
 <h2 id="1-basic-theory">1. Basic Theory<a class="headerlink" href="#1-basic-theory" title="Permanent link">&para;</a></h2>
 <p>To implement virtual functions, C++ uses a special form of late binding known as the virtual table. The virtual table is a lookup table used to resolve function calls in a dynamic/late-bound fashion. The virtual table goes by other names too, such as "vtable", "virtual function table", "virtual method table", or "dispatch table".</p>
 <p>The virtual table is actually quite simple, even if it is a little complicated to describe in words. First, <strong>every class that uses virtual functions (or is derived from a class that uses virtual functions) has its own virtual table</strong>. This table is simply a static array the compiler sets up at compile time. The virtual table contains one entry for each virtual function that can be called by objects of the class. Each entry in this table is just a function pointer pointing to the most-derived function accessible to that class.</p>

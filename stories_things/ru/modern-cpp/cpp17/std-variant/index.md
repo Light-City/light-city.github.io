@@ -1,10 +1,9 @@
 # std::variant в C++17
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/modern-cpp/cpp17/std-variant/) · 2026-10-12
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/modern-cpp/cpp17/std-variant/) · 2026-12-23
 
 Недавно придумал несколько интересных вопросов и решил сделать небольшое резюме — на сколько из них вы сможете ответить?
 
-Примечание: полные ответы будут раскрыты в сообществе (知识星球).
 
 **Вопрос 1: сколько конструкторов типов вызовет конструктор std::variant — 1, 2 или n?**
 

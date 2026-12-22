@@ -104,7 +104,7 @@
       <meta name="twitter:title" content="Detección de errores de concurrencia con Helgrind | C++那些事">
       <meta name="twitter:description" content="Normalmente, al escribir programas multihilo, solemos toparnos fácilmente con dos problemas:">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Detección de errores de concurrencia con Helgrind | C++那些事", "description": "Normalmente, al escribir programas multihilo, solemos toparnos fácilmente con dos problemas:", "inLanguage": "es", "url": "https://light-city.github.io/stories_things/es/cpp-concurrency/helgrind-concurrency-check/", "mainEntityOfPage": "https://light-city.github.io/stories_things/es/cpp-concurrency/helgrind-concurrency-check/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/es/#website"}, "datePublished": "2026-10-12", "dateModified": "2026-10-12"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Detección de errores de concurrencia con Helgrind | C++那些事", "description": "Normalmente, al escribir programas multihilo, solemos toparnos fácilmente con dos problemas:", "inLanguage": "es", "url": "https://light-city.github.io/stories_things/es/cpp-concurrency/helgrind-concurrency-check/", "mainEntityOfPage": "https://light-city.github.io/stories_things/es/cpp-concurrency/helgrind-concurrency-check/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/es/#website"}, "datePublished": "2026-12-23", "dateModified": "2026-12-23"}</script>
       <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/es/"}, {"@type": "ListItem", "position": 2, "name": "Concurrencia", "item": "https://light-city.github.io/stories_things/es/cpp-concurrency/"}, {"@type": "ListItem", "position": 3, "name": "Detección de errores de concurrencia con Helgrind | C++那些事", "item": "https://light-city.github.io/stories_things/es/cpp-concurrency/helgrind-concurrency-check/"}]}</script>
   </head>
   
@@ -5215,6 +5215,8 @@
       
         
       
+        
+      
     
     
       
@@ -5505,6 +5507,28 @@
   
   <span class="md-ellipsis">
     False sharing y líneas de caché
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cpp-memory-order-guide/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Atomic Memory Ordering (memory_order)
     
   </span>
   
@@ -5851,7 +5875,7 @@
   
 
 
-<h1 id="deteccion-de-errores-de-concurrencia-con-helgrind">Detección de errores de concurrencia con Helgrind<a class="headerlink" href="#deteccion-de-errores-de-concurrencia-con-helgrind" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">Concurrencia</a><time datetime="2026-10-12">Última actualización 2026-10-12</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
+<h1 id="deteccion-de-errores-de-concurrencia-con-helgrind">Detección de errores de concurrencia con Helgrind<a class="headerlink" href="#deteccion-de-errores-de-concurrencia-con-helgrind" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">Concurrencia</a><time datetime="2026-12-23">Última actualización 2026-12-23</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
 <h2 id="c-deteccion-de-programacion-concurrente-con-helgrind">C++那些事: detección de programación concurrente con helgrind<a class="headerlink" href="#c-deteccion-de-programacion-concurrente-con-helgrind" title="Permanent link">&para;</a></h2>
 <p>Normalmente, al escribir programas multihilo, solemos toparnos fácilmente con dos problemas:</p>
 <ul>
@@ -5860,7 +5884,6 @@
 </ul>
 <p>¿Existe alguna herramienta para detectar estos dos escenarios?</p>
 <p>La respuesta es sí: podemos usar helgrind, de valgrind, para detectar ambos problemas. Para que la explicación de este artículo fluya mejor, se introducen varios ejemplos.</p>
-<p><strong>Nota: los ejemplos completos y sus versiones corregidas ya están publicados en la comunidad 星球.</strong></p>
 <h2 id="interbloqueo">Interbloqueo<a class="headerlink" href="#interbloqueo" title="Permanent link">&para;</a></h2>
 <p>Supongamos que dos hilos retienen cada uno el bloqueo del otro; con esto podemos simular un interbloqueo, por ejemplo:</p>
 <div class="language-cpp highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kt">void</span><span class="w"> </span><span class="nf">thread_func1</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>

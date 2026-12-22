@@ -730,7 +730,7 @@ Concepts（`requires`）让模板约束成为一等公民：错误信息可读�
 
 # 现代 C++ 设计模式实战专题指南
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/design-patterns/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/design-patterns/) · 2026-12-23
 
 传统设计模式书籍（GoF）诞生于 C++98 之前，大量依赖裸指针、深层虚继承与手动 `new/delete`。在现代 C++（C++17/20/23）中，借助 `std::unique_ptr`、`std::weak_ptr`、`std::function`、`std::variant` 与编译期模板策略（Policy），我们可以用**更少的代码、零内存泄漏、甚至零虚表开销**落地经典设计模式。
 
@@ -1138,7 +1138,7 @@ void fast_copy_non_overlapping(const T* __restrict src, T* __restrict dst, std::
 
 # C++ 多态：虚函数、CRTP 与 variant
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-benchmarks/polymorphism-crtp-variant-virtual/) · 2026-10-13
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-benchmarks/polymorphism-crtp-variant-virtual/) · 2026-12-23
 
 ## C++多态性能测试：CRTP vs std::variant vs virtual
 
@@ -1162,7 +1162,6 @@ void fast_copy_non_overlapping(const T* __restrict src, T* __restrict dst, std::
 - gcc 13.2
 - clang17.0
 
-完整测试代码已放置**星球**，这里贴一下关键代码
 
 ```cpp
 class Shape {
@@ -1491,9 +1490,100 @@ Missing separate debuginfos, use: debuginfo-install libgcc-4.8.5-44.el7.x86_64 l
 
 ---
 
+# C++ `std::memory_order` 六种内存序深度详解
+
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-concurrency/cpp-memory-order-guide/) · 2026-12-23
+
+很多 C++ 工程师一写 `std::atomic` 就只能靠默认的 `memory_order_seq_cst`（顺序一致），一旦在开源库（如 Abseil、Folly、LevelDB、RocksDB）里看到满屏的 `memory_order_acquire`、`memory_order_release` 和 `memory_order_relaxed` 就心里发虚。其实只要抓住 **“CPU 为什么会乱序”** 和 **“Acquire-Release 配对路障”** 这两个核心模型，内存序就会变得非常清晰。
+
+---
+
+## 1. 为什么单靠“原子性”还不够？
+
+假设线程 1 准备数据并置标志位，线程 2 等待标志位后读取数据：
+
+```cpp
+std::string payload;
+std::atomic<bool> ready{false};
+
+// Thread 1 (Producer)
+payload = "hello";
+ready.store(true, std::memory_order_relaxed); // 危险！！
+
+// Thread 2 (Consumer)
+while (!ready.load(std::memory_order_relaxed)) {}
+assert(payload == "hello"); // 在 ARM / PowerPC 或编译器重排下可能直接崩溃！！
+```
+
+为什么 `ready` 明明是 `std::atomic`，断言还会失败？
+1. **编译器指令重排**：编译器分析单线程数据依赖时发现 `payload` 与 `ready` 是两个毫无关联的变量，完全合法地把 `ready = true` 提前到 `payload = "hello"` 之前执行！
+2. **CPU 硬件 Store Buffer 与乱序执行**：尤其在弱内存模型架构（**ARM64** / Apple Silicon / RISC-V）上，核心 1 对 `ready` 的写入可能比 `payload` 的多个字节更早对核心 2 可见。
+
+**结论**：`memory_order` 管的不只是当前这个原子变量自己，而是**“围绕这个原子操作前后的所有普通非原子内存读写，能不能越过它重排”**！
+
+---
+
+## 2. 六种内存序全景速查表
+
+| 内存序 | 允许的操作 | 核心语义与重排屏障 | x86-64 机器指令代价 | ARM64 v8 机器指令代价 |
+| :--- | :--- | :--- | :--- | :--- |
+| **`relaxed`** | 读 / 写 / RMW | **只保证该原子变量自身的原子性**，对周围其他变量零顺序约束 | 普通 `mov` / `lock xadd` | 普通 `ldr` / `str` |
+| **`acquire`** | 读 (`load`) | **获取屏障**：本线程中排在它**后面**的所有读写，绝不允许上移到它前面 | 普通 `mov`（x86 TSO 天然保证） | `ldar`（硬件加载获取） |
+| **`release`** | 写 (`store`) | **释放屏障**：本线程中排在它**前面**的所有读写，绝不允许下移到它后面 | 普通 `mov`（x86 TSO 天然保证） | `stlr`（硬件存储释放） |
+| **`acq_rel`** | 读改写 (`fetch_add`/`CAS`) | 同时具备 `acquire`（读阶段）与 `release`（写阶段）屏障 | `lock xadd` / `lock cmpxchg` | `ldaxr` + `stlxr` / LSE |
+| **`seq_cst`** | 读 / 写 / RMW（**默认**） | 在 `acq_rel` 基础上，额外强制**所有线程看到完全一致的全局单一修改总顺序** | 读为 `mov`，**写为 `xchg`/`mov+mfence`（贵！）** | `ldar` + `stlr` |
+| **`consume`** | 读（**不建议使用**） | 仅对有数据依赖的后续表达式保序；C++17 起标准委员会明确不建议使用（编译器直接退化为 `acquire`） | 等同 `acquire` | 等同 `acquire` |
+
+> **关键硬件洞察**：在 x86-64（强内存模型 TSO）上，`load(acquire)` 和 `store(release)` 生成的汇编与普通内存读写完全一样（**零硬件栅栏指令开销**，仅限制编译器不乱重排），而默认的 `store(seq_cst)` 却必须生成昂贵的带 `LOCK` 前缀 `xchg` 或 `mfence` 指令清空 Store Buffer！在 ARM64 上差距则更加显著。
+
+---
+
+## 3. 三种实战黄金模型
+
+### 模型一：`memory_order_relaxed` —— 纯统计计数器
+当只需要原子递增一个指标（如 QPS 计数、Prometheus Counter），**不拿这个计数器的值去同步任何其他业务内存**时，放心用 `relaxed`：
+
+```cpp
+metrics_requests.fetch_add(1, std::memory_order_relaxed);
+```
+
+### 模型二：`release` + `acquire` 配对 —— 无锁数据发布 / 自旋锁 / 引用计数
+当线程 A 写完业务数据后执行 **`x.store(val, memory_order_release)`**，线程 B 执行 **`x.load(memory_order_acquire)`** 并读到了线程 A 写入的那个 `val` 时，两者建立 **Synchronizes-With（同步关系）**：
+- **铁律保证**：线程 A 在 `store(release)` **之前**写入的所有内存（哪怕是普通 `std::string`、数组、结构体），对线程 B 在 `load(acquire)` **之后**的代码 **100% 可见**！
+
+```cpp
+// Thread A (发布数据)
+slot.payload  = "columnar-batch-42";
+slot.checksum = 42;
+slot.ready.store(true, std::memory_order_release); // 路障：上方写入绝不越过此线
+
+// Thread B (消费数据)
+while (!slot.ready.load(std::memory_order_acquire)) {} // 路障：下方读取绝不提前越过此线
+assert(slot.payload == "columnar-batch-42"); // 100% 保证成立！
+```
+
+这也是 **`std::shared_ptr` 控制块引用计数**的标准工业实现方式：
+- **引用计数 `+1`**：用 `fetch_add(1, memory_order_relaxed)`（新引用产生不依赖其他线程的新写入）；
+- **引用计数 `-1`**：必须用 **`fetch_sub(1, memory_order_acq_rel)`**！因为必须确保所有其他线程在释放引用前对对象成员的最后修改，对最终负责执行 `delete` 析构对象的那个线程完全可见！
+
+### 模型三：`memory_order_seq_cst` —— 多原子变量交叉协同或业务拿不准时
+只有在涉及 **2 个及以上独立原子变量**交叉判断（如 Dekker / Peterson 互斥算法、无锁任务窃取队列 `Work-Stealing Deque` 的 `top`/`bottom` 竞争边界）时，`acquire-release` 无法阻止“Store-Load”跨变量乱序，此时必须使用 `seq_cst` 或显式 `atomic_thread_fence(memory_order_seq_cst)`。
+
+---
+
+## 4. 工程实战守则
+
+1. **业务代码优先用 `std::mutex`**：不要在非热点路径过早手写无锁原子代码；
+2. **一旦决定用 `std::atomic`，默认保持 `seq_cst`**，直到火焰图（`perf`）证明该原子写确实是热点，再按“纯计数用 `relaxed`、单向发布/锁同步用 `acquire/release`”精准降级；
+3. **所有无锁与弱内存序代码必须跑通 [ThreadSanitizer (`-fsanitize=thread`)](https://light-city.github.io/stories_things/zh/cpp-memory-debug/sanitizers-asan-tsan-ubsan/index.md)**。
+
+> 配套可编译源码：[`concurrency/memory_order/memory_order_acquire_release.cpp`](https://github.com/Light-City/CPlusPlusThings/blob/master/concurrency/memory_order/memory_order_acquire_release.cpp) · 相关阅读：[C++ 伪共享与缓存行详解](https://light-city.github.io/stories_things/zh/cpp-concurrency/false-sharing-cache-line/index.md) · [C++ `std::thread` 与 `std::jthread` 指南](https://light-city.github.io/stories_things/zh/cpp-concurrency/std-thread-jthread-guide/index.md)
+
+---
+
 # C++ SIMD 向量化
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-concurrency/cpp-simd/) · 2026-10-13
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-concurrency/cpp-simd/) · 2026-12-23
 
 最近在看相关向量化的内容，看起来有点头大，借此机会，学习一下高性能SIMD编程。
 
@@ -1664,8 +1754,6 @@ rf_512 rotateGeneral(float* arr, int s) {
 
 后面会继续学习simd，一起加油吧~
 
-注：本节的完整示例已在星球更新，谢谢~
-
 ---
 
 # C++17 并行 STL
@@ -1816,48 +1904,65 @@ tbb::task_scheduler_init init(16);
 
 ---
 
-# C++ False Sharing 与缓存行
+# C++ 伪共享（False Sharing）与缓存行深度详解
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-concurrency/false-sharing-cache-line/) · 2026-12-16
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-concurrency/false-sharing-cache-line/) · 2026-12-23
 
-最近看到一段代码，手动做的对齐，于是研究一下不对齐又会带来什么影响？
+在多核并发程序中，明明两个线程操作的是**两个完全独立的变量**（没有任何逻辑竞争），吞吐量却比单线程还要慢好几倍——这就是多核 CPU 性能调优中最隐蔽的杀手：**伪共享（False Sharing）**。
 
-```cpp
-template <typename T>
-class AtomicWithPadding {
- private:
-  static constexpr int kCacheLineSize = 64;
-  uint8_t padding_before[kCacheLineSize];
+---
 
- public:
-  std::atomic<T> value;
+## 1. 六大核心面试问题逐一拆解
 
- private:
-  uint8_t padding_after[kCacheLineSize];
-};
+### Q1：什么是 Cache Line（缓存行）？
+CPU 缓存（L1/L2/L3）并不是按单个字节或单个 `int` 与主存交换数据的，而是以 **Cache Line（缓存行）** 为最小传输和一致性管理单位。在主流 x86-64 与大多数现代 ARM64 服务器上，一条缓存行通常为 **64 字节**（Apple Silicon M 系列部分层级为 128 字节）。当你读取一个 4 字节 `int` 时，紧挨着它的 60 字节邻居也会一并加载进 L1 Cache。
+
+### Q2：什么是 MESI 缓存一致性协议？
+多核 CPU 中每个物理核心都有私有的 L1/L2 缓存。为了保证各核看到一致的内存视图，硬件通过 **MESI 协议**维护每条缓存行的 4 种状态：
+- **M（Modified，已修改）**：仅当前核持有最新数据，尚未写回主存（脏行）；
+- **E（Exclusive，独占）**：仅当前核缓存该行，且与主存一致；
+- **S（Shared，共享）**：多个核同时只读缓存该行；
+- **I（Invalid，已失效）**：其他核修改了该行，本核副本作废，下次读取必须重新跨核/跨 L3 拉取。
+
+### Q3：什么是伪共享（False Sharing）？
+当两个互相独立的变量 `a` 和 `b` 恰好落在**同一条 64 字节缓存行**内，核心 0 高频修改 `a`，核心 1 高频修改 `b`：
+- 核心 0 每次写 `a`，硬件就必须发广播把核心 1 缓存中包含 `b` 的整条缓存行置为 **Invalid（失效）**；
+- 紧接着核心 1 写 `b`，又反过来把核心 0 的整条缓存行置为 **Invalid**；
+- 这条缓存行在两个核心之间疯狂来回弹跳（**Cache Line Ping-Pong**），每次跨核同步耗时数十个时钟周期，导致多核并行退化为比单线程更慢的硬件级串行争用！
+
+```text
+同一条 64-Byte Cache Line（伪共享灾难）:
+┌────────────────────┬────────────────────┬────────────────────┐
+│ Thread 0 写 count0 │ Thread 1 写 count1 │    其余 48 字节    │
+└────────────────────┴────────────────────┴────────────────────┘
+       ▲ 核心 0 写入导致整行失效 ◀──▶ 核心 1 写入导致整行失效 ▲
 ```
 
-这里便引出了大家面试的必考点：
-
-- Cache line
-
-于是有下面几个面试问题，你能答上来？
-
-- 什么是cache line?
-- 什么是MESI协议？
-- 什么是False sharing?
-- C++里面如何保证避免False sharing?
-- 避免False sharing可以带来什么好处？
-- 你知道C++17之后提供了哪两个变量解决这个问题？
-
-于是，找了个性能测试，大概实现是：
-
-- 定义4个变量，a、b、c、d，多线程进行共享
-- 另外是对这四个变量对齐，然后开n个线程去调度。
-
-下面是benchmark：
+### Q4 & Q5：C++ 中如何避免伪共享？能带来多大收益？
+通过 **缓存行对齐填充（`alignas(64)`）** 强制把不同线程高频写入的变量隔离到**各自独占的缓存行**中：
 
 ```cpp
+#include <atomic>
+#include <cstddef>
+
+// 坏写法：4 个计数器紧挨在一起（共 32 字节），全部挤在同一条 64B 缓存行！
+struct BadCounters {
+    std::atomic<std::size_t> a{0};
+    std::atomic<std::size_t> b{0};
+    std::atomic<std::size_t> c{0};
+    std::atomic<std::size_t> d{0};
+};
+
+// 好写法：每个计数器独占一条 64 字节缓存行，多核写入完全互不干扰！
+struct alignas(64) PaddedCounter {
+    std::atomic<std::size_t> value{0};
+};
+static_assert(sizeof(PaddedCounter) == 64);
+```
+
+在 4 线程并发累加的 Google Benchmark 实测中，消除伪共享后耗时从 **8.81 ms 骤降至 1.16 ms（提速 7.6 倍！）**：
+
+```text
 ------------------------------------------------------------------
 Benchmark                        Time             CPU   Iterations
 ------------------------------------------------------------------
@@ -1867,9 +1972,34 @@ falseSharing/real_time        8.81 ms        0.083 ms           74
 noSharing/real_time           1.16 ms        0.071 ms          578
 ```
 
-可以看到noSharing得到了非常好的效果！缓存命中率大大提高，当然这里用perf分析一下是更好的，可以看看L1 cache miss。
+### Q6：C++17 `<new>` 引入了哪两个标准常量？有什么工程注意事项？
+C++17 在 `<new>` 头文件中标准化了两个编译期常量：
+1. **`std::hardware_destructive_interference_size`**：避免**伪共享（破坏性干扰）**所需的最小偏移对齐字节数（通常为 64 或 128），用法：`alignas(std::hardware_destructive_interference_size)`；
+2. **`std::hardware_constructive_interference_size`**：利用**真共享局部性（建设性干扰）**、希望同一线程一起访问的关联字段塞进同一条缓存行的最大尺寸。
 
-以上答案在知识星球已更新，欢迎一起探讨，留言区交流，谢谢~
+> **实战注意**：在部分版本的 GCC 上直接使用 `hardware_destructive_interference_size` 会触发 `-Winterference-size` 警告（因为不同微架构 `-march` 下它的值可能改变，若暴露在公共头文件会影响库 ABI），并且早期 `libc++` 曾长期未定义该符号。因此在跨平台工程代码中，常采用如下兼容宏写法：
+> ```cpp
+> #ifdef __cpp_lib_hardware_interference_size
+> inline constexpr std::size_t kCacheLineSize = std::hardware_destructive_interference_size;
+> #else
+> inline constexpr std::size_t kCacheLineSize = 64;
+> #endif
+> ```
+
+---
+
+## 2. 线上如何用 `perf` 一锤定音抓出伪共享？
+
+在 Linux 生产环境怀疑存在伪共享时，不要盲猜，直接用内核自带的 **`perf c2c`（Cache-to-Cache）** 工具：
+
+```bash
+perf c2c record -g -- ./my_server
+perf c2c report --stdio
+```
+
+`perf c2c report` 会直接按 **`HITM`（Hit in Modified cache line of remote core，远端核脏缓存行命中次数）** 排序，精确打印出发生伪共享争用的结构体虚拟地址、字节偏移量与对应的源码行号！
+
+> 配套可编译源码：[`concurrency/memory_order/memory_order_acquire_release.cpp`](https://github.com/Light-City/CPlusPlusThings/blob/master/concurrency/memory_order/memory_order_acquire_release.cpp) · 相关阅读：[C++ 原子操作与六种内存序详解](https://light-city.github.io/stories_things/zh/cpp-concurrency/cpp-memory-order-guide/index.md) · [智能指针多线程引用计数争用](https://light-city.github.io/stories_things/zh/cpp-benchmarks/smart-pointer-overhead/index.md)
 
 ---
 
@@ -2015,7 +2145,7 @@ $2 = "ExecBatch\n    # Rows: 2\n    0: Array[null,4]\n    1: Array[true,false]\n
 
 # Helgrind 并发错误检测
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-concurrency/helgrind-concurrency-check/) · 2026-10-13
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-concurrency/helgrind-concurrency-check/) · 2026-12-23
 
 ## C++那些事之helgrind并发编程检测
 
@@ -2028,7 +2158,6 @@ $2 = "ExecBatch\n    # Rows: 2\n    0: Array[null,4]\n    1: Array[true,false]\n
 
 答案是有的，我们可以使用valgrind的helgrind工具检测这两个问题，为了使本文讲解的更加丝滑，引出了几个例子。
 
-**注：完整示例及修复示例已更新至星球。**
 
 ## 死锁
 
@@ -3576,7 +3705,7 @@ void optimistic_add() {
 
 # C++ 字符串六种分割方法全面对比
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-guides/cpp-string-split-methods/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-guides/cpp-string-split-methods/) · 2026-12-23
 
 C++ 标准库在 C++20 之前没有内置类似 Python `str.split()` 的单函数接口，因此在工程中衍生出多种写法。不同方案在**内存分配次数、时间复杂度、多字符分隔符支持与线程安全性**上差异悬殊。
 
@@ -3739,9 +3868,7 @@ std::vector<std::string> split_regex(const std::string& s, const std::regex& re)
 
 # CPython 扩展开发笔记
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-guides/cpython-extension-notes/) · 2026-10-13
-
-本篇文章将会围绕最近给Apache提的一个feature为背景，展开讲讲CPython遇到的问题，以及尝试自己从0写一个库出来，代码也已经放星球了，感兴趣的同学可以去下载学习。
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-guides/cpython-extension-notes/) · 2026-12-23
 
 ## 0.背景
 
@@ -4464,7 +4591,7 @@ std::vector<int> a(range.begin(), range.end());
 
 # C++ 避免默认构造函数
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-idioms/avoid-default-constructor/) · 2026-10-13
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-idioms/avoid-default-constructor/) · 2026-12-23
 
 在 C++ 中，有一些容器通过 `resize()` 方法调整大小时，默认构造函数会被调用，这可能并不是我们想要的行为。本文将介绍如何使用自定义分配器来控制这一过程，避免默认构造的调用。
 
@@ -4502,7 +4629,6 @@ vec.resize(10);
 
 那么本节就来研究一下这个强大的功能，如何让resize避免调用默认构造。
 
-注：篇幅有限，懒人版本节所有代码更新于星球。
 
 ## 1.resize剖析
 
@@ -5118,7 +5244,7 @@ A::smart_ptr<std::string> s4 = std::move(s1);
 
 # C++ 依赖注入（Dependency Injection）实战指南
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-idioms/dependency-injection-cpp/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-idioms/dependency-injection-cpp/) · 2026-12-23
 
 依赖注入（DI）的核心目标只有一个：**让业务逻辑不再硬编码创建外部基础设施（如网络客户端、数据库、时钟），从而支持零网络/零磁盘的确定性单元测试与灵活替换**。
 
@@ -5763,7 +5889,7 @@ using class_type_from_member_pointer = from_member_pointer<Ptr>::class_type;
 
 # C++ Mixin 惯用法
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-idioms/mixin-idiom/) · 2026-10-13
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-idioms/mixin-idiom/) · 2026-12-23
 
 大家好，我是光城，今天给大家分享C++那些事里面的一个惯用法：mixin
 
@@ -5792,7 +5918,6 @@ class Mixin : public Super... {
 };
 ```
 
-**注：本节的所有示例代码可从星球获取。**
 
 ## 示例1：缩放与旋转
 
@@ -7065,7 +7190,7 @@ ms_print massif.out.* | less
 
 # 手撕 C++ FnOnce
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-projects/cpp-fnonce-implementation/) · 2026-10-13
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-projects/cpp-fnonce-implementation/) · 2026-12-23
 
 ## 《C++那些事》手撕C++版本的Fn、FnOnce、FnMut
 
@@ -7192,7 +7317,6 @@ int main() {
 
 跑过之后可以顺手和 `std::function` 对比一下：把 `unique_ptr` 捕获塞进 `std::function` 直接编译不过（要求 CopyConstructible），而这正是这套实现存在的意义。
 
-完整代码已经放在星球，感兴趣获取即可。最后留两个思考题：
 
 （1）为什么 `FnOnce::operator()` 要加 `&&` 限定，不加会怎样？
 
@@ -7202,11 +7326,10 @@ int main() {
 
 # C++ gRPC 小项目
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-projects/cpp-grpc-demo/) · 2026-10-13
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-projects/cpp-grpc-demo/) · 2026-12-23
 
 ## C++那些事之grpc小Demo
 
-github上比较火的rpc有grpc、brpc，腾讯内部比较牛逼的trpc等等，这些rpc支持不同的语言、不同平台。今天来聊聊如何使用grpc，从一个简单的demo入手，整个项目使用CMake构建，一个非常标准的rpc项目管理，所有代码已更新至星球，获取方式见最后的二维码。
 
 ## 1.Step by Step 环境
 
@@ -7387,7 +7510,7 @@ Reversed string: !cprg dlrow olleh
 
 # C++ 进程间通信实战
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-projects/cpp-ipc-practice/) · 2026-10-13
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-projects/cpp-ipc-practice/) · 2026-12-23
 
 进程间通信是一个非常重要的话题，特别是像一些大型项目都有它的影子，例如：PostgreSQL使用了管道完成copy的进程间通信，那么本节也将基于这个主题，使用C++去搭建一个进程间通过管道通信的demo出来，本节将会结合前面几节讲的内容，给出一个比较完整的实战例子出来：
 
@@ -7395,7 +7518,6 @@ Reversed string: !cprg dlrow olleh
 - condition_variable
 - thread
 
-注：本节的完整代码会放在星球中。
 
 首先一个很简单的管道用法为：
 
@@ -7473,7 +7595,7 @@ Read from pipe: Hello pipe!
 
 # C++ 短链接服务 Demo
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-projects/cpp-short-url-demo/) · 2026-10-13
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-projects/cpp-short-url-demo/) · 2026-12-23
 
 真实的短链接相对来说比较复杂，例如：hash算法、放号系统等等。
 
@@ -7540,13 +7662,11 @@ string shortenedLink = shortener.shortenLink(originalLink, 8);
 https://www.google.com.hk/searchtXuOlOSt
 ```
 
-是不是很简单，本节的测试与完整代码已在星球更新，欢迎加入一起学习成长～
-
 ---
 
 # C++17 与 SQLite 统计目录大小
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-projects/cpp17-sqlite-folder-size/) · 2026-10-13
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-projects/cpp17-sqlite-folder-size/) · 2026-12-23
 
 ## 项目实战：使用 C++17 和 SQLite 实现文件夹大小计算与存储
 
@@ -7561,7 +7681,6 @@ https://www.google.com.hk/searchtXuOlOSt
 2. **将计算结果保存到 SQLite 数据库**，方便后续查询和分析。
 3. **可扩展性强**：你可以轻松修改项目，添加多线程支持、优化性能，或将结果存储到其他数据库中。
 
-**注：懒人版，完整代码已更新星球。**
 
 ### 项目实现步骤
 
@@ -7681,7 +7800,7 @@ sqlite> SELECT * FROM FolderSizes;
 
 # Google Benchmark 性能测试
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-projects/google-benchmark-cpp/) · 2026-10-13
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-projects/google-benchmark-cpp/) · 2026-12-23
 
 ## 《C++那些事》之开启你的BenchMark测试
 
@@ -7787,53 +7906,174 @@ BENCHMARK_MAIN();
 
 ## 3.总结
 
-本节Step by Step带大家学习google benchmark，并将其应用到我们自己的项目中，你可以在里面做很多有趣的事情，本节源码放入知识星球当中供大家学习，欢迎加入一起交流~
+---
+
+# C++20 协程 + `epoll` 高并发 HTTP 服务器实战
+
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-projects/modern-cpp-http-server/) · 2026-12-23
+
+传统基于 `epoll` 的异步 C++ 网络服务（如 Reactor 状态机回调）性能极高，但业务逻辑被迫拆成碎片化的 `on_readable` / `on_writable` 回调，极易陷入“回调地狱”。**C++20 无栈协程（Stackless Coroutines）** 让我们可以用**顺序同步代码的直观写法**，编译出零线程切换开销的 `epoll` 异步状态机。
 
 ---
 
-# C++20 协程 HTTP 服务器
+## 1. 整体架构：单/多线程 Reactor + `co_await` 挂起恢复
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-projects/modern-cpp-http-server/) · 2026-10-13
+```text
+┌──────────────────────────────────────────────────────────┐
+│  epoll_wait 事件循环 (EventLoop)                          │
+│    ├─ 就绪 fd 事件触发 ──▶ 取出绑定的 coroutine_handle<>  │
+│    └─ handle.resume() ──▶ 从上次 co_await 处无缝继续执行  │
+└──────────────────────────────────────────────────────────┘
+           ▲                                   │
+   注册 EPOLLIN + handle               遇到 EAGAIN 暂时无数据
+           │                                   ▼
+┌──────────────────────────────────────────────────────────┐
+│  handle_client(int client_fd) 协程                        │
+│    1. size_t n = co_await async_read(fd, buf);           │
+│    2. auto resp = build_http_response(std::string_view); │
+│    3. co_await async_write(fd, resp);                    │
+└──────────────────────────────────────────────────────────┘
+```
 
-## 现代 C++ HTTP 服务器
+为什么无栈协程比“一连接一线程”快得多？
+- 每个 Linux 线程栈默认占用 **8 MB 虚拟内存** 且切换需要陷入内核态；
+- 一个 C++20 无栈协程帧（Coroutine Frame）通常只有 **几十到几百字节**，挂起（suspend）与恢复（`resume()`）开销仅相当于**一次普通间接函数调用（纳秒级）**，单机轻松支撑数万并发长连接。
 
-最近星球小伙伴总是问我有没有网络相关的项目，于是写了一个基于现代C++ + CMake管理的完整项目。
+---
 
-该项目具备以下特性：
+## 2. 核心组件一：最小可用 `Task` 协程类型
 
-- 大量现代C++特性
-  - C++20相关
-    - cortouine
-    - concept
-    - std::format
-    - std::span
-  - C++17相关
-    - if语句初始化
-    - 结构化绑定
-    - optional
-- 高效的事件驱动机制
-  - 使用 `epoll` 实现事件循环，管理大量的客户端连接。`epoll` 是 Linux 平台上处理高并发 I/O 的高效工具，它可以同时监听多个文件描述符的事件，从而有效地减少系统调用开销，提高 I/O 操作的并发性。
-  - 服务器在主事件循环中通过非阻塞 `epoll_wait` 监听连接事件，避免了传统阻塞 I/O 带来的性能瓶颈。
-- 协程与异步编程
-  - 采用 C++20 协程简化异步任务的实现，提供了类似同步代码的写法，使代码逻辑更加清晰。项目中通过 `co_await` 异步读取和写入客户端数据，减少了线程上下文切换的开销。
-  - 实现了 `SocketAwaiter` 和 `AsyncSocketOperation` 两个类，用于封装套接字的异步读写操作，使得编写异步处理代码变得更加简洁和自然。
-- 文件 I/O 操作的异步处理
-  - 服务器支持异步读取 HTML 文件内容，通过 `std::async` 实现异步文件读取，避免阻塞主线程，从而更快地响应客户端请求。
-  - 在处理请求时，异步读取所需的文件并缓存到内存，减少了 I/O 操作对性能的影响。
-- 非阻塞套接字操作
-  - 使用 `fcntl` 将套接字设置为非阻塞模式，保证 `accept` 和 `read/write` 操作不会阻塞服务器的主线程。这在高并发场景下尤为重要，可以显著提高服务器的并发处理能力。
+```cpp
+#include <coroutine>
+#include <exception>
+#include <utility>
 
-项目效果：
+struct DetachedTask {
+    struct promise_type {
+        DetachedTask get_return_object() noexcept { return {}; }
+        std::suspend_never initial_suspend() noexcept { return {}; } // 创建后立即运行到首个阻塞点
+        std::suspend_never final_suspend() noexcept { return {}; }   // 协程结束自动销毁协程帧
+        void return_void() noexcept {}
+        void unhandled_exception() { std::terminate(); }
+    };
+};
+```
 
+---
 
+## 3. 核心组件二：对接非阻塞 Socket 与 `epoll` 的 `ReadAwaiter`
 
-学习方式：有详细的文档+代码，可以单独购买加下方微信或者加入星球即可。
+将客户端 `fd` 设为 `O_NONBLOCK` 后，封装一个满足 C++20 Awaitable 三要素（`await_ready`、`await_suspend`、`await_resume`）的读取等待器：
+
+```cpp
+#include <cerrno>
+#include <coroutine>
+#include <span>
+#include <sys/epoll.h>
+#include <sys/socket.h>
+#include <unistd.h>
+
+struct EpollScheduler {
+    int epfd;
+
+    void wait_readable(int fd, std::coroutine_handle<> h) const {
+        epoll_event ev{};
+        ev.events   = EPOLLIN | EPOLLONESHOT | EPOLLET;
+        ev.data.ptr = h.address(); // 直接把协程句柄指针存入 epoll 用户数据！
+        epoll_ctl(epfd, EPOLL_CTL_MOD, fd, &ev);
+    }
+};
+
+struct AsyncReadAwaiter {
+    const EpollScheduler& sched;
+    int fd;
+    std::span<char> buf;
+    ssize_t nread = -1;
+
+    // 1. 快路径优化：如果内核接收缓冲区已经有数据，根本不挂起协程，直接同步读走！
+    bool await_ready() noexcept {
+        nread = ::recv(fd, buf.data(), buf.size(), 0);
+        return nread >= 0 || (errno != EAGAIN && errno != EWOULDBLOCK);
+    }
+
+    // 2. 慢路径：当前无数据可读（EAGAIN），将当前协程句柄注册进 epoll 并挂起让出 CPU
+    void await_suspend(std::coroutine_handle<> h) const noexcept {
+        sched.wait_readable(fd, h);
+    }
+
+    // 3. 当 epoll_wait 唤醒并调用 handle.resume() 时，再次执行 recv 并把字节数返回给调用方
+    ssize_t await_resume() noexcept {
+        if (nread < 0) {
+            nread = ::recv(fd, buf.data(), buf.size(), 0);
+        }
+        return nread;
+    }
+};
+```
+
+> **性能关键点**：注意 `await_ready()` 里的**乐观非阻塞尝试读**！高吞吐压测下 socket 缓冲区往往已有请求到达，`await_ready()` 返回 `true` 可以省去一次 `epoll_ctl` 系统调用和一次协程挂起/恢复。
+
+---
+
+## 4. 核心组件三：像同步代码一样清晰但全异步的 HTTP 连接协程
+
+```cpp
+#include <array>
+#include <string_view>
+
+DetachedTask handle_http_client(const EpollScheduler& sched, int client_fd) {
+    std::array<char, 4096> req_buf{};
+
+    const ssize_t n = co_await AsyncReadAwaiter{sched, client_fd, req_buf};
+    if (n > 0) {
+        std::string_view req(req_buf.data(), static_cast<std::size_t>(n));
+        if (req.starts_with("GET ")) {
+            static constexpr std::string_view kOkResponse =
+                "HTTP/1.1 200 OK\r\n"
+                "Content-Type: text/plain; charset=utf-8\r\n"
+                "Content-Length: 19\r\n"
+                "Connection: close\r\n\r\n"
+                "Hello C++20 Coro!\r\n";
+            ::send(client_fd, kOkResponse.data(), kOkResponse.size(), MSG_NOSIGNAL);
+        }
+    }
+    ::close(client_fd);
+}
+```
+
+而在主线程事件循环中，驱动所有并发协程恢复只需要短短几行：
+
+```cpp
+epoll_event events[128];
+while (running) {
+    const int nfds = ::epoll_wait(epfd, events, 128, -1);
+    for (int i = 0; i < nfds; ++i) {
+        if (events[i].data.ptr == &listen_tag) {
+            // accept 新连接 -> fcntl 设 O_NONBLOCK -> epoll_ctl ADD -> 启动 handle_http_client()
+        } else {
+            // 恢复挂起在该 fd 上的协程！
+            auto h = std::coroutine_handle<>::from_address(events[i].data.ptr);
+            h.resume();
+        }
+    }
+}
+```
+
+---
+
+## 5. 生产级进阶优化方向
+
+1. **避免 `SIGPIPE` 杀进程**：向已对端关闭的 Socket `send` 数据时务必携带 `MSG_NOSIGNAL` 标志（或全局 `signal(SIGPIPE, SIG_IGN)`）。
+2. **协程帧内存池化（HALO 与自定义 `operator new`）**：在 `promise_type` 中重载 `operator new` / `operator delete` 接入线程本地 Arena/Slab 分配器，消除每次新建连接时的堆分配。
+3. **升级 `io_uring`（Linux 5.10+）**：将 `epoll + 非阻塞 read/write` 进一步升级为提交完成队列驱动的 `io_uring` Awaiter，连系统调用次数与文件 I/O 阻塞都能一并异步化。
+
+> 相关阅读：[C++20 协程入门详解](https://light-city.github.io/stories_things/zh/modern-cpp/cpp20/cpp-coroutines/index.md) · [C++20 `std::span` 设计与陷阱](https://light-city.github.io/stories_things/zh/modern-cpp/cpp20/cpp20-span/index.md) · [`libev` 事件循环原理](https://light-city.github.io/stories_things/zh/cpp-concurrency/libev-event-loop/index.md)
 
 ---
 
 # Protobuf ZeroCopy 序列化
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-projects/protobuf-zerocopy-cpp/) · 2026-10-13
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-projects/protobuf-zerocopy-cpp/) · 2026-12-23
 
 ## 1.ZeroCopyStream
 
@@ -7945,7 +8185,6 @@ Username: user123
 Password: password
 ```
 
-本节完，以上完整代码见知识星球，欢迎与我共同探讨rpc相关内容。
 
 
 
@@ -8355,7 +8594,7 @@ void popAndCal(const std::string& token) {
 
 # C++ 纯虚函数与抽象类
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/abstract/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/abstract/) · 2026-12-23
 
 ## 1.纯虚函数与抽象类
 
@@ -8492,67 +8731,84 @@ public:
 
 ---
 
-# C++ assert 断言
+# C++ `assert` 与 `static_assert` 断言完全指南
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/assert/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/assert/) · 2026-12-23
 
-## 1.第一个断言案例
+C++ 提供两套互补的契约断言机制：定义在 `<cassert>` 中的运行期宏 **`assert(expr)`**，以及无需头文件的编译期关键字 **`static_assert(expr)`**（C++11 引入，C++17 起可省略提示字符串）。
 
-断言，**是宏，而非函数**。
+---
 
-assert 宏的原型定义在 <assert.h>（C）、<cassert>（C++）中。其作用是如果它的条件返回错误，则终止程序执行。
+## 1. 运行期 `assert` vs 编译期 `static_assert` vs 异常
 
-可以通过定义 `NDEBUG` 来关闭 assert，**但是需要在源代码的开头，include <assert.h> 之前。**
+| 机制 | 检查时机 | Release (`-DNDEBUG`) 是否保留 | 适用目标 |
+| :--- | :---: | :---: | :--- |
+| **`static_assert`** | **编译期** | 始终生效（零运行期开销） | 类型大小/对齐契约、模板类型约束、平台位数假设 |
+| **`assert(expr)`** | 运行期（仅 Debug） | **被彻底移除！** | 捕获**绝不该发生的内部代码逻辑 Bug**（前置/后置不变量） |
+| **异常 / 错误码** | 运行期 | **始终保留** | 处理**预期可能发生的外部错误**（用户输入非法、网络超时、文件不存在） |
 
-```c
-void assert(int expression);
+---
+
+## 2. `assert` 的工作原理与头号线上事故陷阱
+
+`assert` **是预处理器宏，不是函数**。它的简化展开逻辑等价于：
+
+```cpp
+#ifdef NDEBUG
+#define assert(expr) ((void)0)
+#else
+#define assert(expr) ((expr) ? (void)0 : __assert_fail(#expr, __FILE__, __LINE__, __func__))
+#endif
 ```
 
-> 代码样例：[assert.c](https://github.com/Light-City/CPlusPlusThings/tree/master/basic_content/assert/assert.c)
-```c
-#include <stdio.h> 
-#include <assert.h> 
+- CMake 的 `Release` / `RelWithDebInfo` 构建类型会自动传入 `-DNDEBUG`，使所有 `assert(...)` 在预处理阶段直接蒸发为零指令。
 
-int main() 
-{ 
-    int x = 7; 
+### 致命陷阱：千万不要在 `assert()` 里写任何带副作用的代码！
 
-    /*  Some big code in between and let's say x  
-    is accidentally changed to 9  */
-    x = 9; 
+```cpp
+// 灾难代码：Debug 模式下测试一切正常；一发到线上 Release (-DNDEBUG)，send_packet() 根本不会被调用！！
+assert(send_packet(sock, buf) == 0);
 
-    // Programmer assumes x to be 7 in rest of the code 
-    assert(x==7); 
-
-    /* Rest of the code */
-
-    return 0; 
-} 
-```
-输出：
-```c
-assert: assert.c:13: main: Assertion 'x==7' failed.
-```
-可以看到输出会把源码文件，行号错误位置，提示出来！
-
-## 2.断言与正常错误处理
-
-+ 断言主要用于检查逻辑上不可能的情况。
-
->例如，它们可用于检查代码在开始运行之前所期望的状态，或者在运行完成后检查状态。与正常的错误处理不同，断言通常在运行时被禁用。
-
-+ 忽略断言，在代码开头加上：
-```c++
-#define NDEBUG          // 加上这行，则 assert 不可用
+// 正确写法：先把副作用结果存入变量，再对结果做 assert（用 [[maybe_unused]] 消除 Release 未使用变量警告）
+[[maybe_unused]] const int rc = send_packet(sock, buf);
+assert(rc == 0 && "send_packet invariant violated");
 ```
 
-> 样例代码：[ignore_assert.c](https://github.com/Light-City/CPlusPlusThings/tree/master/basic_content/assert/ignore_assert.c)
+> 小技巧：如上所示，利用字符串字面量为真值的特性写 `assert(ptr != nullptr && "Session pointer must be initialized")`，触发断言失败时能把可读提示直接连同文件名和行号一起打印到 `stderr`！
+
+---
+
+## 3. 编译期守门员：`static_assert`（C++11 / C++17）
+
+凡是能在编译期确定的类型大小、缓存行对齐或模板参数约束，一律优先用 `static_assert` 把 Bug 拦在上线前：
+
+```cpp
+#include <type_traits>
+
+struct alignas(64) CacheAlignedSlot {
+    int id;
+    double score;
+};
+
+// C++17 起可省略第二个字符串参数
+static_assert(sizeof(CacheAlignedSlot) == 64);
+static_assert(alignof(CacheAlignedSlot) == 64);
+
+template <typename T>
+void fast_serialize(const T& obj) {
+    static_assert(std::is_trivially_copyable_v<T>,
+                  "fast_serialize requires a trivially copyable type");
+    // ...
+}
+```
+
+> 配套源码：[`basic_content/assert/assert.c`](https://github.com/Light-City/CPlusPlusThings/blob/master/basic_content/assert/assert.c) · [`ignore_assert.c`](https://github.com/Light-City/CPlusPlusThings/blob/master/basic_content/assert/ignore_assert.c) · 相关阅读：[C++ 宏与条件编译](https://light-city.github.io/stories_things/zh/cpp-things/macro/index.md) · [C++20 Concepts 概念](https://light-city.github.io/stories_things/zh/modern-cpp/cpp20/cpp20-concepts/index.md)
 
 ---
 
 # C++ 位域
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/bit/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/bit/) · 2026-12-23
 
 ## Bit field 是什么？
 
@@ -8833,7 +9089,7 @@ Circle 对象内存布局:
 
 # C++ const 详解：常量、常量指针与指针常量的区别
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/const/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/const/) · 2026-12-23
 
 ## 1.const含义
 
@@ -9262,7 +9518,7 @@ const int* p 是指向常量的指针，指向的内容不可修改；int* const
 
 # C++ const 全家桶
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/cpp-const-family/) · 2026-12-16
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/cpp-const-family/) · 2026-12-23
 
 大纲
 
@@ -9272,7 +9528,6 @@ const int* p 是指向常量的指针，指向的内容不可修改；int* const
   - consteval
   - constinit
 
-**注：本文所有代码示例已放星球。**
 
 ## 1.const
 
@@ -9590,7 +9845,7 @@ If *expression* evaluates to a null pointer value, no destructors are called, an
 
 # C++ 多返回值写法
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/cpp-multiple-return-values/) · 2026-12-16
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/cpp-multiple-return-values/) · 2026-12-23
 
 今天再提出一个比较经典的面试题：函数如何返回多个结果？你能想到几种办法？
 
@@ -9608,7 +9863,6 @@ If *expression* evaluates to a null pointer value, no destructors are called, an
 
 本篇文章将会给大家用不同的方法来解答这道题目，首先我们转化一下这个题目，使用`a / b`来模拟(下面不考虑被除数为0的场景)，返回商与余数。简单来说转化为一个函数返回商与余数有多少种办法？
 
-下面进入正文，注：本节的所有代码已首发于星球，感兴趣戳下方二维码即可。
 
 ## 1. 指针与引用
 
@@ -10084,63 +10338,115 @@ ABI是C++升级以及编译过程中遇到的一个非常大的坑，希望可�
 
 ---
 
-# C++ 模板消歧
+# C++ `.template` 与 `typename` 模板消歧详解
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/cpp-template-disambiguator/) · 2026-10-13
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/cpp-template-disambiguator/) · 2026-12-23
 
-## 1.背景
-
-最近看到一段代码：
+在阅读 Apache Arrow、Eigen 或标准库模板源码时，经常能看到一行看似“语法诡异”的调用：
 
 ```cpp
- auto chunk_left = first_sort_key.template GetChunk<ArrayType>(left);
+auto chunk_left = first_sort_key.template GetChunk<ArrayType>(left);
 ```
 
-请问，这里的`.template`代表什么意义？
+为什么在 `.` 后面、成员函数名 `GetChunk` 前面，必须多写一个 **`template`** 关键字？如果删掉它，编译器为什么会报出一串匪夷所思的 `expected primary-expression before '>' token` 错误？
 
-本节将从实际例子出发，探讨这个意义。
+---
 
-## 2.template disambiguator
+## 1. 罪魁祸首：C++ 两阶段名称查找与 `<` 的语法二义性
 
-在C++中，当使用模板的依赖名称（dependent names）时，有时需要使用模板消除符（template disambiguator）来帮助编译器区分这些名称。所谓"dependent names"是指依赖于模板参数的类型或值，编译器不能在实例化模板之前确定它们的具体含义。这可能会导致编译器在解析这些名称时产生二义性。
+在模板定义阶段（第一阶段解析，尚未代入具体类型 `T` 时），如果某个对象的类型**依赖于模板参数 `T`**（即**依赖名称 Dependent Name**），编译器对 `T` 内部有什么成员一无所知。
 
-模板消除符(template disambiguator)使用关键字"template"来明确告诉编译器一个特定的名称是一个模板。这样编译器就可以正确地解析该名称，而不会产生二义性。
+根据 C++ 标准铁律，编译器对未知依赖成员**默认做两个保守假设**：
+1. 遇到 `T::Sub`：**默认假设 `Sub` 是一个静态变量/值，而不是类型**（除非你在前面加 `typename`！）；
+2. 遇到 `obj.GetChunk<ArrayType>(left)`：**默认假设 `GetChunk` 是一个普通成员变量，于是把后面的 `<` 当作“小于号运算符”来解析**！
 
-关键字template只能在操作符::(作用域解析)、->(通过指针访问成员)和.(成员访问)，以下都是有效的示例
-
-- T::template foo<X>();
-- s.template foo<X>();
-- this->template foo<X>();
-- typename T::template iterator<int>::value_type v;
-
-官方资料：
-
-> https://en.cppreference.com/w/cpp/language/dependent_name
-
-假设有下面这个代码，我们如果不加.template会得到什么？
+看看编译器眼里的灾难现场：
 
 ```cpp
-template <typename T>
-auto foo_is_not_a_template() {
-  // ((T::foo) < 34) > (::val())
-  return T::foo<34>::val();
+template <typename Key, typename ArrayType>
+auto bad_call(const Key& first_sort_key, int left) {
+    // 编译器尚未实例化 Key，默认把 GetChunk 当作变量，解析成：
+    // ((first_sort_key.GetChunk) < ArrayType) > (left)  —— 直接语法崩溃！
+    // return first_sort_key.GetChunk<ArrayType>(left); // 编译错误！
+
+    // 加上 .template 显式消歧：告诉编译器 GetChunk 是一个成员函数模板，后面的 < 是模板左尖括号！
+    return first_sort_key.template GetChunk<ArrayType>(left); // 编译通过！
 }
 ```
 
-上述会被解析为：((T::foo) < 34) > (::val())
+---
 
-对应的.template例子为：
+## 2. 完整可编译对比示例（覆盖 `.`、`->`、`::` 与 `typename` 组合）
+
+`template` 消歧符只能出现在 **`::`**、**`.`** 或 **`->`** 紧后方：
 
 ```cpp
-template <typename T>
-auto foo_is_a_template() {
-  return T::template foo<34>::val();
+#include <cassert>
+#include <cstddef>
+
+struct BufferBlock {
+    template <typename T>
+    struct Rebind {
+        using Ptr = T*;
+    };
+
+    template <typename T>
+    static constexpr T magic() noexcept {
+        return T{42};
+    }
+
+    template <typename T>
+    T read_as(int scale) const noexcept {
+        return static_cast<T>(scale * 10);
+    }
+};
+
+template <typename Block, typename Elem>
+Elem run_dependent_calls(const Block& blk, const Block* blk_ptr) {
+    // 1. 依赖作用域下的静态成员函数模板 -> ::template
+    constexpr Elem a = Block::template magic<Elem>();
+
+    // 2. 依赖对象实例调用成员函数模板 -> .template
+    Elem b = blk.template read_as<Elem>(2);
+
+    // 3. 依赖指针（包括模板派生类里的 this->）调用成员函数模板 -> ->template
+    Elem c = blk_ptr->template read_as<Elem>(3);
+
+    // 4. 终极组合：既是嵌套成员类模板（::template），取出的 ::Ptr 又是依赖类型（头部加 typename）！
+    typename Block::template Rebind<Elem>::Ptr p = nullptr;
+    (void)p;
+
+    return a + b + c;
+}
+
+int main() {
+    BufferBlock blk;
+    assert((run_dependent_calls<BufferBlock, int>(blk, &blk)) == 42 + 20 + 30);
 }
 ```
 
-这样便调用会正确解析为模版，foo<34>。
+---
 
-本节完整代码将会在星球公布，感兴趣加入即可，谢谢！
+## 3. 什么时候**不能**加 `.template`？
+
+只有在 `.` / `->` / `::` **左侧本身依赖于模板参数**时，才需要（且才允许）写 `.template`。如果对象已经是确定无疑的具体类型：
+
+```cpp
+BufferBlock concrete;
+// concrete 类型完全已知，编译器直接查表就知道 read_as 是模板，无需加 .template
+int x = concrete.read_as<int>(5);
+```
+
+*(注：在非依赖类型上多写 `.template` 在早期 C++ 标准中甚至是非法的，C++23 起才放宽了部分上下文限制，因此牢记**“只有左侧依赖模板参数时才加”**最稳妥。)*
+
+---
+
+## 4. `typename` vs `.template` 一秒区分口诀
+
+- 当编译器把**依赖类型**误当成变量时（例如 `T::value_type x;` 报错）👉 在最前面加 **`typename`**（`typename T::value_type x;`；注：C++20 P0634 已在 `using`、函数返回值、成员声明等纯类型上下文自动推导免写 `typename`）。
+- 当编译器把**依赖成员模板的 `<`** 误当成小于号时（例如 `obj.foo<int>()` 报错）👉 在 `.` / `->` / `::` 紧后面加 **`template`**（`obj.template foo<int>()`）。
+
+> 相关阅读：[STL `typename` 源码剖析](https://light-city.github.io/stories_things/zh/stl-source-analysis/typename/index.md) · [STL `traits` 类型萃取技法](https://light-city.github.io/stories_things/zh/stl-source-analysis/traits/index.md)
 
 ---
 
@@ -10282,7 +10588,7 @@ int main() {
 
 # C++ decltype 类型推导
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/decltype/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/decltype/) · 2026-12-23
 
 ## 1.基本使用
 decltype的语法是:
@@ -10419,7 +10725,7 @@ decltype(i++) var14 = i;//int i++返回右值
 
 # C++ enum 枚举类型
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/enum/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/enum/) · 2026-12-23
 
 ## 传统行为
 
@@ -10723,7 +11029,7 @@ int main() {
 
 # C++ extern 链接说明
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/extern/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/extern/) · 2026-12-23
 
 ## 1.C++与C编译区别
 
@@ -10934,7 +11240,7 @@ extern int add();
 
 # C++ friend 友元
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/friend/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/friend/) · 2026-12-23
 
 ## 0.概述
 
@@ -11048,7 +11354,7 @@ int main()
 
 # C++ inline 内联函数
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/inline/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/inline/) · 2026-12-23
 
 ## 1.类中内联
 
@@ -11532,7 +11838,7 @@ void generic_swap(T& a, T& b) {
 
 # C++ 指针与引用的区别详解
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/pointer-vs-reference/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/pointer-vs-reference/) · 2026-12-23
 
 ## 1.引用与指针
 
@@ -12017,7 +12323,7 @@ class Human {
 
 # C++ static 详解：静态变量、静态成员与静态函数
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/static/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/static/) · 2026-12-23
 
 当与不同类型一起使用时，Static关键字具有不同的含义。我们可以使用static关键字：
 
@@ -12441,7 +12747,7 @@ std::function 要求可调用对象可拷贝、赋值时拷贝；std::move_only_
 
 # C++ ref 与 reference_wrapper
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/std-ref-wrapper/) · 2026-10-13
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/std-ref-wrapper/) · 2026-12-23
 
 ## 深入理解 C++ 中的 std::cref、std::ref 和 std::reference_wrapper
 
@@ -12553,7 +12859,6 @@ int main() {
 
 ## 4.Unwrap Demo
 
-这里给出具体的代码段，其完整代码参见知识星球内容。
 
 ```cpp
 std::optional<std::reference_wrapper<const TransportStatusDetail>> Unwrap(const Status& status) {
@@ -12583,8 +12888,6 @@ int main() {
     return 0;
 }
 ```
-
-欢迎一起探讨C++那些事，更多项目/内容，欢迎加入知识星球。
 
 ---
 
@@ -12849,7 +13152,7 @@ int fibonacci_tail(int n) {
 
 # C++ this 指针
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/this/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/this/) · 2026-12-23
 
 ## 1.this指针
 
@@ -13051,7 +13354,7 @@ struct Packet {
 
 # C++ using 声明与别名
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/using/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/using/) · 2026-12-23
 
 ## 基本使用
 
@@ -13219,7 +13522,7 @@ void reserve(size_type _n) {
 
 # C++ virtual 虚函数
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/virtual/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/virtual/) · 2026-12-23
 
 ## 1.虚函数与运行多态
 
@@ -13320,7 +13623,7 @@ RTTI（Run-Time Type Identification)，通过运行时类型信息程序能够�
 
 # C++ volatile 关键字
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/volatile/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/volatile/) · 2026-12-23
 
 ## 1.volatile
 
@@ -13442,7 +13745,7 @@ return a * a;
 
 # C++ 虚函数表（vtable）与虚指针（vptr）机制详解
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/vptr-vtable/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/vptr-vtable/) · 2026-12-23
 
 ## 1.基础理论
 
@@ -14322,7 +14625,7 @@ jupyter-notebook
 
 # C++ `string` 转 `int` 五种方法全面对比
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-tools/cpp-string-to-int/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-tools/cpp-string-to-int/) · 2026-12-23
 
 将字符串解析为整数是高频基础操作，但许多老代码仍在使用的 `atoi` 在遇到非法输入或溢出时无法安全报错。现代 C++ 已经提供了性能与安全性兼备的零开销方案——**C++17 `std::from_chars`**。
 
@@ -14569,46 +14872,98 @@ vcpkg install dbg-macro
 
 ---
 
-# GDB 调试 C++ 程序
+# GDB 调试 C++ 程序实战指南
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-tools/gdb-debugging-guide/) · 2026-10-13
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-tools/gdb-debugging-guide/) · 2026-12-23
 
-当使用GNU Debugger（GDB）调试C代码时，你会发现它是UNIX系统上最受欢迎的调试器，用于调试C和C++程序。下面是一个简明易懂的使用GDB调试C代码的解释：
+在 Linux 服务端与底层系统开发中，GNU Debugger（**GDB**）依然是不可替代的终极排错工具——尤其在排查**无图形界面服务器崩溃（Core Dump）**、**内存被神秘篡改（Watchpoint）**和**多线程死锁挂起**时，熟练掌握十几条高频命令就能在几分钟内直达根因。
 
-首先，在命令行中切换到包含代码的当前文件夹，并运行以下命令：
+---
 
-gcc -g -Wall code.c -o output
+## 1. 编译期准备：给调试器留下足够符号信息
 
-其中，`-g`选项对于使用GDB工具是必要的。`-Wall`选项用于显示警告信息。这将创建一个名为"output"的可执行文件。
+如果编译时未携带 DWARF 调试符号，GDB 只能看到裸汇编地址而看不到源码行号与局部变量：
 
-然后，运行以下命令打开GDB对话框并从output文件中获取符号信息（或简单地说，设置整个环境以调试code.c）：
+```bash
+# 本地开发调试：保留完整宏定义（-g3）与帧指针，关闭优化避免变量被 <optimized out>
+g++ -std=c++17 -g3 -O0 -fno-omit-frame-pointer -Wall -Wextra main.cpp -o app
 
-gdb output
+# 生产/预发构建推荐：开启优化的同时保留调试符号（甚至可剥离成独立 .debug 文件）
+g++ -std=c++17 -g -O2 -fno-omit-frame-pointer main.cpp -o app_prod
+```
 
-使用以下命令可以帮助你进行调试：
+启动常用姿势：
+- 直接启动带参数程序：`gdb --args ./app --port 8080 --threads 4`
+- 启用源码分屏 TUI 视图：`gdb -tui ./app`（或在 GDB 内按 `Ctrl+X` 再按 `A` 随时切换）
+- 附着到正在运行的线上卡死进程：`gdb -p <PID>`
 
-- `list`：列出源代码。
-- `b x`：在x处设置断点。x可以是模块的名称或行号。例如，x可以是main等函数名称。
-- `r`：执行程序（直到断点），并提供结果。即，在断点处运行代码并生成结果。[如果有参数，则为r 参数1 参数2 参数3 ...]
-- `info breakpoints x`：给出断点x的详细信息。
-- `info breakpoints`：给出所有断点的详细信息。
-- `delete x`：删除断点x。
-- `disable x`和`enable x`：禁用和启用断点x。
-- `print p`：打印变量p的值。
-- `display p`：在每次运行后显示变量p的值（自动化整个过程）。
-- `c`：继续执行程序（跳过for循环等迭代）。使用`c-iter1`跳过第一次迭代，再次输入`c`跳过第二次迭代，依此类推。
-- 你还可以使用额外的条件，例如`b x if (y > m)`，意思是如果y的值大于m，则在第x行处设置断点。
-- GDB还可以在多个文件中设置断点。例如，如果program.c中调用了function.c中的一个函数，你可以使用`b function.c:x`在function.c的第x行设置断点。
-- `bt`：用于回溯代码执行的路径。`bt`会给出一个索引列表，显示代码经过的进程。例如：#0 进程0的描述，#1 进程1的描述，依此类推。其中，0是最近的进程。
-- 输入`f x`将跳转到进程x（`f 0`将跳转到进程0），并给出对应函数执行时的变量值。
-- `s`：用于进入函数并获取更多详细信息。
-- `next`：用于逐行执行代码。
+---
+
+## 2. 高频核心命令速查表
+
+| 调试动作 | GDB 命令（简写） | 实战技巧说明 |
+| :--- | :--- | :--- |
+| **打断点** | `b server.cpp:128` / `b MyClass::run` | 支持 `文件名:行号` 或完整 C++ 命名空间/类成员函数名 |
+| **条件断点** | `b 128 if req_id == 10086` | 循环上万次只在特定请求触发，大幅节省单步时间 |
+| **异常断点** | `catch throw` / `catch throw std::out_of_range` | **C++ 神技**：在异常抛出的第一现场立刻停住（而非等栈展开后丢失现场！） |
+| **运行 / 继续** | `r` (`run`) / `c` (`continue`) | `r` 重新启动；`c` 继续跑到下一个断点 |
+| **单步执行** | `n` (`next`) / `s` (`step`) / `finish` | `n` 步过函数；`s` 步入函数内部；`finish` 直接跑完当前函数并打印返回值 |
+| **查看调用栈** | `bt` / `bt full` / `f 2` | `bt full` 同时打印每层栈帧（Stack Frame）的所有局部变量；`f 2` 切换到第 2 层栈帧 |
+| **打印与监控** | `p vec` / `p *this` / `ptype obj` | GCC 自带 Python STL Pretty-Printer，直接优雅展开 `std::vector`、`std::map` 内容 |
+
+---
+
+## 3. 三大杀手级实战排错套路
+
+### 套路一：硬件观察点（Watchpoint）精准抓出“谁偷偷改坏了我的内存？”
+
+当某个成员变量或堆地址的值莫名其妙变成乱码，但代码里有几十处指针操作时，打普通断点犹如大海捞针。用 **硬件观察点 `watch`** 可以让 CPU 在该内存地址被写入的瞬间自动断住：
+
+```text
+(gdb) p &session->state
+$1 = (SessionState *) 0x7fff5fbff8c0
+(gdb) watch *(int*)0x7fff5fbff8c0     # 直接监控物理内存地址，不受局部变量作用域限制！
+Hardware watchpoint 2: *(int*)0x7fff5fbff8c0
+(gdb) c
+# 一旦任何线程改写这 4 个字节，GDB 立刻停下并同时打印 Old value、New value 与罪魁祸首行号！
+```
+*(配套扩展：`rwatch` 在被读取时断住；`awatch` 在被读或写时均断住。)*
+
+### 套路二：事后验尸 —— 分析线上段错误 `Core Dump`
+
+程序在线上崩溃退出后，无需复现，直接加载可执行文件与生成的 `core` 转储文件：
+
+```bash
+# 确保系统放开 core 文件大小限制
+ulimit -c unlimited
+
+# 加载崩溃现场
+gdb ./app_prod ./core.12345
+```
+
+进入 GDB 后只需三板斧：
+1. `bt full`：一眼看清崩溃在哪个线程、哪一行源码、当时的入参是什么；
+2. `f <frame_num>` + `info locals`：切到业务层栈帧检查空指针或越界下标；
+3. `disassemble /m`：当开启了 `-O2` 导致行号轻微漂移时，对照源码与寄存器（`info registers`）确认具体是哪个指针为 `0x0`。
+
+### 套路三：一秒定格多线程死锁（`thread apply all bt`）
+
+当线上 C++ 服务 CPU 跌到 `0%` 但请求全部卡死（典型死锁）时：
+
+```bash
+# 甚至无需进入交互界面，一条批处理命令导出所有线程调用栈后立刻脱离进程！
+gdb -batch -ex "thread apply all bt" -p <PID> > deadlock_stacks.txt
+```
+
+打开 `deadlock_stacks.txt` 搜索 `__lll_lock_wait` 或 `pthread_mutex_lock`，观察哪两个线程各自持有一把锁又在等待对方的锁，30 秒即可定位死锁环路。
+
+> 相关阅读：[GDB 多线程 All-Stop / Non-Stop 调试](https://light-city.github.io/stories_things/zh/cpp-concurrency/gdb-multi-thread-debug/index.md) · [GDB Python 扩展增强](https://light-city.github.io/stories_things/zh/cpp-tools/gdb-python-enhancement/index.md) · [LLDB 调试 C++ 程序](https://light-city.github.io/stories_things/zh/cpp-tools/lldb-debugging/index.md) · [ASan / TSan / UBSan 生产排错](https://light-city.github.io/stories_things/zh/cpp-memory-debug/sanitizers-asan-tsan-ubsan/index.md)
 
 ---
 
 # GDB Python 扩展调试
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-tools/gdb-python-enhancement/) · 2026-10-13
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-tools/gdb-python-enhancement/) · 2026-12-23
 
 ## 0.导语
 
@@ -14665,7 +15020,6 @@ scssCopy code
 
 ## 2.实战：如何编写？
 
-核心点在于我们如何编写这些脚本？通过这个脚本来方便打印出自己代码，下面是实战环节，关于本节的相关代码与资料将会更新在星球中，欢迎关注：
 
 
 
@@ -15565,72 +15919,106 @@ VecSeqNext (node=0x9fdc40) at src/backend/vecexecutor/nodeSeqscan.c:210
 
 ---
 
-# VS Code 格式化 C++ 代码
+# VS Code + `clang-format` 格式化 C++ 代码实战指南
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-tools/vscode-cpp-formatting/) · 2026-10-13
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-tools/vscode-cpp-formatting/) · 2026-12-23
 
-## 《C++那些事》之Step by Step格式化代码风格
+在多人协作的 C++ 工程中，人工争论大括号换行、指针星号靠左还是靠右、`#include` 排序纯属浪费精力。现代 C++ 团队的标准做法是：**仓库根目录放一份 `.clang-format` + VS Code 保存自动格式化 + GitHub Actions CI 强校验**。
 
-## 0.导语
+---
 
-本节从0开始讲解如何格式化自己的代码风格，所讲内容实用vscode插件。
+## 1. 安装 `clang-format`
 
-## 1.依赖
+```bash
+# macOS (Homebrew)
+brew install clang-format
 
-本次使用的是clang-format插件，具体安装比较简单：
+# Ubuntu / Debian
+sudo apt update && sudo apt install -y clang-format
 
-mac系统：
-
-```cpp
-brew install clang-format  #Mac OS
-```
-
-如果是ubuntu：
-
-```
-apt install clang-format
-```
-
-Windows版本的，可以在这里下载：
-
-> https://llvm.org/builds/
-
-安装好之后，进行验证：
-
-```cpp
+# 验证版本（推荐 LLVM 15+）
 clang-format --version
 ```
 
-**如果不想使用vscode的，可以直接clang-format裸命令使用也是可以的！**
+*(Windows 用户可直接通过 `winget install LLVM.LLVM` 或 Visual Studio Installer 勾选 Clang 工具集获得。)*
 
-随后在vscode里面下载好以下两个插件：
+---
 
-- c/c++
-- clang-format
+## 2. 生成并定制项目级 `.clang-format`
 
-这两个在插件市场里面下载即可。
+在项目根目录导出主流预设（支持 `Google`、`LLVM`、`Chromium`、`Mozilla`、`WebKit`），再按团队习惯微调：
 
-安装完之后，需要做一些配置，见后文。
-
-## 2.配置
-
-vscode设置里面可以搜索Clang_format_style，默认是file，这里可以不用改，当然你也可以设置为其他的，这里我给大家看一下这里的默认值为file，它表示读取当前文件夹或父目录里面的`.clang-format`文件进行格式化。
-
-所以我们只需要生成这个文件即可，进入代码目录运行：
-
-```cpp
-clang-format -style=google -dump-config > .clang-format
+```bash
+clang-format -style=Google -dump-config > .clang-format
 ```
 
-此时便会生成这个文件，这里采用google风格，你可以对这个文件自行修改。
+一份兼顾现代 C++17/20 可读性的精简生产级 `.clang-format` 模板（与 `CPlusPlusThings` 仓库同款）：
 
-对照下图设置vscode里面的clang-format插件格式，最后在文件里面alt+shift+f便可以格式化文件了，为了不必每次都按这个快捷键，当文件保存之后就格式化，大家可以勾选format on save。
+```yaml
+BasedOnStyle: Google
+Standard: c++20
+ColumnLimit: 100
+IndentWidth: 2
+AccessModifierOffset: -1
+PointerAlignment: Left          # int* p 而非 int *p
+DerivePointerAlignment: false
+SortIncludes: CaseSensitive     # 自动按字典序整理 #include
+AllowShortFunctionsOnASingleLine: Inline
+```
+
+如果你想在某段精心排版的矩阵或宏表格上**临时禁止自动格式化**，只需加一行注释开关：
+
+```cpp
+// clang-format off
+constexpr float kIdentity[16] = {
+    1, 0, 0, 0,
+    0, 1, 0, 0,
+    0, 0, 1, 0,
+    0, 0, 0, 1,
+};
+// clang-format on
+```
+
+---
+
+## 3. 配置 VS Code 保存自动格式化（推荐 `clangd` 或官方扩展）
+
+现代 VS Code C++ 开发最推荐安装 **`llvm-vs-code-extensions.vscode-clangd`**（自带高性能 `clang-format` 引擎与精准代码跳转），并在项目的 `.vscode/settings.json` 中写入：
+
+```json
+{
+  "[cpp]": {
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd"
+  },
+  "C_Cpp.clang_format_style": "file",
+  "C_Cpp.clang_format_fallbackStyle": "Google"
+}
+```
+
+- `"file"` 表示自动向上逐层查找仓库里的 `.clang-format` 文件，确保团队所有人无论全局设置如何，格式化结果 **100% 字节级一致**。
+
+---
+
+## 4. 命令行批量格式化与 GitHub Actions CI 门禁
+
+```bash
+# 本地一键格式化 src/ 和 include/ 下所有源文件
+find src include -type f \( -name '*.cpp' -o -name '*.hpp' -o -name '*.h' \) \
+  -exec clang-format -i {} +
+
+# CI 门禁只读检查（--dry-run --Werror：一旦发现有人未格式化即返回非 0 阻断合并！）
+find src include -type f \( -name '*.cpp' -o -name '*.hpp' -o -name '*.h' \) \
+  -exec clang-format --dry-run --Werror {} +
+```
+
+> 相关阅读：[CMake 入门与实战](https://light-city.github.io/stories_things/zh/cpp-tools/cmake-essentials/index.md) · [GCC 编译警告与优化选项详解](https://light-city.github.io/stories_things/zh/cpp-tools/gcc-flags-guide/index.md)
 
 ---
 
 # C++ 工厂模式与自注册表工厂（Self-Registering Factory）实战
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/design-patterns/factory-registry-pattern/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/design-patterns/factory-registry-pattern/) · 2026-12-23
 
 在存储引擎（压缩算法 `lz4`/`zstd`/`snappy`）、RPC 框架（序列化协议）与 AI 推理框架（算子注册 `REGISTER_KERNEL`）中，如果用传统的简单工厂写一个几百行的 `if-else` / `switch-case`，每次新增一种实现都要修改核心工厂文件并重新编译上游模块，严重违反**开闭原则（OCP）**。
 
@@ -15727,7 +16115,7 @@ const CodecRegistrar<ZstdCompressor> kRegZstd("zstd");
 
 # C++ 线程安全观察者模式：用 `std::weak_ptr` 根治悬空回调与死锁
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/design-patterns/observer-pattern-weak-ptr/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/design-patterns/observer-pattern-weak-ptr/) · 2026-12-23
 
 教科书上用 `std::vector<Observer*>` 裸指针实现的观察者模式，一旦放进真实多线程 C++ 服务里立刻会撞上**两大致命崩溃**：
 
@@ -16175,7 +16563,7 @@ public:
 
 # 现代 C++ 策略模式的四种实现：告别过度虚继承
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/design-patterns/strategy-pattern-modern-cpp/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/design-patterns/strategy-pattern-modern-cpp/) · 2026-12-23
 
 策略模式（Strategy Pattern）的本质是**把一组可互换的算法从上下文类中抽离出来**。在 Java 中你只能定义一个 `IStrategy` 接口再写一堆实现类；而在现代 C++ 中，你有 **4 种不同抽象成本的工具**，按场景精准选型能让代码精简一半且性能翻倍。
 
@@ -17887,7 +18275,7 @@ $$\text{sizeof(variant)} = \text{align\_up}\Big(\max_i \text{sizeof}(T_i) + \tex
 
 # C++17 结构化绑定
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/modern-cpp/cpp17/structured-bindings/) · 2026-10-13
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/modern-cpp/cpp17/structured-bindings/) · 2026-12-23
 
 在聊结构化绑定之前，有几个面试问题，看看你会不会？
 
@@ -17897,7 +18285,6 @@ $$\text{sizeof(variant)} = \text{align\_up}\Big(\max_i \text{sizeof}(T_i) + \tex
 
 这几个题目估计没几个人能答上来，题目与答案网上也都没有，基于这些问题，我们引出本文的内容：如何为自定义类型支持结构化绑定，里面有哪些坑？
 
-**注：懒人版，答案与代码已放星球。**
 
 为了让本文的内容更加丝滑，从示例出发。
 
@@ -18007,13 +18394,12 @@ auto& [id, data] = f;
 
 # C++17 模板 auto 推导
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/modern-cpp/cpp17/template-auto-deduction/) · 2026-10-13
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/modern-cpp/cpp17/template-auto-deduction/) · 2026-12-23
 
 ## C++之万物皆可auto
 
 C++17引入了许多旨在提高代码表达性并减少模板代码冗余的功能。其中一个显著的增强是使用`auto`关键字声明非类型模板参数的能力。在某些场景，这个特性特别方便，因为它消除了显式类型声明的需要。以下我将会引入我在工作中，也就是数据库当中如何使用这一特性！
 
-从实践中学习，本节的完整源码会上传至星球，感兴趣戳尾页二维码。
 
 ## 在C++17中使用`auto`的非类型模板参数
 
@@ -18870,13 +19256,12 @@ concept_auto.cc:8:42: note: the required expression '(a + b)' is invalid
 
 # C++20 constexpr 与逗号表达式
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/modern-cpp/cpp20/cpp20-constexpr-comma/) · 2026-10-13
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/modern-cpp/cpp20/cpp20-constexpr-comma/) · 2026-12-23
 
 ### C++20那些事之constexpr与comma expr
 
 C++20 引入了多项新特性，进一步增强了编译时能力和代码安全性。本文将深入探讨两项重要的变更：**constexpr 函数中的异常处理**以及**下标运算符中逗号运算符的弃用**。
 
-**注：懒人版，本节的代码示例与相关文档已更新在星球，感兴趣加入即可。**
 
 #### 1. constexpr 函数中支持 try-catch 异常处理的变更
 
@@ -18939,7 +19324,7 @@ C++20 中的这些变更，特别是 `constexpr` 函数中的异常处理支持�
 
 # C++20 字节序 endian
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/modern-cpp/cpp20/cpp20-endian/) · 2026-10-13
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/modern-cpp/cpp20/cpp20-endian/) · 2026-12-23
 
 在面试的时候，字节序通常是一个非常重要的考点，会考察：
 
@@ -18958,7 +19343,6 @@ C++20 中的这些变更，特别是 `constexpr` 函数中的异常处理支持�
 
 那么本节就来阐述一下C++20的大小端使用与基础知识。
 
-**注：懒人版，4种方式判别大小端源码已放星球，感兴趣获取即可。**
 
 ## 1.字节序基础
 
@@ -20117,13 +20501,12 @@ class unique_ptr {
 
 # C++20 三路比较运算符 <=>
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/modern-cpp/cpp20/spaceship-operator/) · 2026-10-13
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/modern-cpp/cpp20/spaceship-operator/) · 2026-12-23
 
 ## 三种排序
 
 三向比较运算符`<=>`又称为宇宙飞船运算符，返回值有三种排序，下面从gcc源码角度来深入聊一下。
 
-注：懒人版，本节示例已更新星球。
 
 用法：`<=>`
 
@@ -20611,7 +20994,7 @@ struct __array_traits<_Tp, 0>
 
 # STL `std::string` 现代演进深析（C++11–C++23）
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/stl-source-analysis/cpp-string-deep-dive/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/stl-source-analysis/cpp-string-deep-dive/) · 2026-12-23
 
 `std::string` 本质上是类模板 `std::basic_string<CharT, Traits, Allocator>` 对 `char` 的特化。从 C++11 废除写时拷贝（COW）、全面转向短字符串优化（SSO），再到 C++17/20/23 补齐零拷贝视图与高频工程 API，现代 C++ 字符串体系已经发生了彻底进化。
 

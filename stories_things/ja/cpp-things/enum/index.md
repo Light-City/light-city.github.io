@@ -1,6 +1,6 @@
 # C++ enum 列挙型
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-things/enum/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-things/enum/) · 2026-12-23
 
 ## 伝統的な挙動
 

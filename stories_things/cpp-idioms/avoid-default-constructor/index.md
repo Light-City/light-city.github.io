@@ -1,6 +1,6 @@
 # C++ Avoiding the Default Constructor
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-idioms/avoid-default-constructor/) · 2026-10-13
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-idioms/avoid-default-constructor/) · 2026-12-23
 
 In C++, when some containers are resized via the `resize()` method, the default constructor gets called, which may not be the behavior we want. This article shows how to use a custom allocator to control that process and avoid invoking default construction.
 
@@ -38,7 +38,6 @@ A few things need to be understood here:
 
 So in this section let's study this powerful feature and see how to make resize avoid calling the default constructor.
 
-Note: space is limited — all the code for the lazy version of this section is updated in the Knowledge Planet.
 
 ## 1. A Look Inside resize
 

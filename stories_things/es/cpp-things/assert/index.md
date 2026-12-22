@@ -1,6 +1,6 @@
 # Aserciones assert en C++
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-things/assert/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-things/assert/) · 2026-12-23
 
 ## 1. Primer ejemplo de aserción
 

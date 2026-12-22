@@ -1,6 +1,6 @@
 # Thread-Safe Observer Pattern with `std::weak_ptr`
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/design-patterns/observer-pattern-weak-ptr/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/design-patterns/observer-pattern-weak-ptr/) · 2026-12-23
 
 Raw-pointer `std::vector<Observer*>` observers suffer from two classic multithreaded bugs: **Use-After-Free** when an observer dies without unsubscribing, and **re-entrant deadlocks** when a callback calls back into the subject while the subject holds its mutex.
 

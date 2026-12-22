@@ -1,6 +1,6 @@
 # C++ Mixin Idiom
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-idioms/mixin-idiom/) · 2026-10-13
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-idioms/mixin-idiom/) · 2026-12-23
 
 Hello everyone, I am 光城. Today I am sharing one of the idioms from C++那些事: mixin
 
@@ -29,7 +29,6 @@ class Mixin : public Super... {
 };
 ```
 
-**Note: all the sample code in this section is available from the Knowledge Planet.**
 
 ## Example 1: Scaling and Rotation
 

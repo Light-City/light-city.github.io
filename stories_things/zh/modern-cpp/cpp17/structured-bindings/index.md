@@ -1,6 +1,6 @@
 # C++17 结构化绑定
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/modern-cpp/cpp17/structured-bindings/) · 2026-10-13
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/modern-cpp/cpp17/structured-bindings/) · 2026-12-23
 
 在聊结构化绑定之前，有几个面试问题，看看你会不会？
 
@@ -10,7 +10,6 @@
 
 这几个题目估计没几个人能答上来，题目与答案网上也都没有，基于这些问题，我们引出本文的内容：如何为自定义类型支持结构化绑定，里面有哪些坑？
 
-**注：懒人版，答案与代码已放星球。**
 
 为了让本文的内容更加丝滑，从示例出发。
 

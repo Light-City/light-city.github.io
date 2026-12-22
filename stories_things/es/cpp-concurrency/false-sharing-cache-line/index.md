@@ -1,6 +1,6 @@
 # False Sharing y líneas de caché en C++
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-concurrency/false-sharing-cache-line/) · 2026-10-12
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-concurrency/false-sharing-cache-line/) · 2026-12-23
 
 Hace poco vi un fragmento de código que hacía la alineación manualmente, así que me puse a investigar: ¿qué impacto tiene no alinear?
 
@@ -50,5 +50,3 @@ noSharing/real_time           1.16 ms        0.071 ms          578
 ```
 
 ¡Se puede ver que noSharing consigue un resultado excelente! La tasa de acierto de la caché mejora enormemente; por supuesto, sería aún mejor analizarlo con perf para observar los fallos de la caché L1.
-
-Las respuestas ya están publicadas en la comunidad 知识星球; te invito a discutirlas juntas en la zona de comentarios, gracias~

@@ -1,6 +1,6 @@
 # Helgrind Concurrency Error Detection
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-concurrency/helgrind-concurrency-check/) · 2026-10-13
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-concurrency/helgrind-concurrency-check/) · 2026-12-23
 
 ## helgrind concurrency checking from C++那些事
 
@@ -13,7 +13,6 @@ So is there a tool that can detect these two scenarios?
 
 The answer is yes: we can use valgrind's helgrind tool to detect these two problems. To make this article flow more smoothly, a few examples are introduced.
 
-**Note: the complete examples and the fixed examples have been published in the Knowledge Planet.**
 
 ## Deadlock
 

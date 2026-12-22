@@ -1,6 +1,6 @@
 # C++ 文字列の 6 つの分割方法
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-guides/cpp-string-split-methods/) · 2026-10-12
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-guides/cpp-string-split-methods/) · 2026-12-23
 
 開発では長い文字列を区切り文字で分割して、目的の文字列を取得することがよくあります。C++ の文字列分割はあまり便利ではないと言われますが、今回は文字列を分割する 5 つの方法をまとめてみます。
 
@@ -12,7 +12,6 @@ C++11 から C++20 までの書き方、および C 流の書き方を含みま�
 
 - 戻り値：文字列の配列
 
-注：楽をしたい方向けに、完全なコードは星球から入手できます。
 
 ## 1.find による分割
 
@@ -94,5 +93,3 @@ while (token != NULL) {
   token = strtok(NULL, delim.c_str());
 }
 ```
-
-以上がよく使われるいくつかの方法です。他にも方法はありますか？ぜひコメント欄でお聞かせください。この節の楽ちん版の完全なコードは星球から入手できます。

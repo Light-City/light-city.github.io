@@ -1,6 +1,6 @@
 # Serialización ZeroCopy con Protobuf
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-projects/protobuf-zerocopy-cpp/) · 2026-10-12
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-projects/protobuf-zerocopy-cpp/) · 2026-12-23
 
 ## 1. ZeroCopyStream
 
@@ -112,7 +112,6 @@ Username: user123
 Password: password
 ```
 
-Fin de esta sección; el código completo anterior está en la comunidad 知识星球; te invito a discutir conmigo temas relacionados con rpc.
 
 
 

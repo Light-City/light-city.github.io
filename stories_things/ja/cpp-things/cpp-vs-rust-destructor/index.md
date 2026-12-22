@@ -1,6 +1,6 @@
 # C++ と Rust のデストラクタ比較
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-things/cpp-vs-rust-destructor/) · 2026-10-12
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-things/cpp-vs-rust-destructor/) · 2026-12-23
 
 Rustではmem::forgetはオブジェクトのデストラクタを防ぎ、クリーンアップ作業をスキップして、リソースの解放を他の仕組みに任せるために使われます。
 
@@ -13,7 +13,6 @@ mem::forget(file);
 
 ではC++ではどうやってデストラクタを防ぐのでしょうか？すなわち、デストラクタをスキップするには？
 
-**本節では3つの方法を示します。完全なコード例も星球に掲載しています。**
 
 ## 1. `placement new`
 

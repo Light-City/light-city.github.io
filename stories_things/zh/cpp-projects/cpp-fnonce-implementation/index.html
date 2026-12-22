@@ -105,7 +105,7 @@
       <meta name="twitter:title" content="手撕 C++ FnOnce | C++那些事">
       <meta name="twitter:description" content="手撕 C++ 版本的 Fn、FnOnce、FnMut：从 Rust 的闭包 trait 借鉴设计，用类型擦除实现只可调用一次的 FnOnce、可重复调用的 Fn 与可变捕获的 FnMut，附完整实现与测试。">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "手撕 C++ FnOnce | C++那些事", "description": "手撕 C++ 版本的 Fn、FnOnce、FnMut：从 Rust 的闭包 trait 借鉴设计，用类型擦除实现只可调用一次的 FnOnce、可重复调用的 Fn 与可变捕获的 FnMut，附完整实现与测试。", "inLanguage": "zh", "url": "https://light-city.github.io/stories_things/zh/cpp-projects/cpp-fnonce-implementation/", "mainEntityOfPage": "https://light-city.github.io/stories_things/zh/cpp-projects/cpp-fnonce-implementation/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/zh/#website"}, "datePublished": "2026-10-13", "dateModified": "2026-10-13"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "手撕 C++ FnOnce | C++那些事", "description": "手撕 C++ 版本的 Fn、FnOnce、FnMut：从 Rust 的闭包 trait 借鉴设计，用类型擦除实现只可调用一次的 FnOnce、可重复调用的 Fn 与可变捕获的 FnMut，附完整实现与测试。", "inLanguage": "zh", "url": "https://light-city.github.io/stories_things/zh/cpp-projects/cpp-fnonce-implementation/", "mainEntityOfPage": "https://light-city.github.io/stories_things/zh/cpp-projects/cpp-fnonce-implementation/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/zh/#website"}, "datePublished": "2026-10-13", "dateModified": "2026-12-23"}</script>
       <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/zh/"}, {"@type": "ListItem", "position": 2, "name": "项目实战", "item": "https://light-city.github.io/stories_things/zh/cpp-projects/"}, {"@type": "ListItem", "position": 3, "name": "手撕 C++ FnOnce | C++那些事", "item": "https://light-city.github.io/stories_things/zh/cpp-projects/cpp-fnonce-implementation/"}]}</script>
   </head>
   
@@ -5314,6 +5314,8 @@
       
         
       
+        
+      
     
     
       
@@ -5524,6 +5526,28 @@
   
   <span class="md-ellipsis">
     C++ False Sharing 与缓存行
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cpp-concurrency/cpp-memory-order-guide/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    C++ memory_order 六种内存序
     
   </span>
   
@@ -5888,7 +5912,7 @@
   
 
 
-<h1 id="c-fnonce">手撕 C++ FnOnce<a class="headerlink" href="#c-fnonce" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">项目实战</a><time datetime="2026-10-13">最后更新 2026-10-13</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
+<h1 id="c-fnonce">手撕 C++ FnOnce<a class="headerlink" href="#c-fnonce" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">项目实战</a><time datetime="2026-12-23">最后更新 2026-12-23</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
 <h2 id="ccfnfnoncefnmut">《C++那些事》手撕C++版本的Fn、FnOnce、FnMut<a class="headerlink" href="#ccfnfnoncefnmut" title="Permanent link">&para;</a></h2>
 <p>相信写 C++ 的朋友都用过 <code>std::function</code>，但是你有没有想过一个问题：<code>std::function</code> 可以拷贝、可以反复调用，那我想要一个"只能调用一次"的回调呢？比如一次性事件、move-only 的任务队列，<code>std::function</code> 就不太合适了——它要求可拷贝，<code>unique_ptr</code> 之类的东西塞不进去。</p>
 <p>Rust 在这块的设计就非常漂亮：<code>Fn</code>/<code>FnMut</code>/<code>FnOnce</code> 三个 trait 把闭包的可变性与调用次数区分得明明白白。那么问题来了：能不能用 C++ 手撕一套出来？于是便有了本篇。</p>
@@ -5992,7 +6016,6 @@
 </span><span id="__span-2-25"><a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a><span class="p">}</span>
 </span></code></pre></div>
 <p>跑过之后可以顺手和 <code>std::function</code> 对比一下：把 <code>unique_ptr</code> 捕获塞进 <code>std::function</code> 直接编译不过（要求 CopyConstructible），而这正是这套实现存在的意义。</p>
-<p>完整代码已经放在星球，感兴趣获取即可。最后留两个思考题：</p>
 <p>（1）为什么 <code>FnOnce::operator()</code> 要加 <code>&amp;&amp;</code> 限定，不加会怎样？</p>
 <p>（2）<code>Fn</code> 的拷贝构造为什么必须走 <code>clone</code> 而不是直接拷贝 <code>unique_ptr</code>？</p>
 <h2 id="_1">相关主题<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>

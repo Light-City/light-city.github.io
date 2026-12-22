@@ -1,6 +1,6 @@
 # struct vs class em C++
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/pt/cpp-things/struct-vs-class/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/pt/cpp-things/struct-vs-class/) · 2026-12-23
 
 Sobre o conteúdo de struct em C e C++: veja [struct那些事](https://light-city.github.io/stories_things/pt/cpp-things/struct/index.md)
 

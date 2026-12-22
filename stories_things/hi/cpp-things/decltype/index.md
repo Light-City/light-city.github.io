@@ -1,6 +1,6 @@
 # C++ decltype टाइप deduction
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/cpp-things/decltype/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/cpp-things/decltype/) · 2026-12-23
 
 ## 1.बुनियादी उपयोग
 

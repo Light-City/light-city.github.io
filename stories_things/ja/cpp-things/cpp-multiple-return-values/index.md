@@ -1,6 +1,6 @@
 # C++ 複数戻り値の書き方
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-things/cpp-multiple-return-values/) · 2026-12-16
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-things/cpp-multiple-return-values/) · 2026-12-23
 
 今日もまた定番の面接問題をひとつ出しましょう：関数が複数の結果を返すにはどうすればよいか？何通りの方法が思いつきますか？
 
@@ -18,7 +18,6 @@
 
 本記事ではさまざまな方法でこの問題に答えていきます。まずこの問題を言い換えましょう。`a / b`を使って模します（以下では被除数が0の場合は考えません）。商と余りを返します。簡単に言えば、1つの関数が商と余りを返す方法は何通りあるか？ということです。
 
-さっそく本題に入ります。注：本節のすべてのコードは星球に先行掲載しています。興味があれば下のQRコードからどうぞ。
 
 ## 1. ポインタと参照
 

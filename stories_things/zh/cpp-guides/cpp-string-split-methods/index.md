@@ -1,6 +1,6 @@
 # C++ 字符串六种分割方法全面对比
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-guides/cpp-string-split-methods/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-guides/cpp-string-split-methods/) · 2026-12-23
 
 C++ 标准库在 C++20 之前没有内置类似 Python `str.split()` 的单函数接口，因此在工程中衍生出多种写法。不同方案在**内存分配次数、时间复杂度、多字符分隔符支持与线程安全性**上差异悬殊。
 

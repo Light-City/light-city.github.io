@@ -1,6 +1,6 @@
 # C++ multiple return values लिखने के तरीके
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/cpp-things/cpp-multiple-return-values/) · 2026-12-16
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/cpp-things/cpp-multiple-return-values/) · 2026-12-23
 
 आज एक और क्लासिक interview सवाल: फ़ंक्शन कैसे कई परिणाम लौटाए? आप कितने तरीके सोच सकते हैं?
 
@@ -18,7 +18,6 @@
 
 यह लेख आपको अलग-अलग तरीकों से यह प्रश्न हल करके दिखाएगा, सबसे पहले हम इस प्रश्न को बदलते हैं, `a / b` का उपयोग करके (नीचे dividend 0 होने की स्थिति नहीं मानी) quotient और remainder लौटाते हैं। सरल शब्दों में, एक फ़ंक्शन quotient और remainder लौटाने के कितने तरीके हैं?
 
-अब मुख्य विषय में आते हैं, नोट: इस सेक्शन का सारा कोड पहली बार Knowledge Planet पर जारी हुआ है, रुचि हो तो नीचे का QR कोड स्कैन करें।
 
 ## 1. पॉइंटर और रेफ़रेंस
 

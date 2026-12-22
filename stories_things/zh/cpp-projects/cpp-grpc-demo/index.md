@@ -1,10 +1,9 @@
 # C++ gRPC 小项目
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-projects/cpp-grpc-demo/) · 2026-10-13
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-projects/cpp-grpc-demo/) · 2026-12-23
 
 ## C++那些事之grpc小Demo
 
-github上比较火的rpc有grpc、brpc，腾讯内部比较牛逼的trpc等等，这些rpc支持不同的语言、不同平台。今天来聊聊如何使用grpc，从一个简单的demo入手，整个项目使用CMake构建，一个非常标准的rpc项目管理，所有代码已更新至星球，获取方式见最后的二维码。
 
 ## 1.Step by Step 环境
 

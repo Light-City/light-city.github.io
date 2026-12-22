@@ -1,6 +1,6 @@
 # C भाषा से C++ पॉलीमॉर्फ़िज़्म
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/cpp-things/c-polymorphism/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/cpp-things/c-polymorphism/) · 2026-12-23
 
 ## 1.C++ इम्प्लीमेंटेशन उदाहरण
 

@@ -1,6 +1,6 @@
 # C++ assert
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/cpp-things/assert/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/cpp-things/assert/) · 2026-12-23
 
 ## 1.पहला assert उदाहरण
 

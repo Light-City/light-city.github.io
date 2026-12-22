@@ -1,6 +1,6 @@
 # Protobuf ZeroCopy 序列化
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-projects/protobuf-zerocopy-cpp/) · 2026-10-13
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-projects/protobuf-zerocopy-cpp/) · 2026-12-23
 
 ## 1.ZeroCopyStream
 
@@ -112,7 +112,6 @@ Username: user123
 Password: password
 ```
 
-本节完，以上完整代码见知识星球，欢迎与我共同探讨rpc相关内容。
 
 
 

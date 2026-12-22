@@ -1,6 +1,6 @@
 # C++ union
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/cpp-things/union/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/cpp-things/union/) · 2026-12-23
 
 union एक स्पेस-सेविंग विशेष क्लास है, एक union में कई डेटा मेंबर हो सकते हैं, लेकिन किसी भी समय सिर्फ़ एक डेटा मेंबर का मान हो सकता है। जब किसी एक मेंबर को वैल्यू दी जाती है तो बाकी मेंबर अनडिफ़ाइंड हो जाते हैं। union की विशेषताएँ इस प्रकार हैं:
 

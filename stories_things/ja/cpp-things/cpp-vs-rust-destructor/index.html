@@ -104,7 +104,7 @@
       <meta name="twitter:title" content="C++ と Rust のデストラクタ比較 | C++那些事">
       <meta name="twitter:description" content="Rustではmem::forgetはオブジェクトのデストラクタを防ぎ、クリーンアップ作業をスキップして、リソースの解放を他の仕組みに任せるために使われます。">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ と Rust のデストラクタ比較 | C++那些事", "description": "Rustではmem::forgetはオブジェクトのデストラクタを防ぎ、クリーンアップ作業をスキップして、リソースの解放を他の仕組みに任せるために使われます。", "inLanguage": "ja", "url": "https://light-city.github.io/stories_things/ja/cpp-things/cpp-vs-rust-destructor/", "mainEntityOfPage": "https://light-city.github.io/stories_things/ja/cpp-things/cpp-vs-rust-destructor/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/ja/#website"}, "datePublished": "2026-10-12", "dateModified": "2026-10-12"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ と Rust のデストラクタ比較 | C++那些事", "description": "Rustではmem::forgetはオブジェクトのデストラクタを防ぎ、クリーンアップ作業をスキップして、リソースの解放を他の仕組みに任せるために使われます。", "inLanguage": "ja", "url": "https://light-city.github.io/stories_things/ja/cpp-things/cpp-vs-rust-destructor/", "mainEntityOfPage": "https://light-city.github.io/stories_things/ja/cpp-things/cpp-vs-rust-destructor/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/ja/#website"}, "datePublished": "2026-12-23", "dateModified": "2026-12-23"}</script>
       <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/ja/"}, {"@type": "ListItem", "position": 2, "name": "基礎から応用へ", "item": "https://light-city.github.io/stories_things/ja/cpp-things/"}, {"@type": "ListItem", "position": 3, "name": "C++ と Rust のデストラクタ比較 | C++那些事", "item": "https://light-city.github.io/stories_things/ja/cpp-things/cpp-vs-rust-destructor/"}]}</script>
   </head>
   
@@ -5300,6 +5300,8 @@
       
         
       
+        
+      
     
     
       
@@ -5510,6 +5512,28 @@
   
   <span class="md-ellipsis">
     False Sharing とキャッシュライン
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cpp-concurrency/cpp-memory-order-guide/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Atomic Memory Ordering (memory_order)
     
   </span>
   
@@ -5856,14 +5880,13 @@
   
 
 
-<h1 id="c-rust">C++ と Rust のデストラクタ比較<a class="headerlink" href="#c-rust" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">基礎から応用へ</a><time datetime="2026-10-12">最終更新 2026-10-12</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
+<h1 id="c-rust">C++ と Rust のデストラクタ比較<a class="headerlink" href="#c-rust" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">基礎から応用へ</a><time datetime="2026-12-23">最終更新 2026-12-23</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
 <p>Rustではmem::forgetはオブジェクトのデストラクタを防ぎ、クリーンアップ作業をスキップして、リソースの解放を他の仕組みに任せるために使われます。</p>
 <p>例えば：</p>
 <div class="language-cpp highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">let</span><span class="w"> </span><span class="n">file</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">File</span><span class="o">::</span><span class="n">open</span><span class="p">(</span><span class="s">"foo.txt"</span><span class="p">).</span><span class="n">unwrap</span><span class="p">();</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">mem</span><span class="o">::</span><span class="n">forget</span><span class="p">(</span><span class="n">file</span><span class="p">);</span>
 </span></code></pre></div>
 <p>ではC++ではどうやってデストラクタを防ぐのでしょうか？すなわち、デストラクタをスキップするには？</p>
-<p><strong>本節では3つの方法を示します。完全なコード例も星球に掲載しています。</strong></p>
 <h2 id="1-placement-new">1. <code>placement new</code><a class="headerlink" href="#1-placement-new" title="Permanent link">&para;</a></h2>
 <p><code>placement new</code>を使うと、オブジェクトの構築と破棄を手動で管理できます。オブジェクトのデストラクタを手動で呼び出さなければ、オブジェクトのデストラクタをスキップでき、<code>mem::forget</code>と同様の効果を実現できます。</p>
 <p>例えば：</p>

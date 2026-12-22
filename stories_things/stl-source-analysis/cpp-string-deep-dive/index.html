@@ -104,7 +104,7 @@
       <meta name="twitter:title" content="Modern C++ std::string Deep Dive (C++11–C++23): SSO, Unicode &amp; Zero-Copy APIs | Stories About C++">
       <meta name="twitter:description" content="Evolution of C++ std::basic_string from C++11 to C++23: char16_t/char32_t/char8_t Unicode types, SSO vs COW, C++17 string_view, C++20 constexpr string &amp; starts_with/ends_with, and C++23 contains &amp; resize_and_overwrite.">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Modern C++ std::string Deep Dive (C++11–C++23): SSO, Unicode & Zero-Copy APIs | Stories About C++", "description": "Evolution of C++ std::basic_string from C++11 to C++23: char16_t/char32_t/char8_t Unicode types, SSO vs COW, C++17 string_view, C++20 constexpr string & starts_with/ends_with, and C++23 contains & resize_and_overwrite.", "inLanguage": "en", "url": "https://light-city.github.io/stories_things/stl-source-analysis/cpp-string-deep-dive/", "mainEntityOfPage": "https://light-city.github.io/stories_things/stl-source-analysis/cpp-string-deep-dive/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/#website"}, "datePublished": "2026-10-13", "dateModified": "2026-12-22"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Modern C++ std::string Deep Dive (C++11–C++23): SSO, Unicode & Zero-Copy APIs | Stories About C++", "description": "Evolution of C++ std::basic_string from C++11 to C++23: char16_t/char32_t/char8_t Unicode types, SSO vs COW, C++17 string_view, C++20 constexpr string & starts_with/ends_with, and C++23 contains & resize_and_overwrite.", "inLanguage": "en", "url": "https://light-city.github.io/stories_things/stl-source-analysis/cpp-string-deep-dive/", "mainEntityOfPage": "https://light-city.github.io/stories_things/stl-source-analysis/cpp-string-deep-dive/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/#website"}, "datePublished": "2026-10-13", "dateModified": "2026-12-23"}</script>
       <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "Source-Code Analysis", "item": "https://light-city.github.io/stories_things/stl-source-analysis/"}, {"@type": "ListItem", "position": 3, "name": "Modern C++ std::string Deep Dive (C++11–C++23): SSO, Unicode & Zero-Copy APIs | Stories About C++", "item": "https://light-city.github.io/stories_things/stl-source-analysis/cpp-string-deep-dive/"}]}</script>
   </head>
   
@@ -5286,6 +5286,8 @@
       
         
       
+        
+      
     
     
       
@@ -5496,6 +5498,28 @@
   
   <span class="md-ellipsis">
     False Sharing & Cache Lines
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cpp-concurrency/cpp-memory-order-guide/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Atomic Memory Ordering (memory_order)
     
   </span>
   
@@ -5833,7 +5857,7 @@
   
 
 
-<h1 id="modern-c-stdstring-deep-dive-c11c23">Modern C++ <code>std::string</code> Deep Dive (C++11–C++23)<a class="headerlink" href="#modern-c-stdstring-deep-dive-c11c23" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">Source-Code Analysis</a><time datetime="2026-12-22">Last updated 2026-12-22</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
+<h1 id="modern-c-stdstring-deep-dive-c11c23">Modern C++ <code>std::string</code> Deep Dive (C++11–C++23)<a class="headerlink" href="#modern-c-stdstring-deep-dive-c11c23" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">Source-Code Analysis</a><time datetime="2026-12-23">Last updated 2026-12-23</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
 <p><code>std::string</code> (<code>std::basic_string&lt;char&gt;</code>) has evolved dramatically from C++11's ban on Copy-On-Write (COW) in favor of Small String Optimization (SSO) through C++23's zero-initialization-free <code>resize_and_overwrite</code>.</p>
 <hr />
 <h2 id="1-character-string-specializations">1. Character &amp; String Specializations<a class="headerlink" href="#1-character-string-specializations" title="Permanent link">&para;</a></h2>

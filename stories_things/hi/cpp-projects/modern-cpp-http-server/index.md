@@ -1,10 +1,9 @@
 # C++20 coroutine HTTP server
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/cpp-projects/modern-cpp-http-server/) · 2026-10-12
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/cpp-projects/modern-cpp-http-server/) · 2026-12-23
 
 ## Modern C++ HTTP server
 
-हाल में 星球 के दोस्त अक्सर पूछते रहते थे कि कोई network से जुड़ा project है क्या, इसलिए modern C++ + CMake managed एक पूरा project लिखा।
 
 इस project में निम्न विशेषताएँ हैं:
 
@@ -31,7 +30,3 @@
   - `fcntl` से socket को non-blocking mode में सेट किया गया, जिससे `accept` और `read/write` operations server के main thread को block नहीं करते। यह high concurrency scenarios में विशेष रूप से ज़रूरी है, इससे server की concurrent processing क्षमता काफ़ी बढ़ जाती है।
 
 Project का परिणाम:
-
-
-
-सीखने का तरीका: विस्तृत documentation + code उपलब्ध है, अलग से खरीदने के लिए नीचे दिए WeChat से संपर्क करें या 星球 join करें।

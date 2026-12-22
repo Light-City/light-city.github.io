@@ -1,6 +1,6 @@
 # C++ ビットフィールド
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-things/bit/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-things/bit/) · 2026-12-23
 
 ## ビットフィールド（Bit field）とは何か？
 

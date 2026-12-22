@@ -1,6 +1,6 @@
 # C++ 线程安全观察者模式：用 `std::weak_ptr` 根治悬空回调与死锁
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/design-patterns/observer-pattern-weak-ptr/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/design-patterns/observer-pattern-weak-ptr/) · 2026-12-23
 
 教科书上用 `std::vector<Observer*>` 裸指针实现的观察者模式，一旦放进真实多线程 C++ 服务里立刻会撞上**两大致命崩溃**：
 

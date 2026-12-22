@@ -1,6 +1,6 @@
 # C++ 指针与引用的区别详解
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/pointer-vs-reference/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/pointer-vs-reference/) · 2026-12-23
 
 ## 1.引用与指针
 

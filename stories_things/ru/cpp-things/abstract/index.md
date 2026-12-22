@@ -1,6 +1,6 @@
 # C++ чисто виртуальные функции и абстрактные классы
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/abstract/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/abstract/) · 2026-12-23
 
 ## 1.Чисто виртуальные функции и абстрактные классы
 

@@ -1,6 +1,6 @@
 # C++ static: स्टैटिक वेरिएबल और मेंबर
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/cpp-things/static/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/cpp-things/static/) · 2026-12-23
 
 विभिन्न प्रकार की चीज़ों के साथ प्रयोग करने पर static कीवर्ड के अलग-अलग अर्थ होते हैं। हम static कीवर्ड का उपयोग इस प्रकार कर सकते हैं:
 

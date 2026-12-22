@@ -1,6 +1,6 @@
 # C++ ポリモーフィズム：仮想関数、CRTP と variant
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-benchmarks/polymorphism-crtp-variant-virtual/) · 2026-10-12
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-benchmarks/polymorphism-crtp-variant-virtual/) · 2026-12-23
 
 ## C++ポリモーフィズムパフォーマンステスト：CRTP vs std::variant vs virtual
 
@@ -24,7 +24,6 @@
 - gcc 13.2
 - clang17.0
 
-完全なテストコードは**星球**（ナレッジプラネット）に置いてあります。ここでは重要なコードを示します。
 
 ```cpp
 class Shape {

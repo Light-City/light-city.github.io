@@ -1,6 +1,6 @@
 # C++ 进程间通信实战
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-projects/cpp-ipc-practice/) · 2026-10-13
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-projects/cpp-ipc-practice/) · 2026-12-23
 
 进程间通信是一个非常重要的话题，特别是像一些大型项目都有它的影子，例如：PostgreSQL使用了管道完成copy的进程间通信，那么本节也将基于这个主题，使用C++去搭建一个进程间通过管道通信的demo出来，本节将会结合前面几节讲的内容，给出一个比较完整的实战例子出来：
 
@@ -8,7 +8,6 @@
 - condition_variable
 - thread
 
-注：本节的完整代码会放在星球中。
 
 首先一个很简单的管道用法为：
 

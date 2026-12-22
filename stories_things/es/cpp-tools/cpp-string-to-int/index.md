@@ -1,6 +1,6 @@
 # Convertir string a int en C++
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-tools/cpp-string-to-int/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-tools/cpp-string-to-int/) · 2026-12-23
 
 Primero, las soluciones propuestas:
 

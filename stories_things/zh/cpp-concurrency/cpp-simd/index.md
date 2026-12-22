@@ -1,6 +1,6 @@
 # C++ SIMD 向量化
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-concurrency/cpp-simd/) · 2026-10-13
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-concurrency/cpp-simd/) · 2026-12-23
 
 最近在看相关向量化的内容，看起来有点头大，借此机会，学习一下高性能SIMD编程。
 
@@ -170,5 +170,3 @@ rf_512 rotateGeneral(float* arr, int s) {
 等等，还有其他的例子，可以发现通过使用simd，我们可以实现一些非常有趣的算法，加速对数组，批量数据的处理。
 
 后面会继续学习simd，一起加油吧~
-
-注：本节的完整示例已在星球更新，谢谢~

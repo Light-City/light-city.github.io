@@ -1,6 +1,6 @@
 # C++ Mixin イディオム
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-idioms/mixin-idiom/) · 2026-10-12
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-idioms/mixin-idiom/) · 2026-12-23
 
 皆さんこんにちは、光城です。今日はC++那些事の中から一つのイディオム、mixin を紹介します。
 
@@ -29,7 +29,6 @@ class Mixin : public Super... {
 };
 ```
 
-**注：本節のすべてのサンプルコードは星球から入手できます。**
 
 ## 例1：拡大縮小と回転
 

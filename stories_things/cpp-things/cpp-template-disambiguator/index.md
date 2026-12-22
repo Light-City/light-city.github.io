@@ -1,57 +1,41 @@
-# C++ Template Disambiguation
+# C++ `.template` & `typename` Disambiguators Explained
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-things/cpp-template-disambiguator/) · 2026-12-16
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-things/cpp-template-disambiguator/) · 2026-12-23
 
-## 1. Background
-
-I recently came across this piece of code:
+Ever wondered why generic C++ code (such as Apache Arrow or Eigen) writes `.template` right after a dot?
 
 ```cpp
- auto chunk_left = first_sort_key.template GetChunk<ArrayType>(left);
+auto chunk_left = first_sort_key.template GetChunk<ArrayType>(left);
 ```
 
-What does the `.template` here mean?
+---
 
-This section starts from a real example and explores that meaning.
+## 1. Why the Compiler Needs `.template`
 
-## 2. template disambiguator
+During phase-one parsing of a template (before `T` is substituted), the compiler knows nothing about members of a dependent type `T`. By rule, C++ assumes:
+1. `T::Sub` is a **value**, not a type — unless prefixed with **`typename`**.
+2. `obj.GetChunk` is a **non-template value**, so `<` is parsed as the **less-than operator** `((obj.GetChunk) < ArrayType) > (left)` — unless prefixed with **`.template`**!
 
-In C++, when using dependent names of templates, a template disambiguator is sometimes needed to help the compiler distinguish these names. "Dependent names" are types or values that depend on template parameters, and the compiler cannot determine their exact meaning before the template is instantiated. This can cause the compiler to produce ambiguity when parsing these names.
+---
 
-The template disambiguator uses the keyword "template" to tell the compiler explicitly that a particular name is a template. The compiler can then parse the name correctly, without ambiguity.
-
-The keyword template can only be used with the operators :: (scope resolution), -> (member access through a pointer), and . (member access). The following are all valid examples:
-
-- T::template foo<X>();
-- s.template foo<X>();
-- this->template foo<X>();
-- typename T::template iterator<int>::value_type v;
-
-Official reference:
-
-> https://en.cppreference.com/w/cpp/language/dependent_name
-
-Given the code below, what do we get if we leave out .template?
+## 2. All Four Dependent Disambiguation Forms
 
 ```cpp
-template <typename T>
-auto foo_is_not_a_template() {
-  // ((T::foo) < 34) > (::val())
-  return T::foo<34>::val();
+template <typename Block, typename Elem>
+Elem demo(const Block& blk, const Block* ptr) {
+    Elem a = Block::template magic<Elem>();      // 1. ::template
+    Elem b = blk.template read_as<Elem>(2);      // 2. .template
+    Elem c = ptr->template read_as<Elem>(3);     // 3. ->template (also this->template)
+
+    // 4. Both typename (dependent type) and ::template (dependent class template)
+    typename Block::template Rebind<Elem>::Ptr p = nullptr;
+    (void)p;
+    return a + b + c;
 }
 ```
 
-It gets parsed as: ((T::foo) < 34) > (::val())
+**Rule of thumb**:
+- Missing type interpretation (`T::iterator`) → prepend **`typename`**.
+- Missing `<...>` template argument interpretation (`x.foo<T>()`) → insert **`template`** immediately after `.`, `->`, or `::`.
 
-The corresponding .template example is:
-
-```cpp
-template <typename T>
-auto foo_is_a_template() {
-  return T::template foo<34>::val();
-}
-```
-
-The call is then correctly parsed as a template, foo<34>.
-
-The complete code for this section will be published in the Knowledge Planet; join if you are interested. Thank you!
+> Related: [STL `typename` Deep Dive](https://light-city.github.io/stories_things/stl-source-analysis/typename/index.md) · [STL `traits` Techniques](https://light-city.github.io/stories_things/stl-source-analysis/traits/index.md)

@@ -1,6 +1,6 @@
 # const em C++: constantes e os dois tipos de ponteiro const
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/pt/cpp-things/const/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/pt/cpp-things/const/) · 2026-12-23
 
 ## 1. O significado de const
 

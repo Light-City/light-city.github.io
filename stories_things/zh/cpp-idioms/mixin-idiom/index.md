@@ -1,6 +1,6 @@
 # C++ Mixin 惯用法
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-idioms/mixin-idiom/) · 2026-10-13
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-idioms/mixin-idiom/) · 2026-12-23
 
 大家好，我是光城，今天给大家分享C++那些事里面的一个惯用法：mixin
 
@@ -29,7 +29,6 @@ class Mixin : public Super... {
 };
 ```
 
-**注：本节的所有示例代码可从星球获取。**
 
 ## 示例1：缩放与旋转
 

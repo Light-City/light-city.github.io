@@ -1,6 +1,6 @@
 # C++ struct vs class
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/cpp-things/struct-vs-class/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/cpp-things/struct-vs-class/) · 2026-12-23
 
 C और C++ में struct की सामग्री के बारे में: देखें [struct那些事](https://light-city.github.io/stories_things/hi/cpp-things/struct/index.md)
 

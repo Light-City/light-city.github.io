@@ -1,12 +1,11 @@
 # C++20 三路比较运算符 <=>
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/modern-cpp/cpp20/spaceship-operator/) · 2026-10-13
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/modern-cpp/cpp20/spaceship-operator/) · 2026-12-23
 
 ## 三种排序
 
 三向比较运算符`<=>`又称为宇宙飞船运算符，返回值有三种排序，下面从gcc源码角度来深入聊一下。
 
-注：懒人版，本节示例已更新星球。
 
 用法：`<=>`
 

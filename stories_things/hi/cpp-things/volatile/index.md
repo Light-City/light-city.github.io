@@ -1,6 +1,6 @@
 # C++ volatile कीवर्ड
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/cpp-things/volatile/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/cpp-things/volatile/) · 2026-12-23
 
 ## 1.volatile
 

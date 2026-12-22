@@ -1,6 +1,6 @@
 # C++ спецификация компоновки extern
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/extern/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/extern/) · 2026-12-23
 
 ## 1.Различия компиляции C++ и C
 

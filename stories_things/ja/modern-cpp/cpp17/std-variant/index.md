@@ -1,10 +1,9 @@
 # C++17 std::variant
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/modern-cpp/cpp17/std-variant/) · 2026-10-12
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/modern-cpp/cpp17/std-variant/) · 2026-12-23
 
 最近、いくつか面白い問題を思いついたので、ちょっとしたまとめにしました。あなたはいくつ答えられるでしょうか？
 
-注：完全な答えは星球で公開されます。
 
 **問題1：std::variantのコンストラクタはいくつの型の構築を呼び出しますか？1個？2個？n個？**
 

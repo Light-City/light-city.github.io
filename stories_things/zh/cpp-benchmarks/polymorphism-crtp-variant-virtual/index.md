@@ -1,6 +1,6 @@
 # C++ 多态：虚函数、CRTP 与 variant
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-benchmarks/polymorphism-crtp-variant-virtual/) · 2026-10-13
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-benchmarks/polymorphism-crtp-variant-virtual/) · 2026-12-23
 
 ## C++多态性能测试：CRTP vs std::variant vs virtual
 
@@ -24,7 +24,6 @@
 - gcc 13.2
 - clang17.0
 
-完整测试代码已放置**星球**，这里贴一下关键代码
 
 ```cpp
 class Shape {

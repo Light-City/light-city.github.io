@@ -1,6 +1,6 @@
 # C++ デフォルトコンストラクタの回避
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-idioms/avoid-default-constructor/) · 2026-10-12
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-idioms/avoid-default-constructor/) · 2026-12-23
 
 C++ では、`resize()` メソッドでサイズを調整する一部のコンテナではデフォルトコンストラクタが呼び出され、これは望まない動作になることがあります。本記事では、カスタムアロケータを使ってこのプロセスを制御し、デフォルト構築の呼び出しを回避する方法を紹介します。
 
@@ -38,7 +38,6 @@ vec.resize(10);
 
 そこで本節では、この強力な機能を研究し、resize がデフォルト構築を呼び出さないようにする方法を見ていきます。
 
-注：紙幅の都合上、省略版の全コードは星球で更新しています。
 
 ## 1.resizeの解析
 

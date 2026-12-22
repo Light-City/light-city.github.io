@@ -1,8 +1,6 @@
 # C++ 依存性注入
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-idioms/dependency-injection-cpp/) · 2026-10-12
-
-最近、星球で依存性注入についての更新のリクエストをもらったので、この記事を書きました。実際の例から解説し、本記事ではいくつかの原理と実装を説明します。完全な実装コードの省略版は星球に掲載しています。それでは本題に入りましょう。
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-idioms/dependency-injection-cpp/) · 2026-12-23
 
 目次：
 
@@ -93,5 +91,3 @@ UserService<MockHttpClient> userService;
 
 - テンプレートのインスタンス化の間に依存項目を注入する
 - 仮想呼び出しが不要（THttpClient はインターフェースではないため、呼び出しはコンパイル時に解決できる点に注意）
-
-以上が本節で説明するすべての内容です。本節の完全なコードは星球に掲載しています。ぜひ購読してダウンロードしてください！

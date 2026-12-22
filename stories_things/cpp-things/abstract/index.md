@@ -1,6 +1,6 @@
 # C++ Pure Virtual Functions and Abstract Classes
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-things/abstract/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-things/abstract/) · 2026-12-23
 
 ## 1. Pure Virtual Functions and Abstract Classes
 

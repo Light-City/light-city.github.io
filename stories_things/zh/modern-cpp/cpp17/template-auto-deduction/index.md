@@ -1,12 +1,11 @@
 # C++17 模板 auto 推导
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/modern-cpp/cpp17/template-auto-deduction/) · 2026-10-13
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/modern-cpp/cpp17/template-auto-deduction/) · 2026-12-23
 
 ## C++之万物皆可auto
 
 C++17引入了许多旨在提高代码表达性并减少模板代码冗余的功能。其中一个显著的增强是使用`auto`关键字声明非类型模板参数的能力。在某些场景，这个特性特别方便，因为它消除了显式类型声明的需要。以下我将会引入我在工作中，也就是数据库当中如何使用这一特性！
 
-从实践中学习，本节的完整源码会上传至星球，感兴趣戳尾页二维码。
 
 ## 在C++17中使用`auto`的非类型模板参数
 

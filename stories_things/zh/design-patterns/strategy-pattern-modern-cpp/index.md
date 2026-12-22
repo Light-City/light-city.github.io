@@ -1,6 +1,6 @@
 # 现代 C++ 策略模式的四种实现：告别过度虚继承
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/design-patterns/strategy-pattern-modern-cpp/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/design-patterns/strategy-pattern-modern-cpp/) · 2026-12-23
 
 策略模式（Strategy Pattern）的本质是**把一组可互换的算法从上下文类中抽离出来**。在 Java 中你只能定义一个 `IStrategy` 接口再写一堆实现类；而在现代 C++ 中，你有 **4 种不同抽象成本的工具**，按场景精准选型能让代码精简一半且性能翻倍。
 

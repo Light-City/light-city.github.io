@@ -1,6 +1,6 @@
 # C++ string के छह split तरीके
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/cpp-guides/cpp-string-split-methods/) · 2026-10-12
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/cpp-guides/cpp-string-split-methods/) · 2026-12-23
 
 आमतौर पर development में हम एक लंबी string को delimiter के आधार पर split करते हैं, जिससे हमें अपनी इच्छित strings मिलती हैं, सब कहते हैं कि C++ में string splitting उतनी सुविधाजनक नहीं, आज string split करने के 5 तरीकों का सार देते हैं।
 
@@ -12,7 +12,6 @@
 
 - Return value: strings का array
 
-नोट: आराम पसंद करने वालों के लिए, 星球 से पूरा code प्राप्त किया जा सकता है।
 
 ## 1. find से split
 

@@ -1,6 +1,6 @@
 # Пишем C++ FnOnce вручную
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-projects/cpp-fnonce-implementation/) · 2026-10-12
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-projects/cpp-fnonce-implementation/) · 2026-12-23
 
 ## 《C++那些事》Самописные C++-версии Fn, FnOnce и FnMut
 
@@ -127,7 +127,6 @@ int main() {
 
 После прогона полезно сравнить со `std::function`: поместить захват `unique_ptr` в `std::function` просто не скомпилируется (требуется CopyConstructible) — в этом и состоит смысл существования данной реализации.
 
-Полный код уже выложен в платном сообществе (星球); при желании получите его там. Напоследок два вопроса на подумать:
 
 (1) зачем `FnOnce::operator()` нужен квалификатор `&&` и что будет без него?
 

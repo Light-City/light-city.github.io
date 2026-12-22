@@ -1,10 +1,9 @@
 # C++17 std::variant
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/modern-cpp/cpp17/std-variant/) · 2026-10-12
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/modern-cpp/cpp17/std-variant/) · 2026-12-23
 
 हाल में कुछ दिलचस्प सवाल सोचे, एक छोटा सारांश बनाते हैं, आप कितने सवालों के जवाब दे सकते हैं?
 
-नोट: पूरे जवाब 星球 पर खोले जाएँगे।
 
 **सवाल 1: std::variant कंस्ट्रक्टर कितने प्रकारों के कंस्ट्रक्टर को कॉल करता है, 1? 2? n?**
 

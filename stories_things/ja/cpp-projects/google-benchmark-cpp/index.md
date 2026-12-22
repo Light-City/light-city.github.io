@@ -1,6 +1,6 @@
 # Google Benchmark 性能テスト
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-projects/google-benchmark-cpp/) · 2026-10-12
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-projects/google-benchmark-cpp/) · 2026-12-23
 
 ## 『C++那些事』の BenchMark テストを始めよう
 
@@ -105,5 +105,3 @@ BENCHMARK_MAIN();
 ```
 
 ## 3.まとめ
-
-この節では Step by Step で google benchmark を学び、それを自分のプロジェクトに適用しました。ここではいろいろと面白いことができます。この節のソースコードは知識星球に置いてあり、学習用にご利用ください。ぜひ参加して一緒に交流しましょう～

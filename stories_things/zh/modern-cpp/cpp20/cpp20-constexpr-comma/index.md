@@ -1,12 +1,11 @@
 # C++20 constexpr 与逗号表达式
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/modern-cpp/cpp20/cpp20-constexpr-comma/) · 2026-10-13
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/modern-cpp/cpp20/cpp20-constexpr-comma/) · 2026-12-23
 
 ### C++20那些事之constexpr与comma expr
 
 C++20 引入了多项新特性，进一步增强了编译时能力和代码安全性。本文将深入探讨两项重要的变更：**constexpr 函数中的异常处理**以及**下标运算符中逗号运算符的弃用**。
 
-**注：懒人版，本节的代码示例与相关文档已更新在星球，感兴趣加入即可。**
 
 #### 1. constexpr 函数中支持 try-catch 异常处理的变更
 

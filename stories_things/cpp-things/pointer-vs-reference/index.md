@@ -1,6 +1,6 @@
 # C++ Pointer vs Reference: Key Differences
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-things/pointer-vs-reference/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-things/pointer-vs-reference/) · 2026-12-23
 
 ## 1. References and Pointers
 

@@ -95,7 +95,7 @@
       <meta name="twitter:title" content="C++ 工厂模式与自注册表工厂实战：消除巨型 switch-case | C++那些事">
       <meta name="twitter:description" content="深入讲解现代 C++ 工厂模式与自注册工厂（Self-Registering Factory）：消除巨型 switch-case 分支、返回 std::unique_ptr 明确所有权、静态注册表实现开闭原则，以及静态库链接 --whole-archive 避坑指南。">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ 工厂模式与自注册表工厂实战：消除巨型 switch-case | C++那些事", "description": "深入讲解现代 C++ 工厂模式与自注册工厂（Self-Registering Factory）：消除巨型 switch-case 分支、返回 std::unique_ptr 明确所有权、静态注册表实现开闭原则，以及静态库链接 --whole-archive 避坑指南。", "inLanguage": "zh", "url": "https://light-city.github.io/stories_things/zh/design-patterns/factory-registry-pattern/", "mainEntityOfPage": "https://light-city.github.io/stories_things/zh/design-patterns/factory-registry-pattern/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/zh/#website"}, "datePublished": "2026-12-22", "dateModified": "2026-12-22"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ 工厂模式与自注册表工厂实战：消除巨型 switch-case | C++那些事", "description": "深入讲解现代 C++ 工厂模式与自注册工厂（Self-Registering Factory）：消除巨型 switch-case 分支、返回 std::unique_ptr 明确所有权、静态注册表实现开闭原则，以及静态库链接 --whole-archive 避坑指南。", "inLanguage": "zh", "url": "https://light-city.github.io/stories_things/zh/design-patterns/factory-registry-pattern/", "mainEntityOfPage": "https://light-city.github.io/stories_things/zh/design-patterns/factory-registry-pattern/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/zh/#website"}, "datePublished": "2026-12-23", "dateModified": "2026-12-23"}</script>
       <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/zh/"}, {"@type": "ListItem", "position": 2, "name": "设计模式", "item": "https://light-city.github.io/stories_things/zh/design-patterns/"}, {"@type": "ListItem", "position": 3, "name": "C++ 工厂模式与自注册表工厂实战：消除巨型 switch-case | C++那些事", "item": "https://light-city.github.io/stories_things/zh/design-patterns/factory-registry-pattern/"}]}</script>
   </head>
   
@@ -5301,6 +5301,8 @@
       
         
       
+        
+      
     
     
       
@@ -5511,6 +5513,28 @@
   
   <span class="md-ellipsis">
     C++ False Sharing 与缓存行
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cpp-concurrency/cpp-memory-order-guide/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    C++ memory_order 六种内存序
     
   </span>
   
@@ -5872,7 +5896,7 @@
   
 
 
-<h1 id="c-self-registering-factory">C++ 工厂模式与自注册表工厂（Self-Registering Factory）实战<a class="headerlink" href="#c-self-registering-factory" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">设计模式</a><time datetime="2026-12-22">最后更新 2026-12-22</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
+<h1 id="c-self-registering-factory">C++ 工厂模式与自注册表工厂（Self-Registering Factory）实战<a class="headerlink" href="#c-self-registering-factory" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">设计模式</a><time datetime="2026-12-23">最后更新 2026-12-23</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
 <p>在存储引擎（压缩算法 <code>lz4</code>/<code>zstd</code>/<code>snappy</code>）、RPC 框架（序列化协议）与 AI 推理框架（算子注册 <code>REGISTER_KERNEL</code>）中，如果用传统的简单工厂写一个几百行的 <code>if-else</code> / <code>switch-case</code>，每次新增一种实现都要修改核心工厂文件并重新编译上游模块，严重违反**开闭原则（OCP）**。</p>
 <p>现代 C++ 工业界的标准解法是：<strong><code>std::unique_ptr</code> 所有权返回 + 注册表驱动的自注册工厂</strong>。</p>
 <hr />

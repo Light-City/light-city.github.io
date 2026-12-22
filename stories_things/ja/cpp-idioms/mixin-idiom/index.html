@@ -104,7 +104,7 @@
       <meta name="twitter:title" content="C++ Mixin イディオム | C++那些事">
       <meta name="twitter:description" content="皆さんこんにちは、光城です。今日はC++那些事の中から一つのイディオム、mixin を紹介します。">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ Mixin イディオム | C++那些事", "description": "皆さんこんにちは、光城です。今日はC++那些事の中から一つのイディオム、mixin を紹介します。", "inLanguage": "ja", "url": "https://light-city.github.io/stories_things/ja/cpp-idioms/mixin-idiom/", "mainEntityOfPage": "https://light-city.github.io/stories_things/ja/cpp-idioms/mixin-idiom/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/ja/#website"}, "datePublished": "2026-10-12", "dateModified": "2026-10-12"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ Mixin イディオム | C++那些事", "description": "皆さんこんにちは、光城です。今日はC++那些事の中から一つのイディオム、mixin を紹介します。", "inLanguage": "ja", "url": "https://light-city.github.io/stories_things/ja/cpp-idioms/mixin-idiom/", "mainEntityOfPage": "https://light-city.github.io/stories_things/ja/cpp-idioms/mixin-idiom/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/ja/#website"}, "datePublished": "2026-12-23", "dateModified": "2026-12-23"}</script>
       <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/ja/"}, {"@type": "ListItem", "position": 2, "name": "慣用法", "item": "https://light-city.github.io/stories_things/ja/cpp-idioms/"}, {"@type": "ListItem", "position": 3, "name": "C++ Mixin イディオム | C++那些事", "item": "https://light-city.github.io/stories_things/ja/cpp-idioms/mixin-idiom/"}]}</script>
   </head>
   
@@ -5313,6 +5313,8 @@
       
         
       
+        
+      
     
     
       
@@ -5523,6 +5525,28 @@
   
   <span class="md-ellipsis">
     False Sharing とキャッシュライン
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cpp-concurrency/cpp-memory-order-guide/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Atomic Memory Ordering (memory_order)
     
   </span>
   
@@ -5887,7 +5911,7 @@
   
 
 
-<h1 id="c-mixin">C++ Mixin イディオム<a class="headerlink" href="#c-mixin" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">慣用法</a><time datetime="2026-10-12">最終更新 2026-10-12</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
+<h1 id="c-mixin">C++ Mixin イディオム<a class="headerlink" href="#c-mixin" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">慣用法</a><time datetime="2026-12-23">最終更新 2026-12-23</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
 <p>皆さんこんにちは、光城です。今日はC++那些事の中から一つのイディオム、mixin を紹介します。</p>
 <p>ミックスイン（Mixins）はLispの概念です。ミックスインはクラスの一部であり、他のクラスやミックスインと組み合わせて使われることを意図したものです。
 通常の独立したクラス（例えばPerson）とミックスインの違いは、ミックスインはいくつかの小さな機能の断片（例えば印刷や表示）をモデル化するものであり、単体で使用されることを想定していない点です。むしろ、この機能を必要とする他のクラス（例えばPerson）と組み合わせられるべきものです。</p>
@@ -5906,7 +5930,6 @@
 </span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">  </span><span class="c1">// ...</span>
 </span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="p">};</span>
 </span></code></pre></div>
-<p><strong>注：本節のすべてのサンプルコードは星球から入手できます。</strong></p>
 <h2 id="1">例1：拡大縮小と回転<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
 <p>長方形や正方形に対して、拡大縮小、回転、枠線の追加などを行いたいとします。これらの操作はすべてその幅と高さに影響します。mixinを使ってこれを実現できます。</p>
 <p>まず、正方形と長方形をmixinの基底クラスとして定義しておきます。</p>

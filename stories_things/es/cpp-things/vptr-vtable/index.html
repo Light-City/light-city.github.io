@@ -104,7 +104,7 @@
       <meta name="twitter:title" content="vtable y vptr en C++: cómo funciona el despacho virtual | C++那些事">
       <meta name="twitter:description" content="Para implementar las funciones virtuales, C++ usa una forma especial de enlace tardío denominada tabla virtual. Dicha tabla virtual es una tabla de búsqueda que sirve para resolver, mediante enlace dinámico/tardío, las llamadas a funciones. La tabla virtual recibe a veces otros nombres, como &quot;vtable&quot;, &quot;tabla de funciones virtuales&quot;, &quot;tabla de métodos virtuales&quot; o &quot;tabla de despacho&quot;.">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "vtable y vptr en C++: cómo funciona el despacho virtual | C++那些事", "description": "Para implementar las funciones virtuales, C++ usa una forma especial de enlace tardío denominada tabla virtual. Dicha tabla virtual es una tabla de búsqueda que sirve para resolver, mediante enlace dinámico/tardío, las llamadas a funciones. La tabla virtual recibe a veces otros nombres, como \"vtable\", \"tabla de funciones virtuales\", \"tabla de métodos virtuales\" o \"tabla de despacho\".", "inLanguage": "es", "url": "https://light-city.github.io/stories_things/es/cpp-things/vptr-vtable/", "mainEntityOfPage": "https://light-city.github.io/stories_things/es/cpp-things/vptr-vtable/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/es/#website"}, "datePublished": "2026-10-15", "dateModified": "2026-12-22"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "vtable y vptr en C++: cómo funciona el despacho virtual | C++那些事", "description": "Para implementar las funciones virtuales, C++ usa una forma especial de enlace tardío denominada tabla virtual. Dicha tabla virtual es una tabla de búsqueda que sirve para resolver, mediante enlace dinámico/tardío, las llamadas a funciones. La tabla virtual recibe a veces otros nombres, como \"vtable\", \"tabla de funciones virtuales\", \"tabla de métodos virtuales\" o \"tabla de despacho\".", "inLanguage": "es", "url": "https://light-city.github.io/stories_things/es/cpp-things/vptr-vtable/", "mainEntityOfPage": "https://light-city.github.io/stories_things/es/cpp-things/vptr-vtable/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/es/#website"}, "datePublished": "2026-10-15", "dateModified": "2026-12-23"}</script>
       <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/es/"}, {"@type": "ListItem", "position": 2, "name": "Fundamentos y más", "item": "https://light-city.github.io/stories_things/es/cpp-things/"}, {"@type": "ListItem", "position": 3, "name": "vtable y vptr en C++: cómo funciona el despacho virtual | C++那些事", "item": "https://light-city.github.io/stories_things/es/cpp-things/vptr-vtable/"}]}</script>
       <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "es", "mainEntity": [{"@type": "Question", "name": "¿Cuándo se genera la vtable?&amp;para;", "acceptedAnswer": {"@type": "Answer", "text": "En tiempo de compilación, una por cada clase con funciones virtuales. Cada objeto guarda un único vptr a la tabla de su clase; el despacho en ejecución es una búsqueda a través de ese puntero."}}, {"@type": "Question", "name": "¿Todas las clases tienen vtable?&amp;para;", "acceptedAnswer": {"@type": "Answer", "text": "No. Solo las que declaran (o heredan) funciones virtuales; las clases de datos simples no llevan vptr ni sobrecoste de polimorfismo."}}, {"@type": "Question", "name": "¿Las llamadas virtuales son mucho más lentas?&amp;para;", "acceptedAnswer": {"@type": "Answer", "text": "Añaden un nivel de indirección por el vptr; con la predicción de ramas moderna la diferencia suele ser insignificante. Solo las rutas muy calientes justifican evitarla."}}]}</script>
   </head>
@@ -5332,6 +5332,8 @@
       
         
       
+        
+      
     
     
       
@@ -5542,6 +5544,28 @@
   
   <span class="md-ellipsis">
     False sharing y líneas de caché
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cpp-concurrency/cpp-memory-order-guide/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Atomic Memory Ordering (memory_order)
     
   </span>
   
@@ -5921,7 +5945,7 @@
   
 
 
-<h1 id="vtable-y-vptr-en-c">vtable y vptr en C++<a class="headerlink" href="#vtable-y-vptr-en-c" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">Fundamentos y más</a><time datetime="2026-12-22">Última actualización 2026-12-22</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
+<h1 id="vtable-y-vptr-en-c">vtable y vptr en C++<a class="headerlink" href="#vtable-y-vptr-en-c" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">Fundamentos y más</a><time datetime="2026-12-23">Última actualización 2026-12-23</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
 <h2 id="1-teoria-basica">1. Teoría básica<a class="headerlink" href="#1-teoria-basica" title="Permanent link">&para;</a></h2>
 <p>Para implementar las funciones virtuales, C++ usa una forma especial de enlace tardío denominada tabla virtual. Dicha tabla virtual es una tabla de búsqueda que sirve para resolver, mediante enlace dinámico/tardío, las llamadas a funciones. La tabla virtual recibe a veces otros nombres, como "vtable", "tabla de funciones virtuales", "tabla de métodos virtuales" o "tabla de despacho".</p>
 <p>La tabla virtual es en realidad muy sencilla, aunque describirla con palabras sea un poco complicado. Primero, <strong>cada clase que usa funciones virtuales (o que deriva de una clase que usa funciones virtuales) tiene su propia tabla virtual</strong>. Esa tabla es simplemente un arreglo estático que el compilador construye en tiempo de compilación. La tabla virtual contiene una entrada por cada función virtual que puede ser invocada por los objetos de la clase. Cada entrada de esta tabla es solo un puntero a función, que apunta a la función derivada más accesible para esa clase.</p>

@@ -1,6 +1,6 @@
 # C++ assert アサーション
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-things/assert/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-things/assert/) · 2026-12-23
 
 ## 1.最初のアサーションの例
 

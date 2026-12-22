@@ -1,6 +1,6 @@
 # C++ पॉइंटर vs रेफ़रेंस
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/cpp-things/pointer-vs-reference/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/cpp-things/pointer-vs-reference/) · 2026-12-23
 
 ## 1.रेफ़रेंस और पॉइंटर
 

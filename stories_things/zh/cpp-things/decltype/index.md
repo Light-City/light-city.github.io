@@ -1,6 +1,6 @@
 # C++ decltype 类型推导
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/decltype/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/decltype/) · 2026-12-23
 
 ## 1.基本使用
 decltype的语法是:

@@ -94,7 +94,7 @@
       <meta name="twitter:title" content="Self-Registering Factory Pattern in Modern C++ | Stories About C++">
       <meta name="twitter:description" content="Modern C++ Factory and Self-Registering Factory Pattern: replacing giant switch-case blocks with std::unique_ptr creator maps, avoiding Static Initialization Order Fiasco, and solving static-library dead-stripping (--whole-archive).">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Self-Registering Factory Pattern in Modern C++ | Stories About C++", "description": "Modern C++ Factory and Self-Registering Factory Pattern: replacing giant switch-case blocks with std::unique_ptr creator maps, avoiding Static Initialization Order Fiasco, and solving static-library dead-stripping (--whole-archive).", "inLanguage": "en", "url": "https://light-city.github.io/stories_things/design-patterns/factory-registry-pattern/", "mainEntityOfPage": "https://light-city.github.io/stories_things/design-patterns/factory-registry-pattern/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/#website"}, "datePublished": "2026-12-22", "dateModified": "2026-12-22"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Self-Registering Factory Pattern in Modern C++ | Stories About C++", "description": "Modern C++ Factory and Self-Registering Factory Pattern: replacing giant switch-case blocks with std::unique_ptr creator maps, avoiding Static Initialization Order Fiasco, and solving static-library dead-stripping (--whole-archive).", "inLanguage": "en", "url": "https://light-city.github.io/stories_things/design-patterns/factory-registry-pattern/", "mainEntityOfPage": "https://light-city.github.io/stories_things/design-patterns/factory-registry-pattern/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/#website"}, "datePublished": "2026-12-23", "dateModified": "2026-12-23"}</script>
       <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "Design Patterns", "item": "https://light-city.github.io/stories_things/design-patterns/"}, {"@type": "ListItem", "position": 3, "name": "Self-Registering Factory Pattern in Modern C++ | Stories About C++", "item": "https://light-city.github.io/stories_things/design-patterns/factory-registry-pattern/"}]}</script>
   </head>
   
@@ -5276,6 +5276,8 @@
       
         
       
+        
+      
     
     
       
@@ -5486,6 +5488,28 @@
   
   <span class="md-ellipsis">
     False Sharing & Cache Lines
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cpp-concurrency/cpp-memory-order-guide/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Atomic Memory Ordering (memory_order)
     
   </span>
   
@@ -5823,7 +5847,7 @@
   
 
 
-<h1 id="self-registering-factory-pattern-in-modern-c">Self-Registering Factory Pattern in Modern C++<a class="headerlink" href="#self-registering-factory-pattern-in-modern-c" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">Design Patterns</a><time datetime="2026-12-22">Last updated 2026-12-22</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
+<h1 id="self-registering-factory-pattern-in-modern-c">Self-Registering Factory Pattern in Modern C++<a class="headerlink" href="#self-registering-factory-pattern-in-modern-c" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">Design Patterns</a><time datetime="2026-12-23">Last updated 2026-12-23</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
 <p>In storage engines (compression codecs), RPC frameworks, and ML runtimes (<code>REGISTER_KERNEL</code>), centralized <code>switch-case</code> factories violate the Open-Closed Principle. A <strong>self-registering factory</strong> returns <code>std::unique_ptr&lt;Base&gt;</code> from a creator map populated automatically by translation units.</p>
 <hr />
 <h2 id="1-implementation">1. Implementation<a class="headerlink" href="#1-implementation" title="Permanent link">&para;</a></h2>

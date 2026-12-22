@@ -885,7 +885,7 @@ Bien, esto es todo por esta sección; si te ha interesado, ¡reenvía este artí
 
 # Vectorización SIMD en C++
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-concurrency/cpp-simd/) · 2026-10-12
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-concurrency/cpp-simd/) · 2026-12-23
 
 Últimamente estoy viendo contenido relacionado con la vectorización y resulta un poco abrumador; aprovecho la ocasión para aprender programación SIMD de alto rendimiento.
 
@@ -1056,8 +1056,6 @@ Etcétera; hay más ejemplos. Se puede comprobar que, usando simd, podemos imple
 
 Seguiré aprendiendo simd más adelante; ¡esforcémonos juntos~
 
-Nota: el ejemplo completo de esta sección ya está publicado en la comunidad 星球, gracias~
-
 ---
 
 # STL paralelo de C++17
@@ -1210,7 +1208,7 @@ tbb::task_scheduler_init init(16);
 
 # False Sharing y líneas de caché en C++
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-concurrency/false-sharing-cache-line/) · 2026-10-12
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-concurrency/false-sharing-cache-line/) · 2026-12-23
 
 Hace poco vi un fragmento de código que hacía la alineación manualmente, así que me puse a investigar: ¿qué impacto tiene no alinear?
 
@@ -1260,8 +1258,6 @@ noSharing/real_time           1.16 ms        0.071 ms          578
 ```
 
 ¡Se puede ver que noSharing consigue un resultado excelente! La tasa de acierto de la caché mejora enormemente; por supuesto, sería aún mejor analizarlo con perf para observar los fallos de la caché L1.
-
-Las respuestas ya están publicadas en la comunidad 知识星球; te invito a discutirlas juntas en la zona de comentarios, gracias~
 
 ---
 
@@ -1407,7 +1403,7 @@ $2 = "ExecBatch\n    # Rows: 2\n    0: Array[null,4]\n    1: Array[true,false]\n
 
 # Detección de errores de concurrencia con Helgrind
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-concurrency/helgrind-concurrency-check/) · 2026-10-12
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-concurrency/helgrind-concurrency-check/) · 2026-12-23
 
 ## C++那些事: detección de programación concurrente con helgrind
 
@@ -1420,7 +1416,6 @@ Normalmente, al escribir programas multihilo, solemos toparnos fácilmente con d
 
 La respuesta es sí: podemos usar helgrind, de valgrind, para detectar ambos problemas. Para que la explicación de este artículo fluya mejor, se introducen varios ejemplos.
 
-**Nota: los ejemplos completos y sus versiones corregidas ya están publicados en la comunidad 星球.**
 
 ## Interbloqueo
 
@@ -2967,7 +2962,7 @@ void optimistic_add() {
 
 # Seis métodos para dividir cadenas en C++
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-guides/cpp-string-split-methods/) · 2026-10-12
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-guides/cpp-string-split-methods/) · 2026-12-23
 
 Normalmente, al desarrollar, dividimos una cadena larga según un separador para obtener las subcadenas que queremos; todo el mundo dice que dividir cadenas en C++ no es tan cómodo, así que hoy resumimos 5 métodos para dividir cadenas.
 
@@ -2979,7 +2974,6 @@ Para facilitar la explicación en artículos posteriores, definimos primero un p
 
 - Valor de retorno: un array de cadenas
 
-Nota: versión para perezosos, puedes obtener el código completo en la comunidad 星球.
 
 ## 1. División con find
 
@@ -6014,7 +6008,7 @@ valgrind -v --tool=massif --time-unit=B --detailed-freq=1 --massif-out-file=./ma
 
 # Implementando C++ FnOnce a mano
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-projects/cpp-fnonce-implementation/) · 2026-10-12
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-projects/cpp-fnonce-implementation/) · 2026-12-23
 
 ## 《C++那些事》Versiones en C++ de Fn, FnOnce y FnMut escritas a mano
 
@@ -6141,7 +6135,6 @@ int main() {
 
 Después de ejecutarlo, conviene compararlo con `std::function`: meter una captura de `unique_ptr` en un `std::function` ni siquiera compila (exige CopyConstructible), y justo por eso existe esta implementación.
 
-El código completo ya está en la comunidad de pago (星球); consíguelo allí si te interesa. Para terminar, dos preguntas para reflexionar:
 
 (1) ¿Por qué `FnOnce::operator()` necesita el calificador `&&` y qué pasaría sin él?
 
@@ -6336,7 +6329,7 @@ Reversed string: !cprg dlrow olleh
 
 # Comunicación entre procesos en C++ en la práctica
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-projects/cpp-ipc-practice/) · 2026-10-12
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-projects/cpp-ipc-practice/) · 2026-12-23
 
 La comunicación entre procesos es un tema muy importante; especialmente en proyectos grandes siempre aparece su sombra: por ejemplo, PostgreSQL usa tuberías para la comunicación entre procesos del copy. Basándonos en este tema, en esta sección usaremos C++ para montar una demo de comunicación entre procesos mediante tuberías, combinando lo explicado en las secciones anteriores (mutex, condition_variable y thread) para dar un ejemplo práctico bastante completo:
 
@@ -6344,7 +6337,6 @@ La comunicación entre procesos es un tema muy importante; especialmente en proy
 - condition_variable
 - thread
 
-Nota: el código completo de esta sección se publicará en la comunidad 星球.
 
 Primero, un uso muy sencillo de las tuberías:
 
@@ -6495,7 +6487,7 @@ https://www.google.com.hk/searchtXuOlOSt
 
 # C++17 y SQLite para medir el tamaño de directorios
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-projects/cpp17-sqlite-folder-size/) · 2026-10-12
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-projects/cpp17-sqlite-folder-size/) · 2026-12-23
 
 ## Proyecto práctico: cálculo y almacenamiento del tamaño de carpetas con C++17 y SQLite
 
@@ -6510,7 +6502,6 @@ Implementaremos las siguientes funciones:
 2. **Guardar el resultado del cálculo en una base de datos SQLite**, para facilitar consultas y análisis posteriores.
 3. **Muy escalable**: puedes modificar el proyecto con facilidad, añadir soporte multihilo, optimizar el rendimiento o almacenar los resultados en otra base de datos.
 
-**Nota: para perezosos, el código completo ya está publicado en la comunidad 星球.**
 
 ### Pasos de implementación del proyecto
 
@@ -6781,7 +6772,7 @@ Forma de estudiarlo: cuenta con documentación detallada + código; se puede com
 
 # Serialización ZeroCopy con Protobuf
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-projects/protobuf-zerocopy-cpp/) · 2026-10-12
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-projects/protobuf-zerocopy-cpp/) · 2026-12-23
 
 ## 1. ZeroCopyStream
 
@@ -6893,7 +6884,6 @@ Username: user123
 Password: password
 ```
 
-Fin de esta sección; el código completo anterior está en la comunidad 知识星球; te invito a discutir conmigo temas relacionados con rpc.
 
 
 
@@ -7273,7 +7263,7 @@ De este modo, en la pila queda almacenado el resultado que buscábamos y basta c
 
 # Funciones virtuales puras y clases abstractas en C++
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-things/abstract/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-things/abstract/) · 2026-12-23
 
 ## 1. Funciones virtuales puras y clases abstractas
 
@@ -7410,7 +7400,7 @@ public:
 
 # Aserciones assert en C++
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-things/assert/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-things/assert/) · 2026-12-23
 
 ## 1. Primer ejemplo de aserción
 
@@ -7464,7 +7454,7 @@ assert: assert.c:13: main: Assertion 'x==7' failed.
 
 # Campos de bits en C++
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-things/bit/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-things/bit/) · 2026-12-23
 
 ## ¿Qué es un campo de bits?
 
@@ -7632,7 +7622,7 @@ u.ui_box = 0;
 
 # Implementar el polimorfismo de C++ en lenguaje C
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-things/c-polymorphism/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-things/c-polymorphism/) · 2026-12-23
 
 ## 1. Ejemplo de implementación en C++
 
@@ -7672,7 +7662,7 @@ Para ver el código del ejemplo de estudio, consulta: [c_examp.c](https://github
 
 # const en C++: constantes y los dos tipos de puntero const
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-things/const/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-things/const/) · 2026-12-23
 
 ## 1. El significado de const
 
@@ -9013,7 +9003,7 @@ Wrapper<Foo> f;
 
 # Deducción de tipos con decltype en C++
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-things/decltype/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-things/decltype/) · 2026-12-23
 
 ## 1. Uso básico
 
@@ -9143,7 +9133,7 @@ Referencia de estudio: https://www.cnblogs.com/QG-whz/p/4952980.html
 
 # Tipos de enumeración enum en C++
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-things/enum/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-things/enum/) · 2026-12-23
 
 ## Comportamiento tradicional
 
@@ -9336,7 +9326,7 @@ C++26 es el estándar próximo y la reflexión ya está en el borrador; EDG y lo
 
 # explicit y la conversión explícita en C++
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-things/explicit/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-things/explicit/) · 2026-12-23
 
 - Cuando explicit califica a un constructor, evita la conversión implícita y la inicialización por copia
 - Cuando explicit califica a una función de conversión, evita la conversión implícita, excepto la conversión según el contexto
@@ -9351,7 +9341,7 @@ Enlaces de referencia:
 
 # extern en C++ y la especificación de enlace
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-things/extern/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-things/extern/) · 2026-12-23
 
 ## 1. Diferencias de compilación entre C++ y C
 
@@ -9549,7 +9539,7 @@ Ahora bien, a diferencia de que C++ llame a una interfaz de C —C++ sí puede l
 
 # friend en C++: funciones y clases amigas
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-things/friend/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-things/friend/) · 2026-12-23
 
 ## 0. Resumen
 
@@ -9660,7 +9650,7 @@ Si la clase B es amiga de la clase A y la clase C es amiga de la clase B, la cla
 
 # Funciones inline en C++
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-things/inline/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-things/inline/) · 2026-12-23
 
 ## 1. inline dentro de una clase
 
@@ -10020,7 +10010,7 @@ int main() {
 
 # Espacios de nombres en C++
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-things/namespace/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-things/namespace/) · 2026-12-23
 
 - Operador de ámbito global (::name): se usa delante de nombres de tipos (clases, miembros de clase, funciones miembro, variables, etc.) para indicar que el ámbito es el espacio de nombres global
 - Operador de ámbito de clase (class::name): se usa para indicar que el ámbito del tipo especificado corresponde a una clase concreta
@@ -10032,7 +10022,7 @@ El código concreto puede verse en: [maohao.cpp](https://github.com/Light-City/C
 
 # Puntero vs referencia en C++
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-things/pointer-vs-reference/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-things/pointer-vs-reference/) · 2026-12-23
 
 ## 1. Referencias y punteros
 
@@ -10517,7 +10507,7 @@ Si la propiedad no se transfiere ni se modifica, conviene evitar los punteros in
 
 # static en C++: variables y miembros estáticos
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-things/static/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-things/static/) · 2026-12-23
 
 Cuando se usa junto a distintos tipos de entidades, la palabra clave static tiene significados diferentes. Podemos usar la palabra clave static:
 
@@ -10944,7 +10934,7 @@ Puede ahorrarse la copia y algo de contabilidad, pero ambas pasan por borrado de
 
 # ref y reference_wrapper en C++
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-things/std-ref-wrapper/) · 2026-10-12
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-things/std-ref-wrapper/) · 2026-12-23
 
 ## Comprensión profunda de std::cref, std::ref y std::reference_wrapper en C++
 
@@ -11056,7 +11046,6 @@ En este ejemplo, `std::reference_wrapper` nos permite envolver referencias en un
 
 ## 4. Demo de Unwrap
 
-Aquí se muestra el fragmento de código concreto; el código completo se encuentra en el contenido del Planeta de Conocimiento (知识星球).
 
 ```cpp
 std::optional<std::reference_wrapper<const TransportStatusDetail>> Unwrap(const Status& status) {
@@ -11087,13 +11076,11 @@ int main() {
 }
 ```
 
-Bienvenido a explorar juntos C++那些事; para más proyectos/contenido, únete al Planeta de Conocimiento (知识星球).
-
 ---
 
 # struct vs class en C++
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-things/struct-vs-class/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-things/struct-vs-class/) · 2026-12-23
 
 Sobre el contenido de struct en C y C++: ver [temas sobre struct](https://light-city.github.io/stories_things/es/cpp-things/struct/index.md)
 
@@ -11285,7 +11272,7 @@ Por último, se realizó un benchmark de lo anterior y se comprobó que la optim
 
 # El puntero this en C++
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-things/this/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-things/this/) · 2026-12-23
 
 ## 1. El puntero this
 
@@ -11373,7 +11360,7 @@ En resumen: this se construye antes de que comience la ejecución de la función
 
 # union (uniones) en C++
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-things/union/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-things/union/) · 2026-12-23
 
 Una unión (union) es una clase especial que ahorra espacio; una union puede tener varios miembros de datos, pero en cualquier momento solo uno de ellos puede tener un valor. Cuando se asigna un valor a un miembro, los demás pasan a un estado indefinido. Las uniones tienen las siguientes características:
 
@@ -11390,7 +11377,7 @@ Una unión (union) es una clase especial que ahorra espacio; una union puede ten
 
 # Declaraciones using y alias en C++
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-things/using/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-things/using/) · 2026-12-23
 
 ## Uso básico
 
@@ -11558,7 +11545,7 @@ void reserve(size_type _n) {
 
 # Funciones virtuales en C++
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-things/virtual/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-things/virtual/) · 2026-12-23
 
 ## 1. Funciones virtuales y polimorfismo en tiempo de ejecución
 
@@ -11659,7 +11646,7 @@ Ver [Funciones virtuales puras y clases abstractas](https://light-city.github.io
 
 # La palabra clave volatile en C++
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-things/volatile/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-things/volatile/) · 2026-12-23
 
 ## 1. volatile
 
@@ -11781,7 +11768,7 @@ Código para estudiar:
 
 # vtable y vptr en C++
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-things/vptr-vtable/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-things/vptr-vtable/) · 2026-12-23
 
 ## 1. Teoría básica
 
@@ -12661,7 +12648,7 @@ jupyter-notebook
 
 # Convertir string a int en C++
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-tools/cpp-string-to-int/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-tools/cpp-string-to-int/) · 2026-12-23
 
 Primero, las soluciones propuestas:
 

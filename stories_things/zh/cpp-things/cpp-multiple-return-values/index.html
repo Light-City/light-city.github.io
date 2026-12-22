@@ -105,7 +105,7 @@
       <meta name="twitter:title" content="C++ 多返回值写法 | C++那些事">
       <meta name="twitter:description" content="C++ 一个函数返回多个值的全部写法：pair、tuple、结构体、tie、回调、出参，以及 C++23 std::expected 如何不用异常就把「值或错误」表达清楚。">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ 多返回值写法 | C++那些事", "description": "C++ 一个函数返回多个值的全部写法：pair、tuple、结构体、tie、回调、出参，以及 C++23 std::expected 如何不用异常就把「值或错误」表达清楚。", "inLanguage": "zh", "url": "https://light-city.github.io/stories_things/zh/cpp-things/cpp-multiple-return-values/", "mainEntityOfPage": "https://light-city.github.io/stories_things/zh/cpp-things/cpp-multiple-return-values/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/zh/#website"}, "datePublished": "2026-10-13", "dateModified": "2026-12-16"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ 多返回值写法 | C++那些事", "description": "C++ 一个函数返回多个值的全部写法：pair、tuple、结构体、tie、回调、出参，以及 C++23 std::expected 如何不用异常就把「值或错误」表达清楚。", "inLanguage": "zh", "url": "https://light-city.github.io/stories_things/zh/cpp-things/cpp-multiple-return-values/", "mainEntityOfPage": "https://light-city.github.io/stories_things/zh/cpp-things/cpp-multiple-return-values/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/zh/#website"}, "datePublished": "2026-10-13", "dateModified": "2026-12-23"}</script>
       <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/zh/"}, {"@type": "ListItem", "position": 2, "name": "基础进阶", "item": "https://light-city.github.io/stories_things/zh/cpp-things/"}, {"@type": "ListItem", "position": 3, "name": "C++ 多返回值写法 | C++那些事", "item": "https://light-city.github.io/stories_things/zh/cpp-things/cpp-multiple-return-values/"}]}</script>
       <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "zh", "mainEntity": [{"@type": "Question", "name": "std::expected、std::optional、std::variant 用哪个？&amp;para;", "acceptedAnswer": {"@type": "Answer", "text": "失败不需要理由时用 optional；两个选项都是同等合法的值时用 variant；第二个位置是错误、希望调用方显式处理时用 expected。"}}, {"@type": "Question", "name": "std::expected 会分配内存吗？&amp;para;", "acceptedAnswer": {"@type": "Answer", "text": "不会。它和 optional、variant 一样，把值或错误存在自己的内部存储里，没有堆分配；sizeof 取决于 T、E 和对齐要求。"}}, {"@type": "Question", "name": "什么时候还应该用异常而不是 std::expected？&amp;para;", "acceptedAnswer": {"@type": "Answer", "text": "真正\"异常\"的场景——构造失败、要穿越很多层的错误——栈回溯反而划算时，继续用异常。解析、校验这类预期内、调用点附近就能恢复的失败，用 expected。"}}]}</script>
   </head>
@@ -5380,6 +5380,8 @@
       
         
       
+        
+      
     
     
       
@@ -5590,6 +5592,28 @@
   
   <span class="md-ellipsis">
     C++ False Sharing 与缓存行
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cpp-concurrency/cpp-memory-order-guide/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    C++ memory_order 六种内存序
     
   </span>
   
@@ -6014,7 +6038,7 @@
   
 
 
-<h1 id="c">C++ 多返回值写法<a class="headerlink" href="#c" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">基础进阶</a><time datetime="2026-12-16">最后更新 2026-12-16</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
+<h1 id="c">C++ 多返回值写法<a class="headerlink" href="#c" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">基础进阶</a><time datetime="2026-12-23">最后更新 2026-12-23</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
 <p>今天再提出一个比较经典的面试题：函数如何返回多个结果？你能想到几种办法？</p>
 <p>其实这道题目考察的知识点非常的多，涉及到：</p>
 <ul>
@@ -6029,7 +6053,6 @@
 <li>等等</li>
 </ul>
 <p>本篇文章将会给大家用不同的方法来解答这道题目，首先我们转化一下这个题目，使用<code>a / b</code>来模拟(下面不考虑被除数为0的场景)，返回商与余数。简单来说转化为一个函数返回商与余数有多少种办法？</p>
-<p>下面进入正文，注：本节的所有代码已首发于星球，感兴趣戳下方二维码即可。</p>
 <h2 id="1">1. 指针与引用<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
 <p>对接口进行更改，添加两个变量，使用指针与引用。</p>
 <div class="language-cpp highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kt">void</span><span class="w"> </span><span class="nf">divideWithReferences</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">dividend</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">divisor</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="o">&amp;</span><span class="w"> </span><span class="n">quotient</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="o">&amp;</span><span class="w"> </span><span class="n">remainder</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>

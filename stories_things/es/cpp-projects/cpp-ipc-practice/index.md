@@ -1,6 +1,6 @@
 # Comunicación entre procesos en C++ en la práctica
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-projects/cpp-ipc-practice/) · 2026-10-12
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-projects/cpp-ipc-practice/) · 2026-12-23
 
 La comunicación entre procesos es un tema muy importante; especialmente en proyectos grandes siempre aparece su sombra: por ejemplo, PostgreSQL usa tuberías para la comunicación entre procesos del copy. Basándonos en este tema, en esta sección usaremos C++ para montar una demo de comunicación entre procesos mediante tuberías, combinando lo explicado en las secciones anteriores (mutex, condition_variable y thread) para dar un ejemplo práctico bastante completo:
 
@@ -8,7 +8,6 @@ La comunicación entre procesos es un tema muy importante; especialmente en proy
 - condition_variable
 - thread
 
-Nota: el código completo de esta sección se publicará en la comunidad 星球.
 
 Primero, un uso muy sencillo de las tuberías:
 

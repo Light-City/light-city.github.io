@@ -1,6 +1,6 @@
 # Conversões explícitas com explicit em C++
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/pt/cpp-things/explicit/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/pt/cpp-things/explicit/) · 2026-12-23
 
 - Quando explicit modifica um construtor, ele impede conversões implícitas e a inicialização por cópia
 - Quando explicit modifica uma função de conversão, ele impede conversões implícitas, exceto conversões contextuais

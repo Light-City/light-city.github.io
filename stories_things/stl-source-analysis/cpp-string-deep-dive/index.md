@@ -1,6 +1,6 @@
 # Modern C++ `std::string` Deep Dive (C++11–C++23)
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/stl-source-analysis/cpp-string-deep-dive/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/stl-source-analysis/cpp-string-deep-dive/) · 2026-12-23
 
 `std::string` (`std::basic_string<char>`) has evolved dramatically from C++11's ban on Copy-On-Write (COW) in favor of Small String Optimization (SSO) through C++23's zero-initialization-free `resize_and_overwrite`.
 

@@ -1,6 +1,6 @@
 # C++ всё семейство const
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/cpp-const-family/) · 2026-12-16
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/cpp-const-family/) · 2026-12-23
 
 План
 
@@ -10,7 +10,6 @@
   - consteval
   - constinit
 
-**Примечание: все примеры кода из этой статьи размещены в 知识星球 (Zhishi Xingqiu).**
 
 ## 1.const
 

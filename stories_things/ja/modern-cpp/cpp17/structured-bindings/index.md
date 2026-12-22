@@ -1,6 +1,6 @@
 # C++17 構造化束縛
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/modern-cpp/cpp17/structured-bindings/) · 2026-10-12
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/modern-cpp/cpp17/structured-bindings/) · 2026-12-23
 
 構造化束縛の話の前に、面接問題がいくつかあります。あなたは解けますか？
 
@@ -10,7 +10,6 @@
 
 これらの問題に答えられる人はおそらくほとんどいないでしょうし、問題と答えはネット上にもありません。これらの問題を出発点として、本記事の内容を引き出します。すなわち、自作型で構造化束縛をサポートする方法と、そこにはどんな落とし穴があるかです。
 
-**注：お手軽版として、答えとコードは星球に置いてあります。**
 
 本記事の内容をよりスムーズにするため、例から始めます。
 

@@ -1,6 +1,6 @@
 # C++ перечисления enum
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/enum/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/enum/) · 2026-12-23
 
 ## Традиционное поведение
 

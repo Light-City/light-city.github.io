@@ -1,12 +1,11 @@
 # C++20 constexpr और comma एक्सप्रेशन
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/modern-cpp/cpp20/cpp20-constexpr-comma/) · 2026-10-12
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/modern-cpp/cpp20/cpp20-constexpr-comma/) · 2026-12-23
 
 ### C++20那些事 - constexpr और comma expr
 
 C++20 ने कई नई विशेषताएँ पेश कीं, जिनसे compile-समय क्षमता और कोड सुरक्षा और सुदृढ़ हुई। यह लेख दो महत्वपूर्ण परिवर्तनों पर गहराई से चर्चा करेगा: **constexpr फ़ंक्शन में exception handling** और **subscript ऑपरेटर में comma ऑपरेटर का deprecation**।
 
-**नोट: आलसी लोगों के लिए, इस सेक्शन के कोड उदाहरण और संबंधित दस्तावेज़ 星球 पर अपडेट किए गए हैं, रुचि हो तो जुड़ जाएँ।**
 
 #### 1. constexpr फ़ंक्शन में try-catch exception handling समर्थन का परिवर्तन
 

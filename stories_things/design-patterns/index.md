@@ -1,6 +1,6 @@
 # Modern C++ Design Patterns Hub
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/design-patterns/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/design-patterns/) · 2026-12-23
 
 Classic GoF patterns written in C++98 style rely heavily on raw pointers and deep virtual hierarchies. Modern C++17/20 replaces much of that boilerplate with `std::unique_ptr`, `std::weak_ptr`, `std::function`, `std::variant`, and compile-time policies.
 

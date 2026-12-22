@@ -7,7 +7,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="When debugging C code with the GNU Debugger (GDB), you will find that it is the most popular debugger on UNIX systems for debugging C and C++ programs. Here is a concise, easy-to-understand explanation of debugging C code with GDB:">
+        <meta name="description" content="Practical GDB debugging guide for C++ engineers: debug symbols (-g3 -fno-omit-frame-pointer), conditional breakpoints, catch throw, hardware watchpoints, Core Dump post-mortems, and thread apply all bt deadlock dumps.">
       
       
         <meta name="author" content="光城">
@@ -28,7 +28,7 @@
 
     
       
-        <title>Debugging C++ Programs with GDB | C++那些事</title>
+        <title>Debugging C++ with GDB: Watchpoints, Core Dumps & Multithreaded Deadlocks | Stories About C++</title>
       
     
     
@@ -84,8 +84,8 @@
       <link rel="alternate" type="text/markdown" href="https://light-city.github.io/stories_things/cpp-tools/gdb-debugging-guide/index.md">
       <link rel="describedby" type="text/plain" href="https://light-city.github.io/stories_things/llms.txt">
       <meta property="og:type" content="article">
-      <meta property="og:title" content="Debugging C++ Programs with GDB | C++那些事">
-      <meta property="og:description" content="When debugging C code with the GNU Debugger (GDB), you will find that it is the most popular debugger on UNIX systems for debugging C and C++ programs. Here is a concise, easy-to-understand explanation of debugging C code with GDB:">
+      <meta property="og:title" content="Debugging C++ with GDB: Watchpoints, Core Dumps &amp; Multithreaded Deadlocks | Stories About C++">
+      <meta property="og:description" content="Practical GDB debugging guide for C++ engineers: debug symbols (-g3 -fno-omit-frame-pointer), conditional breakpoints, catch throw, hardware watchpoints, Core Dump post-mortems, and thread apply all bt deadlock dumps.">
       <meta property="og:url" content="https://light-city.github.io/stories_things/cpp-tools/gdb-debugging-guide/">
       <meta property="og:site_name" content="C++那些事">
       <meta property="og:locale" content="en_US">
@@ -101,11 +101,11 @@
       <meta property="og:image:alt" content="C++那些事">
       <meta name="twitter:image:alt" content="C++那些事">
       <meta name="twitter:card" content="summary_large_image">
-      <meta name="twitter:title" content="Debugging C++ Programs with GDB | C++那些事">
-      <meta name="twitter:description" content="When debugging C code with the GNU Debugger (GDB), you will find that it is the most popular debugger on UNIX systems for debugging C and C++ programs. Here is a concise, easy-to-understand explanation of debugging C code with GDB:">
+      <meta name="twitter:title" content="Debugging C++ with GDB: Watchpoints, Core Dumps &amp; Multithreaded Deadlocks | Stories About C++">
+      <meta name="twitter:description" content="Practical GDB debugging guide for C++ engineers: debug symbols (-g3 -fno-omit-frame-pointer), conditional breakpoints, catch throw, hardware watchpoints, Core Dump post-mortems, and thread apply all bt deadlock dumps.">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Debugging C++ Programs with GDB | C++那些事", "description": "When debugging C code with the GNU Debugger (GDB), you will find that it is the most popular debugger on UNIX systems for debugging C and C++ programs. Here is a concise, easy-to-understand explanation of debugging C code with GDB:", "inLanguage": "en", "url": "https://light-city.github.io/stories_things/cpp-tools/gdb-debugging-guide/", "mainEntityOfPage": "https://light-city.github.io/stories_things/cpp-tools/gdb-debugging-guide/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/#website"}, "datePublished": "2026-10-13", "dateModified": "2026-10-13"}</script>
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://light-city.github.io/stories_things/cpp-tools/"}, {"@type": "ListItem", "position": 3, "name": "Debugging C++ Programs with GDB | C++那些事", "item": "https://light-city.github.io/stories_things/cpp-tools/gdb-debugging-guide/"}]}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Debugging C++ with GDB: Watchpoints, Core Dumps & Multithreaded Deadlocks | Stories About C++", "description": "Practical GDB debugging guide for C++ engineers: debug symbols (-g3 -fno-omit-frame-pointer), conditional breakpoints, catch throw, hardware watchpoints, Core Dump post-mortems, and thread apply all bt deadlock dumps.", "inLanguage": "en", "url": "https://light-city.github.io/stories_things/cpp-tools/gdb-debugging-guide/", "mainEntityOfPage": "https://light-city.github.io/stories_things/cpp-tools/gdb-debugging-guide/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/#website"}, "datePublished": "2026-10-13", "dateModified": "2026-12-23"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://light-city.github.io/stories_things/cpp-tools/"}, {"@type": "ListItem", "position": 3, "name": "Debugging C++ with GDB: Watchpoints, Core Dumps & Multithreaded Deadlocks | Stories About C++", "item": "https://light-city.github.io/stories_things/cpp-tools/gdb-debugging-guide/"}]}</script>
   </head>
   
   
@@ -123,7 +123,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#debugging-c-programs-with-gdb" class="md-skip">
+        <a href="#debugging-c-with-gdb-practical-playbook" class="md-skip">
           Skip to content
         </a>
       
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Debugging C++ Programs with GDB | C++那些事
+              Debugging C++ with GDB: Watchpoints, Core Dumps &amp; Multithreaded Deadlocks | Stories About C++
             
           </span>
         </div>
@@ -4064,6 +4064,24 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#1-compile-with-rich-symbols" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Compile with Rich Symbols
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-high-leverage-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. High-Leverage Commands
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#related-topics" class="md-nav__link">
     <span class="md-ellipsis">
       Related Topics
@@ -5271,6 +5289,8 @@
       
         
       
+        
+      
     
     
       
@@ -5481,6 +5501,28 @@
   
   <span class="md-ellipsis">
     False Sharing & Cache Lines
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cpp-concurrency/cpp-memory-order-guide/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Atomic Memory Ordering (memory_order)
     
   </span>
   
@@ -5772,6 +5814,24 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#1-compile-with-rich-symbols" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Compile with Rich Symbols
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-high-leverage-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. High-Leverage Commands
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#related-topics" class="md-nav__link">
     <span class="md-ellipsis">
       Related Topics
@@ -5800,32 +5860,33 @@
   
 
 
-<h1 id="debugging-c-programs-with-gdb">Debugging C++ Programs with GDB<a class="headerlink" href="#debugging-c-programs-with-gdb" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">Tools</a><time datetime="2026-10-13">Last updated 2026-10-13</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
-<p>When debugging C code with the GNU Debugger (GDB), you will find that it is the most popular debugger on UNIX systems for debugging C and C++ programs. Here is a concise, easy-to-understand explanation of debugging C code with GDB:</p>
-<p>First, switch to the current folder containing your code on the command line and run the following command:</p>
-<p>gcc -g -Wall code.c -o output</p>
-<p>Here, the <code>-g</code> option is necessary for using the GDB tool. The <code>-Wall</code> option is used to display warning messages. This will create an executable file named "output".</p>
-<p>Then, run the following command to open the GDB dialog and load the symbol information from the output file (or simply put, set up the whole environment to debug code.c):</p>
-<p>gdb output</p>
-<p>The following commands can help you debug:</p>
+<h1 id="debugging-c-with-gdb-practical-playbook">Debugging C++ with GDB: Practical Playbook<a class="headerlink" href="#debugging-c-with-gdb-practical-playbook" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">Tools</a><time datetime="2026-12-23">Last updated 2026-12-23</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
+<p>GNU Debugger (<strong>GDB</strong>) shines brightest on headless Linux servers when diagnosing <strong>Core Dumps</strong>, <strong>silent memory corruption (Watchpoints)</strong>, and <strong>multithreaded deadlocks</strong>.</p>
+<hr />
+<h2 id="1-compile-with-rich-symbols">1. Compile with Rich Symbols<a class="headerlink" href="#1-compile-with-rich-symbols" title="Permanent link">&para;</a></h2>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># Local debug build (keep macros &amp; frame pointers)</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>g++<span class="w"> </span>-std<span class="o">=</span>c++17<span class="w"> </span>-g3<span class="w"> </span>-O0<span class="w"> </span>-fno-omit-frame-pointer<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>main.cpp<span class="w"> </span>-o<span class="w"> </span>app
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>gdb<span class="w"> </span>--args<span class="w"> </span>./app<span class="w"> </span>--port<span class="w"> </span><span class="m">8080</span>
+</span></code></pre></div>
+<hr />
+<h2 id="2-high-leverage-commands">2. High-Leverage Commands<a class="headerlink" href="#2-high-leverage-commands" title="Permanent link">&para;</a></h2>
 <ul>
-<li><code>list</code>: lists the source code.</li>
-<li><code>b x</code>: sets a breakpoint at x. x can be the name of a module or a line number. For example, x can be a function name such as main.</li>
-<li><code>r</code>: runs the program (until a breakpoint) and provides the result; that is, it runs the code up to the breakpoint and produces the result. [With arguments, it is: r arg1 arg2 arg3 ...]</li>
-<li><code>info breakpoints x</code>: gives detailed information about breakpoint x.</li>
-<li><code>info breakpoints</code>: gives detailed information about all breakpoints.</li>
-<li><code>delete x</code>: deletes breakpoint x.</li>
-<li><code>disable x</code> and <code>enable x</code>: disable and enable breakpoint x.</li>
-<li><code>print p</code>: prints the value of the variable p.</li>
-<li><code>display p</code>: displays the value of the variable p after each run (automating the whole process).</li>
-<li><code>c</code>: continues executing the program (skipping iterations such as for loops). Use <code>c-iter1</code> to skip the first iteration, type <code>c</code> again to skip the second iteration, and so on.</li>
-<li>You can also use extra conditions, such as <code>b x if (y &gt; m)</code>, which means: set a breakpoint at line x if the value of y is greater than m.</li>
-<li>GDB can also set breakpoints across multiple files. For example, if a function defined in function.c is called from program.c, you can use <code>b function.c:x</code> to set a breakpoint at line x of function.c.</li>
-<li><code>bt</code>: used to backtrace the path of code execution. <code>bt</code> gives an indexed list showing the frames the code passed through, for example: #0 a description of frame 0, #1 a description of frame 1, and so on, where 0 is the most recent frame.</li>
-<li>Typing <code>f x</code> jumps to frame x (<code>f 0</code> jumps to frame 0) and shows the values of the variables when the corresponding function was executing.</li>
-<li><code>s</code>: used to step into a function and get more details.</li>
-<li><code>next</code>: used to execute the code line by line.</li>
+<li><strong>Breakpoints</strong>: <code>b server.cpp:128</code>, <code>b MyNamespace::Engine::run</code>, conditional <code>b 128 if req_id == 42</code>.</li>
+<li><strong>Catch C++ exceptions at the throw site</strong> (before stack unwinding destroys context!): <code>catch throw</code>.</li>
+<li><strong>Stack inspection</strong>: <code>bt full</code> (backtrace + locals in every stack frame), <code>f 2</code> (jump to frame 2).</li>
+<li><strong>Hardware Watchpoints</strong> (catch silent memory overwrites instantaneously):
+  <div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>(gdb) p &amp;session-&gt;state
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>$1 = (int *) 0x7fff5fbff8c0
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>(gdb) watch *(int*)0x7fff5fbff8c0
+</span></code></pre></div></li>
+<li><strong>Core Dump post-mortem</strong>: <code>ulimit -c unlimited</code> → <code>gdb ./app ./core.12345</code> → <code>bt full</code>.</li>
+<li><strong>Non-intrusive live deadlock dump</strong>:
+  <div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>gdb<span class="w"> </span>-batch<span class="w"> </span>-ex<span class="w"> </span><span class="s2">"thread apply all bt"</span><span class="w"> </span>-p<span class="w"> </span>&lt;PID&gt;<span class="w"> </span>&gt;<span class="w"> </span>stacks.txt
+</span></code></pre></div></li>
 </ul>
+<blockquote>
+<p>Related: <a href="../../cpp-concurrency/gdb-multi-thread-debug/">GDB Multi-Thread Debugging</a> · <a href="../lldb-debugging/">LLDB Debugging</a> · <a href="../../cpp-memory-debug/sanitizers-asan-tsan-ubsan/">ASan, TSan &amp; UBSan Playbook</a></p>
+</blockquote>
 <h2 id="related-topics">Related Topics<a class="headerlink" href="#related-topics" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../gcc-flags-guide/">GCC Compilation Flags Explained</a></li>

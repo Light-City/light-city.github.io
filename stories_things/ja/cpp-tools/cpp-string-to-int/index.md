@@ -1,6 +1,6 @@
 # C++ string から int への変換
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-tools/cpp-string-to-int/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-tools/cpp-string-to-int/) · 2026-12-23
 
 まず解決策を挙げます：
 

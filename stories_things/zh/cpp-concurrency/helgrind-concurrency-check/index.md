@@ -1,6 +1,6 @@
 # Helgrind 并发错误检测
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-concurrency/helgrind-concurrency-check/) · 2026-10-13
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-concurrency/helgrind-concurrency-check/) · 2026-12-23
 
 ## C++那些事之helgrind并发编程检测
 
@@ -13,7 +13,6 @@
 
 答案是有的，我们可以使用valgrind的helgrind工具检测这两个问题，为了使本文讲解的更加丝滑，引出了几个例子。
 
-**注：完整示例及修复示例已更新至星球。**
 
 ## 死锁
 

@@ -1,6 +1,6 @@
 # C++ प्योर वर्चुअल फ़ंक्शन और एब्स्ट्रैक्ट क्लास
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/cpp-things/abstract/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/cpp-things/abstract/) · 2026-12-23
 
 ## 1.प्योर वर्चुअल फ़ंक्शन और एब्स्ट्रैक्ट क्लास
 

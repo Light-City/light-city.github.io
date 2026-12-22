@@ -1,6 +1,6 @@
 # C++ और Rust डिस्ट्रक्टर तुलना
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/cpp-things/cpp-vs-rust-destructor/) · 2026-10-12
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/cpp-things/cpp-vs-rust-destructor/) · 2026-12-23
 
 Rust में mem::forget ऑब्जेक्ट के डिस्ट्रक्शन को रोकने के लिए उपयोग होता है, यह क्लीनअप काम को छोड़ देता है और रिसोर्स की रिलीज़ किसी अन्य तंत्र पर छोड़ देता है।
 
@@ -13,7 +13,6 @@ mem::forget(file);
 
 तो C++ में डिस्ट्रक्शन कैसे रोकें? यानी डिस्ट्रक्टर को कैसे छोड़ें?
 
-**यह सेक्शन तीन तरीके बताएगा, पूरे कोड उदाहरण भी Knowledge Planet पर दिए गए हैं।**
 
 ## 1. `placement new`
 

@@ -1,6 +1,6 @@
 # Friend (amigo) em C++
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/pt/cpp-things/friend/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/pt/cpp-things/friend/) · 2026-12-23
 
 ## 0.Visão geral
 

@@ -1,34 +1,36 @@
-# Debugging C++ Programs with GDB
+# Debugging C++ with GDB: Practical Playbook
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-tools/gdb-debugging-guide/) · 2026-10-13
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-tools/gdb-debugging-guide/) · 2026-12-23
 
-When debugging C code with the GNU Debugger (GDB), you will find that it is the most popular debugger on UNIX systems for debugging C and C++ programs. Here is a concise, easy-to-understand explanation of debugging C code with GDB:
+GNU Debugger (**GDB**) shines brightest on headless Linux servers when diagnosing **Core Dumps**, **silent memory corruption (Watchpoints)**, and **multithreaded deadlocks**.
 
-First, switch to the current folder containing your code on the command line and run the following command:
+---
 
-gcc -g -Wall code.c -o output
+## 1. Compile with Rich Symbols
 
-Here, the `-g` option is necessary for using the GDB tool. The `-Wall` option is used to display warning messages. This will create an executable file named "output".
+```bash
+# Local debug build (keep macros & frame pointers)
+g++ -std=c++17 -g3 -O0 -fno-omit-frame-pointer -Wall -Wextra main.cpp -o app
+gdb --args ./app --port 8080
+```
 
-Then, run the following command to open the GDB dialog and load the symbol information from the output file (or simply put, set up the whole environment to debug code.c):
+---
 
-gdb output
+## 2. High-Leverage Commands
 
-The following commands can help you debug:
+- **Breakpoints**: `b server.cpp:128`, `b MyNamespace::Engine::run`, conditional `b 128 if req_id == 42`.
+- **Catch C++ exceptions at the throw site** (before stack unwinding destroys context!): `catch throw`.
+- **Stack inspection**: `bt full` (backtrace + locals in every stack frame), `f 2` (jump to frame 2).
+- **Hardware Watchpoints** (catch silent memory overwrites instantaneously):
+  ```text
+  (gdb) p &session->state
+  $1 = (int *) 0x7fff5fbff8c0
+  (gdb) watch *(int*)0x7fff5fbff8c0
+  ```
+- **Core Dump post-mortem**: `ulimit -c unlimited` → `gdb ./app ./core.12345` → `bt full`.
+- **Non-intrusive live deadlock dump**:
+  ```bash
+  gdb -batch -ex "thread apply all bt" -p <PID> > stacks.txt
+  ```
 
-- `list`: lists the source code.
-- `b x`: sets a breakpoint at x. x can be the name of a module or a line number. For example, x can be a function name such as main.
-- `r`: runs the program (until a breakpoint) and provides the result; that is, it runs the code up to the breakpoint and produces the result. [With arguments, it is: r arg1 arg2 arg3 ...]
-- `info breakpoints x`: gives detailed information about breakpoint x.
-- `info breakpoints`: gives detailed information about all breakpoints.
-- `delete x`: deletes breakpoint x.
-- `disable x` and `enable x`: disable and enable breakpoint x.
-- `print p`: prints the value of the variable p.
-- `display p`: displays the value of the variable p after each run (automating the whole process).
-- `c`: continues executing the program (skipping iterations such as for loops). Use `c-iter1` to skip the first iteration, type `c` again to skip the second iteration, and so on.
-- You can also use extra conditions, such as `b x if (y > m)`, which means: set a breakpoint at line x if the value of y is greater than m.
-- GDB can also set breakpoints across multiple files. For example, if a function defined in function.c is called from program.c, you can use `b function.c:x` to set a breakpoint at line x of function.c.
-- `bt`: used to backtrace the path of code execution. `bt` gives an indexed list showing the frames the code passed through, for example: #0 a description of frame 0, #1 a description of frame 1, and so on, where 0 is the most recent frame.
-- Typing `f x` jumps to frame x (`f 0` jumps to frame 0) and shows the values of the variables when the corresponding function was executing.
-- `s`: used to step into a function and get more details.
-- `next`: used to execute the code line by line.
+> Related: [GDB Multi-Thread Debugging](https://light-city.github.io/stories_things/cpp-concurrency/gdb-multi-thread-debug/index.md) · [LLDB Debugging](https://light-city.github.io/stories_things/cpp-tools/lldb-debugging/index.md) · [ASan, TSan & UBSan Playbook](https://light-city.github.io/stories_things/cpp-memory-debug/sanitizers-asan-tsan-ubsan/index.md)

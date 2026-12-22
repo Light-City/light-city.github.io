@@ -1,8 +1,6 @@
 # CPython 拡張開発メモ
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-guides/cpython-extension-notes/) · 2026-10-12
-
-この記事では、最近 Apache に提出した feature を背景に、CPython で遭遇した問題を語り、さらに 0 から自分でライブラリを書く試みまで紹介します。コードも星球に置いてあるので、興味のある方はダウンロードして学んでみてください。
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-guides/cpython-extension-notes/) · 2026-12-23
 
 ## 0.背景
 

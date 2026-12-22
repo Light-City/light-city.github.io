@@ -1,6 +1,6 @@
 # 手撕 C++ FnOnce
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-projects/cpp-fnonce-implementation/) · 2026-10-13
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-projects/cpp-fnonce-implementation/) · 2026-12-23
 
 ## 《C++那些事》手撕C++版本的Fn、FnOnce、FnMut
 
@@ -127,7 +127,6 @@ int main() {
 
 跑过之后可以顺手和 `std::function` 对比一下：把 `unique_ptr` 捕获塞进 `std::function` 直接编译不过（要求 CopyConstructible），而这正是这套实现存在的意义。
 
-完整代码已经放在星球，感兴趣获取即可。最后留两个思考题：
 
 （1）为什么 `FnOnce::operator()` 要加 `&&` 限定，不加会怎样？
 

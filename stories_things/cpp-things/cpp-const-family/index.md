@@ -1,6 +1,6 @@
 # The Complete C++ const Family
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-things/cpp-const-family/) · 2026-12-16
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-things/cpp-const-family/) · 2026-12-23
 
 Outline
 
@@ -10,7 +10,6 @@ Outline
   - consteval
   - constinit
 
-**Note: all code examples in this article have been posted to the Knowledge Planet.**
 
 ## 1. const
 

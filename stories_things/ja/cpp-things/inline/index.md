@@ -1,6 +1,6 @@
 # C++ inline インライン関数
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-things/inline/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-things/inline/) · 2026-12-23
 
 ## 1.クラス内でのインライン
 

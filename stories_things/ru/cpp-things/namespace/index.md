@@ -1,6 +1,6 @@
 # C++ пространства имён
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/namespace/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/namespace/) · 2026-12-23
 
 - Оператор глобальной области видимости (::name): используется перед именами типов (классы, члены класса, членские функции, переменные и т. д.) и означает, что область видимости — глобальное пространство имён
 - Оператор области видимости класса (class::name): показывает, что область видимости указанного типа ограничена конкретным классом

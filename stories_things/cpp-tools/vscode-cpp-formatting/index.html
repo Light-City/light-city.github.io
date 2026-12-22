@@ -7,7 +7,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="This section explains from scratch how to format your own code style; everything shown uses a VS Code plugin.">
+        <meta name="description" content="Complete guide to formatting C++ in VS Code with clang-format and clangd: production .clang-format configuration, Format on Save, clang-format off pragmas, and CI --dry-run --Werror checks.">
       
       
         <meta name="author" content="光城">
@@ -28,7 +28,7 @@
 
     
       
-        <title>Formatting C++ Code in VS Code | C++那些事</title>
+        <title>Formatting C++ in VS Code with clang-format & CI GateChecks | Stories About C++</title>
       
     
     
@@ -84,8 +84,8 @@
       <link rel="alternate" type="text/markdown" href="https://light-city.github.io/stories_things/cpp-tools/vscode-cpp-formatting/index.md">
       <link rel="describedby" type="text/plain" href="https://light-city.github.io/stories_things/llms.txt">
       <meta property="og:type" content="article">
-      <meta property="og:title" content="Formatting C++ Code in VS Code | C++那些事">
-      <meta property="og:description" content="This section explains from scratch how to format your own code style; everything shown uses a VS Code plugin.">
+      <meta property="og:title" content="Formatting C++ in VS Code with clang-format &amp; CI GateChecks | Stories About C++">
+      <meta property="og:description" content="Complete guide to formatting C++ in VS Code with clang-format and clangd: production .clang-format configuration, Format on Save, clang-format off pragmas, and CI --dry-run --Werror checks.">
       <meta property="og:url" content="https://light-city.github.io/stories_things/cpp-tools/vscode-cpp-formatting/">
       <meta property="og:site_name" content="C++那些事">
       <meta property="og:locale" content="en_US">
@@ -101,11 +101,11 @@
       <meta property="og:image:alt" content="C++那些事">
       <meta name="twitter:image:alt" content="C++那些事">
       <meta name="twitter:card" content="summary_large_image">
-      <meta name="twitter:title" content="Formatting C++ Code in VS Code | C++那些事">
-      <meta name="twitter:description" content="This section explains from scratch how to format your own code style; everything shown uses a VS Code plugin.">
+      <meta name="twitter:title" content="Formatting C++ in VS Code with clang-format &amp; CI GateChecks | Stories About C++">
+      <meta name="twitter:description" content="Complete guide to formatting C++ in VS Code with clang-format and clangd: production .clang-format configuration, Format on Save, clang-format off pragmas, and CI --dry-run --Werror checks.">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Formatting C++ Code in VS Code | C++那些事", "description": "This section explains from scratch how to format your own code style; everything shown uses a VS Code plugin.", "inLanguage": "en", "url": "https://light-city.github.io/stories_things/cpp-tools/vscode-cpp-formatting/", "mainEntityOfPage": "https://light-city.github.io/stories_things/cpp-tools/vscode-cpp-formatting/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/#website"}, "datePublished": "2026-10-13", "dateModified": "2026-10-13"}</script>
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://light-city.github.io/stories_things/cpp-tools/"}, {"@type": "ListItem", "position": 3, "name": "Formatting C++ Code in VS Code | C++那些事", "item": "https://light-city.github.io/stories_things/cpp-tools/vscode-cpp-formatting/"}]}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Formatting C++ in VS Code with clang-format & CI GateChecks | Stories About C++", "description": "Complete guide to formatting C++ in VS Code with clang-format and clangd: production .clang-format configuration, Format on Save, clang-format off pragmas, and CI --dry-run --Werror checks.", "inLanguage": "en", "url": "https://light-city.github.io/stories_things/cpp-tools/vscode-cpp-formatting/", "mainEntityOfPage": "https://light-city.github.io/stories_things/cpp-tools/vscode-cpp-formatting/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/#website"}, "datePublished": "2026-10-13", "dateModified": "2026-12-23"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://light-city.github.io/stories_things/cpp-tools/"}, {"@type": "ListItem", "position": 3, "name": "Formatting C++ in VS Code with clang-format & CI GateChecks | Stories About C++", "item": "https://light-city.github.io/stories_things/cpp-tools/vscode-cpp-formatting/"}]}</script>
   </head>
   
   
@@ -123,7 +123,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#formatting-c-code-in-vs-code" class="md-skip">
+        <a href="#formatting-c-in-vs-code-with-clang-format" class="md-skip">
           Skip to content
         </a>
       
@@ -161,7 +161,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Formatting C++ Code in VS Code | C++那些事
+              Formatting C++ in VS Code with clang-format &amp; CI GateChecks | Stories About C++
             
           </span>
         </div>
@@ -4328,36 +4328,27 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#c-formatting-your-code-style-step-by-step" class="md-nav__link">
+  <a href="#1-production-clang-format-config" class="md-nav__link">
     <span class="md-ellipsis">
-      C++那些事: Formatting Your Code Style Step by Step
+      1. Production .clang-format Config
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#0introduction" class="md-nav__link">
+  <a href="#2-vs-code-vscodesettingsjson" class="md-nav__link">
     <span class="md-ellipsis">
-      0.Introduction
+      2. VS Code .vscode/settings.json
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#1prerequisites" class="md-nav__link">
+  <a href="#3-batch-format-ci-enforcement" class="md-nav__link">
     <span class="md-ellipsis">
-      1.Prerequisites
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#2configuration" class="md-nav__link">
-    <span class="md-ellipsis">
-      2.Configuration
+      3. Batch Format &amp; CI Enforcement
     </span>
   </a>
   
@@ -5307,6 +5298,8 @@
       
         
       
+        
+      
     
     
       
@@ -5517,6 +5510,28 @@
   
   <span class="md-ellipsis">
     False Sharing & Cache Lines
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cpp-concurrency/cpp-memory-order-guide/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Atomic Memory Ordering (memory_order)
     
   </span>
   
@@ -5808,36 +5823,27 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#c-formatting-your-code-style-step-by-step" class="md-nav__link">
+  <a href="#1-production-clang-format-config" class="md-nav__link">
     <span class="md-ellipsis">
-      C++那些事: Formatting Your Code Style Step by Step
+      1. Production .clang-format Config
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#0introduction" class="md-nav__link">
+  <a href="#2-vs-code-vscodesettingsjson" class="md-nav__link">
     <span class="md-ellipsis">
-      0.Introduction
+      2. VS Code .vscode/settings.json
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#1prerequisites" class="md-nav__link">
+  <a href="#3-batch-format-ci-enforcement" class="md-nav__link">
     <span class="md-ellipsis">
-      1.Prerequisites
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#2configuration" class="md-nav__link">
-    <span class="md-ellipsis">
-      2.Configuration
+      3. Batch Format &amp; CI Enforcement
     </span>
   </a>
   
@@ -5872,46 +5878,46 @@
   
 
 
-<h1 id="formatting-c-code-in-vs-code">Formatting C++ Code in VS Code<a class="headerlink" href="#formatting-c-code-in-vs-code" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">Tools</a><time datetime="2026-10-13">Last updated 2026-10-13</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
-<h2 id="c-formatting-your-code-style-step-by-step">C++那些事: Formatting Your Code Style Step by Step<a class="headerlink" href="#c-formatting-your-code-style-step-by-step" title="Permanent link">&para;</a></h2>
-<h2 id="0introduction">0.Introduction<a class="headerlink" href="#0introduction" title="Permanent link">&para;</a></h2>
-<p>This section explains from scratch how to format your own code style; everything shown uses a VS Code plugin.</p>
-<h2 id="1prerequisites">1.Prerequisites<a class="headerlink" href="#1prerequisites" title="Permanent link">&para;</a></h2>
-<p>This guide uses the clang-format plugin; installation is straightforward:</p>
-<p>On macOS:</p>
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">brew</span><span class="w"> </span><span class="n">install</span><span class="w"> </span><span class="n">clang</span><span class="o">-</span><span class="n">format</span><span class="w">  </span><span class="err">#</span><span class="n">Mac</span><span class="w"> </span><span class="n">OS</span>
+<h1 id="formatting-c-in-vs-code-with-clang-format">Formatting C++ in VS Code with <code>clang-format</code><a class="headerlink" href="#formatting-c-in-vs-code-with-clang-format" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">Tools</a><time datetime="2026-12-23">Last updated 2026-12-23</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
+<p>Standardize formatting across every developer and CI runner with a repository-root <code>.clang-format</code>, VS Code <strong>Format on Save</strong>, and a <code>clang-format --dry-run --Werror</code> CI check.</p>
+<hr />
+<h2 id="1-production-clang-format-config">1. Production <code>.clang-format</code> Config<a class="headerlink" href="#1-production-clang-format-config" title="Permanent link">&para;</a></h2>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">BasedOnStyle</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Google</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nt">Standard</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">c++20</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nt">ColumnLimit</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">100</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="nt">IndentWidth</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="nt">PointerAlignment</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Left</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="nt">DerivePointerAlignment</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="nt">SortIncludes</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CaseSensitive</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="nt">AllowShortFunctionsOnASingleLine</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Inline</span>
 </span></code></pre></div>
-<p>On Ubuntu:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>apt install clang-format
+<p>Use <code>// clang-format off</code> and <code>// clang-format on</code> around hand-aligned lookup tables or matrices.</p>
+<hr />
+<h2 id="2-vs-code-vscodesettingsjson">2. VS Code <code>.vscode/settings.json</code><a class="headerlink" href="#2-vs-code-vscodesettingsjson" title="Permanent link">&para;</a></h2>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="p">{</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="nt">"[cpp]"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="nt">"editor.formatOnSave"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span><span class="nt">"editor.defaultFormatter"</span><span class="p">:</span><span class="w"> </span><span class="s2">"llvm-vs-code-extensions.vscode-clangd"</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">  </span><span class="p">}</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="p">}</span>
 </span></code></pre></div>
-<p>For the Windows version, you can download it here:</p>
+<hr />
+<h2 id="3-batch-format-ci-enforcement">3. Batch Format &amp; CI Enforcement<a class="headerlink" href="#3-batch-format-ci-enforcement" title="Permanent link">&para;</a></h2>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># Format in place</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>find<span class="w"> </span>src<span class="w"> </span>include<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span><span class="se">\(</span><span class="w"> </span>-name<span class="w"> </span><span class="s1">'*.cpp'</span><span class="w"> </span>-o<span class="w"> </span>-name<span class="w"> </span><span class="s1">'*.hpp'</span><span class="w"> </span><span class="se">\)</span><span class="w"> </span>-exec<span class="w"> </span>clang-format<span class="w"> </span>-i<span class="w"> </span><span class="o">{}</span><span class="w"> </span>+
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="c1"># Fail CI if any file violates .clang-format</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>find<span class="w"> </span>src<span class="w"> </span>include<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span><span class="se">\(</span><span class="w"> </span>-name<span class="w"> </span><span class="s1">'*.cpp'</span><span class="w"> </span>-o<span class="w"> </span>-name<span class="w"> </span><span class="s1">'*.hpp'</span><span class="w"> </span><span class="se">\)</span><span class="w"> </span>-exec<span class="w"> </span>clang-format<span class="w"> </span>--dry-run<span class="w"> </span>--Werror<span class="w"> </span><span class="o">{}</span><span class="w"> </span>+
+</span></code></pre></div>
 <blockquote>
-<p><a href="https://llvm.org/builds/">https://llvm.org/builds/</a></p>
+<p>Related: <a href="../cmake-essentials/">CMake Essentials</a> · <a href="../gcc-flags-guide/">GCC Options Explained</a></p>
 </blockquote>
-<p>Once installed, verify it:</p>
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">clang</span><span class="o">-</span><span class="n">format</span><span class="w"> </span><span class="o">--</span><span class="n">version</span>
-</span></code></pre></div>
-<p><strong>If you prefer not to use VS Code, you can also use the bare clang-format command directly!</strong></p>
-<p>Then install the following two plugins in VS Code:</p>
-<ul>
-<li>c/c++</li>
-<li>clang-format</li>
-</ul>
-<p>Both can be downloaded from the extension marketplace.</p>
-<p>After installation, some configuration is needed — see below.</p>
-<h2 id="2configuration">2.Configuration<a class="headerlink" href="#2configuration" title="Permanent link">&para;</a></h2>
-<p>In the VS Code settings you can search for Clang_format_style; the default is file, and you do not need to change it here — though you can set it to something else. Let me show you that the default value here is file, which means formatting reads the <code>.clang-format</code> file in the current folder or a parent directory.</p>
-<p>So all we need to do is generate this file; go to your code directory and run:</p>
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">clang</span><span class="o">-</span><span class="n">format</span><span class="w"> </span><span class="o">-</span><span class="n">style</span><span class="o">=</span><span class="n">google</span><span class="w"> </span><span class="o">-</span><span class="n">dump</span><span class="o">-</span><span class="n">config</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="p">.</span><span class="n">clang</span><span class="o">-</span><span class="n">format</span>
-</span></code></pre></div>
-<p>This generates the file using the Google style, and you can modify the file as you like.</p>
-<p>Following the screenshot below, set up the clang-format plugin format in VS Code; then, inside a file, alt+shift+f will format the file. To avoid pressing this shortcut every time, you can check format on save so that the file is formatted whenever it is saved.</p>
 <h2 id="related-topics">Related Topics<a class="headerlink" href="#related-topics" title="Permanent link">&para;</a></h2>
 <ul>
-<li><a href="../gcc-flags-guide/">GCC Compilation Flags Explained</a></li>
 <li><a href="../cpp-string-to-int/">Converting string to int in C++: std::from_chars vs stoi vs strtol</a></li>
 <li><a href="../cpp-insights/">C++ Insights Compile-Time Observation</a></li>
 <li><a href="../cpp-jupyter-notebook/">Interactive C++ in Jupyter Notebook</a></li>
+<li><a href="../stl-container-output/">Quick STL Container Output in C++</a></li>
 </ul>
 
 

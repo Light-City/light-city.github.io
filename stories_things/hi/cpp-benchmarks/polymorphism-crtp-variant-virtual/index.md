@@ -1,6 +1,6 @@
 # C++ पॉलीमॉर्फ़िज़्म: वर्चुअल फ़ंक्शन, CRTP और variant
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/cpp-benchmarks/polymorphism-crtp-variant-virtual/) · 2026-10-12
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/cpp-benchmarks/polymorphism-crtp-variant-virtual/) · 2026-12-23
 
 ## C++ पॉलीमॉर्फ़िज़्म परफ़ॉर्मेंस टेस्ट: CRTP vs std::variant vs virtual
 
@@ -24,7 +24,6 @@
 - gcc 13.2
 - clang17.0
 
-पूरा टेस्ट कोड **星球** पर रखा गया है, यहाँ मुख्य कोड दिखाया गया है
 
 ```cpp
 class Shape {

@@ -1,6 +1,6 @@
 # C++20 字节序 endian
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/modern-cpp/cpp20/cpp20-endian/) · 2026-10-13
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/modern-cpp/cpp20/cpp20-endian/) · 2026-12-23
 
 在面试的时候，字节序通常是一个非常重要的考点，会考察：
 
@@ -19,7 +19,6 @@
 
 那么本节就来阐述一下C++20的大小端使用与基础知识。
 
-**注：懒人版，4种方式判别大小端源码已放星球，感兴趣获取即可。**
 
 ## 1.字节序基础
 

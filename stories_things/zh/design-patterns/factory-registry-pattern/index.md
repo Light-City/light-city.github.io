@@ -1,6 +1,6 @@
 # C++ 工厂模式与自注册表工厂（Self-Registering Factory）实战
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/design-patterns/factory-registry-pattern/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/design-patterns/factory-registry-pattern/) · 2026-12-23
 
 在存储引擎（压缩算法 `lz4`/`zstd`/`snappy`）、RPC 框架（序列化协议）与 AI 推理框架（算子注册 `REGISTER_KERNEL`）中，如果用传统的简单工厂写一个几百行的 `if-else` / `switch-case`，每次新增一种实现都要修改核心工厂文件并重新编译上游模块，严重违反**开闭原则（OCP）**。
 

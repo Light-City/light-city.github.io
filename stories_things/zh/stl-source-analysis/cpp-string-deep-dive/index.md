@@ -1,6 +1,6 @@
 # STL `std::string` 现代演进深析（C++11–C++23）
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/stl-source-analysis/cpp-string-deep-dive/) · 2026-12-22
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/stl-source-analysis/cpp-string-deep-dive/) · 2026-12-23
 
 `std::string` 本质上是类模板 `std::basic_string<CharT, Traits, Allocator>` 对 `char` 的特化。从 C++11 废除写时拷贝（COW）、全面转向短字符串优化（SSO），再到 C++17/20/23 补齐零拷贝视图与高频工程 API，现代 C++ 字符串体系已经发生了彻底进化。
 

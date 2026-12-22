@@ -105,7 +105,7 @@
       <meta name="twitter:title" content="C++ enum 枚举类型 | C++那些事">
       <meta name="twitter:description" content="C++ 枚举类型详解：传统枚举的坑、C++11 enum class 强类型枚举、类内枚举，以及 C++26 反射（std::meta）如何一段代码解决枚举转字符串，告别宏与查找表。">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ enum 枚举类型 | C++那些事", "description": "C++ 枚举类型详解：传统枚举的坑、C++11 enum class 强类型枚举、类内枚举，以及 C++26 反射（std::meta）如何一段代码解决枚举转字符串，告别宏与查找表。", "inLanguage": "zh", "url": "https://light-city.github.io/stories_things/zh/cpp-things/enum/", "mainEntityOfPage": "https://light-city.github.io/stories_things/zh/cpp-things/enum/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/zh/#website"}, "datePublished": "2026-10-13", "dateModified": "2026-12-22"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ enum 枚举类型 | C++那些事", "description": "C++ 枚举类型详解：传统枚举的坑、C++11 enum class 强类型枚举、类内枚举，以及 C++26 反射（std::meta）如何一段代码解决枚举转字符串，告别宏与查找表。", "inLanguage": "zh", "url": "https://light-city.github.io/stories_things/zh/cpp-things/enum/", "mainEntityOfPage": "https://light-city.github.io/stories_things/zh/cpp-things/enum/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/zh/#website"}, "datePublished": "2026-10-13", "dateModified": "2026-12-23"}</script>
       <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/zh/"}, {"@type": "ListItem", "position": 2, "name": "基础进阶", "item": "https://light-city.github.io/stories_things/zh/cpp-things/"}, {"@type": "ListItem", "position": 3, "name": "C++ enum 枚举类型 | C++那些事", "item": "https://light-city.github.io/stories_things/zh/cpp-things/enum/"}]}</script>
       <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "zh", "mainEntity": [{"@type": "Question", "name": "C++ 里怎么把枚举转成字符串？&amp;para;", "acceptedAnswer": {"@type": "Answer", "text": "C++26 之前没有标准做法，只能在查找表、模板特化、X 宏、magic_enum 这类库里选。C++26 静态反射直接在编译期枚举成员读出名字，把上面几种方案的维护成本一次清零。"}}, {"@type": "Question", "name": "标准库有内置的枚举转字符串吗？&amp;para;", "acceptedAnswer": {"@type": "Answer", "text": "C++26 之前没有。流输出和 std::to_string 只会格式化底层整数，所以每个项目最后都自己写了个工具函数。"}}, {"@type": "Question", "name": "C++26 反射什么时候能用上？&amp;para;", "acceptedAnswer": {"@type": "Answer", "text": "C++26 是即将发布的标准，反射已进入草案，EDG 和 Clang explorer 已经能编译示例。生产代码请盯着编译器支持状态，查找表方案留作兜底。"}}]}</script>
   </head>
@@ -5360,6 +5360,8 @@
       
         
       
+        
+      
     
     
       
@@ -5570,6 +5572,28 @@
   
   <span class="md-ellipsis">
     C++ False Sharing 与缓存行
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cpp-concurrency/cpp-memory-order-guide/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    C++ memory_order 六种内存序
     
   </span>
   
@@ -5976,7 +6000,7 @@
   
 
 
-<h1 id="c-enum">C++ enum 枚举类型<a class="headerlink" href="#c-enum" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">基础进阶</a><time datetime="2026-12-22">最后更新 2026-12-22</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
+<h1 id="c-enum">C++ enum 枚举类型<a class="headerlink" href="#c-enum" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">基础进阶</a><time datetime="2026-12-23">最后更新 2026-12-23</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
 <h2 id="_1">传统行为<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <p>枚举有如下问题：</p>
 <ul>

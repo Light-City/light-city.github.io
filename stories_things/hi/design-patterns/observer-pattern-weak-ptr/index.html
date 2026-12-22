@@ -89,7 +89,7 @@
       <meta name="twitter:description" content="Thread-safe Observer Pattern in Modern C++ using std::weak_ptr: automatically pruning destroyed observers to prevent Use-After-Free and invoking callbacks outside the mutex to prevent re-entrant deadlocks.">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
       <meta name="robots" content="noindex, follow">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Thread-Safe Observer Pattern with std::weak_ptr in C++ | Stories About C++", "description": "Thread-safe Observer Pattern in Modern C++ using std::weak_ptr: automatically pruning destroyed observers to prevent Use-After-Free and invoking callbacks outside the mutex to prevent re-entrant deadlocks.", "inLanguage": "hi", "url": "https://light-city.github.io/stories_things/hi/design-patterns/observer-pattern-weak-ptr/", "mainEntityOfPage": "https://light-city.github.io/stories_things/hi/design-patterns/observer-pattern-weak-ptr/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/hi/#website"}, "datePublished": "2026-12-22", "dateModified": "2026-12-22"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Thread-Safe Observer Pattern with std::weak_ptr in C++ | Stories About C++", "description": "Thread-safe Observer Pattern in Modern C++ using std::weak_ptr: automatically pruning destroyed observers to prevent Use-After-Free and invoking callbacks outside the mutex to prevent re-entrant deadlocks.", "inLanguage": "hi", "url": "https://light-city.github.io/stories_things/hi/design-patterns/observer-pattern-weak-ptr/", "mainEntityOfPage": "https://light-city.github.io/stories_things/hi/design-patterns/observer-pattern-weak-ptr/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/hi/#website"}, "datePublished": "2026-12-23", "dateModified": "2026-12-23"}</script>
       <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/hi/"}, {"@type": "ListItem", "position": 2, "name": "Thread-Safe Observer Pattern with std::weak_ptr in C++ | Stories About C++", "item": "https://light-city.github.io/stories_things/hi/design-patterns/observer-pattern-weak-ptr/"}]}</script>
   </head>
   
@@ -5253,6 +5253,8 @@
       
         
       
+        
+      
     
     
       
@@ -5463,6 +5465,28 @@
   
   <span class="md-ellipsis">
     फाल्स शेयरिंग और कैश लाइन
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cpp-concurrency/cpp-memory-order-guide/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Atomic Memory Ordering (memory_order)
     
   </span>
   
@@ -5782,7 +5806,7 @@
   
 
 
-<h1 id="thread-safe-observer-pattern-with-stdweak_ptr">Thread-Safe Observer Pattern with <code>std::weak_ptr</code><a class="headerlink" href="#thread-safe-observer-pattern-with-stdweak_ptr" title="Permanent link">&para;</a></h1><p class="article-context"><time datetime="2026-12-22">अंतिम अद्यतन 2026-12-22</time></p>
+<h1 id="thread-safe-observer-pattern-with-stdweak_ptr">Thread-Safe Observer Pattern with <code>std::weak_ptr</code><a class="headerlink" href="#thread-safe-observer-pattern-with-stdweak_ptr" title="Permanent link">&para;</a></h1><p class="article-context"><time datetime="2026-12-23">अंतिम अद्यतन 2026-12-23</time></p>
 <p>Raw-pointer <code>std::vector&lt;Observer*&gt;</code> observers suffer from two classic multithreaded bugs: <strong>Use-After-Free</strong> when an observer dies without unsubscribing, and <strong>re-entrant deadlocks</strong> when a callback calls back into the subject while the subject holds its mutex.</p>
 <p>Storing <code>std::weak_ptr&lt;IEventListener&gt;</code> and snapshotting live <code>std::shared_ptr</code>s before releasing the lock solves both cleanly:</p>
 <div class="language-cpp highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">EventBus</span><span class="w"> </span><span class="p">{</span>
