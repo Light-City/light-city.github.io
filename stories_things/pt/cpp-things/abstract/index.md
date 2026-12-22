@@ -1,12 +1,6 @@
 # Funções virtuais puras e classes abstratas em C++
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/pt/cpp-things/abstract/) · 2026-10-12
-
-## Sobre o autor:
-
-Conta oficial do WeChat:
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/pt/cpp-things/abstract/) · 2026-12-22
 
 ## 1.Funções virtuais puras e classes abstratas
 

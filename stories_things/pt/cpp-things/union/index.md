@@ -1,12 +1,6 @@
 # Uniões (union) em C++
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/pt/cpp-things/union/) · 2026-10-12
-
-## Sobre o autor:
-
-Conta oficial do WeChat:
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/pt/cpp-things/union/) · 2026-12-22
 
 Uma união (union) é uma classe especial que economiza espaço: um union pode ter vários membros de dados, mas em qualquer momento apenas um deles pode ter um valor. Quando um membro recebe um valor, os demais passam ao estado indefinido. As uniões têm as seguintes características:
 

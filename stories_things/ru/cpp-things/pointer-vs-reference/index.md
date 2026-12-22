@@ -1,12 +1,6 @@
 # Указатель и ссылка в C++
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/pointer-vs-reference/) · 2026-10-15
-
-## Об авторе:
-
-Личный официальный аккаунт:
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/pointer-vs-reference/) · 2026-12-22
 
 ## 1.Ссылки и указатели
 

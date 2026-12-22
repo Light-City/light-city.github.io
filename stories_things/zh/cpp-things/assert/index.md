@@ -1,14 +1,6 @@
 # C++ assert 断言
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/assert/) · 2026-10-13
-
-## 关于作者：
-
-个人公众号：
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
-
-
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/assert/) · 2026-12-22
 
 ## 1.第一个断言案例
 

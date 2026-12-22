@@ -1,124 +1,103 @@
-# STL string 深析
+# STL `std::string` 现代演进深析（C++11–C++23）
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/stl-source-analysis/cpp-string-deep-dive/) · 2026-10-13
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/stl-source-analysis/cpp-string-deep-dive/) · 2026-12-22
 
-当我们使用C++时，<string>库的基础知识比较熟悉，尤其是在C++中创建字符串时使用的std::string。这无疑是对旧的C风格“字符串”（使用以空字符结尾的字符数组）的一种改进。然而，C++标准库在C++17和C++20中引入了更有用的组件，可以帮助你编写更高效的代码。
+`std::string` 本质上是类模板 `std::basic_string<CharT, Traits, Allocator>` 对 `char` 的特化。从 C++11 废除写时拷贝（COW）、全面转向短字符串优化（SSO），再到 C++17/20/23 补齐零拷贝视图与高频工程 API，现代 C++ 字符串体系已经发生了彻底进化。
 
-在<string>头文件中，std::basic_string类是一个模板类，为各种字符串类型提供了特化，包括常见字符串的std::string（即std::basic_string<char>）和宽字符串的std::wstring（即std::basic_string<wchar_t>）。
+---
 
-还有一些固定宽度的特定字符串，比如std::u32string（即std::basic_string<char32_t>）和std::u16string（即std::basic_string<char16_t>）。
+## 1. 标准库字符串与字符类型全家福
 
-在C++20中，引入了char8_t，这也带来了std::u8string（即std::basic_string<char8_t>）。我不知道为什么要等到C++20才引入char8_t，那么提个问题**char16_t和char32_t在哪个标准存在呢？留言区见**
+回答一个高频基础考点：**`char16_t` 与 `char32_t` 是在 C++11 引入的，而专用于 UTF-8 的 `char8_t` 是在 C++20 引入的。**
 
-### C++11
+| 字符串类型 | 底层字符类型 | 引入标准 | 编码语义与注意事项 |
+| :--- | :---: | :---: | :--- |
+| `std::string` | `char` | C++98 | 单字节窄字符（工程中最常直接承载 UTF-8 字节流） |
+| `std::wstring` | `wchar_t` | C++98 | **跨平台宽度不一致**：Windows 为 2 字节（UTF-16），Linux/macOS 为 4 字节（UTF-32） |
+| `std::u16string` | `char16_t` | **C++11** | 固定至少 16 位无符号字符，承载 UTF-16（字面量前缀 `u"..."`） |
+| `std::u32string` | `char32_t` | **C++11** | 固定至少 32 位无符号字符，承载 UTF-32 单码点（字面量前缀 `U"..."`） |
+| `std::u8string` | `char8_t` | **C++20** | 强类型无符号 UTF-8 字符（字面量 `u8"..."` 在 C++20 起类型变为 `const char8_t[]`） |
 
-在C++11标准下，字符串处理主要依赖于`std::string`类，这是一个动态分配内存的字符串类。此外，引入了新的固定宽度字符串类型，如`std::u32string`和`std::u16string`，为处理Unicode字符提供了更好的支持。
+> **常见编译坑**：不要写 `std::wcout << u32str;`！`std::wcout` 的字符类型是 `wchar_t`，标准库并未为 `std::u16string` / `std::u32string` 重载 `wcout` 流输出（会直接编译报错）。跨平台推荐统一在内部使用 UTF-8 编码的 `std::string` / `std::string_view`。
 
-```cpp
-#include <iostream>
-#include <string>
+---
 
-int main() {
-    // 使用std::string
-    std::string str = "Hello, C++11!";
+## 2. C++11：废除 COW 与普及 SSO（短字符串优化）
 
-    // 使用std::u32string和std::u16string
-    std::u32string u32str = U"Hello, Unicode!";
-    std::u16string u16str = u"Hello, Unicode!";
+C++11 标准要求 `s[0]`、`s.data()` 在多线程读及非重分配操作下满足严格的迭代器失效契约，彻底终结了 GCC 4.x 时代的写时拷贝（Copy-On-Write）实现。
 
-    std::cout << str << std::endl;
-    std::wcout << u32str << std::endl;
-    std::wcout << u16str << std::endl;
+如今三大主流 STL 均采用 **SSO（Small String Optimization）**：
+- 当字符串长度不超过内联阈值（GCC/MSVC 为 **15 字节**，Clang `libc++` 为 **22 字节**）时，字符直接存放在栈上 `std::string` 对象自身空间内，**零 `malloc` 堆分配**！
+- 此外，C++11 起标准保证 `s.data()` 与 `s.c_str()` 等价，**始终以 `'\0'` 结尾**；C++17 起进一步开放了非 `const` 的 `char* s.data()`，可直接作为 C API 的可写输出缓冲区。
 
-    return 0;
-}
-```
+---
 
-### C++17
-
-在C++17中，引入了<string_view>头文件，提供了一种轻量级的只读替代方案，用于使用<string>头文件中的字符串类型。这些字符串视图类似于先前描述的字符串。例如，std::u32string的<string_view>等价物是std::u32string_view（即std::basic_string_view<char32_t>）。
-
-这在需要读取字符串但不需要修改它的函数中特别有用。与**为函数创建字符串副本**不同，我们可以简单地查看现有字符串！此外，<string_view>非常灵活，不仅可以将C++样式的字符串转换为字符串视图，甚至可以将C样式的字符串转换为字符串视图。以下是演示std::string_view简单用法的示例：
+## 3. C++17：`std::string_view` 消除只读传参拷贝
 
 ```cpp
 #include <iostream>
 #include <string>
 #include <string_view>
 
-void printString(std::string_view str) {
-  std::cout << str << std::endl;
+void log_path(std::string_view path) {
+    // 无论是字面量、std::string 还是子串切片，均零堆分配传入！
+    std::cout << "path=" << path << '\n';
 }
 
 int main() {
-  std::string_view strv{"strv"}; // C++ string_view
-  printString(strv);
-
-  std::string str{"str"}; // C++ string
-  printString(str);
-
-  char cstr[] = "cstr"; // C-style string
-  printString(cstr);
-
-  return 0;
+    log_path("/etc/nginx/nginx.conf"); // 以前传 const std::string& 会隐式堆分配构造临时 string！
+    std::string owned = "/var/log/syslog";
+    log_path(owned);
 }
 ```
 
-输出：
+---
 
-```
-strv
-str
-cstr
-```
+## 4. C++20：`constexpr std::string` 与 `starts_with` / `ends_with`
 
-在这个例子中，printString函数以std::string_view作为参数，这使得这个函数非常轻量级和灵活，因为没有制作任何字符串的副本，这个函数可以通过传递C和C++样式的字符串以各种方式使用。
+1. **告别手写 `rfind(prefix, 0) == 0`**：`std::string` 与 `std::string_view` 均原生支持 `starts_with` 和 `ends_with`：
+   ```cpp
+   #include <cassert>
+   #include <string>
 
-### C++20
+   int main() {
+       const std::string url = "https://light-city.github.io/stories_things/";
+       assert(url.starts_with("https://"));
+       assert(url.ends_with('/'));
+   }
+   ```
+2. **编译期动态字符串（`constexpr std::string`）**：C++20 允许在编译期 `constexpr` 函数内部构造、拼接与销毁 `std::string`（只要该动态内存不逃逸到运行时，或拷入 `std::array` 中）。
 
-在C++20中，引入了一些新的有用成员函数，包括starts_with(…)和ends_with(…)。正如名称所示，这些函数确定一个字符串（或字符串视图）是否以某个字符或某个std::string_view开头/结尾。以下是一个简单的例子：
+---
+
+## 5. C++23：`contains` 与高性能 `resize_and_overwrite`
+
+C++23 进一步补齐了两项极实用的能力（GCC 12+ / Clang 14+ / MSVC 19.30+ 已全面支持）：
+
+### 5.1 `str.contains(...)`
+直观替代易写错的 `str.find(sub) != std::string::npos`：
 
 ```cpp
 #include <cassert>
 #include <string>
-#include <string_view>
 
 int main() {
-  const std::string str{"Hello World!"};
-
-  assert(str.starts_with('H'));
-  assert(str.ends_with('!'));
-
-  assert(str.starts_with("Hello")); // 隐式转换为std::string_view
-  assert(str.ends_with("World!")); // 隐式转换为std::string_view
-
-  return 0;
+    const std::string line = "C++23 introduces std::string::contains";
+    assert(line.contains("introduces"));
+    assert(!line.contains("Java"));
 }
 ```
 
-### C++23
-
-C++23中引入了`contains`，用于检查字符串是否包含指定的子字符串。
+### 5.2 `str.resize_and_overwrite(max_n, op)`：消除零初始化浪费
+以前调用 C API（如 `snprintf`、`read`、压缩库）填充 `std::string` 时，先调用 `s.resize(4096)` 会被迫先把 4096 字节全部清零（`memset 0`），紧接着又被 C API 覆写一遍。C++23 的 `resize_and_overwrite` 直接分配未清零缓冲区并由回调返回真实写入长度，是序列化与网络库的利器：
 
 ```cpp
-// 这是一个假设的C++23示例，实际上并不可用
-#include <iostream>
-#include <string>
-
-int main() {
-    std::string str = "C++23 introduces contains function.";
-
-    if (str.contains("introduces")) {
-        std::cout << "The string contains 'introduces'." << std::endl;
-    } else {
-        std::cout << "The string does not contain 'introduces'." << std::endl;
-    }
-
-    return 0;
-}
+std::string buf;
+buf.resize_and_overwrite(64, [](char* p, std::size_t cap) noexcept {
+    // 直接往 p 写入数据并返回实际字节数，省去预先清零开销
+    int n = std::snprintf(p, cap, "id=%d", 1024);
+    return n > 0 ? static_cast<std::size_t>(n) : 0;
+});
 ```
 
-> https://en.cppreference.com/w/cpp/string/basic_string/contains
-
-### 结论
-
-在处理新的C++代码中的字符串时，应考虑使代码尽可能灵活和内存高效。使用<string_view>可以极大地帮助这些努力。此外，考虑使用最新的字符串成员函数，如starts_with和ends_with，以获得可读且易于实现的字符串解析代码。而C++23使得contains计算更加简单，越来越现代化了。
+> 相关阅读：[STL `string` 与 `string_view` 悬空视图面试题](https://light-city.github.io/stories_things/zh/stl-source-analysis/cpp-string-interview/index.md) · [`std::string` SSO 性能实测](https://light-city.github.io/stories_things/zh/cpp-benchmarks/cpp-sso-benchmark/index.md) · [`std::string` ABI 兼容性陷阱](https://light-city.github.io/stories_things/zh/cpp-things/cpp-string-abi-compatibility/index.md)

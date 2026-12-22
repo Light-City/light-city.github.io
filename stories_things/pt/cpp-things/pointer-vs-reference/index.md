@@ -1,12 +1,6 @@
 # Ponteiro vs referência em C++
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/pt/cpp-things/pointer-vs-reference/) · 2026-10-15
-
-## Sobre o autor:
-
-Conta oficial do WeChat:
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/pt/cpp-things/pointer-vs-reference/) · 2026-12-22
 
 ## 1.Referências e ponteiros
 

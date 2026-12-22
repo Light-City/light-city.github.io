@@ -1,14 +1,6 @@
 # vtable y vptr en C++
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-things/vptr-vtable/) · 2026-10-15
-
-## Sobre el autor:
-
-Cuenta pública personal:
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
-
-
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-things/vptr-vtable/) · 2026-12-22
 
 ## 1. Teoría básica
 

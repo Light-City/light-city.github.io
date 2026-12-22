@@ -1,12 +1,6 @@
 # C++ this पॉइंटर
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/cpp-things/this/) · 2026-10-12
-
-## लेखक के बारे में
-
-WeChat सार्वजनिक अकाउंट:
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/cpp-things/this/) · 2026-12-22
 
 ## 1.this पॉइंटर
 

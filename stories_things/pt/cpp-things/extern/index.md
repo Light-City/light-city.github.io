@@ -1,12 +1,6 @@
 # O especificador de ligação extern em C++
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/pt/cpp-things/extern/) · 2026-10-12
-
-## Sobre o autor:
-
-Conta oficial do WeChat:
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/pt/cpp-things/extern/) · 2026-12-22
 
 ## 1.Diferenças de compilação entre C++ e C
 

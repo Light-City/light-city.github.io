@@ -1,12 +1,6 @@
 # C++ पॉइंटर vs रेफ़रेंस
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/cpp-things/pointer-vs-reference/) · 2026-10-15
-
-## लेखक के बारे में:
-
-व्यक्तिगत WeChat सार्वजनिक अकाउंट:
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/cpp-things/pointer-vs-reference/) · 2026-12-22
 
 ## 1.रेफ़रेंस और पॉइंटर
 

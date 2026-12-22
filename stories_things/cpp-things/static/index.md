@@ -1,12 +1,6 @@
 # C++ static Explained: Static Variables, Members and Functions
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-things/static/) · 2026-12-16
-
-## About the Author
-
-WeChat official account:
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-things/static/) · 2026-12-22
 
 When used with different kinds of entities, the static keyword has different meanings. We can use the static keyword:
 

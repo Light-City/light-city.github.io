@@ -1,12 +1,6 @@
 # C++ extern Linkage Specification
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-things/extern/) · 2026-10-13
-
-## About the Author
-
-WeChat official account:
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-things/extern/) · 2026-12-22
 
 ## 1. Compilation Differences Between C++ and C
 

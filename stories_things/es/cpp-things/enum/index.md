@@ -1,13 +1,6 @@
 # Tipos de enumeración enum en C++
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-things/enum/) · 2026-12-16
-
-## Sobre el autor:
-
-Cuenta pública personal de WeChat:
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
-
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-things/enum/) · 2026-12-22
 
 ## Comportamiento tradicional
 

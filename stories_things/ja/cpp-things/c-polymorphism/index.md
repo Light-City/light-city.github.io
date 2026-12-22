@@ -1,12 +1,6 @@
 # C 言語による C++ 多態の実現
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-things/c-polymorphism/) · 2026-10-12
-
-## 著者について：
-
-個人公式アカウント：
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-things/c-polymorphism/) · 2026-12-22
 
 ## 1.C++での実装例
 

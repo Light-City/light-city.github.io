@@ -1,10 +1,6 @@
 # C++ string から int への変換
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-tools/cpp-string-to-int/) · 2026-10-12
-
-個人 WeChat 公式アカウント：
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-tools/cpp-string-to-int/) · 2026-12-22
 
 まず解決策を挙げます：
 

@@ -1,10 +1,6 @@
 # C++ string को int में बदलना
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/cpp-tools/cpp-string-to-int/) · 2026-10-12
-
-निजी public account:
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/cpp-tools/cpp-string-to-int/) · 2026-12-22
 
 सबसे पहले solutions प्रस्तावित करते हैं:
 

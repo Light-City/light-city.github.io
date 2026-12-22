@@ -104,7 +104,7 @@
       <meta name="twitter:title" content="C++ ポインタと参照の違い詳解 | C++那些事">
       <meta name="twitter:description" content="参照を定義するときは初期値を指定しなければなりませんが、ポインタには必要ありません。">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ ポインタと参照の違い詳解 | C++那些事", "description": "参照を定義するときは初期値を指定しなければなりませんが、ポインタには必要ありません。", "inLanguage": "ja", "url": "https://light-city.github.io/stories_things/ja/cpp-things/pointer-vs-reference/", "mainEntityOfPage": "https://light-city.github.io/stories_things/ja/cpp-things/pointer-vs-reference/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/ja/#website"}, "datePublished": "2026-10-15", "dateModified": "2026-10-15"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ ポインタと参照の違い詳解 | C++那些事", "description": "参照を定義するときは初期値を指定しなければなりませんが、ポインタには必要ありません。", "inLanguage": "ja", "url": "https://light-city.github.io/stories_things/ja/cpp-things/pointer-vs-reference/", "mainEntityOfPage": "https://light-city.github.io/stories_things/ja/cpp-things/pointer-vs-reference/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/ja/#website"}, "datePublished": "2026-10-15", "dateModified": "2026-12-22"}</script>
       <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/ja/"}, {"@type": "ListItem", "position": 2, "name": "基礎から応用へ", "item": "https://light-city.github.io/stories_things/ja/cpp-things/"}, {"@type": "ListItem", "position": 3, "name": "C++ ポインタと参照の違い詳解 | C++那些事", "item": "https://light-city.github.io/stories_things/ja/cpp-things/pointer-vs-reference/"}]}</script>
       <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "ja", "mainEntity": [{"@type": "Question", "name": "ポインタと参照の本質的な違いは？&amp;para;", "acceptedAnswer": {"@type": "Answer", "text": "参照は初期化必須で、以後別のオブジェクトに束縛し直せず、ヌル参照も存在しません。ポインタは未初期化・再代入・ヌル・多段が可能です。"}}, {"@type": "Question", "name": "関数引数は参照とポインタのどちらにすべき？&amp;para;", "acceptedAnswer": {"@type": "Answer", "text": "呼び出し側のオブジェクトを変更し、かつ「未指定」を許さないなら参照。null 許容・コンテナ格納・差し替えが必要ならポインタです。"}}, {"@type": "Question", "name": "C++ にヌル参照はある？&amp;para;", "acceptedAnswer": {"@type": "Answer", "text": "規格上存在しません。ヌルポインタの逆参照で得た「参照」は未定義動作です。"}}]}</script>
   </head>
@@ -446,6 +446,26 @@
     
   
   慣用法
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../design-patterns/" class="md-tabs__link">
+          
+  
+    
+  
+  デザインパターン
 
         </a>
       </li>
@@ -1003,15 +1023,6 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      著者について：
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#1" class="md-nav__link">
     <span class="md-ellipsis">
       1.参照とポインタ
@@ -1031,7 +1042,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       左辺値参照
     </span>
@@ -1040,7 +1051,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       右辺値参照
     </span>
@@ -1049,7 +1060,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       参照の畳み込み
     </span>
@@ -1081,7 +1092,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       よくある質問
     </span>
@@ -1091,7 +1102,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_6" class="md-nav__link">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       ポインタと参照の本質的な違いは？
     </span>
@@ -1100,7 +1111,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_7" class="md-nav__link">
+  <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       関数引数は参照とポインタのどちらにすべき？
     </span>
@@ -1123,7 +1134,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_8" class="md-nav__link">
+  <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
       関連トピック
     </span>
@@ -2540,8 +2551,6 @@
       
         
       
-        
-      
     
     
       
@@ -2894,6 +2903,78 @@
 
               
             
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../design-patterns/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    デザインパターン
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            デザインパターン
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
               
                 
   
@@ -2906,6 +2987,72 @@
   
   <span class="md-ellipsis">
     シングルトンパターン
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../design-patterns/factory-registry-pattern/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Self-Registering Factory Pattern
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../design-patterns/observer-pattern-weak-ptr/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Thread-Safe weak_ptr Observer
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../design-patterns/strategy-pattern-modern-cpp/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Modern C++ Strategy Pattern
     
   </span>
   
@@ -2952,10 +3099,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
         
           
-          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
             
   
   <span class="md-ellipsis">
@@ -2967,8 +3114,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_8">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
             <span class="md-nav__icon md-icon"></span>
             モダン C++
           </label>
@@ -3007,7 +3154,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_1" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_1" >
         
           
           
@@ -3024,14 +3171,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_8_1" id="__nav_8_1_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_9_1" id="__nav_9_1_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_1_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_8_1">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_1">
             <span class="md-nav__icon md-icon"></span>
             C++11
           </label>
@@ -3180,7 +3327,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_2" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_2" >
         
           
           
@@ -3197,14 +3344,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_8_2" id="__nav_8_2_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_9_2" id="__nav_9_2_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_8_2">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_2">
             <span class="md-nav__icon md-icon"></span>
             C++17
           </label>
@@ -3491,7 +3638,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_3" >
         
           
           
@@ -3508,14 +3655,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_8_3" id="__nav_8_3_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_9_3" id="__nav_9_3_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_8_3">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_3">
             <span class="md-nav__icon md-icon"></span>
             C++20
           </label>
@@ -3907,7 +4054,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
         
           
           
@@ -3924,14 +4071,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_10" id="__nav_10_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_9">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
             <span class="md-nav__icon md-icon"></span>
             ツール
           </label>
@@ -4346,7 +4493,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_19" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_19" >
         
           
           
@@ -4363,14 +4510,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_9_19" id="__nav_9_19_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_10_19" id="__nav_10_19_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_19_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_9_19">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_19_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10_19">
             <span class="md-nav__icon md-icon"></span>
             メモリデバッグ
           </label>
@@ -4514,7 +4661,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
         
           
           
@@ -4531,14 +4678,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_10" id="__nav_10_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_11" id="__nav_11_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_10">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
             <span class="md-nav__icon md-icon"></span>
             パフォーマンス計測
           </label>
@@ -4690,7 +4837,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
         
           
           
@@ -4707,14 +4854,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_11" id="__nav_11_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_12" id="__nav_12_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_11">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
             <span class="md-nav__icon md-icon"></span>
             プロジェクト実践
           </label>
@@ -5030,7 +5177,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13" >
         
           
           
@@ -5047,14 +5194,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_12" id="__nav_12_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_13" id="__nav_13_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_12">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_13">
             <span class="md-nav__icon md-icon"></span>
             リーディングとテクニック
           </label>
@@ -5248,7 +5395,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14" >
         
           
           
@@ -5265,14 +5412,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_13" id="__nav_13_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_14" id="__nav_14_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_13">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14">
             <span class="md-nav__icon md-icon"></span>
             並行プログラミング
           </label>
@@ -5562,7 +5709,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_15" >
         
           
           
@@ -5579,14 +5726,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_14" id="__nav_14_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_15" id="__nav_15_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_14">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_15_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_15">
             <span class="md-nav__icon md-icon"></span>
             学習リソース
           </label>
@@ -5737,15 +5884,6 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      著者について：
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#1" class="md-nav__link">
     <span class="md-ellipsis">
       1.参照とポインタ
@@ -5765,7 +5903,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       左辺値参照
     </span>
@@ -5774,7 +5912,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       右辺値参照
     </span>
@@ -5783,7 +5921,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       参照の畳み込み
     </span>
@@ -5815,7 +5953,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       よくある質問
     </span>
@@ -5825,7 +5963,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_6" class="md-nav__link">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       ポインタと参照の本質的な違いは？
     </span>
@@ -5834,7 +5972,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_7" class="md-nav__link">
+  <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       関数引数は参照とポインタのどちらにすべき？
     </span>
@@ -5857,7 +5995,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_8" class="md-nav__link">
+  <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
       関連トピック
     </span>
@@ -5885,10 +6023,7 @@
   
 
 
-<h1 id="c">C++ ポインタと参照の違い<a class="headerlink" href="#c" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">基礎から応用へ</a><time datetime="2026-10-15">最終更新 2026-10-15</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
-<h2 id="_1">著者について：<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
-<p>個人公式アカウント（WeChat）：</p>
-<p><img alt="C++ ポインタと参照の違い詳解 | C++那些事" src="https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg"  loading="lazy" decoding="async"/></p>
+<h1 id="c">C++ ポインタと参照の違い<a class="headerlink" href="#c" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">基礎から応用へ</a><time datetime="2026-12-22">最終更新 2026-12-22</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
 <h2 id="1">1.参照とポインタ<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
 <p>まとめ：</p>
 <table>
@@ -5950,16 +6085,16 @@
 </span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>r = b;         //引用r依然指向a，但a的值变成了b
 </span></code></pre></div>
 <h2 id="2">2.参照<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
-<h4 id="_2">左辺値参照<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h4>
+<h4 id="_1">左辺値参照<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h4>
 <p>通常の参照で、一般的にオブジェクトの同一性を表します。</p>
-<h4 id="_3">右辺値参照<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h4>
+<h4 id="_2">右辺値参照<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h4>
 <p>右辺値参照とは、右辺値（一時オブジェクト、まもなく破棄されるオブジェクト）に必ず束縛される参照のことで、一般的にオブジェクトの値を表します。</p>
 <p>右辺値参照によってムーブセマンティクス（Move Sementics）と完全転送（Perfect Forwarding）を実現できます。その主な目的には2つの側面があります：</p>
 <ul>
 <li>2つのオブジェクトが相互作用するときの不要なオブジェクトのコピーをなくし、演算と記憶資源を節約し、効率を高める。</li>
 <li>ジェネリック関数をより簡潔かつ明確に定義できる。</li>
 </ul>
-<h4 id="_4">参照の畳み込み<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h4>
+<h4 id="_3">参照の畳み込み<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h4>
 <ul>
 <li><code>X&amp; &amp;</code>、<code>X&amp; &amp;&amp;</code>、<code>X&amp;&amp; &amp;</code> は <code>X&amp;</code> に畳み込みできる</li>
 <li><code>X&amp;&amp; &amp;&amp;</code> は <code>X&amp;&amp;</code> に畳み込みできる</li>
@@ -6034,14 +6169,14 @@
 <h2 id="3_1">3.まとめ<a class="headerlink" href="#3_1" title="Permanent link">&para;</a></h2>
 <p>C++には参照操作が導入されました。参照の使用により多くの制限条件が課されますが、参照使用の安全性と利便性が保証され、コードの優雅さも保たれます。適切な状況で適切な操作を使うことで、参照の使用はある程度「ポインタが飛び交う」状況を避けられ、プログラムの安定性を高めることにも一定の積極的な意味があります。最後に、ポインタと参照の低レベル実装は同じであるため、両者の性能差を心配する必要はありません。</p>
 <p>上述の一部は以下を参考にしました：<a href="http://irootlee.com/juicer_pointer_reference/#">http://irootlee.com/juicer_pointer_reference/#</a></p>
-<h2 id="_5">よくある質問<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
-<h3 id="_6">ポインタと参照の本質的な違いは？<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<h2 id="_4">よくある質問<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<h3 id="_5">ポインタと参照の本質的な違いは？<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
 <p>参照は初期化必須で、以後別のオブジェクトに束縛し直せず、ヌル参照も存在しません。ポインタは未初期化・再代入・ヌル・多段が可能です。</p>
-<h3 id="_7">関数引数は参照とポインタのどちらにすべき？<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<h3 id="_6">関数引数は参照とポインタのどちらにすべき？<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
 <p>呼び出し側のオブジェクトを変更し、かつ「未指定」を許さないなら参照。null 許容・コンテナ格納・差し替えが必要ならポインタです。</p>
 <h3 id="c_1">C++ にヌル参照はある？<a class="headerlink" href="#c_1" title="Permanent link">&para;</a></h3>
 <p>規格上存在しません。ヌルポインタの逆参照で得た「参照」は未定義動作です。</p>
-<h2 id="_8">関連トピック<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
+<h2 id="_7">関連トピック<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../const/">C++ const 詳解：定数・const ポインタとポインタ const の違い</a></li>
 <li><a href="../cpp-dereference-operator/">C++ 間接参照演算子 *</a></li>

@@ -1,14 +1,6 @@
 # C++ vtable と vptr の仕組み
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-things/vptr-vtable/) · 2026-10-15
-
-## 著者について：
-
-個人公式アカウント（WeChat）：
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
-
-
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-things/vptr-vtable/) · 2026-12-22
 
 ## 1.基礎理論
 

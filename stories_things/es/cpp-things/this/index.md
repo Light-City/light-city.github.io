@@ -1,12 +1,6 @@
 # El puntero this en C++
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-things/this/) · 2026-10-12
-
-## Sobre el autor
-
-Cuenta pública de WeChat:
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-things/this/) · 2026-12-22
 
 ## 1. El puntero this
 

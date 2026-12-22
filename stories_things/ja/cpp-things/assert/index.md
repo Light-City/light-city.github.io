@@ -1,14 +1,6 @@
 # C++ assert アサーション
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-things/assert/) · 2026-12-19
-
-## 著者について：
-
-個人公式アカウント：
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
-
-
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-things/assert/) · 2026-12-22
 
 ## 1.最初のアサーションの例
 

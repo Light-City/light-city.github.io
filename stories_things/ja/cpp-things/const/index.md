@@ -1,12 +1,6 @@
 # C++ const 詳解：定数と 2 種類の const ポインタ
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-things/const/) · 2026-10-15
-
-## 作者について
-
-WeChat公式アカウント：
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-things/const/) · 2026-12-22
 
 ## 1.constの意味
 

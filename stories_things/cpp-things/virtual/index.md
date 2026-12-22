@@ -1,12 +1,6 @@
 # C++ Virtual Functions
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-things/virtual/) · 2026-12-16
-
-## About the Author:
-
-Personal WeChat official account:
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-things/virtual/) · 2026-12-22
 
 ## 1. Virtual Functions and Runtime Polymorphism
 

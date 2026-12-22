@@ -1,12 +1,6 @@
 # struct и class в C++
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/struct-vs-class/) · 2026-10-15
-
-## Об авторе:
-
-Личный официальный аккаунт:
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/struct-vs-class/) · 2026-12-22
 
 О struct в C и C++: см. [struct那些事](https://light-city.github.io/stories_things/ru/cpp-things/struct/index.md)
 

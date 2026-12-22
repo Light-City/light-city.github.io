@@ -1,13 +1,6 @@
 # C++ перечисления enum
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/enum/) · 2026-12-16
-
-## Об авторе:
-
-Личный официальный аккаунт:
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
-
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/enum/) · 2026-12-22
 
 ## Традиционное поведение
 

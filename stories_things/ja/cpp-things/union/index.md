@@ -1,12 +1,6 @@
 # C++ union 共用体
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-things/union/) · 2026-10-12
-
-## 著者について：
-
-個人公式アカウント（WeChat）：
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-things/union/) · 2026-12-22
 
 共用体（union）はメモリを節約する特別なクラスであり、1つの union は複数のデータメンバを持てますが、任意の時点で値を持てるデータメンバは1つだけです。あるメンバに値を代入すると、他のメンバは未定義の状態になります。共用体には次のような特徴があります：
 

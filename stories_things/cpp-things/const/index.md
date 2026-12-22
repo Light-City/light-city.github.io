@@ -1,12 +1,6 @@
 # C++ const Explained: Constants, const Pointer vs Pointer to const
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-things/const/) · 2026-10-15
-
-## About the Author
-
-WeChat official account:
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-things/const/) · 2026-12-22
 
 ## 1. The Meaning of const
 

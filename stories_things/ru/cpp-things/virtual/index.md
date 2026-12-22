@@ -1,12 +1,6 @@
 # Виртуальные функции в C++
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/virtual/) · 2026-10-13
-
-## Об авторе:
-
-Личный публичный аккаунт в WeChat:
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/virtual/) · 2026-12-22
 
 ## 1. Виртуальные функции и полиморфизм времени выполнения
 

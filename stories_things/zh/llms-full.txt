@@ -728,6 +728,27 @@ Concepts（`requires`）让模板约束成为一等公民：错误信息可读�
 
 ---
 
+# 现代 C++ 设计模式实战专题指南
+
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/design-patterns/) · 2026-12-22
+
+传统设计模式书籍（GoF）诞生于 C++98 之前，大量依赖裸指针、深层虚继承与手动 `new/delete`。在现代 C++（C++17/20/23）中，借助 `std::unique_ptr`、`std::weak_ptr`、`std::function`、`std::variant` 与编译期模板策略（Policy），我们可以用**更少的代码、零内存泄漏、甚至零虚表开销**落地经典设计模式。
+
+---
+
+## 核心模式导读
+
+| 设计模式 | 传统 C++98 痛点 | 现代 C++ 解决方案 | 配套源码 |
+| :--- | :--- | :--- | :--- |
+| **[C++ 单例模式详解](https://light-city.github.io/stories_things/zh/design-patterns/singleton-pattern/index.md)** | 双检锁（DCLP）内存乱序 Bug、手动释放泄漏 | C++11 Magic Static 线程安全局部静态变量 + CRTP 复用模板 | [`design_pattern/singleton`](https://github.com/Light-City/CPlusPlusThings/tree/master/design_pattern/singleton) |
+| **[C++ 自注册工厂模式](https://light-city.github.io/stories_things/zh/design-patterns/factory-registry-pattern/index.md)** | 巨型 `switch-case` 每加一个子类就要改核心工厂文件 | `unordered_map<string, Creator>` + 静态注册器解耦插件扩展 | [`factory_registry.cpp`](https://github.com/Light-City/CPlusPlusThings/blob/master/design_pattern/factory_registry/factory_registry.cpp) |
+| **[C++ `weak_ptr` 线程安全观察者模式](https://light-city.github.io/stories_things/zh/design-patterns/observer-pattern-weak-ptr/index.md)** | 观察者销毁忘记反注册导致 Use-After-Free；回调内反注册死锁 | `vector<weak_ptr>` 自动剔除失效节点 + 锁内快照、**锁外回调** | [`observer_weak_ptr.cpp`](https://github.com/Light-City/CPlusPlusThings/blob/master/design_pattern/observer/observer_weak_ptr.cpp) |
+| **[现代 C++ 策略模式三种范式](https://light-city.github.io/stories_things/zh/design-patterns/strategy-pattern-modern-cpp/index.md)** | 为一个简单算法被迫写一堆单方法虚子类与堆分配 | 按场景选型：`std::function` vs `std::variant` 栈值多态 vs 模板 Policy | [`strategy_modern.cpp`](https://github.com/Light-City/CPlusPlusThings/blob/master/design_pattern/strategy/strategy_modern.cpp) |
+
+> 延伸阅读：[C++ 经典惯用法专栏](https://light-city.github.io/stories_things/zh/cpp-idioms/index.md) · [C++ 多态性能实测：虚函数、CRTP 与 `variant`](https://light-city.github.io/stories_things/zh/cpp-benchmarks/polymorphism-crtp-variant-virtual/index.md)
+
+---
+
 # 编译与运行 `CPlusPlusThings` 指南
 
 [Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/how-to-build-cplusplusthings/) · 2026-12-17
@@ -3553,104 +3574,166 @@ void optimistic_add() {
 
 ---
 
-# C++ 字符串六种分割方法
+# C++ 字符串六种分割方法全面对比
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-guides/cpp-string-split-methods/) · 2026-10-13
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-guides/cpp-string-split-methods/) · 2026-12-22
 
-通常我们在开发的时候会对一个长字符串依据分隔符进行分割，从而得到我们想要的字符串，大家都说C++字符串分割并没有那么方便，今天来总结一下5种方法分割字符串。
+C++ 标准库在 C++20 之前没有内置类似 Python `str.split()` 的单函数接口，因此在工程中衍生出多种写法。不同方案在**内存分配次数、时间复杂度、多字符分隔符支持与线程安全性**上差异悬殊。
 
-包含了从C++11到C++20的写法，以及C风格。
+---
 
-为了方便后续文章的讲解，我们先定义一个函数原型：
+## 1. 六种方案横向选型表
 
-- 参数：两个字符串，一个表示原字符串，另一个表示分隔符
+| 方案 | 最低标准 | 多字符分隔符 | 堆分配次数 | 线程安全 | 工程推荐度 |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **1. `std::string_view` 零拷贝分割** | C++17 | 支持 | **仅结果 vector 1 次**（子串零拷贝） | 安全 | **五星首选（热路径最快）** |
+| **2. `std::string::find` + `substr`** | C++98 | 支持 | 每个非长 SSO 子串 0–1 次 | 安全 | 四星（需独立拥有字符串时用） |
+| **3. C++20 `std::views::split`** | C++20 | 支持 | 惰性零分配（按需物化） | 安全 | 四星半（现代管道流式处理） |
+| **4. `std::istringstream` + `getline`** | C++98 | 仅单字符 `char` | 流缓冲 + 每个 token 分配 | 安全 | 三星（简单 CSV/配置解析） |
+| **5. `std::sregex_token_iterator`** | C++11 | 支持复杂正则 | 极高（状态机编译 + 回溯） | 安全 | 二星（慢 20–50 倍，仅复杂模式用） |
+| **6. C 风格 `strtok` / `strtok_r`** | C89/POSIX | 字符集合（OR 语义！） | 原地修改原串插入 `\0` | **`strtok` 线程不安全！** | 一星（现代 C++ 严禁使用 `strtok`） |
 
-- 返回值：字符串数组
+---
 
-注：懒人版，可以从星球获取完整代码。
+## 2. 方案一：`std::string_view` 零拷贝分割（C++17 性能首选）
 
-## 1.find分割
-
-第一种方法便是大家常用的先找到分割符的位置，然后划分字符串，添加到数组中，于是有了下面的代码。
+在不修改原字符串且原字符串生命周期覆盖后续消费过程时，返回 `std::vector<std::string_view>` 可以彻底消除子串拷贝：
 
 ```cpp
-nt start = 0;
-int end = s.find(delim);
-std::vector<std::string> result;
-while (end != std::string::npos) {
-  result.push_back(s.substr(start, end - start));
-  start = end + delim.size();
-  end = s.find(delim, start);
+#include <iostream>
+#include <string_view>
+#include <vector>
+
+std::vector<std::string_view> split_sv(std::string_view str, std::string_view delim) {
+    std::vector<std::string_view> out;
+    if (delim.empty()) {
+        out.push_back(str);
+        return out;
+    }
+    std::size_t start = 0;
+    while (true) {
+        const std::size_t pos = str.find(delim, start);
+        if (pos == std::string_view::npos) {
+            out.push_back(str.substr(start));
+            break;
+        }
+        out.push_back(str.substr(start, pos - start));
+        start = pos + delim.size();
+    }
+    return out;
 }
-
-result.push_back(s.substr(start, end - start));
 ```
 
-这种办法是否还能进行优化呢？
+> **千万别踩的反模式**：有些教程为了省一个 `start` 变量，在循环里写 `s.erase(0, pos + delim.size())`。每次从头部 `erase` 都会把剩余所有字符向前搬移，直接导致时间复杂度从 **$O(N)$ 退化为 $O(N^2)$**！
 
-答案是肯定的，为了使得代码看起来更加优雅，我们可以每次删除前面已经输出的子串，然后find逻辑一致。
+---
+
+## 3. 方案二：`find` + `substr`（独立拥有 `std::string` 拷贝）
+
+如果原字符串是即将销毁的临时缓冲区，必须保存拥有所有权的 `std::string`：
 
 ```cpp
-while (end != std::string::npos) {
-  result.push_back(s.substr(0, end));
-  s.erase(0, end + delim.size());
-  end = s.find(delim);
+#include <string>
+#include <vector>
+
+std::vector<std::string> split_owned(std::string_view str, std::string_view delim) {
+    std::vector<std::string> out;
+    if (delim.empty()) {
+        out.emplace_back(str);
+        return out;
+    }
+    std::size_t start = 0;
+    for (std::size_t pos = str.find(delim); pos != std::string_view::npos;
+         pos = str.find(delim, start)) {
+        out.emplace_back(str.substr(start, pos - start));
+        start = pos + delim.size();
+    }
+    out.emplace_back(str.substr(start));
+    return out;
 }
 ```
 
-## 2.C++20 Ranges与Views分割
+---
 
-C++20中我们可以使用 `std::ranges::views::split()` 创建一个分隔符的视图，然后使用transform，将每个子视图转换为 `std::string`。
+## 4. 方案三：C++20 `std::views::split` 惰性视图
 
-```cpp
-auto split_transform_view = s | std::ranges::views::split(delim) |
-                              std::ranges::views::transform([](auto&& str) {
-                                return std::string(str.begin(), str.end());
-                              });
-```
-
-是不是很简单，可能一些人没看懂，诶关系去看之前的C++20文章吧。
-
-## 3.正则分割
-
-使用 `std::regex` 对象构造分隔符模式，使用`std::sregex_token_iterator` 遍历由正则表达式模式分隔的子字符串，-1表示提取不匹配的字符串，即除了分割符的字符串。
+C++20 Ranges 支持**零中间数组分配**的惰性遍历——如果你只是想边分割边过滤或求和，连 `std::vector` 都不需要分配：
 
 ```cpp
-std::regex r(delim);
-return {std::sregex_token_iterator(s.begin(), s.end(), r, -1),
-        std::sregex_token_iterator()};
-```
+#include <iostream>
+#include <ranges>
+#include <string_view>
 
-## 4.istringstream分割
-
-getline每次只能传递一个分隔符，于是分隔之后，需要继续跳过后续的分隔符。
-
-```cpp
-std::istringstream ss(s);
-while (std::getline(ss, token, *(it = delim.begin()))) {
-    result.push_back(token);
-    it++;
-
-    while (it != delim.end() && ss.peek() == *(it)) {
-        it++;
-        ss.get();
+void print_parts_cpp20(std::string_view input, std::string_view delim) {
+    for (auto part : std::views::split(input, delim)) {
+        // C++20 中可用 string_view(part.begin(), part.end()) 构造（要求连续范围）
+        std::string_view token(&*part.begin(), std::ranges::distance(part));
+        std::cout << "[" << token << "]\n";
     }
 }
 ```
 
-## 5.C风格的strtok分割
+*(注：C++23 起 `std::string_view(part)` 已原生支持直接从 `subrange` 构造，并新增 `std::ranges::to<std::vector<std::string>>()` 一键物化。)*
 
-使用 `strtok()` 将字符串分割成标记，然后while循环依次提取即可。
+---
+
+## 5. 方案四：`std::istringstream` + `std::getline`（单字符分隔）
 
 ```cpp
-token = strtok((char*)s.c_str(), delim.c_str());
-while (token != NULL) {
-  result.push_back(token);
-  token = strtok(NULL, delim.c_str());
+#include <sstream>
+#include <string>
+#include <vector>
+
+std::vector<std::string> split_char(const std::string& s, char delim) {
+    std::vector<std::string> out;
+    std::istringstream iss(s);
+    std::string item;
+    while (std::getline(iss, item, delim)) {
+        out.push_back(std::move(item));
+    }
+    // 注意：若末尾恰好是分隔符（如 "a,b,"），getline 会忽略末尾空串，需按业务语义补齐
+    if (!s.empty() && s.back() == delim) {
+        out.emplace_back();
+    }
+    return out;
 }
 ```
 
-以上便是常用的几种方法，你还有其他方法吗？欢迎留言区见，本节懒人版可以从星球获取完整代码。
+---
+
+## 6. 方案五：`std::sregex_token_iterator`（复杂正则分隔符）
+
+当分隔符是“连续空白符 `\\s+`”或“逗号/分号混合 `[,;]+`”等模式时可使用正则，但切勿用于简单固定分隔符（`std::regex` 构造开销极大）：
+
+```cpp
+#include <regex>
+#include <string>
+#include <vector>
+
+std::vector<std::string> split_regex(const std::string& s, const std::regex& re) {
+    // 注意：re 应作为 static const 复用，避免每次调用重新编译状态机
+    return {
+        std::sregex_token_iterator(s.begin(), s.end(), re, -1),
+        std::sregex_token_iterator()
+    };
+}
+```
+
+---
+
+## 7. 方案六：为什么现代 C++ 严禁使用 C 风格 `strtok`？
+
+```cpp
+// 危险示例：仅用于维护老旧 C 代码时识别风险！
+// char* tok = std::strtok(buf, ",;");
+```
+
+`strtok` 有 **三大致命缺陷**：
+1. **线程不安全**：内部使用全局静态指针保存扫描位置，两个线程同时调用会互相覆盖数据；
+2. **破坏原字符串**：原地把分隔符改写为 `'\0'`，若强转 `(char*)s.c_str()` 写入更会触发**未定义行为（UB）**；
+3. **语义完全不同**：`delim = "::"` 在 `strtok` 中不是匹配双冒号子串，而是把任意 `':'` 字符全部当作分隔符，且会自动吞掉连续空字段！
+
+> 相关阅读：[C++17 `std::string_view` 详解](https://light-city.github.io/stories_things/zh/modern-cpp/cpp17/cpp-string-view/index.md) · [C++20 Ranges 库导读](https://light-city.github.io/stories_things/zh/modern-cpp/cpp20/cpp20-ranges/index.md)
 
 ---
 
@@ -5033,103 +5116,142 @@ A::smart_ptr<std::string> s4 = std::move(s1);
 
 ---
 
-# C++ 依赖注入
+# C++ 依赖注入（Dependency Injection）实战指南
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-idioms/dependency-injection-cpp/) · 2026-10-13
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-idioms/dependency-injection-cpp/) · 2026-12-22
 
-最近星球里面有个小伙伴让更新一下依赖注入，于是写出了这篇文章，来从实际的例子讲解，本文会讲解一些原理与实现，完整的实现代码懒人版放在星球中，我们开始正文。
+依赖注入（DI）的核心目标只有一个：**让业务逻辑不再硬编码创建外部基础设施（如网络客户端、数据库、时钟），从而支持零网络/零磁盘的确定性单元测试与灵活替换**。
 
-大纲：
+与 Java/Go 只靠运行时接口不同，C++ 同时拥有**运行时虚函数多态注入**和**编译期零开销模板（Concept）注入**两条路线。
 
-- 直接依赖
-- 接口依赖注入
-- 模版依赖注入
+---
 
-依赖注入是一种常用的设计模式，通常会采用接口/模版的方式提高代码的可测性与维护性，下面我们来举个例子。
+## 1. 三种注入模式选型对比
 
-假设有一个用户服务类UserService，需要通过HTTP客户端与远程服务器进行通信，在这种情况下我们可能会写出如下三种实现。
+| 注入方式 | 运行时开销 | 编译速度与二进制体积 | 运行期动态切换实现 | 典型适用场景 |
+| :--- | :--- | :--- | :---: | :--- |
+| **直接硬编码成员（反模式）** | 零 | 快 | 否（无法单测 Mock） | 仅玩具脚本 |
+| **1. 虚接口构造函数注入** | 虚表间接调用（~1–2ns）+ 堆对象 | **快**（`.hpp/.cpp` 可分离） | **支持**（按配置切后端） | 绝大多数业务服务、RPC/存储层 |
+| **2. 模板 + C++20 Concept 注入** | **零开销（完全可内联）** | 头文件实例化（体积略增） | 否（编译期确定） | 高频交易、存储内核、热路径组件 |
+| **3. `std::function` 回调注入** | 小对象优化或间接调用 | 快 | 支持 | 仅依赖单一动作（如 `NowFn` 时钟） |
 
-## 1.直接依赖
+---
 
-UserService内部直接依赖HttpClient，例如：
+## 2. 模式一：虚接口构造函数注入（业务工程首选）
 
-```cpp
-class HttpClient {
- public:
-  std::string Get(const std::string& url);
-  void Post(const std::string& url, const std::string& data);
-};
-
-class UserService {
- private:
-  HttpClient m_httpClient;
-};
-```
-
-UserService内部通常会有一些方法去操作m_httpClient，这种方式简单粗暴，但是UserService与具体的HttpClient相耦合，导致难以替换依赖对象，也难以进行单元测试。
-
-于是引出了后面两个方法。
-
-## 2.接口依赖注入
-
-我们的目标是期望测试的时候很方便的测试，而不需要创建一个具体的类，可以由用户mock出一个类去测试，那么我们可以想到接口，将HttpClient抽出来，得到：
+务必在构造函数中检查空指针（或在非空契约下传引用），将“对象组装”与“业务执行”彻底分离：
 
 ```cpp
+#include <cassert>
+#include <memory>
+#include <stdexcept>
+#include <string>
+
 struct IHttpClient {
-  virtual std::string Get(const std::string& url) = 0;
-  virtual void Post(const std::string& url, const std::string& data) = 0;
-  virtual ~IHttpClient() = default;
+    virtual ~IHttpClient() = default;
+    virtual std::string get(const std::string& url) = 0;
 };
+
 class UserService {
- private:
-  std::unique_ptr<IHttpClient> m_httpClient;
-};
-
-```
-
-那么在测试的时候便可以mock出一个client进行测试，例如：
-
-```cc
-class MockHttpClient : public IHttpClient {
 public:
-  MOCK_METHOD(std::string, Get, (const std::string& url), (override));
-  MOCK_METHOD(void, Post, (const std::string& url, const std::string& data), (override));
+    explicit UserService(std::unique_ptr<IHttpClient> client)
+        : client_(std::move(client)) {
+        if (!client_) {
+            throw std::invalid_argument("IHttpClient must not be null");
+        }
+    }
+
+    std::string fetch_profile(int uid) {
+        return client_->get("https://api.example.com/users/" + std::to_string(uid));
+    }
+
+private:
+    std::unique_ptr<IHttpClient> client_;
 };
 
-auto mockHttpClient = std::make_unique<MockHttpClient>();
-UserService userService(std::move(mockHttpClient));
+// 单元测试：无需真实网络，直接注入 Fake / GoogleMock 实现
+struct FakeHttpClient final : IHttpClient {
+    std::string last_url;
+    std::string get(const std::string& url) override {
+        last_url = url;
+        return R"({"id":42,"name":"light"})";
+    }
+};
+
+int main() {
+    auto fake = std::make_unique<FakeHttpClient>();
+    auto* raw_fake = fake.get();
+    UserService svc(std::move(fake));
+
+    assert(svc.fetch_profile(42) == R"({"id":42,"name":"light"})");
+    assert(raw_fake->last_url == "https://api.example.com/users/42");
+}
 ```
 
-经过以上改造，我们可以做到：
+---
 
-- 在 .cc 文件中隐藏实现细节
-- 针对抽象接口工作
-- 在对象构造期间注入依赖项
+## 3. 模式二：C++20 `concept` 约束模板注入（零虚表开销）
 
-## 3.模版依赖注入
-
-模板依赖注入通过C++模板技术，将依赖对象作为模板参数传递给`UserService`。在实例化模板时，指定具体的HTTP客户端实现。这种方法在编译时解决依赖问题，无需虚函数调用，提高了性能。同时，也使得`UserService`类可以灵活地与不同的HTTP客户端实现进行集成，并且易于进行单元测试。
+传统模板注入（`template <typename THttpClient>`）最大的痛点是传错类型时报错信息长达几百行。配合 **C++20 `concept`**，既能保留**零虚函数开销与跨函数内联**，又能获得像接口一样清晰的编译期契约报错，还能把生产实现设为默认模板参数：
 
 ```cpp
-template <typename THttpClient>
-class UserService {
- private:
-  THttpClient m_httpClient;
+#include <concepts>
+#include <string>
+
+template <typename T>
+concept HttpClientLike = requires(T client, const std::string& url) {
+    { client.get(url) } -> std::convertible_to<std::string>;
+};
+
+struct CurlHttpClient {
+    std::string get(const std::string& url) { return "real:" + url; }
+};
+
+template <HttpClientLike Client = CurlHttpClient>
+class FastUserService {
+public:
+    explicit FastUserService(Client client = Client{})
+        : client_(std::move(client)) {}
+
+    std::string fetch_profile(int uid) {
+        return client_.get("/users/" + std::to_string(uid));
+    }
+
+private:
+    Client client_; // 直接内联存储在对象内部，零堆分配、零虚表！
+};
+
+// 生产代码直接写：FastUserService<> prod_svc;
+// 单测代码直接写：FastUserService<FakeClient> test_svc{FakeClient{}};
+```
+
+---
+
+## 4. 模式三：单方法轻量时钟/随机数注入
+
+如果类仅仅为了获取当前时间（方便单测测试超时过期逻辑），没必要专门定义一个 `IClock` 虚基类，直接注入函数签名即可：
+
+```cpp
+#include <chrono>
+#include <functional>
+
+class TokenValidator {
+public:
+    using ClockFn = std::function<std::chrono::system_clock::time_point()>;
+
+    explicit TokenValidator(ClockFn now_fn = std::chrono::system_clock::now)
+        : now_fn_(std::move(now_fn)) {}
+
+    bool is_expired(std::chrono::system_clock::time_point deadline) const {
+        return now_fn_() >= deadline;
+    }
+
+private:
+    ClockFn now_fn_;
 };
 ```
 
-在这种情况下比较好测试，例如：
-
-```cpp
-UserService<MockHttpClient> userService;
-```
-
-这种方式有如下好处：
-
-- 在模板实例化期间注入依赖项
-- 无需虚拟调用（注意 THttpClient 不是接口，因此可以在编译时解析调用）
-
-以上便是本节要讲的所有内容，本节完整代码放于星球，欢迎订阅下载！
+> 相关阅读：[C++20 Concepts 概念详解](https://light-city.github.io/stories_things/zh/modern-cpp/cpp20/cpp20-concepts/index.md) · [C++ 多态性能对比：虚函数、CRTP 与 variant](https://light-city.github.io/stories_things/zh/cpp-benchmarks/polymorphism-crtp-variant-virtual/index.md) · [GoogleTest 单元测试入门](https://light-city.github.io/blog/googletest)
 
 ---
 
@@ -8233,13 +8355,7 @@ void popAndCal(const std::string& token) {
 
 # C++ 纯虚函数与抽象类
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/abstract/) · 2026-10-13
-
-## 关于作者：
-
-个人公众号：
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/abstract/) · 2026-12-22
 
 ## 1.纯虚函数与抽象类
 
@@ -8378,15 +8494,7 @@ public:
 
 # C++ assert 断言
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/assert/) · 2026-10-13
-
-## 关于作者：
-
-个人公众号：
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
-
-
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/assert/) · 2026-12-22
 
 ## 1.第一个断言案例
 
@@ -8444,13 +8552,7 @@ assert: assert.c:13: main: Assertion 'x==7' failed.
 
 # C++ 位域
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/bit/) · 2026-10-13
-
-## 关于作者：
-
-个人公众号：
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/bit/) · 2026-12-22
 
 ## Bit field 是什么？
 
@@ -8731,13 +8833,7 @@ Circle 对象内存布局:
 
 # C++ const 详解：常量、常量指针与指针常量的区别
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/const/) · 2026-10-15
-
-## 关于作者
-
-微信公众号：
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/const/) · 2026-12-22
 
 ## 1.const含义
 
@@ -10186,13 +10282,7 @@ int main() {
 
 # C++ decltype 类型推导
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/decltype/) · 2026-10-13
-
-## 关于作者：
-
-个人公众号：
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/decltype/) · 2026-12-22
 
 ## 1.基本使用
 decltype的语法是:
@@ -10329,14 +10419,7 @@ decltype(i++) var14 = i;//int i++返回右值
 
 # C++ enum 枚举类型
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/enum/) · 2026-12-16
-
-## 关于作者：
-
-个人公众号：
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
-
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/enum/) · 2026-12-22
 
 ## 传统行为
 
@@ -10640,13 +10723,7 @@ int main() {
 
 # C++ extern 链接说明
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/extern/) · 2026-10-13
-
-## 关于作者：
-
-个人公众号：
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/extern/) · 2026-12-22
 
 ## 1.C++与C编译区别
 
@@ -10857,13 +10934,7 @@ extern int add();
 
 # C++ friend 友元
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/friend/) · 2026-10-13
-
-## 关于作者：
-
-个人公众号：
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/friend/) · 2026-12-22
 
 ## 0.概述
 
@@ -10977,13 +11048,7 @@ int main()
 
 # C++ inline 内联函数
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/inline/) · 2026-12-16
-
-## 关于作者：
-
-个人公众号：
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/inline/) · 2026-12-22
 
 ## 1.类中内联
 
@@ -11467,13 +11532,7 @@ void generic_swap(T& a, T& b) {
 
 # C++ 指针与引用的区别详解
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/pointer-vs-reference/) · 2026-12-16
-
-## 关于作者：
-
-个人公众号：
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/pointer-vs-reference/) · 2026-12-22
 
 ## 1.引用与指针
 
@@ -11958,13 +12017,7 @@ class Human {
 
 # C++ static 详解：静态变量、静态成员与静态函数
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/static/) · 2026-12-16
-
-## 关于作者
-
-微信公众号：
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/static/) · 2026-12-22
 
 当与不同类型一起使用时，Static关键字具有不同的含义。我们可以使用static关键字：
 
@@ -12796,13 +12849,7 @@ int fibonacci_tail(int n) {
 
 # C++ this 指针
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/this/) · 2026-10-13
-
-## 关于作者
-
-微信公众号：
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/this/) · 2026-12-22
 
 ## 1.this指针
 
@@ -13004,13 +13051,7 @@ struct Packet {
 
 # C++ using 声明与别名
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/using/) · 2026-12-19
-
-## 关于作者：
-
-个人公众号：
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/using/) · 2026-12-22
 
 ## 基本使用
 
@@ -13178,13 +13219,7 @@ void reserve(size_type _n) {
 
 # C++ virtual 虚函数
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/virtual/) · 2026-12-16
-
-## 关于作者：
-
-个人公众号：
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/virtual/) · 2026-12-22
 
 ## 1.虚函数与运行多态
 
@@ -13285,13 +13320,7 @@ RTTI（Run-Time Type Identification)，通过运行时类型信息程序能够�
 
 # C++ volatile 关键字
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/volatile/) · 2026-10-13
-
-## 关于作者：
-
-个人公众号：
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/volatile/) · 2026-12-22
 
 ## 1.volatile
 
@@ -13413,15 +13442,7 @@ return a * a;
 
 # C++ 虚函数表（vtable）与虚指针（vptr）机制详解
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/vptr-vtable/) · 2026-10-15
-
-## 关于作者：
-
-个人公众号：
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
-
-
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/vptr-vtable/) · 2026-12-22
 
 ## 1.基础理论
 
@@ -14299,106 +14320,95 @@ jupyter-notebook
 
 ---
 
-# C++ string 转 int
+# C++ `string` 转 `int` 五种方法全面对比
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-tools/cpp-string-to-int/) · 2026-10-13
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-tools/cpp-string-to-int/) · 2026-12-22
 
-个人公众号：
+将字符串解析为整数是高频基础操作，但许多老代码仍在使用的 `atoi` 在遇到非法输入或溢出时无法安全报错。现代 C++ 已经提供了性能与安全性兼备的零开销方案——**C++17 `std::from_chars`**。
 
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
+---
 
-首先提出解决方案：
+## 1. 五种方案核心能力对比
 
-- atoi
-- strtol
-- stoi
+| 方案 | 最低标准 | 支持 `string_view`（免拷贝） | 错误处理机制 | 区域设置（Locale）开销 | 性能与推荐度 |
+| :--- | :---: | :---: | :--- | :---: | :--- |
+| **1. `std::from_chars`** | **C++17** | **原生支持**（指针区间） | 返回 `{ptr, std::errc}`（**零异常**） | **完全无关（最快）** | **五星首选（比 `stoi` 快 3–5 倍）** |
+| **2. `std::stoi` / `stol`** | C++11 | 否（需构造 `std::string`） | 抛 `invalid_argument` / `out_of_range` | 受全局 Locale 影响 | 四星（常规低频业务配置解析） |
+| **3. `std::strtol`** | C89 | 要求 `'\0'` 结尾 | `endptr` + 全局 `errno == ERANGE` | 受全局 Locale 影响 | 三星（需零异常的 C++11/14 环境） |
+| **4. `std::istringstream`** | C++98 | 否 | 流状态位 `fail()` | 重度锁与 Locale 开销 | 二星（极慢，不推荐单值转换） |
+| **5. `std::atoi`** | C89 | 要求 `'\0'` 结尾 | **失败返回 `0`，溢出即未定义行为（UB）！** | 受 Locale 影响 | **一星（生产代码禁用）** |
 
-这几个有什么不同呢？下面测试对比。
+---
 
-> C语言风格函数
+## 2. 现代首选：C++17 `std::from_chars`（零分配、零异常、零锁）
 
-atoi与strtol对比：
-
-```cpp
-string str = "16s";
-int a = atoi(str.c_str());
-int b = strtol(str.c_str(), nullptr, 10);
-```
-
-输出：
-
-```
-atoi的结果为:16
-strtol的结果为:16
-```
-
-这两个函数都是从字符串开始寻找数字或者正负号或者小数点,遇到非法字符终止。
-
-所以到上述s字符就不输出了，提前结束，也就是说当你的字符串不是数字的时候，或者小数点等非数字，不会报异常！直接输出0.
-
-例如：
+`<charconv>` 中的 `std::from_chars` 专为高性能解析器（JSON、HTTP 头、日志流）设计：它直接接收 `[first, last)` 指针区间（无需 `'\0'` 结尾，完美配合 `std::string_view`），不抛异常，也不查询全局 `locale` 互斥锁：
 
 ```cpp
-string str = "asdsa";
-int a = atoi(str.c_str());
-int b = strtol(str.c_str(), nullptr, 10);
+#include <charconv>
+#include <iostream>
+#include <optional>
+#include <string_view>
+#include <system_error>
+
+std::optional<int> parse_int_strict(std::string_view sv, int base = 10) noexcept {
+    int value = 0;
+    const char* first = sv.data();
+    const char* last  = sv.data() + sv.size();
+    auto [ptr, ec] = std::from_chars(first, last, value, base);
+
+    // 必须同时检查 ec == std::errc{} 且 ptr == last（确保整串完全消费，拒绝 "123abc"）
+    if (ec == std::errc{} && ptr == last) {
+        return value;
+    }
+    return std::nullopt;
+}
+
+int main() {
+    for (std::string_view input : {"42", "-108", "123abc", "99999999999999", ""}) {
+        if (auto v = parse_int_strict(input)) {
+            std::cout << input << " -> OK: " << *v << '\n';
+        } else {
+            std::cout << input << " -> INVALID or OVERFLOW\n";
+        }
+    }
+}
 ```
 
-输出：
+- `ec == std::errc::invalid_argument`：起始字符不是有效数字；
+- `ec == std::errc::result_out_of_range`：数值超出目标整型范围（如 `INT_MAX`）。
 
-```
-0
-0
-```
+---
 
-strtol相比与atoi来说，支持多种进制转换,例如8进制等
+## 3. `std::stoi` 的部分匹配陷阱
 
-例如：
+`std::stoi` 很多人只知道它会抛异常，却常忽略**它默认允许尾部垃圾字符**！例如 `std::stoi("123abc")` **不会抛异常**，而是直接返回 `123`！
 
-```
-int b = strtol(str.c_str(), nullptr, 8);
-```
-
-> C++风格
-
-在C++中可以使用stoi来转int，这个函数相比于前两个一个最大特点是：异常！
-
-我们知道C++相比于C语言多了异常，这也是这个函数在C++中具有的最显著功能。
-
-例如：
+如果要用 `std::stoi` 做严格校验，必须传入第二个参数 `pos` 检查消费长度：
 
 ```cpp
-string str1 = "asq,";
-//    int c = stoi(str1);    // 报异常
-string str2 = "12312";
-int c = stoi(str2);     // ok
-cout << c << endl;
-```
+#include <stdexcept>
+#include <string>
 
-异常如下：
-
-```
-terminate called after throwing an instance of 'std::invalid_argument'
-what():  stoi
-```
-
-> 自定义
-
-也就是自己写呗，如下：
-
-```cpp
-int stringToInt(const string &s) {
-    int v;
-    stringstream ss;
-    ss << s;
-    ss >> v;
+int parse_stoi_strict(const std::string& s) {
+    std::size_t pos = 0;
+    int v = std::stoi(s, &pos, 10); // 空串或非数字抛 std::invalid_argument；溢出抛 std::out_of_range
+    if (pos != s.size()) {
+        throw std::invalid_argument("trailing non-digit characters");
+    }
     return v;
 }
-int main() {
-    int i = stringToInt("2.3");
-    cout<<i<<endl;
-}
 ```
+
+---
+
+## 4. 为什么永远不要用 `atoi`？
+
+1. **无法区分合法 `"0"` 与错误输入 `"abc"`**：两者都返回 `0`；
+2. **整数溢出是未定义行为（UB）**：C/C++ 标准明确规定 `atoi("999999999999999")` 的结果未定义；
+3. 如果在 C++11/14 环境不能开异常，也应该用 **`std::strtol`**（调用前必须先执行 `errno = 0;`，调用后同时检查 `errno == ERANGE` 与 `endptr`）。
+
+> 配套源码：[`extension/some_problem/string_int.md`](https://github.com/Light-City/CPlusPlusThings/blob/master/extension/some_problem/string_int.md) · 相关阅读：[C++17 `std::string_view` 详解](https://light-city.github.io/stories_things/zh/modern-cpp/cpp17/cpp-string-view/index.md)
 
 ---
 
@@ -15618,6 +15628,188 @@ clang-format -style=google -dump-config > .clang-format
 
 ---
 
+# C++ 工厂模式与自注册表工厂（Self-Registering Factory）实战
+
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/design-patterns/factory-registry-pattern/) · 2026-12-22
+
+在存储引擎（压缩算法 `lz4`/`zstd`/`snappy`）、RPC 框架（序列化协议）与 AI 推理框架（算子注册 `REGISTER_KERNEL`）中，如果用传统的简单工厂写一个几百行的 `if-else` / `switch-case`，每次新增一种实现都要修改核心工厂文件并重新编译上游模块，严重违反**开闭原则（OCP）**。
+
+现代 C++ 工业界的标准解法是：**`std::unique_ptr` 所有权返回 + 注册表驱动的自注册工厂**。
+
+---
+
+## 1. 现代自注册工厂完整实现
+
+```cpp
+#include <cassert>
+#include <functional>
+#include <memory>
+#include <string>
+#include <unordered_map>
+
+// 1. 抽象产品接口
+struct ICompressor {
+    virtual ~ICompressor() = default;
+    virtual std::string compress(const std::string& raw) const = 0;
+};
+
+// 2. 注册表工厂：核心文件永远不需要 #include 任何具体子类头文件！
+class CompressorFactory {
+public:
+    using Creator = std::function<std::unique_ptr<ICompressor>()>;
+
+    static CompressorFactory& instance() {
+        static CompressorFactory inst; // C++11 线程安全静态局部变量，免除静态初始化顺序灾难
+        return inst;
+    }
+
+    bool register_codec(std::string key, Creator creator) {
+        return registry_.emplace(std::move(key), std::move(creator)).second;
+    }
+
+    // 返回 std::unique_ptr，强制在类型层面表达“调用方独占新建对象所有权”
+    std::unique_ptr<ICompressor> create(const std::string& key) const {
+        auto it = registry_.find(key);
+        return it != registry_.end() ? (it->second)() : nullptr;
+    }
+
+private:
+    std::unordered_map<std::string, Creator> registry_;
+};
+
+// 3. 辅助注册器模板
+template <typename ConcreteCodec>
+struct CodecRegistrar {
+    explicit CodecRegistrar(const std::string& key) {
+        CompressorFactory::instance().register_codec(
+            key, [] { return std::make_unique<ConcreteCodec>(); });
+    }
+};
+```
+
+现在，任何团队新增一种 `ZstdCompressor`，只需要在自己的 `zstd_compressor.cpp` 里写下实现并放一行匿名命名空间注册变量，**零修改核心工厂代码**：
+
+```cpp
+struct ZstdCompressor final : ICompressor {
+    std::string compress(const std::string& raw) const override {
+        return "zstd(" + raw + ")";
+    }
+};
+
+namespace {
+const CodecRegistrar<ZstdCompressor> kRegZstd("zstd");
+}
+```
+
+---
+
+## 2. 两大必知工程陷阱（面试高频加分项）
+
+### 陷阱 1：静态初始化顺序灾难（Static Initialization Order Fiasco）
+
+如果把 `registry_` 定义成类的全局静态成员变量 `static std::unordered_map<...> registry_;`，当另一个 `.cpp` 里的 `kRegZstd` 在 `main()` 之前执行构造时，`registry_` 可能**还没来得及构造**，直接引发启动崩溃！
+- **解法**：如上所示，务必通过 `CompressorFactory::instance()` 函数内的**局部静态变量**（Meyers Singleton）延迟到第一次注册调用时初始化，C++ 标准保证它在首次进入该函数时立即完成构造。
+
+### 陷阱 2：静态库（`.a` / `.lib`）死代码剥离导致“注册神秘失效”！
+
+这是无数 C++ 工程师在线上踩过的大坑：
+- 如果你把 `zstd_compressor.cpp` 编译进一个静态库 `libcodecs.a`，而 `main.cpp` 里只调用了 `CompressorFactory::instance().create("zstd")`，**没有直接引用 `zstd_compressor.o` 里的任何符号**；
+- 链接器（`ld` / `lld` / MSVC `link.exe`）会认为 `zstd_compressor.o` 未被使用，**直接丢弃整个目标文件**，导致 `kRegZstd` 根本不会运行，`create("zstd")` 返回 `nullptr`！
+
+**3 种标准解决方案**：
+1. **CMake 首选（OBJECT 库）**：将自注册插件定义为 `add_library(codecs OBJECT zstd_compressor.cpp ...)`，让目标文件直接参与最终可执行文件链接；
+2. **链接器标志强制保留**：Linux GCC/Clang 使用 `-Wl,--whole-archive -lcodecs -Wl,--no-whole-archive`，macOS 使用 `-Wl,-force_load,libcodecs.a`，MSVC 使用 `/WHOLEARCHIVE:codecs.lib`（CMake 3.24+ 可统一写 `$<LINK_LIBRARY:WHOLE_ARCHIVE,codecs>`）；
+3. **显式注册入口函数**：在模块初始化阶段显式调用一次 `register_all_codecs()`——最直白、零魔法、在大型项目中往往最易排查问题。
+
+> 配套可编译源码：[`design_pattern/factory_registry/factory_registry.cpp`](https://github.com/Light-City/CPlusPlusThings/blob/master/design_pattern/factory_registry/factory_registry.cpp) · 相关阅读：[C++ 单例模式详解](https://light-city.github.io/stories_things/zh/design-patterns/singleton-pattern/index.md) · [现代 C++ 设计模式专题](https://light-city.github.io/stories_things/zh/design-patterns/index.md)
+
+---
+
+# C++ 线程安全观察者模式：用 `std::weak_ptr` 根治悬空回调与死锁
+
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/design-patterns/observer-pattern-weak-ptr/) · 2026-12-22
+
+教科书上用 `std::vector<Observer*>` 裸指针实现的观察者模式，一旦放进真实多线程 C++ 服务里立刻会撞上**两大致命崩溃**：
+
+1. **悬空指针（Use-After-Free）**：某个观察者已经析构（或正在另一个线程析构），但忘了调用 `unsubscribe()`，被观察者遍历列表一调虚函数直接段错误！
+2. **回调重入死锁（Re-entrant Deadlock）**：如果在持有 `std::mutex` 期间直接调用 `observer->on_event()`，而观察者在回调函数里又调了 `bus.subscribe()` / `unsubscribe()` 或试图获取另一把锁（锁顺序反转 AB-BA），当场死锁！
+
+陈硕在《Linux 多线程服务端编程》中总结的经典现代解法，只需 **`std::weak_ptr` + 锁外回调快照** 即可优雅根治这两大顽疾。
+
+---
+
+## 1. 生产级线程安全 `EventBus` 实现
+
+```cpp
+#include <iostream>
+#include <memory>
+#include <mutex>
+#include <string>
+#include <vector>
+
+struct IEventListener {
+    virtual ~IEventListener() = default;
+    virtual void on_event(const std::string& topic, int value) = 0;
+};
+
+class EventBus {
+public:
+    void subscribe(const std::shared_ptr<IEventListener>& listener) {
+        std::lock_guard<std::mutex> lock(mu_);
+        listeners_.push_back(listener); // 隐式转换为 std::weak_ptr，不延长观察者寿命！
+    }
+
+    void publish(const std::string& topic, int value) {
+        std::vector<std::shared_ptr<IEventListener>> alive_snapshot;
+        {
+            std::lock_guard<std::mutex> lock(mu_);
+            auto it = listeners_.begin();
+            while (it != listeners_.end()) {
+                // weak_ptr::lock() 是原子线程安全的：
+                // - 若观察者已销毁，返回空 shared_ptr，顺手从列表惰性清理！
+                // - 若观察者存活，引用计数 +1，保证在本次回调执行期间绝不会中途析构！
+                if (auto sp = it->lock()) {
+                    alive_snapshot.push_back(std::move(sp));
+                    ++it;
+                } else {
+                    it = listeners_.erase(it);
+                }
+            }
+        } // <-- 关键：在这里立刻释放互斥锁 mu_！
+
+        // 在锁外安全触发所有回调：即便回调内部再次调用 bus.subscribe() 也绝不会死锁
+        for (const auto& listener : alive_snapshot) {
+            listener->on_event(topic, value);
+        }
+    }
+
+private:
+    std::mutex mu_;
+    std::vector<std::weak_ptr<IEventListener>> listeners_;
+};
+```
+
+---
+
+## 2. 为什么这套设计能同时解决三大并发难题？
+
+| 并发难题 | 解决机制 |
+| :--- | :--- |
+| **观察者忘记反注册就析构** | `EventBus` 只存 `std::weak_ptr`（非拥有弱引用），不会阻止观察者正常析构；下次 `publish` 时 `it->lock()` 返回 `nullptr` 并自动清理。 |
+| **线程 A 正在执行回调，线程 B 恰好销毁观察者** | `it->lock()` 成功后，`alive_snapshot` 持有一份临时的 `std::shared_ptr`，保证观察者对象的析构至少推迟到本次 `on_event()` 返回之后！ |
+| **回调函数里反过来调用 `subscribe` 或加外部锁** | 互斥锁 `mu_` 仅保护极短的指针快照拷贝过程；执行用户回调时**完全不持有 `mu_`**，彻底杜绝重入死锁与锁顺序反转。 |
+
+---
+
+## 3. 使用注意事项
+
+1. **不要在观察者自己的构造函数里调 `shared_from_this()` 注册自己**：构造函数执行期间，外部的 `std::shared_ptr` 控制块尚未初始化完毕，此时调用 `shared_from_this()` 会直接抛出 `std::bad_weak_ptr`！应拆分为工厂函数 `create()` 或构造后单独调用 `init_and_subscribe()`。
+2. **明确观察者生命周期归属**：`EventBus` 使用 `weak_ptr` 意味着**订阅者调用方必须持有至少一份 `std::shared_ptr`**；如果写 `bus.subscribe(std::make_shared<MyListener>())` 而不保存返回值，临时 `shared_ptr` 在分号处立即销毁，订阅会当场失效。
+
+> 配套可编译源码：[`design_pattern/observer/observer_weak_ptr.cpp`](https://github.com/Light-City/CPlusPlusThings/blob/master/design_pattern/observer/observer_weak_ptr.cpp) · 相关阅读：[智能指针开销剖析：`unique_ptr` vs `shared_ptr`](https://light-city.github.io/stories_things/zh/cpp-benchmarks/smart-pointer-overhead/index.md) · [C++ 死锁排查指南](https://light-city.github.io/stories_things/zh/cpp-concurrency/cpp-deadlock-debugging/index.md)
+
+---
+
 # C++ 单例模式
 
 [Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/design-patterns/singleton-pattern/) · 2026-12-16
@@ -15978,6 +16170,105 @@ public:
 
 // MyConfig::instance().value
 ```
+
+---
+
+# 现代 C++ 策略模式的四种实现：告别过度虚继承
+
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/design-patterns/strategy-pattern-modern-cpp/) · 2026-12-22
+
+策略模式（Strategy Pattern）的本质是**把一组可互换的算法从上下文类中抽离出来**。在 Java 中你只能定义一个 `IStrategy` 接口再写一堆实现类；而在现代 C++ 中，你有 **4 种不同抽象成本的工具**，按场景精准选型能让代码精简一半且性能翻倍。
+
+---
+
+## 1. 四种实现范式全景对比
+
+| 实现范式 | 堆内存分配 | 调用开销 / 内联能力 | 运行时动态切换 | 适用场景 |
+| :--- | :---: | :--- | :---: | :--- |
+| **1. `std::function` 函数策略** | 小闭包栈内联（SBO），大闭包堆分配 | 1 次间接调用 | **支持** | 单方法策略（排序、重试退避、计价规则），**代码最简洁** |
+| **2. `std::variant` 值语义策略** | **零堆分配** | 跳转表（简单分支常被内联） | **支持** | **策略种类固定（封闭集合）**且追求缓存局部性 |
+| **3. 模板 Policy 编译期策略** | **零堆分配** | **零开销（100% 内联，支持 `constexpr`）** | 否（编译期绑定） | 标准库分配器/比较器、数据库算子内核、高频热循环 |
+| **4. 经典 `unique_ptr<IStrategy>`** | 每次创建 1 次 `new` | 1 次虚表调用（`vptr`） | **支持** | 策略包含**多个协同虚方法**或需支持外部动态插件（开放集合） |
+
+---
+
+## 2. 范式一：`std::function`（单动作策略首选）
+
+如果一个策略接口里**只有一个 `execute()` 方法**，根本不需要定义 `IStrategy` 基类和一堆派生类——直接存 `std::function`，天然兼容普通函数、Lambda 闭包与仿函数：
+
+```cpp
+#include <functional>
+
+class PricingCalculator {
+public:
+    using StrategyFn = std::function<double(double)>;
+
+    explicit PricingCalculator(StrategyFn fn) : strategy_(std::move(fn)) {}
+    void set_strategy(StrategyFn fn) { strategy_ = std::move(fn); }
+    double compute(double price) const { return strategy_(price); }
+
+private:
+    StrategyFn strategy_;
+};
+
+// 调用方一行 Lambda 即可注入策略：
+PricingCalculator calc([](double p) { return p * 0.85; });
+```
+
+---
+
+## 3. 范式二：`std::variant` 栈上值语义策略（封闭集合零堆分配）
+
+当所有策略在你的模块内部已知（例如：普通价、VIP 折扣、满减券三种），使用 `std::variant` 可以完全消除 `new` 堆分配，把整组策略作为紧凑的值类型存储在 `std::vector` 中：
+
+```cpp
+#include <variant>
+
+struct RegularPricing {
+    constexpr double operator()(double p) const noexcept { return p; }
+};
+struct VipDiscount {
+    double ratio = 0.8;
+    constexpr double operator()(double p) const noexcept { return p * ratio; }
+};
+struct ThresholdMinus {
+    double threshold = 100.0, minus = 20.0;
+    constexpr double operator()(double p) const noexcept {
+        return p >= threshold ? p - minus : p;
+    }
+};
+
+using PricingStrategy = std::variant<RegularPricing, VipDiscount, ThresholdMinus>;
+
+double apply_strategy(const PricingStrategy& strategy, double price) noexcept {
+    return std::visit([price](const auto& s) { return s(price); }, strategy);
+}
+```
+
+---
+
+## 4. 范式三：模板 Policy（编译期零开销，STL 同款）
+
+`std::sort(first, last, comp)` 和 `std::unordered_map<K, V, Hash, KeyEqual>` 本质上都是**模板 Policy 策略模式**。编译器能直接看穿 `policy_(price)` 的具体实现并将其内联展开，甚至在编译期求值：
+
+```cpp
+template <typename Policy>
+class PolicyPricer {
+public:
+    explicit constexpr PolicyPricer(Policy p = Policy{}) : policy_(p) {}
+    constexpr double compute(double price) const noexcept { return policy_(price); }
+
+private:
+    [[no_unique_address]] Policy policy_; // C++20：若 Policy 为无状态空结构体，连 1 字节都不占！
+};
+
+constexpr PolicyPricer<VipDiscount> pricer{VipDiscount{0.5}};
+static_assert(pricer.compute(80.0) == 40.0);
+```
+
+> 技巧：在 C++20 中给成员变量加上 `[[no_unique_address]]` 属性，当传入无状态策略（如 `RegularPricing`）时，`PolicyPricer` 不会因为空成员而额外膨胀体积（等价于现代简化的 EBO 空基类优化）。
+
+> 配套可编译源码：[`design_pattern/strategy/strategy_modern.cpp`](https://github.com/Light-City/CPlusPlusThings/blob/master/design_pattern/strategy/strategy_modern.cpp) · 相关阅读：[C++17 `std::variant` 详解](https://light-city.github.io/stories_things/zh/modern-cpp/cpp17/std-variant/index.md) · [C++20 `[[no_unique_address]]`](https://light-city.github.io/stories_things/zh/modern-cpp/cpp20/no-unique-address/index.md)
 
 ---
 
@@ -20318,130 +20609,109 @@ struct __array_traits<_Tp, 0>
 
 ---
 
-# STL string 深析
+# STL `std::string` 现代演进深析（C++11–C++23）
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/stl-source-analysis/cpp-string-deep-dive/) · 2026-10-13
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/stl-source-analysis/cpp-string-deep-dive/) · 2026-12-22
 
-当我们使用C++时，<string>库的基础知识比较熟悉，尤其是在C++中创建字符串时使用的std::string。这无疑是对旧的C风格“字符串”（使用以空字符结尾的字符数组）的一种改进。然而，C++标准库在C++17和C++20中引入了更有用的组件，可以帮助你编写更高效的代码。
+`std::string` 本质上是类模板 `std::basic_string<CharT, Traits, Allocator>` 对 `char` 的特化。从 C++11 废除写时拷贝（COW）、全面转向短字符串优化（SSO），再到 C++17/20/23 补齐零拷贝视图与高频工程 API，现代 C++ 字符串体系已经发生了彻底进化。
 
-在<string>头文件中，std::basic_string类是一个模板类，为各种字符串类型提供了特化，包括常见字符串的std::string（即std::basic_string<char>）和宽字符串的std::wstring（即std::basic_string<wchar_t>）。
+---
 
-还有一些固定宽度的特定字符串，比如std::u32string（即std::basic_string<char32_t>）和std::u16string（即std::basic_string<char16_t>）。
+## 1. 标准库字符串与字符类型全家福
 
-在C++20中，引入了char8_t，这也带来了std::u8string（即std::basic_string<char8_t>）。我不知道为什么要等到C++20才引入char8_t，那么提个问题**char16_t和char32_t在哪个标准存在呢？留言区见**
+回答一个高频基础考点：**`char16_t` 与 `char32_t` 是在 C++11 引入的，而专用于 UTF-8 的 `char8_t` 是在 C++20 引入的。**
 
-### C++11
+| 字符串类型 | 底层字符类型 | 引入标准 | 编码语义与注意事项 |
+| :--- | :---: | :---: | :--- |
+| `std::string` | `char` | C++98 | 单字节窄字符（工程中最常直接承载 UTF-8 字节流） |
+| `std::wstring` | `wchar_t` | C++98 | **跨平台宽度不一致**：Windows 为 2 字节（UTF-16），Linux/macOS 为 4 字节（UTF-32） |
+| `std::u16string` | `char16_t` | **C++11** | 固定至少 16 位无符号字符，承载 UTF-16（字面量前缀 `u"..."`） |
+| `std::u32string` | `char32_t` | **C++11** | 固定至少 32 位无符号字符，承载 UTF-32 单码点（字面量前缀 `U"..."`） |
+| `std::u8string` | `char8_t` | **C++20** | 强类型无符号 UTF-8 字符（字面量 `u8"..."` 在 C++20 起类型变为 `const char8_t[]`） |
 
-在C++11标准下，字符串处理主要依赖于`std::string`类，这是一个动态分配内存的字符串类。此外，引入了新的固定宽度字符串类型，如`std::u32string`和`std::u16string`，为处理Unicode字符提供了更好的支持。
+> **常见编译坑**：不要写 `std::wcout << u32str;`！`std::wcout` 的字符类型是 `wchar_t`，标准库并未为 `std::u16string` / `std::u32string` 重载 `wcout` 流输出（会直接编译报错）。跨平台推荐统一在内部使用 UTF-8 编码的 `std::string` / `std::string_view`。
 
-```cpp
-#include <iostream>
-#include <string>
+---
 
-int main() {
-    // 使用std::string
-    std::string str = "Hello, C++11!";
+## 2. C++11：废除 COW 与普及 SSO（短字符串优化）
 
-    // 使用std::u32string和std::u16string
-    std::u32string u32str = U"Hello, Unicode!";
-    std::u16string u16str = u"Hello, Unicode!";
+C++11 标准要求 `s[0]`、`s.data()` 在多线程读及非重分配操作下满足严格的迭代器失效契约，彻底终结了 GCC 4.x 时代的写时拷贝（Copy-On-Write）实现。
 
-    std::cout << str << std::endl;
-    std::wcout << u32str << std::endl;
-    std::wcout << u16str << std::endl;
+如今三大主流 STL 均采用 **SSO（Small String Optimization）**：
+- 当字符串长度不超过内联阈值（GCC/MSVC 为 **15 字节**，Clang `libc++` 为 **22 字节**）时，字符直接存放在栈上 `std::string` 对象自身空间内，**零 `malloc` 堆分配**！
+- 此外，C++11 起标准保证 `s.data()` 与 `s.c_str()` 等价，**始终以 `'\0'` 结尾**；C++17 起进一步开放了非 `const` 的 `char* s.data()`，可直接作为 C API 的可写输出缓冲区。
 
-    return 0;
-}
-```
+---
 
-### C++17
-
-在C++17中，引入了<string_view>头文件，提供了一种轻量级的只读替代方案，用于使用<string>头文件中的字符串类型。这些字符串视图类似于先前描述的字符串。例如，std::u32string的<string_view>等价物是std::u32string_view（即std::basic_string_view<char32_t>）。
-
-这在需要读取字符串但不需要修改它的函数中特别有用。与**为函数创建字符串副本**不同，我们可以简单地查看现有字符串！此外，<string_view>非常灵活，不仅可以将C++样式的字符串转换为字符串视图，甚至可以将C样式的字符串转换为字符串视图。以下是演示std::string_view简单用法的示例：
+## 3. C++17：`std::string_view` 消除只读传参拷贝
 
 ```cpp
 #include <iostream>
 #include <string>
 #include <string_view>
 
-void printString(std::string_view str) {
-  std::cout << str << std::endl;
+void log_path(std::string_view path) {
+    // 无论是字面量、std::string 还是子串切片，均零堆分配传入！
+    std::cout << "path=" << path << '\n';
 }
 
 int main() {
-  std::string_view strv{"strv"}; // C++ string_view
-  printString(strv);
-
-  std::string str{"str"}; // C++ string
-  printString(str);
-
-  char cstr[] = "cstr"; // C-style string
-  printString(cstr);
-
-  return 0;
+    log_path("/etc/nginx/nginx.conf"); // 以前传 const std::string& 会隐式堆分配构造临时 string！
+    std::string owned = "/var/log/syslog";
+    log_path(owned);
 }
 ```
 
-输出：
+---
 
-```
-strv
-str
-cstr
-```
+## 4. C++20：`constexpr std::string` 与 `starts_with` / `ends_with`
 
-在这个例子中，printString函数以std::string_view作为参数，这使得这个函数非常轻量级和灵活，因为没有制作任何字符串的副本，这个函数可以通过传递C和C++样式的字符串以各种方式使用。
+1. **告别手写 `rfind(prefix, 0) == 0`**：`std::string` 与 `std::string_view` 均原生支持 `starts_with` 和 `ends_with`：
+   ```cpp
+   #include <cassert>
+   #include <string>
 
-### C++20
+   int main() {
+       const std::string url = "https://light-city.github.io/stories_things/";
+       assert(url.starts_with("https://"));
+       assert(url.ends_with('/'));
+   }
+   ```
+2. **编译期动态字符串（`constexpr std::string`）**：C++20 允许在编译期 `constexpr` 函数内部构造、拼接与销毁 `std::string`（只要该动态内存不逃逸到运行时，或拷入 `std::array` 中）。
 
-在C++20中，引入了一些新的有用成员函数，包括starts_with(…)和ends_with(…)。正如名称所示，这些函数确定一个字符串（或字符串视图）是否以某个字符或某个std::string_view开头/结尾。以下是一个简单的例子：
+---
+
+## 5. C++23：`contains` 与高性能 `resize_and_overwrite`
+
+C++23 进一步补齐了两项极实用的能力（GCC 12+ / Clang 14+ / MSVC 19.30+ 已全面支持）：
+
+### 5.1 `str.contains(...)`
+直观替代易写错的 `str.find(sub) != std::string::npos`：
 
 ```cpp
 #include <cassert>
 #include <string>
-#include <string_view>
 
 int main() {
-  const std::string str{"Hello World!"};
-
-  assert(str.starts_with('H'));
-  assert(str.ends_with('!'));
-
-  assert(str.starts_with("Hello")); // 隐式转换为std::string_view
-  assert(str.ends_with("World!")); // 隐式转换为std::string_view
-
-  return 0;
+    const std::string line = "C++23 introduces std::string::contains";
+    assert(line.contains("introduces"));
+    assert(!line.contains("Java"));
 }
 ```
 
-### C++23
-
-C++23中引入了`contains`，用于检查字符串是否包含指定的子字符串。
+### 5.2 `str.resize_and_overwrite(max_n, op)`：消除零初始化浪费
+以前调用 C API（如 `snprintf`、`read`、压缩库）填充 `std::string` 时，先调用 `s.resize(4096)` 会被迫先把 4096 字节全部清零（`memset 0`），紧接着又被 C API 覆写一遍。C++23 的 `resize_and_overwrite` 直接分配未清零缓冲区并由回调返回真实写入长度，是序列化与网络库的利器：
 
 ```cpp
-// 这是一个假设的C++23示例，实际上并不可用
-#include <iostream>
-#include <string>
-
-int main() {
-    std::string str = "C++23 introduces contains function.";
-
-    if (str.contains("introduces")) {
-        std::cout << "The string contains 'introduces'." << std::endl;
-    } else {
-        std::cout << "The string does not contain 'introduces'." << std::endl;
-    }
-
-    return 0;
-}
+std::string buf;
+buf.resize_and_overwrite(64, [](char* p, std::size_t cap) noexcept {
+    // 直接往 p 写入数据并返回实际字节数，省去预先清零开销
+    int n = std::snprintf(p, cap, "id=%d", 1024);
+    return n > 0 ? static_cast<std::size_t>(n) : 0;
+});
 ```
 
-> https://en.cppreference.com/w/cpp/string/basic_string/contains
-
-### 结论
-
-在处理新的C++代码中的字符串时，应考虑使代码尽可能灵活和内存高效。使用<string_view>可以极大地帮助这些努力。此外，考虑使用最新的字符串成员函数，如starts_with和ends_with，以获得可读且易于实现的字符串解析代码。而C++23使得contains计算更加简单，越来越现代化了。
+> 相关阅读：[STL `string` 与 `string_view` 悬空视图面试题](https://light-city.github.io/stories_things/zh/stl-source-analysis/cpp-string-interview/index.md) · [`std::string` SSO 性能实测](https://light-city.github.io/stories_things/zh/cpp-benchmarks/cpp-sso-benchmark/index.md) · [`std::string` ABI 兼容性陷阱](https://light-city.github.io/stories_things/zh/cpp-things/cpp-string-abi-compatibility/index.md)
 
 ---
 

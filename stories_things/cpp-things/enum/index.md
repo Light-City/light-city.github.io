@@ -1,13 +1,6 @@
 # C++ enum Enumerated Types
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-things/enum/) · 2026-12-16
-
-## About the Author
-
-WeChat official account:
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
-
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-things/enum/) · 2026-12-22
 
 ## Traditional Behavior
 

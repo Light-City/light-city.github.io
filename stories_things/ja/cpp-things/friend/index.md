@@ -1,12 +1,6 @@
 # C++ friend フレンド
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-things/friend/) · 2026-10-12
-
-## 著者について：
-
-個人公式アカウント：
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-things/friend/) · 2026-12-22
 
 ## 0.概要
 

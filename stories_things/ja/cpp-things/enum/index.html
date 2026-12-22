@@ -104,7 +104,7 @@
       <meta name="twitter:title" content="C++ enum 列挙型 | C++那些事">
       <meta name="twitter:description" content="C++の列挙型チュートリアル：古典的なenumの落とし穴、C++11のenum class、クラス内enum、そしてC++26リフレクション（std::meta）がマクロやルックアップテーブルなしでenumからstringへの変換をどう解決するか。">
       <meta name="twitter:image" content="https://light-city.github.io/stories_things/assets/images/og-cover.png">
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ enum 列挙型 | C++那些事", "description": "C++の列挙型チュートリアル：古典的なenumの落とし穴、C++11のenum class、クラス内enum、そしてC++26リフレクション（std::meta）がマクロやルックアップテーブルなしでenumからstringへの変換をどう解決するか。", "inLanguage": "ja", "url": "https://light-city.github.io/stories_things/ja/cpp-things/enum/", "mainEntityOfPage": "https://light-city.github.io/stories_things/ja/cpp-things/enum/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/ja/#website"}, "datePublished": "2026-12-16", "dateModified": "2026-12-16"}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "C++ enum 列挙型 | C++那些事", "description": "C++の列挙型チュートリアル：古典的なenumの落とし穴、C++11のenum class、クラス内enum、そしてC++26リフレクション（std::meta）がマクロやルックアップテーブルなしでenumからstringへの変換をどう解決するか。", "inLanguage": "ja", "url": "https://light-city.github.io/stories_things/ja/cpp-things/enum/", "mainEntityOfPage": "https://light-city.github.io/stories_things/ja/cpp-things/enum/", "image": "https://light-city.github.io/stories_things/assets/images/og-cover.png", "author": {"@type": "Person", "@id": "https://light-city.github.io/#person", "name": "光城", "alternateName": ["Light City", "Light-City"], "url": "https://light-city.github.io/", "jobTitle": "C++ / Systems Engineer", "sameAs": ["https://github.com/Light-City", "https://x.com/lightcityfran", "https://light-city.medium.com/", "https://www.zhihu.com/people/francis-52-23/posts", "https://space.bilibili.com/367439608"]}, "publisher": {"@type": "Organization", "@id": "https://light-city.github.io/stories_things/#organization", "name": "CPlusPlusThings", "url": "https://light-city.github.io/stories_things/"}, "isPartOf": {"@id": "https://light-city.github.io/stories_things/ja/#website"}, "datePublished": "2026-12-16", "dateModified": "2026-12-22"}</script>
       <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "C++那些事", "item": "https://light-city.github.io/stories_things/ja/"}, {"@type": "ListItem", "position": 2, "name": "基礎から応用へ", "item": "https://light-city.github.io/stories_things/ja/cpp-things/"}, {"@type": "ListItem", "position": 3, "name": "C++ enum 列挙型 | C++那些事", "item": "https://light-city.github.io/stories_things/ja/cpp-things/enum/"}]}</script>
       <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "ja", "mainEntity": [{"@type": "Question", "name": "C++でenumをstringに変換するには？&amp;para;", "acceptedAnswer": {"@type": "Answer", "text": "C++26より前は標準的な方法がなく、ルックアップテーブル、テンプレート特殊化、Xマクロ、magic_enum などのライブラリから選ぶことになります。C++26の静的リフレクションはコンパイル時にメンバーを列挙して名前を直接読み取るため、これらの保守コストを一掃します。"}}, {"@type": "Question", "name": "標準ライブラリにenumからstringへの変換はありますか？&amp;para;", "acceptedAnswer": {"@type": "Answer", "text": "C++26までありません。ストリームと std::to_string は基礎の整数値しか整形しないため、どのプロジェクトも自分用のヘルパーを書くはめになってきました。"}}, {"@type": "Question", "name": "C++26リフレクションはいつから使えますか？&amp;para;", "acceptedAnswer": {"@type": "Answer", "text": "C++26は次期規格で、リフレクションはドラフト入り済み。EDGやClang explorerでは既にサンプルがコンパイルできます。本番コードではコンパイラの対応状況を追いかけ、ルックアップテーブルをフォールバックとして用意してください。"}}]}</script>
   </head>
@@ -446,6 +446,26 @@
     
   
   慣用法
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../design-patterns/" class="md-tabs__link">
+          
+  
+    
+  
+  デザインパターン
 
         </a>
       </li>
@@ -1401,15 +1421,6 @@
         <li class="md-nav__item">
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
-      著者について：
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
-    <span class="md-ellipsis">
       伝統的な挙動
     </span>
   </a>
@@ -1417,7 +1428,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       定番のやり方
     </span>
@@ -1435,7 +1446,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       クラス内の列挙型
     </span>
@@ -1453,7 +1464,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       よくある質問
     </span>
@@ -1495,7 +1506,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_6" class="md-nav__link">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       関連トピック
     </span>
@@ -2516,8 +2527,6 @@
       
         
       
-        
-      
     
     
       
@@ -2870,6 +2879,78 @@
 
               
             
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../design-patterns/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    デザインパターン
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            デザインパターン
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
               
                 
   
@@ -2882,6 +2963,72 @@
   
   <span class="md-ellipsis">
     シングルトンパターン
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../design-patterns/factory-registry-pattern/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Self-Registering Factory Pattern
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../design-patterns/observer-pattern-weak-ptr/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Thread-Safe weak_ptr Observer
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../design-patterns/strategy-pattern-modern-cpp/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Modern C++ Strategy Pattern
     
   </span>
   
@@ -2928,10 +3075,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
         
           
-          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
             
   
   <span class="md-ellipsis">
@@ -2943,8 +3090,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_8">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
             <span class="md-nav__icon md-icon"></span>
             モダン C++
           </label>
@@ -2983,7 +3130,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_1" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_1" >
         
           
           
@@ -3000,14 +3147,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_8_1" id="__nav_8_1_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_9_1" id="__nav_9_1_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_1_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_8_1">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_1">
             <span class="md-nav__icon md-icon"></span>
             C++11
           </label>
@@ -3156,7 +3303,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_2" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_2" >
         
           
           
@@ -3173,14 +3320,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_8_2" id="__nav_8_2_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_9_2" id="__nav_9_2_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_8_2">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_2">
             <span class="md-nav__icon md-icon"></span>
             C++17
           </label>
@@ -3467,7 +3614,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_3" >
         
           
           
@@ -3484,14 +3631,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_8_3" id="__nav_8_3_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_9_3" id="__nav_9_3_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_8_3">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_3">
             <span class="md-nav__icon md-icon"></span>
             C++20
           </label>
@@ -3883,7 +4030,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
         
           
           
@@ -3900,14 +4047,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_10" id="__nav_10_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_9">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
             <span class="md-nav__icon md-icon"></span>
             ツール
           </label>
@@ -4322,7 +4469,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_19" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_19" >
         
           
           
@@ -4339,14 +4486,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_9_19" id="__nav_9_19_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_10_19" id="__nav_10_19_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_19_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_9_19">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_19_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10_19">
             <span class="md-nav__icon md-icon"></span>
             メモリデバッグ
           </label>
@@ -4490,7 +4637,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
         
           
           
@@ -4507,14 +4654,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_10" id="__nav_10_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_11" id="__nav_11_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_10">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
             <span class="md-nav__icon md-icon"></span>
             パフォーマンス計測
           </label>
@@ -4666,7 +4813,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
         
           
           
@@ -4683,14 +4830,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_11" id="__nav_11_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_12" id="__nav_12_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_11">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
             <span class="md-nav__icon md-icon"></span>
             プロジェクト実践
           </label>
@@ -5006,7 +5153,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13" >
         
           
           
@@ -5023,14 +5170,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_12" id="__nav_12_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_13" id="__nav_13_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_12">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_13">
             <span class="md-nav__icon md-icon"></span>
             リーディングとテクニック
           </label>
@@ -5224,7 +5371,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14" >
         
           
           
@@ -5241,14 +5388,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_13" id="__nav_13_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_14" id="__nav_14_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_13">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14">
             <span class="md-nav__icon md-icon"></span>
             並行プログラミング
           </label>
@@ -5538,7 +5685,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_15" >
         
           
           
@@ -5555,14 +5702,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_14" id="__nav_14_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_15" id="__nav_15_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_14">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_15_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_15">
             <span class="md-nav__icon md-icon"></span>
             学習リソース
           </label>
@@ -5715,15 +5862,6 @@
         <li class="md-nav__item">
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
-      著者について：
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
-    <span class="md-ellipsis">
       伝統的な挙動
     </span>
   </a>
@@ -5731,7 +5869,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       定番のやり方
     </span>
@@ -5749,7 +5887,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       クラス内の列挙型
     </span>
@@ -5767,7 +5905,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       よくある質問
     </span>
@@ -5809,7 +5947,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_6" class="md-nav__link">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       関連トピック
     </span>
@@ -5837,11 +5975,8 @@
   
 
 
-<h1 id="c-enum">C++ enum 列挙型<a class="headerlink" href="#c-enum" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">基礎から応用へ</a><time datetime="2026-12-16">最終更新 2026-12-16</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
-<h2 id="_1">著者について：<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
-<p>個人公式アカウント：</p>
-<p><img alt="C++ enum 列挙型 | C++那些事" src="https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg"  loading="lazy" decoding="async"/></p>
-<h2 id="_2">伝統的な挙動<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h1 id="c-enum">C++ enum 列挙型<a class="headerlink" href="#c-enum" title="Permanent link">&para;</a></h1><p class="article-context"><a href="../">基礎から応用へ</a><time datetime="2026-12-22">最終更新 2026-12-22</time><a href="index.md" type="text/markdown" rel="alternate">Markdown</a></p>
+<h2 id="_1">伝統的な挙動<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <p>列挙には次のような問題があります：</p>
 <ul>
 <li>スコープが制限されず、名前の衝突を起こしやすいです。例えば以下はコンパイルを通れません：</li>
@@ -5868,7 +6003,7 @@
 - intへ暗黙変換される
 - 列挙変数を表す実際の型を明示的に指定できず、そのため列挙型の前方宣言をサポートできません。</p>
 <p>具体的な実装はこちら：<a href="https://github.com/Light-City/CPlusPlusThings/tree/master/basic_content/enum/tradition_color.cpp">tradition_color.cpp</a></p>
-<h2 id="_3">定番のやり方<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<h2 id="_2">定番のやり方<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <p>スコープが制限されないことによる名前の衝突問題を解決する簡単な方法のひとつは、列挙変数に名前を付けるときにプレフィックスを付けることです。例えば上の例を COLOR_BLUE や FEELING_BLUE に変更します。</p>
 <p>一般に、一貫性のためにすべての定数にプレフィックスを統一して付けます。しかしこれでは列挙変数を定義するコードが煩わしくなります。Cプログラムではそうせざるを得ないかもしれません。しかしC++プログラマはおそらくこの方法を好まないでしょう。代替案は名前空間です：
 <div class="language-c++ highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">namespace</span><span class="w"> </span><span class="nn">Color</span><span class="w"> </span>
@@ -5927,7 +6062,7 @@
 </span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="kt">char</span><span class="w"> </span><span class="n">c3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="kt">char</span><span class="o">&gt;</span><span class="p">(</span><span class="n">Color3</span><span class="o">::</span><span class="n">RED</span><span class="p">);</span>
 </span></code></pre></div>
 <p>具体的な実装はこちら：<a href="https://github.com/Light-City/CPlusPlusThings/tree/master/basic_content/enum/classic_practice.cpp">classic_practice.cpp</a></p>
-<h2 id="_4">クラス内の列挙型<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<h2 id="_3">クラス内の列挙型<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <p>ときには、ある定数をクラス内でのみ有効にしたいことがあります。#define で定義されるマクロ定数はグローバルであり、この目的を達成できないため、const で修飾したデータメンバを使うことを思いつきます。const データメンバは確かに存在しますが、その意味は私たちの期待するものではありません。</p>
 <p>const データメンバはあるオブジェクトの生存期間中においてのみ定数であり、クラス全体にとっては可変です。クラスは複数のオブジェクトを生成でき、異なるオブジェクトの const データメンバの値は異なり得るからです。</p>
 <p>クラス宣言の中で const データメンバを初期化することはできません。以下の使い方は誤りです。クラスのオブジェクトが生成される前は、コンパイラは SIZE の値が何なのか知らないからです。(c++11標準より前)</p>
@@ -5981,14 +6116,14 @@
 </span></code></pre></div>
 <p>これで1つの関数がコードベース全体のenumをカバーします。列挙子のリネームは自動的に文字列へ反映され、不一致は実行時の誤ったラベルではなくコンパイル時に判明します。</p>
 <p>正直な注意点：このコードはC++26ドラフトに取り込まれたP2996に従っています。早期のコンパイラプレビュー（EDGやClang explorer）では細かい綴りがまだ流動的なので、実装前にツールチェーンの対応表を確認してください。それまではルックアップテーブルが最も移植性の高いゼロ依存の選択肢です。</p>
-<h2 id="_5">よくある質問<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<h2 id="_4">よくある質問<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
 <h3 id="cenumstring">C++でenumをstringに変換するには？<a class="headerlink" href="#cenumstring" title="Permanent link">&para;</a></h3>
 <p>C++26より前は標準的な方法がなく、ルックアップテーブル、テンプレート特殊化、Xマクロ、magic_enum などのライブラリから選ぶことになります。C++26の静的リフレクションはコンパイル時にメンバーを列挙して名前を直接読み取るため、これらの保守コストを一掃します。</p>
 <h3 id="enumstring">標準ライブラリにenumからstringへの変換はありますか？<a class="headerlink" href="#enumstring" title="Permanent link">&para;</a></h3>
 <p>C++26までありません。ストリームと std::to_string は基礎の整数値しか整形しないため、どのプロジェクトも自分用のヘルパーを書くはめになってきました。</p>
 <h3 id="c26">C++26リフレクションはいつから使えますか？<a class="headerlink" href="#c26" title="Permanent link">&para;</a></h3>
 <p>C++26は次期規格で、リフレクションはドラフト入り済み。EDGやClang explorerでは既にサンプルがコンパイルできます。本番コードではコンパイラの対応状況を追いかけ、ルックアップテーブルをフォールバックとして用意してください。</p>
-<h2 id="_6">関連トピック<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<h2 id="_5">関連トピック<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../namespace/">C++ 名前空間</a></li>
 <li><a href="../decltype/">C++ decltype 型推論</a></li>

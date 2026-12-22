@@ -1,12 +1,6 @@
 # C++ const: константы и два вида const-указателей
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/const/) · 2026-10-15
-
-## Об авторе
-
-Публичный аккаунт в WeChat:
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/const/) · 2026-12-22
 
 ## 1. Смысл const
 

@@ -1,12 +1,6 @@
 # C++ वर्चुअल फ़ंक्शन
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/cpp-things/virtual/) · 2026-10-13
-
-## लेखक के बारे में:
-
-व्यक्तिगत सार्वजनिक अकाउंट (WeChat):
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/cpp-things/virtual/) · 2026-12-22
 
 ## 1. वर्चुअल फ़ंक्शन और रनटाइम पॉलीमॉर्फ़िज्म
 

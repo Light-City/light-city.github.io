@@ -676,6 +676,21 @@ This section is a guided route through the language rather than a list to read f
 
 ---
 
+# Modern C++ Design Patterns Hub
+
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/design-patterns/) · 2026-12-22
+
+Classic GoF patterns written in C++98 style rely heavily on raw pointers and deep virtual hierarchies. Modern C++17/20 replaces much of that boilerplate with `std::unique_ptr`, `std::weak_ptr`, `std::function`, `std::variant`, and compile-time policies.
+
+| Pattern Guide | Modern C++ Upgrade | Verified Source |
+| :--- | :--- | :--- |
+| **[Singleton Pattern](https://light-city.github.io/stories_things/design-patterns/singleton-pattern/index.md)** | C++11 thread-safe Meyers static local + CRTP mixin | [`design_pattern/singleton`](https://github.com/Light-City/CPlusPlusThings/tree/master/design_pattern/singleton) |
+| **[Self-Registering Factory Pattern](https://light-city.github.io/stories_things/design-patterns/factory-registry-pattern/index.md)** | Eliminate giant `switch-case` blocks via creator maps & static registrars | [`factory_registry.cpp`](https://github.com/Light-City/CPlusPlusThings/blob/master/design_pattern/factory_registry/factory_registry.cpp) |
+| **[Thread-Safe `weak_ptr` Observer](https://light-city.github.io/stories_things/design-patterns/observer-pattern-weak-ptr/index.md)** | Prevent dangling observer UAF and re-entrant callback deadlocks | [`observer_weak_ptr.cpp`](https://github.com/Light-City/CPlusPlusThings/blob/master/design_pattern/observer/observer_weak_ptr.cpp) |
+| **[Strategy Pattern: 3 Modern Paradigms](https://light-city.github.io/stories_things/design-patterns/strategy-pattern-modern-cpp/index.md)** | `std::function` vs stack-allocated `std::variant` vs `constexpr` Policy | [`strategy_modern.cpp`](https://github.com/Light-City/CPlusPlusThings/blob/master/design_pattern/strategy/strategy_modern.cpp) |
+
+---
+
 # Build & Run Guide for `CPlusPlusThings`
 
 [Light City · CPlusPlusThings](https://light-city.github.io/stories_things/how-to-build-cplusplusthings/) · 2026-12-17
@@ -3359,104 +3374,73 @@ void optimistic_add() {
 
 ---
 
-# Six Ways to Split Strings in C++
+# Six Ways to Split a String in C++
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-guides/cpp-string-split-methods/) · 2026-10-13
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-guides/cpp-string-split-methods/) · 2026-12-22
 
-During development we often split a long string by a delimiter to get the strings we want. People say splitting strings in C++ is not that convenient, so today let's summarize 5 ways to split strings.
+Different string-splitting techniques in C++ trade off **allocations, multi-character delimiter support, complexity, and thread safety**.
 
-It covers styles from C++11 through C++20, plus the C-style approach.
+---
 
-To make the rest of the article easier to explain, let's first define a function prototype:
+## 1. Comparison Matrix
 
-- Parameters: two strings, one for the original string and one for the delimiter
+| Approach | Standard | Multi-char Delim | Allocations | Verdict |
+| :--- | :---: | :---: | :---: | :--- |
+| **1. `std::string_view` + `find`** | C++17 | Yes | 1 (`vector` buffer only) | **Best default for hot paths** |
+| **2. `std::string::find` + `substr`** | C++98 | Yes | Per non-SSO token | Best when tokens must own storage |
+| **3. `std::views::split`** | C++20 | Yes | **0 (lazy range)** | Best for streaming pipelines |
+| **4. `std::istringstream` + `getline`** | C++98 | Single `char` only | Stream + per token | Fine for cold config parsing |
+| **5. `std::sregex_token_iterator`** | C++11 | Regex patterns | Heavy | Only for complex regex delimiters |
+| **6. `std::strtok`** | C89 | Character set (OR) | Mutates input in place | **Avoid: non-reentrant, mutates buffer, skips empty tokens** |
 
-- Return value: an array of strings
+---
 
-Note: lazy version — you can get the complete code from the Knowledge Planet community.
-
-## 1. Splitting with find
-
-The first approach is the commonly used one: first locate the delimiter's position, then divide the string and add the pieces to an array. That gives us the following code.
+## 2. Recommended: Zero-Copy `std::string_view` Split (C++17)
 
 ```cpp
-nt start = 0;
-int end = s.find(delim);
-std::vector<std::string> result;
-while (end != std::string::npos) {
-  result.push_back(s.substr(start, end - start));
-  start = end + delim.size();
-  end = s.find(delim, start);
+#include <string_view>
+#include <vector>
+
+std::vector<std::string_view> split_sv(std::string_view str, std::string_view delim) {
+    std::vector<std::string_view> out;
+    if (delim.empty()) {
+        out.push_back(str);
+        return out;
+    }
+    std::size_t start = 0;
+    while (true) {
+        const std::size_t pos = str.find(delim, start);
+        if (pos == std::string_view::npos) {
+            out.push_back(str.substr(start));
+            break;
+        }
+        out.push_back(str.substr(start, pos - start));
+        start = pos + delim.size();
+    }
+    return out;
 }
-
-result.push_back(s.substr(start, end - start));
 ```
 
-Can this approach be optimized further?
+> **Performance trap**: Never call `s.erase(0, pos + delim.size())` inside the loop — erasing from the front shifts all remaining bytes on every token, turning an $O(N)$ scan into $O(N^2)$!
 
-The answer is yes. To make the code look more elegant, we can erase the substring already output each time and keep the same find logic.
+---
 
-```cpp
-while (end != std::string::npos) {
-  result.push_back(s.substr(0, end));
-  s.erase(0, end + delim.size());
-  end = s.find(delim);
-}
-```
-
-## 2. Splitting with C++20 Ranges and Views
-
-In C++20 we can use `std::ranges::views::split()` to create a view of the delimiter-separated parts, then use transform to convert each sub-view into a `std::string`.
+## 3. Lazy Zero-Allocation Split with C++20 `std::views::split`
 
 ```cpp
-auto split_transform_view = s | std::ranges::views::split(delim) |
-                              std::ranges::views::transform([](auto&& str) {
-                                return std::string(str.begin(), str.end());
-                              });
-```
+#include <iostream>
+#include <ranges>
+#include <string_view>
 
-Isn't that simple? If some of you didn't follow it, go back to the earlier C++20 articles.
-
-## 3. Splitting with Regular Expressions
-
-Use a `std::regex` object to build the delimiter pattern, then use `std::sregex_token_iterator` to iterate over the substrings separated by the regular expression pattern. -1 means extracting the non-matching strings, that is, everything other than the delimiters.
-
-```cpp
-std::regex r(delim);
-return {std::sregex_token_iterator(s.begin(), s.end(), r, -1),
-        std::sregex_token_iterator()};
-```
-
-## 4. Splitting with istringstream
-
-getline can only pass one delimiter at a time, so after splitting you need to keep skipping the subsequent delimiters.
-
-```cpp
-std::istringstream ss(s);
-while (std::getline(ss, token, *(it = delim.begin()))) {
-    result.push_back(token);
-    it++;
-
-    while (it != delim.end() && ss.peek() == *(it)) {
-        it++;
-        ss.get();
+void print_parts(std::string_view input, std::string_view delim) {
+    for (auto part : std::views::split(input, delim)) {
+        std::string_view token(&*part.begin(), std::ranges::distance(part));
+        std::cout << "[" << token << "]\n";
     }
 }
 ```
 
-## 5. C-Style Splitting with strtok
-
-Use `strtok()` to split the string into tokens, then use a while loop to extract them one by one.
-
-```cpp
-token = strtok((char*)s.c_str(), delim.c_str());
-while (token != NULL) {
-  result.push_back(token);
-  token = strtok(NULL, delim.c_str());
-}
-```
-
-These are the commonly used methods. Do you have other approaches? See you in the comments. For this section, the lazy version's complete code is available from the Knowledge Planet community.
+> Related: [C++17 `std::string_view`](https://light-city.github.io/stories_things/modern-cpp/cpp17/cpp-string-view/index.md) · [C++20 Ranges](https://light-city.github.io/stories_things/modern-cpp/cpp20/cpp20-ranges/index.md)
 
 ---
 
@@ -4838,103 +4822,57 @@ It can therefore also be called a "unified assignment operator", because it merg
 
 ---
 
-# C++ Dependency Injection
+# Dependency Injection in Modern C++
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-idioms/dependency-injection-cpp/) · 2026-10-13
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-idioms/dependency-injection-cpp/) · 2026-12-22
 
-Recently a member of the Knowledge Planet asked me to cover dependency injection, so I wrote this article. Starting from a practical example, it explains the principles and the implementation; the complete code for the lazy version is available in the Knowledge Planet. Let's get to it.
+Dependency Injection (DI) decouples business logic from concrete I/O, network clients, and clocks so components can be deterministically unit-tested. C++ uniquely offers both **runtime polymorphic DI** and **zero-overhead compile-time DI**.
 
-Outline:
+---
 
-- Direct dependency
-- Interface dependency injection
-- Template dependency injection
-
-Dependency injection is a commonly used design pattern; it usually adopts an interface/template approach to improve the testability and maintainability of code. Let's look at an example.
-
-Suppose there is a user service class UserService that needs to communicate with a remote server through an HTTP client. In this situation we might write the following three implementations.
-
-## 1. Direct Dependency
-
-UserService directly depends on HttpClient internally, for example:
-
-```cpp
-class HttpClient {
- public:
-  std::string Get(const std::string& url);
-  void Post(const std::string& url, const std::string& data);
-};
-
-class UserService {
- private:
-  HttpClient m_httpClient;
-};
-```
-
-UserService would usually have some methods that operate on m_httpClient. This approach is simple and crude, but UserService is coupled to the concrete HttpClient, which makes it hard to replace the dependency and hard to unit test.
-
-This leads to the next two approaches.
-
-## 2. Interface Dependency Injection
-
-Our goal is to make testing convenient — to test without creating a concrete class, by letting the user mock one out. That suggests interfaces: pull HttpClient out into one, giving us:
+## 1. Runtime Interface Injection (Best for Service Boundaries)
 
 ```cpp
 struct IHttpClient {
-  virtual std::string Get(const std::string& url) = 0;
-  virtual void Post(const std::string& url, const std::string& data) = 0;
-  virtual ~IHttpClient() = default;
+    virtual ~IHttpClient() = default;
+    virtual std::string get(const std::string& url) = 0;
 };
+
 class UserService {
- private:
-  std::unique_ptr<IHttpClient> m_httpClient;
-};
-
-```
-
-Then at test time we can mock out a client to test with, for example:
-
-```cc
-class MockHttpClient : public IHttpClient {
 public:
-  MOCK_METHOD(std::string, Get, (const std::string& url), (override));
-  MOCK_METHOD(void, Post, (const std::string& url, const std::string& data), (override));
-};
-
-auto mockHttpClient = std::make_unique<MockHttpClient>();
-UserService userService(std::move(mockHttpClient));
-```
-
-After this transformation, we achieve:
-
-- Hiding implementation details in the .cc file
-- Working against an abstract interface
-- Injecting dependencies during object construction
-
-## 3. Template Dependency Injection
-
-Template dependency injection uses C++ template techniques to pass the dependency as a template parameter to `UserService`. When the template is instantiated, the concrete HTTP client implementation is specified. This approach resolves dependencies at compile time, requires no virtual function calls, and improves performance. It also lets the `UserService` class integrate flexibly with different HTTP client implementations and makes unit testing easy.
-
-```cpp
-template <typename THttpClient>
-class UserService {
- private:
-  THttpClient m_httpClient;
+    explicit UserService(std::unique_ptr<IHttpClient> client)
+        : client_(std::move(client)) {
+        if (!client_) throw std::invalid_argument("client required");
+    }
+    std::string fetch_profile(int uid) {
+        return client_->get("https://api.example.com/users/" + std::to_string(uid));
+    }
+private:
+    std::unique_ptr<IHttpClient> client_;
 };
 ```
 
-This case is easy to test, for example:
+---
+
+## 2. Zero-Overhead Compile-Time DI with C++20 Concepts (Best for Hot Paths)
 
 ```cpp
-UserService<MockHttpClient> userService;
+template <typename T>
+concept HttpClientLike = requires(T client, const std::string& url) {
+    { client.get(url) } -> std::convertible_to<std::string>;
+};
+
+template <HttpClientLike Client = ProdHttpClient>
+class FastUserService {
+public:
+    explicit FastUserService(Client client = Client{}) : client_(std::move(client)) {}
+    std::string fetch_profile(int uid) { return client_.get("/users/" + std::to_string(uid)); }
+private:
+    Client client_; // Stored inline: zero heap allocation, zero virtual dispatch
+};
 ```
 
-This approach has the following benefits:
-
-- Dependencies are injected during template instantiation
-- No virtual calls (note that THttpClient is not an interface, so calls can be resolved at compile time)
-
-That is everything for this section; the complete code is in the Knowledge Planet — subscribe to download it!
+> Related: [C++20 Concepts](https://light-city.github.io/stories_things/modern-cpp/cpp20/cpp20-concepts/index.md) · [Virtual vs CRTP vs `std::variant`](https://light-city.github.io/stories_things/cpp-benchmarks/polymorphism-crtp-variant-virtual/index.md)
 
 ---
 
@@ -7839,13 +7777,7 @@ Isn't that simple? Feel free to discuss it with me.
 
 # C++ Pure Virtual Functions and Abstract Classes
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-things/abstract/) · 2026-10-13
-
-## About the Author
-
-WeChat official account:
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-things/abstract/) · 2026-12-22
 
 ## 1. Pure Virtual Functions and Abstract Classes
 
@@ -7984,15 +7916,7 @@ An abstract class is inherited and implemented by its derived classes!
 
 # C++ assert
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-things/assert/) · 2026-10-13
-
-## About the Author
-
-WeChat official account:
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
-
-
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-things/assert/) · 2026-12-22
 
 ## 1. A First assert Example
 
@@ -8050,13 +7974,7 @@ As you can see, the output reveals the source file, the line number, and the loc
 
 # C++ Bit Fields
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-things/bit/) · 2026-10-13
-
-## About the Author
-
-WeChat official account:
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-things/bit/) · 2026-12-22
 
 ## What Is a Bit Field?
 
@@ -8273,13 +8191,7 @@ Every `Circle` instance carries only a single 8-byte `vptr` pointing to a shared
 
 # C++ const Explained: Constants, const Pointer vs Pointer to const
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-things/const/) · 2026-10-15
-
-## About the Author
-
-WeChat official account:
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-things/const/) · 2026-12-22
 
 ## 1. The Meaning of const
 
@@ -9655,13 +9567,7 @@ Production codebases like Google Abseil (`absl::NoDestructor<T>`) and Chromium (
 
 # C++ decltype Type Deduction
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-things/decltype/) · 2026-12-16
-
-## About the Author
-
-WeChat official account:
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-things/decltype/) · 2026-12-22
 
 ## 1. Basic Usage
 
@@ -9799,14 +9705,7 @@ Learning reference: https://www.cnblogs.com/QG-whz/p/4952980.html
 
 # C++ enum Enumerated Types
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-things/enum/) · 2026-12-16
-
-## About the Author
-
-WeChat official account:
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
-
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-things/enum/) · 2026-12-22
 
 ## Traditional Behavior
 
@@ -10110,13 +10009,7 @@ Personal WeChat official account:
 
 # C++ extern Linkage Specification
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-things/extern/) · 2026-10-13
-
-## About the Author
-
-WeChat official account:
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-things/extern/) · 2026-12-22
 
 ## 1. Compilation Differences Between C++ and C
 
@@ -10327,13 +10220,7 @@ Unlike C++ calling a C interface — where C++ really can call the compiled C fu
 
 # C++ friend
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-things/friend/) · 2026-10-13
-
-## About the Author
-
-WeChat official account:
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-things/friend/) · 2026-12-22
 
 ## 0. Overview
 
@@ -10447,13 +10334,7 @@ If class B is a friend of class A, and class C is a friend of class B, then frie
 
 # C++ inline Functions
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-things/inline/) · 2026-12-16
-
-## About the Author
-
-WeChat official account:
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-things/inline/) · 2026-12-22
 
 ## 1. Inline Inside a Class
 
@@ -10870,13 +10751,7 @@ Putting `using namespace std;` in a header pollutes every translation unit that 
 
 # C++ Pointer vs Reference: Key Differences
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-things/pointer-vs-reference/) · 2026-12-16
-
-## About the Author:
-
-Personal WeChat official account:
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-things/pointer-vs-reference/) · 2026-12-22
 
 ## 1. References and Pointers
 
@@ -11361,13 +11236,7 @@ If ownership is not being transferred or modified, you should avoid taking smart
 
 # C++ static Explained: Static Variables, Members and Functions
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-things/static/) · 2026-12-16
-
-## About the Author
-
-WeChat official account:
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-things/static/) · 2026-12-22
 
 When used with different kinds of entities, the static keyword has different meanings. We can use the static keyword:
 
@@ -12202,13 +12071,7 @@ Finally, a benchmark of the above shows that tail-call optimization is very usef
 
 # C++ this Pointer
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-things/this/) · 2026-10-13
-
-## About the Author
-
-WeChat official account:
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-things/this/) · 2026-12-22
 
 ## 1. The this Pointer
 
@@ -12356,13 +12219,7 @@ In C++17+, prefer [`std::variant`](https://light-city.github.io/stories_things/m
 
 # C++ using Declarations and Aliases
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-things/using/) · 2026-10-13
-
-## About the Author:
-
-Personal WeChat official account:
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-things/using/) · 2026-12-22
 
 ## Basic Usage
 
@@ -12530,13 +12387,7 @@ void reserve(size_type _n) {
 
 # C++ Virtual Functions
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-things/virtual/) · 2026-12-16
-
-## About the Author:
-
-Personal WeChat official account:
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-things/virtual/) · 2026-12-22
 
 ## 1. Virtual Functions and Runtime Polymorphism
 
@@ -12637,13 +12488,7 @@ See [Pure Virtual Functions and Abstract Classes](https://light-city.github.io/s
 
 # C++ volatile Keyword
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-things/volatile/) · 2026-10-13
-
-## About the Author:
-
-Personal WeChat official account:
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-things/volatile/) · 2026-12-22
 
 ## 1. volatile
 
@@ -12761,15 +12606,7 @@ Code to study:
 
 # C++ vtable and vptr Explained: How Virtual Dispatch Works
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-things/vptr-vtable/) · 2026-10-15
-
-## About the Author:
-
-Personal WeChat official account:
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
-
-
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-things/vptr-vtable/) · 2026-12-22
 
 ## 1. Basic Theory
 
@@ -13647,106 +13484,44 @@ jupyter-notebook
 
 ---
 
-# C++ string to int
+# Converting `string` to `int` in C++
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-tools/cpp-string-to-int/) · 2026-10-13
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-tools/cpp-string-to-int/) · 2026-12-22
 
-My WeChat official account:
+When parsing integers in C++, legacy `atoi` cannot distinguish `"0"` from invalid input `"abc"` and triggers **Undefined Behavior on overflow**. Modern C++17 provides **`std::from_chars`** — zero-allocation, non-throwing, locale-independent, and 3–5x faster than `std::stoi`.
 
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
+---
 
-First, here are the candidate solutions:
+## 1. Method Comparison
 
-- atoi
-- strtol
-- stoi
+| Method | Standard | Accepts `string_view` | Error Reporting | Verdict |
+| :--- | :---: | :---: | :--- | :--- |
+| **`std::from_chars`** | **C++17** | **Yes** (`[first, last)`) | `{ptr, std::errc}` (no exceptions) | **Best choice for hot paths** |
+| **`std::stoi`** | C++11 | No (needs `std::string`) | Throws `invalid_argument` / `out_of_range` | Good for simple config code |
+| **`std::strtol`** | C89 | Needs `'\0'` | `endptr` + `errno == ERANGE` | Pre-C++17 non-throwing fallback |
+| **`std::istringstream`** | C++98 | No | Stream `fail()` | Slow (locale lock overhead) |
+| **`std::atoi`** | C89 | Needs `'\0'` | **Returns `0` on failure; UB on overflow** | **Never use in production** |
 
-What are the differences between these? Let's compare them with tests below.
+---
 
-> C-style functions
-
-Comparing atoi and strtol:
-
-```cpp
-string str = "16s";
-int a = atoi(str.c_str());
-int b = strtol(str.c_str(), nullptr, 10);
-```
-
-Output:
-
-```
-atoi的结果为:16
-strtol的结果为:16
-```
-
-Both of these functions start scanning the string for digits, a sign, or a decimal point, and stop when an invalid character is encountered.
-
-That is why scanning stops early at the "s" character above — in other words, when your string is not a number, or contains a decimal point or other non-digit characters, no exception is thrown! It simply outputs 0.
-
-For example:
+## 2. Recommended: C++17 `std::from_chars`
 
 ```cpp
-string str = "asdsa";
-int a = atoi(str.c_str());
-int b = strtol(str.c_str(), nullptr, 10);
-```
+#include <charconv>
+#include <optional>
+#include <string_view>
 
-Output:
-
-```
-0
-0
-```
-
-Compared with atoi, strtol supports conversion with multiple bases, such as base 8.
-
-For example:
-
-```
-int b = strtol(str.c_str(), nullptr, 8);
-```
-
-> C++ style
-
-In C++, you can use stoi to convert to int. The single biggest characteristic of this function compared with the previous two is: exceptions!
-
-As we know, C++ adds exceptions compared to the C language, and this is the most prominent capability this function gains in C++.
-
-For example:
-
-```cpp
-string str1 = "asq,";
-//    int c = stoi(str1);    // 报异常
-string str2 = "12312";
-int c = stoi(str2);     // ok
-cout << c << endl;
-```
-
-The exception is as follows:
-
-```
-terminate called after throwing an instance of 'std::invalid_argument'
-what():  stoi
-```
-
-> Roll your own
-
-That is, write it yourself, as follows:
-
-```cpp
-int stringToInt(const string &s) {
-    int v;
-    stringstream ss;
-    ss << s;
-    ss >> v;
-    return v;
-}
-int main() {
-    int i = stringToInt("2.3");
-    cout<<i<<endl;
+std::optional<int> parse_int_strict(std::string_view sv, int base = 10) noexcept {
+    int value = 0;
+    const char* first = sv.data();
+    const char* last  = sv.data() + sv.size();
+    auto [ptr, ec] = std::from_chars(first, last, value, base);
+    if (ec == std::errc{} && ptr == last) return value; // Rejects trailing junk like "123abc"
+    return std::nullopt;
 }
 ```
+
+> **Watch out with `std::stoi`**: `std::stoi("123abc")` silently returns `123` unless you pass `&pos` and verify `pos == s.size()`.
 
 ---
 
@@ -14964,6 +14739,104 @@ Following the screenshot below, set up the clang-format plugin format in VS Code
 
 ---
 
+# Self-Registering Factory Pattern in Modern C++
+
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/design-patterns/factory-registry-pattern/) · 2026-12-22
+
+In storage engines (compression codecs), RPC frameworks, and ML runtimes (`REGISTER_KERNEL`), centralized `switch-case` factories violate the Open-Closed Principle. A **self-registering factory** returns `std::unique_ptr<Base>` from a creator map populated automatically by translation units.
+
+---
+
+## 1. Implementation
+
+```cpp
+struct ICompressor {
+    virtual ~ICompressor() = default;
+    virtual std::string compress(const std::string& raw) const = 0;
+};
+
+class CompressorFactory {
+public:
+    using Creator = std::function<std::unique_ptr<ICompressor>()>;
+
+    static CompressorFactory& instance() {
+        static CompressorFactory inst; // Initialized on first use (immune to SIOF)
+        return inst;
+    }
+
+    bool register_codec(std::string key, Creator creator) {
+        return registry_.emplace(std::move(key), std::move(creator)).second;
+    }
+
+    std::unique_ptr<ICompressor> create(const std::string& key) const {
+        auto it = registry_.find(key);
+        return it != registry_.end() ? (it->second)() : nullptr;
+    }
+
+private:
+    std::unordered_map<std::string, Creator> registry_;
+};
+```
+
+---
+
+## 2. Two Critical Production Pitfalls
+
+1. **Static Initialization Order Fiasco (SIOF)**: Never make `registry_` a global/namespace-scope variable; wrap it inside a function-local `static` (`CompressorFactory::instance()`) so it initializes before the first registrar touches it.
+2. **Static library (`.a` / `.lib`) linker dead-stripping**: Linkers drop `.o` members from static archives if no symbol inside them is directly referenced by `main`. Fix with CMake `OBJECT` libraries, CMake 3.24+ `$<LINK_LIBRARY:WHOLE_ARCHIVE,codecs>`, or an explicit `register_all_codecs()` bootstrap function.
+
+> Verified source: [`design_pattern/factory_registry/factory_registry.cpp`](https://github.com/Light-City/CPlusPlusThings/blob/master/design_pattern/factory_registry/factory_registry.cpp) · Related: [Singleton Pattern](https://light-city.github.io/stories_things/design-patterns/singleton-pattern/index.md)
+
+---
+
+# Thread-Safe Observer Pattern with `std::weak_ptr`
+
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/design-patterns/observer-pattern-weak-ptr/) · 2026-12-22
+
+Raw-pointer `std::vector<Observer*>` observers suffer from two classic multithreaded bugs: **Use-After-Free** when an observer dies without unsubscribing, and **re-entrant deadlocks** when a callback calls back into the subject while the subject holds its mutex.
+
+Storing `std::weak_ptr<IEventListener>` and snapshotting live `std::shared_ptr`s before releasing the lock solves both cleanly:
+
+```cpp
+class EventBus {
+public:
+    void subscribe(const std::shared_ptr<IEventListener>& listener) {
+        std::lock_guard<std::mutex> lock(mu_);
+        listeners_.push_back(listener);
+    }
+
+    void publish(const std::string& topic, int value) {
+        std::vector<std::shared_ptr<IEventListener>> alive;
+        {
+            std::lock_guard<std::mutex> lock(mu_);
+            for (auto it = listeners_.begin(); it != listeners_.end();) {
+                if (auto sp = it->lock()) {
+                    alive.push_back(std::move(sp));
+                    ++it;
+                } else {
+                    it = listeners_.erase(it); // Auto-prune expired observer
+                }
+            }
+        } // Release lock BEFORE invoking user callbacks!
+
+        for (const auto& listener : alive) {
+            listener->on_event(topic, value);
+        }
+    }
+
+private:
+    std::mutex mu_;
+    std::vector<std::weak_ptr<IEventListener>> listeners_;
+};
+```
+
+- **No dangling UAF**: `it->lock()` atomically promotes live observers (keeping them alive until `on_event` finishes) and prunes expired ones.
+- **No deadlocks**: User callbacks run with `mu_` unlocked.
+
+> Verified source: [`design_pattern/observer/observer_weak_ptr.cpp`](https://github.com/Light-City/CPlusPlusThings/blob/master/design_pattern/observer/observer_weak_ptr.cpp) · Related: [`unique_ptr` vs `shared_ptr` Overhead](https://light-city.github.io/stories_things/cpp-benchmarks/smart-pointer-overhead/index.md)
+
+---
+
 # The C++ Singleton Pattern
 
 [Light City · CPlusPlusThings](https://light-city.github.io/stories_things/design-patterns/singleton-pattern/) · 2026-12-16
@@ -15324,6 +15197,34 @@ public:
 
 // MyConfig::instance().value
 ```
+
+---
+
+# Strategy Pattern in Modern C++
+
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/design-patterns/strategy-pattern-modern-cpp/) · 2026-12-22
+
+In Modern C++, a single-method Strategy rarely needs a heap-allocated `IStrategy` class hierarchy. Match the mechanism to your extensibility and performance requirements:
+
+| Approach | Heap Allocation | Inlineable | Runtime Swappable | Best For |
+| :--- | :---: | :---: | :---: | :--- |
+| **`std::function`** | SBO inline for small lambdas | Indirect call | Yes | Ergonomic single-callable rules |
+| **`std::variant`** | **Zero** | Jump table / often inlined | Yes | **Closed set** of known value strategies |
+| **Template Policy** | **Zero** | **100% (`constexpr`-capable)** | No | Hot inner loops, STL comparators/hashers |
+| **`unique_ptr<IStrategy>`** | 1 per strategy | Virtual dispatch | Yes | Multi-method or open plugin architectures |
+
+```cpp
+template <typename Policy>
+class PolicyPricer {
+public:
+    explicit constexpr PolicyPricer(Policy p = Policy{}) : policy_(p) {}
+    constexpr double compute(double price) const noexcept { return policy_(price); }
+private:
+    [[no_unique_address]] Policy policy_; // Zero size overhead for stateless policies in C++20
+};
+```
+
+> Verified source: [`design_pattern/strategy/strategy_modern.cpp`](https://github.com/Light-City/CPlusPlusThings/blob/master/design_pattern/strategy/strategy_modern.cpp) · Related: [C++17 `std::variant`](https://light-city.github.io/stories_things/modern-cpp/cpp17/std-variant/index.md) · [C++20 `[[no_unique_address]]`](https://light-city.github.io/stories_things/modern-cpp/cpp20/no-unique-address/index.md)
 
 ---
 
@@ -19622,130 +19523,43 @@ struct __array_traits<_Tp, 0>
 
 ---
 
-# STL string deep dive
+# Modern C++ `std::string` Deep Dive (C++11–C++23)
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/stl-source-analysis/cpp-string-deep-dive/) · 2026-10-13
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/stl-source-analysis/cpp-string-deep-dive/) · 2026-12-22
 
-When we use C++, we are fairly familiar with the basics of the <string> library, especially std::string, which is used to create strings in C++. This is undoubtedly an improvement over the old C-style “strings” (character arrays terminated with a null character). However, the C++ standard library introduced more useful components in C++17 and C++20 that can help you write more efficient code.
+`std::string` (`std::basic_string<char>`) has evolved dramatically from C++11's ban on Copy-On-Write (COW) in favor of Small String Optimization (SSO) through C++23's zero-initialization-free `resize_and_overwrite`.
 
-In the <string> header, the std::basic_string class is a template class that provides specializations for various string types, including std::string for common strings (i.e. std::basic_string<char>) and std::wstring for wide strings (i.e. std::basic_string<wchar_t>).
+---
 
-There are also fixed-width specific strings, such as std::u32string (i.e. std::basic_string<char32_t>) and std::u16string (i.e. std::basic_string<char16_t>).
+## 1. Character & String Specializations
 
-In C++20, char8_t was introduced, which also brought std::u8string (i.e. std::basic_string<char8_t>). I don't know why we had to wait until C++20 for char8_t, so let me ask a question: **which standard introduced char16_t and char32_t? See you in the comments**
+| Type | Code Unit | Standard | Notes |
+| :--- | :---: | :---: | :--- |
+| `std::string` | `char` | C++98 | Narrow bytes; de-facto UTF-8 carrier in cross-platform systems |
+| `std::wstring` | `wchar_t` | C++98 | Non-portable width: 16-bit on Windows, 32-bit on Linux/macOS |
+| `std::u16string` | `char16_t` | **C++11** | UTF-16 code units (`u"..."`) |
+| `std::u32string` | `char32_t` | **C++11** | UTF-32 code points (`U"..."`) |
+| `std::u8string` | `char8_t` | **C++20** | Distinct unsigned UTF-8 type (`u8"..."`) |
 
-### C++11
+---
 
-Under the C++11 standard, string handling relies mainly on the `std::string` class, a dynamically memory-allocated string class. In addition, new fixed-width string types such as `std::u32string` and `std::u16string` were introduced, providing better support for handling Unicode characters.
+## 2. Key Milestones Across Standards
 
-```cpp
-#include <iostream>
-#include <string>
-
-int main() {
-    // 使用std::string
-    std::string str = "Hello, C++11!";
-
-    // 使用std::u32string和std::u16string
-    std::u32string u32str = U"Hello, Unicode!";
-    std::u16string u16str = u"Hello, Unicode!";
-
-    std::cout << str << std::endl;
-    std::wcout << u32str << std::endl;
-    std::wcout << u16str << std::endl;
-
-    return 0;
-}
-```
-
-### C++17
-
-In C++17, the <string_view> header was introduced, providing a lightweight read-only alternative to using the string types from the <string> header. These string views are similar to the strings described previously. For example, the <string_view> equivalent of std::u32string is std::u32string_view (i.e. std::basic_string_view<char32_t>).
-
-This is particularly useful in functions that need to read a string but not modify it. Instead of **creating a copy of the string for the function**, we can simply take a view of an existing string! Moreover, <string_view> is very flexible: not only can C++-style strings be converted to string views, even C-style strings can be converted to string views. Here is an example demonstrating simple usage of std::string_view:
+- **C++11**: Eliminated COW; standardized null-terminated `data()`; universalized SSO (15 inline chars on libstdc++/MSVC, 22 on libc++).
+- **C++17**: Added `std::string_view` (eliminating temporary heap allocations for literal arguments) and mutable `char* data()`.
+- **C++20**: Added `starts_with()`, `ends_with()`, and `constexpr std::string` for compile-time string manipulation.
+- **C++23**: Added `contains()` and `resize_and_overwrite()` (eliminating redundant zero-fill before C API writes).
 
 ```cpp
-#include <iostream>
-#include <string>
-#include <string_view>
-
-void printString(std::string_view str) {
-  std::cout << str << std::endl;
-}
-
-int main() {
-  std::string_view strv{"strv"}; // C++ string_view
-  printString(strv);
-
-  std::string str{"str"}; // C++ string
-  printString(str);
-
-  char cstr[] = "cstr"; // C-style string
-  printString(cstr);
-
-  return 0;
-}
+// C++23: write directly into uninitialized string capacity without redundant memset(0)
+std::string buf;
+buf.resize_and_overwrite(64, [](char* p, std::size_t cap) noexcept {
+    int n = std::snprintf(p, cap, "id=%d", 1024);
+    return n > 0 ? static_cast<std::size_t>(n) : 0;
+});
 ```
 
-Output:
-
-```
-strv
-str
-cstr
-```
-
-In this example, the printString function takes a std::string_view as its parameter, which makes this function very lightweight and flexible, because no copies of any string are made; the function can be used in all sorts of ways by passing both C- and C++-style strings.
-
-### C++20
-
-In C++20, several new and useful member functions were introduced, including starts_with(…) and ends_with(…). As the names suggest, these functions determine whether a string (or string view) starts/ends with a certain character or a certain std::string_view. Here is a simple example:
-
-```cpp
-#include <cassert>
-#include <string>
-#include <string_view>
-
-int main() {
-  const std::string str{"Hello World!"};
-
-  assert(str.starts_with('H'));
-  assert(str.ends_with('!'));
-
-  assert(str.starts_with("Hello")); // 隐式转换为std::string_view
-  assert(str.ends_with("World!")); // 隐式转换为std::string_view
-
-  return 0;
-}
-```
-
-### C++23
-
-C++23 introduced `contains`, used to check whether a string contains a specified substring.
-
-```cpp
-// 这是一个假设的C++23示例，实际上并不可用
-#include <iostream>
-#include <string>
-
-int main() {
-    std::string str = "C++23 introduces contains function.";
-
-    if (str.contains("introduces")) {
-        std::cout << "The string contains 'introduces'." << std::endl;
-    } else {
-        std::cout << "The string does not contain 'introduces'." << std::endl;
-    }
-
-    return 0;
-}
-```
-
-> https://en.cppreference.com/w/cpp/string/basic_string/contains
-
-### Conclusion
-
-When working with strings in new C++ code, you should aim to make the code as flexible and memory-efficient as possible. Using <string_view> can greatly help with these efforts. In addition, consider using the latest string member functions such as starts_with and ends_with to get readable and easy-to-implement string parsing code. And C++23 makes the contains check even simpler — things keep getting more modern.
+> Related: [`std::string` & `string_view` Interview Traps](https://light-city.github.io/stories_things/stl-source-analysis/cpp-string-interview/index.md) · [`std::string` SSO Benchmark](https://light-city.github.io/stories_things/cpp-benchmarks/cpp-sso-benchmark/index.md)
 
 ---
 

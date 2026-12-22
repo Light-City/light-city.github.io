@@ -1,12 +1,6 @@
 # C++ this 指针
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/this/) · 2026-10-13
-
-## 关于作者
-
-微信公众号：
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/zh/cpp-things/this/) · 2026-12-22
 
 ## 1.this指针
 

@@ -1,12 +1,6 @@
 # C++ const: कॉन्स्टेंट और दो प्रकार के const पॉइंटर
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/cpp-things/const/) · 2026-10-15
-
-## लेखक के बारे में
-
-WeChat सार्वजनिक अकाउंट:
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/hi/cpp-things/const/) · 2026-12-22
 
 ## 1. const का अर्थ
 

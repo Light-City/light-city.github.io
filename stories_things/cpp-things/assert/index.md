@@ -1,14 +1,6 @@
 # C++ assert
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-things/assert/) · 2026-10-13
-
-## About the Author
-
-WeChat official account:
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
-
-
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-things/assert/) · 2026-12-22
 
 ## 1. A First assert Example
 

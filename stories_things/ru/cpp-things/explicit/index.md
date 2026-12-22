@@ -1,12 +1,6 @@
 # C++ явные преобразования explicit
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/explicit/) · 2026-10-12
-
-## Об авторе:
-
-Личный официальный аккаунт:
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/explicit/) · 2026-12-22
 
 - Когда explicit модифицирует конструктор, это предотвращает неявные преобразования и копирующую инициализацию
 - Когда explicit модифицирует функцию преобразования, это предотвращает неявные преобразования, за исключением контекстных преобразований

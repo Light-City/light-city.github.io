@@ -1,12 +1,6 @@
 # Funções virtuais em C++
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/pt/cpp-things/virtual/) · 2026-10-13
-
-## Sobre o autor:
-
-Conta pública pessoal no WeChat:
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/pt/cpp-things/virtual/) · 2026-12-22
 
 ## 1. Funções virtuais e polimorfismo em tempo de execução
 

@@ -1,12 +1,6 @@
 # C++ static 詳解：静的変数と静的メンバ
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-things/static/) · 2026-10-15
-
-## 作者について
-
-WeChat公式アカウント：
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ja/cpp-things/static/) · 2026-12-22
 
 staticキーワードは、異なる対象と組み合わせて使う際に異なる意味を持ちます。staticキーワードは次のように使えます：
 

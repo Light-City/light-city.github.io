@@ -1,12 +1,6 @@
 # C++ объединения union
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/union/) · 2026-10-12
-
-## Об авторе:
-
-Личный официальный аккаунт:
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/ru/cpp-things/union/) · 2026-12-22
 
 Объединение (union) — это особый класс, экономящий память; union может иметь несколько членов данных, но в любой момент времени значение может иметь только один из них. Когда одному из членов присваивается значение, остальные переходят в неопределённое состояние. Объединение имеет следующие особенности:
 

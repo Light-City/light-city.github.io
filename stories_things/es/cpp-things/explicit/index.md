@@ -1,12 +1,6 @@
 # explicit y la conversión explícita en C++
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-things/explicit/) · 2026-10-12
-
-## Sobre el autor:
-
-Cuenta pública personal de WeChat:
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/es/cpp-things/explicit/) · 2026-12-22
 
 - Cuando explicit califica a un constructor, evita la conversión implícita y la inicialización por copia
 - Cuando explicit califica a una función de conversión, evita la conversión implícita, excepto la conversión según el contexto

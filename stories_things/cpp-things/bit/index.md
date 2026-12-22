@@ -1,12 +1,6 @@
 # C++ Bit Fields
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-things/bit/) · 2026-10-13
-
-## About the Author
-
-WeChat official account:
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/cpp-things/bit/) · 2026-12-22
 
 ## What Is a Bit Field?
 

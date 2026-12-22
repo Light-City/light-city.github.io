@@ -1,12 +1,6 @@
 # static em C++: variáveis e membros estáticos
 
-[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/pt/cpp-things/static/) · 2026-10-15
-
-## Sobre o autor
-
-Conta pública no WeChat:
-
-![](https://raw.githubusercontent.com/Light-City/CPlusPlusThings/master/img/wechat.jpg)
+[Light City · CPlusPlusThings](https://light-city.github.io/stories_things/pt/cpp-things/static/) · 2026-12-22
 
 Quando usada com diferentes tipos de entidades, a palavra-chave static tem significados diferentes. Podemos usar a palavra-chave static:
 
